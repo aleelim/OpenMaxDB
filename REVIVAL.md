@@ -37,11 +37,11 @@ not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
 - [ ] （可选）致函 SAP 说明社区 fork
 
 ### 线 B：构建复活（1–3 个月）— 技术主线
-- [ ] **B1（go/no-go 检查点）：ptoc Python2→3**（实测仅 3362 行），生成 `ggg00.h`，冒烟编译
-- [ ] B2：生成全部 547 个 Modula 语法头文件并**提交生成物进 git**（贡献者初期无需工具链）
-- [ ] B3：imf/vmake 复活（C 工具 + 144 Perl 脚本 + Python 辅助）
-- [ ] B4：gcc 11+ 全量编译修复（预计数百个机械错误，B 线最大时间块）
-- [ ] B5：64 位清理 + glibc API 更新（Debian 补丁有 sys_errlist 等先例）
+- [x] **B1 完成（2026-12-18）**：go/no-go 通过。关键发现：生产转换器是 Python 版 ptoc00（C 版 ptoc/pgenc 是独立实现，也已建成作对照）；管线 = mfspl(拆 VDN) → mfcod(提 const/type) → ptoc00 -i。ptoc00 已移植 Python3 并成功生成 ggg00.h/gsp00.h（结构正确：guard/defines/typedefs）
+- [ ] B2（进行中）：genheader.py 驱动已工作（gbd00/vsp001/vsp002 已生成入库），继续生成全部 VDN 模块头文件
+- [ ] B3：imf/vmake 复活（vmake.c 已有 configure 产物；desc→编译命令编排待跑通）
+- [ ] B4（已开始）：gcc 11 全量编译修复。首个内核 TU Log_ActionInsDelRec.cpp 头文件全部解析通过，剩余为真实 C++ 语义错误（如 RTESync_Spinlock 构造）
+- [ ] B5：64 位清理 + glibc API 更新（已修 getline/sigvec/static-声明/new.h 等模式）
 
 ### 线 C：可运行验证（+1 个月）
 - [ ] 建实例 → dbmcli/sqlcli 走通 → CRUD → 崩溃重启不丢数据
