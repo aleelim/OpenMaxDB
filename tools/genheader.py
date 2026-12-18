@@ -89,12 +89,58 @@ def generate(name):
     cmd += [con, typ]
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=OUT, env=env)
     if r.returncode != 0 or not os.path.exists(hdr):
+        # iterate: resolve missing constants by finding the sibling module
+        # that defines them, retrying until no progress (max 3 rounds)
+        for round in range(3):
+            miss = re.search(r"Constant not declared: '(\w+)'", r.stderr)
+            added = False
+            if miss:
+                for f in os.listdir(OUT):
+                    if f.endswith('.con') and re.search(r'\b%s\b' % miss.group(1),
+                            open(os.path.join(OUT, f), errors='ignore').read()):
+                        inc = f[:-4]
+                        if inc != name and inc not in incs:
+                            incs = incs + [inc]
+                            added = True
+                        break
+            for base in ('gsp00', 'ggg00'):
+                if base != name and base not in incs:
+                    incs = incs + [base]
+                    added = True
+            if not added:
+                break
+            prolog_incs = list(desc_includes(name) or [])
+            if prolog_incs and prolog_incs[0] != 'gsp00':
+                pass
+            cmd = [sys.executable, '-W', 'ignore', PTOC, '-i']
+            for inc in prolog_incs:
+                icon = os.path.join(OUT, inc + '.con')
+                ityp = os.path.join(OUT, inc + '.typ')
+                if os.path.exists(icon):
+                    cmd += ['-I', icon]
+                if os.path.exists(ityp):
+                    cmd += ['-I', ityp]
+            for inc in incs:
+                if inc in prolog_incs:
+                    continue
+                icon = os.path.join(OUT, inc + '.con')
+                ityp = os.path.join(OUT, inc + '.typ')
+                if os.path.exists(icon):
+                    cmd += ['-J', icon]
+                if os.path.exists(ityp):
+                    cmd += ['-J', ityp]
+            cmd += ['-o', hdr, con, typ]
+            r = subprocess.run(cmd, capture_output=True, text=True, cwd=OUT, env=env)
+            if r.returncode == 0 and os.path.exists(hdr):
+                break
+    if r.returncode != 0 or not os.path.exists(hdr):
         # fallback: some modules embed their C header verbatim in the Code
         # part (old generated output pasted inline); extract it as-is
         cod = os.path.join(OUT, name + '.cod')
         if os.path.exists(cod):
             body = open(cod, encoding='latin-1', errors='replace').read()
-            if len(body.strip()) > 0:
+            looksLikeC = re.search(r'^\s*#(include|define|if|typedef)', body, re.M)
+            if looksLikeC:
                 guard = name.upper() + '_H'
                 hdrtext = ('/* some common prolog for every module\n */\n\n'
                            '#ifndef %s\n#define %s\n\n' % (guard, guard)

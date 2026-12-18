@@ -21,6 +21,16 @@ BASE = ['g++', '-fsyntax-only', '-std=c++03', '-fpermissive', '-w'] + incdirs + 
     '-DREL30', '-DLINUX', '-DX86_64', '-DSAG', '-DBIT64',
     '-DASSERTION_FAST_CODE', '-DKERNEL', '-DSOCKETS', '-DUSE_KGS']
 
+# build scope: exclude liveCache/OMS (needs IDL-generated headers, deferred
+# per REVIVAL.md) and Windows-only modules
+EXCLUDE_DIRS = ('/Oms/', '/LVCSimulator/', '/Studio/')
+EXCLUDE_PREFIX = ('LVCSim', 'Studio', 'Oms_', 'OMS_', 'RTE_NTService')
+
+findex = {}
+for root, dirs, files in os.walk(os.path.join(SRC, 'SAPDB')):
+    for f in files:
+        findex[f] = os.path.join(root, f)
+
 # gather TU list from desc/SAPDB/*.com entries ending in .cpp
 tus = []
 for f in os.listdir(DESC + '/SAPDB'):
@@ -29,17 +39,16 @@ for f in os.listdir(DESC + '/SAPDB'):
     for line in open(os.path.join(DESC, 'SAPDB', f), errors='ignore'):
         m = re.match(r'^([\w.-]+\.cpp)\b', line)
         if m:
-            tus.append(m.group(1))
+            name = m.group(1)
+            path = findex.get(name, '') if findex else ''
+            if any(x in path for x in EXCLUDE_DIRS) or name.startswith(EXCLUDE_PREFIX):
+                continue
+            tus.append(name)
 tus = sorted(set(tus))
 print('TU count from desc:', len(tus))
 
 limit = int(sys.argv[1]) if len(sys.argv) > 1 else len(tus)
 clean, errs = [], {}
-# index all files under SAPDB/
-findex = {}
-for root, dirs, files in os.walk(os.path.join(SRC, 'SAPDB')):
-    for f in files:
-        findex[f] = os.path.join(root, f)
 for t in tus[:limit]:
     path = findex.get(t)
     if path is None:

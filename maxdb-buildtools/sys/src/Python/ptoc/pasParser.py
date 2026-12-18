@@ -171,7 +171,7 @@ def parseTypes (tokens):
             addOn = 0
         if len (tokens) == 1 + addOn:
             result = DerivedDcl (tokens)
-        elif tokens [1].value == '..':
+        elif '..' in [t.value for t in tokens]:
             result = RangeDcl (tokens)
         else:
             raise PtocError('Cannot parse: %s' % (tokens,))

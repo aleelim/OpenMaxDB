@@ -60,9 +60,16 @@ def shrubOptions (options):
     for include in optIncludes:
         includes = includes + splitfields (include, ',')
     options.include = includes
+    xIncludes = getattr (options, 'xinclude', []) or []
+    xlist = []
+    for include in xIncludes:
+        xlist = xlist + splitfields (include, ',')
+    options.xinclude = xlist
 
 def translateVmake (options, args):
-    ptoc00 = PtoC00Vmake (args, options.include, options)
+    ptoc00 = PtoC00Vmake (args, options.include, options,
+            prologIncludes = options.include,
+            extractIncludes = options.include + options.xinclude)
     errors = ptoc00.translate ()
     if errors == 0 and not options.no_genSizeof:   # CTS 1106486
         fname = ptoc00.logicalName (args)
@@ -93,5 +100,6 @@ if __name__ == '__main__':
             ('w', 'warnings'),
             ('C', 'config', ':'),
             ('n', 'no_genSizeof'),  # CTS 1106486
+            ('J', 'xinclude', '::', [], 'Extraction-only includes'),
             ('i', 'imake', '', None, 'compile for vmake')
             )

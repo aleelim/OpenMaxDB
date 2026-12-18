@@ -37,7 +37,7 @@
  *  INCLUDES                                                                 *
  *===========================================================================*/
 
-#include <new.h>
+#include <new>
 
 #include "gsp03.h"
 #include "gsp03_3.h"

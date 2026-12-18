@@ -48,7 +48,7 @@
  *  INCLUDES                                                                 *
  *===========================================================================*/
 
-#include <new.h>
+#include <new>
 
 #include "gsp00.h"
 #include "ggg00.h"

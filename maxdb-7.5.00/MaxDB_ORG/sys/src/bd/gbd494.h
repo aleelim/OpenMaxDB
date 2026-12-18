@@ -64,7 +64,7 @@
 #include "hsp30.h"   // PASCAL: Buffer handling and comparison routines
 
 
-#include <new.h>
+#include <new>
 
 #if COMPILEMODE_MEO00 >= SLOW_MEO00 
 #include "hta99.h"

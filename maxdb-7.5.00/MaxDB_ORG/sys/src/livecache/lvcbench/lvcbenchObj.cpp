@@ -51,7 +51,7 @@
 #include <sys/times.h>
 #include <unistd.h>
 #include <sys/utsname.h>
-#include <new.h>
+#include <new>
 #else
 #include <new>
 #endif

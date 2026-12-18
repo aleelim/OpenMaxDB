@@ -56,7 +56,7 @@
 #include "hgg01_1.h"  // PASCAL: Configuration_Parameter
 #include "SAPDB/SAPDBCommon/SAPDB_RangeCode.hpp" // Kernel_move_and_fill
 #include "hgg10.h"
-#include <new.h>      // SYSTEM: required for placement new
+#include <new>      // SYSTEM: required for placement new
 
 #if COMPILEMODE_MEO00 >= SLOW_MEO00 
 #include "hta99.h"

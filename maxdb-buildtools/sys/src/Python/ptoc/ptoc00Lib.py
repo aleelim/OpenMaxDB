@@ -382,13 +382,19 @@ class PtoC00:
             else:
                 raise PtocError('Invalid Concom keyword: %s' % ('%s in %s' % (keyword, line),))
     inRE = regex.compile (' *\([$a-z]+\) *in *[[]\(.*\)]', regex.casefold)
+    notinRE = regex.compile (' *\([$a-z]+\) *not *in *[[]\(.*\)]', regex.casefold)
     eqRE = regex.compile (' *\([$a-z]+\) *= *\([a-z0-9]+\)', regex.casefold)
 
     def expression (self, parmstring):
         inRE = self.inRE
+        notinRE = self.notinRE
         eqRE = self.eqRE
         if eqRE.match (parmstring) != -1:
             return 'defined (%s)' % eqRE.group (2)
+        elif notinRE.match (parmstring) != -1:
+            words = splitfields (notinRE.group (2), ',')
+            words = ['! defined (%s)' % strip (word) for word in words]
+            return joinfields (words, ' && ')
         elif inRE.match (parmstring) != -1:
             words = splitfields (inRE.group (2), ',')
             words = ['defined (%s)' % strip (word) for word in words]
@@ -572,6 +578,7 @@ class SetDeclarator (CppDeclarator):
     def setInfo (self, type):
         elementType = type.elementType
         minSymbol = None
+        maxValue = None
         isEnum = 1
         isChar = None
         if elementType.__class__ == DerivedDcl:
@@ -598,6 +605,11 @@ class SetDeclarator (CppDeclarator):
         else:
             maxSymbol, elementCount = elementType.extent ()
             maxValue = elementCount - 1
+        if maxValue is None:
+            sys.stderr.write ('ptoc00: warning: set %s with unresolved bounds, using byte set\n'
+                    % 'unknown')
+            maxValue = 255
+            maxSymbol = '255'
         if maxValue < 8:
             bytesRequired = 1
         else:
@@ -1143,10 +1155,10 @@ class PtoC00VPath (PtoC00):
         return constants, types, enumMaxima
 
 class PtoC00Vmake (PtoC00):
-    def __init__ (self, sources, includes, options):
+    def __init__ (self, sources, includes, options, prologIncludes = None, extractIncludes = None):
         logicalName = self.logicalName (sources)
-        logicalIncludes = self.logicalIncludes (includes)
-        constants, types, enumMaxima = self.parseIncludes (includes)
+        logicalIncludes = self.logicalIncludes (prologIncludes if prologIncludes is not None else includes)
+        constants, types, enumMaxima = self.parseIncludes (extractIncludes if extractIncludes is not None else includes)
         outstream = self.openOutstream (logicalName, logicalIncludes, options)
         concom = TokenBoundConcom ()
         instream = MultiFileStream (sources, concom.handleLine)

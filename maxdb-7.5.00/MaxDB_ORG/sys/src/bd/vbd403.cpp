@@ -61,7 +61,7 @@
 #include "hbd403.h"
 #include "hgg01_1.h" //   PASCAL: Configuration_Parameter
 #include "hsp30.h"
-#include <new.h>     // required for placement new
+#include <new>     // required for placement new
 
 #include "SAPDBCommon/MemoryManagement/SAPDBMem_IRawAllocator.hpp"
 #include "SAPDB/SAPDBCommon/SAPDB_RangeCode.hpp" // Kernel_move_and_fill
