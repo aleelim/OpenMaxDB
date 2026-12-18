@@ -33,6 +33,11 @@
 ******************************************************************************/
 
 
+/* pascal base headers: gkb03.h (via Log_SaveIterator.hpp) expands page-size
+   macros that require ggg00.h/gkb00.h to precede it (vmake provided this
+   order via the desc system; list it explicitly here) */
+#include "ggg00.h"
+#include "gkb00.h"
 #include "Logging/Log_SaveIterator.hpp"
 #include "Logging/Log_VolumeIterator.hpp"
 #include "Logging/Log_ClusterAddress.hpp"

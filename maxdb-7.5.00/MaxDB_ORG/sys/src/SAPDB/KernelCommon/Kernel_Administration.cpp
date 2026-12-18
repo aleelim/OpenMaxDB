@@ -33,6 +33,10 @@
 /*===========================================================================*
  *  INCLUDES                                                                 *
  *===========================================================================*/
+/* pascal base headers required by vak001.h chain (vmake desc order, explicit here) */
+#include "ggg00.h"
+#include "ggg04.h"
+#include "gak00.h"
 #include "KernelCommon/Kernel_Administration.hpp"
 
 #include "SAPDBCommon/MemoryManagement/SAPDBMem_IRawAllocator.hpp"

@@ -39,6 +39,11 @@
   \endif
 *****************************************************************************/
 
+/* pascal base headers required by vak001.h chain (vmake desc order, explicit here) */
+#include "ggg00.h"
+#include "ggg04.h"
+#include "gak00.h"
+#include "vsp001.h"
 #include "SAPDBCommon/SAPDB_MemCopyMove.hpp"
 #include "SAPDBCommon/SAPDB_MemCopyMove_Messages.hpp"
 #include "RunTime/RTE_Message.hpp"

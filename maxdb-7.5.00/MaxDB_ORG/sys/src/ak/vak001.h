@@ -3147,7 +3147,9 @@ typedef struct                     tak_serverdbnamerecord
     tsp00_Int2          snfiller2;
 } tak_serverdbnamerecord;
     /* stored procedure catalog representation */
-typedef struct tsp1_param_spec_list tsp1_param_spec_list;
+    /* gcc modern note: the authoritative type is the array typedef in vsp001.h;
+       the old `typedef struct tsp1_param_spec_list tsp1_param_spec_list` is
+       illegal in modern C++ (typedef-name reuse) and the struct never had a body */
 typedef tsp1_param_spec_list      *tak_param_spec_ptr;
 
 typedef struct                     tak_param_list
