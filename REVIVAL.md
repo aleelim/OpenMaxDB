@@ -42,7 +42,7 @@ not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
 - [x] **B4 主体完成（2026-12-18）**：**171/269 desc TUs 编译干净（现存文件 86%）**。修复链：25 个 Debian dpatch 实际是构建期补丁（dpkg-source 不含）→ 全部应用；ptoc00 前向声明机制修复（类型注册移到 emit 后）；-J 提取专用 include 选项断开循环；concom not-in 支持；剩余 ~9 个真实尾部问题
 - [x] **B4 尾部完成（2026-12-18）**：在册 TU 173/173 语法干净，0 错误。决策与修复：① 18+2 个 liveCache/CppSQL Windows COM 接口文件维持排除（无使用场景、依赖 IDL 链、COM 绑定，REVIVAL.md §3 已定）；② RegUpd_Main 排除（依赖被砍 wd 模块的生成头 sapdbwa_define.h）；③ vak001.h 非法重复 typedef 修复（现代 C++，权威类型在 vsp001.h 数组 typedef）；④ 4 个 TU 补 pascal 基础头显式 include（ggg00/ggg04/gak00/gkb00/vsp001，替代 vmake 的 desc 隐式顺序）；⑤ 构建期占位符用影子 include 目录模拟 setbuildinfo.pl；⑥ 编译剖面补 `-DSAPDB_FAST`（55 个文件引用变体宏，补齐后 Kernel_Version 的缺陷代码不再触发）
 - [x] **B5 里程碑 1（2026-12-18）**：`tools/realcompile.py` 真编译驱动（-c -O0）；SAPDB 现代 C++ 层 **173/173 TU 全部产出 x86-64 ELF .o**（13MB），一次通过、零新错误。范围提醒：当前只覆盖 desc/SAPDB/*.com（现代层）；旧内核层（desc 根目录 *.com/*.lib/*.lnk + 两字母目录）尚未纳入，是 desc→CMake 迁移与链接阶段的主体
-- [ ] B5（续）：64 位清理持续；**旧内核层评估完成（2026-12-18）**：树内 661 个旧 TU（246 cpp + 415 c），desc 根目录粗解析引用 384 个；抽样 60 个试编译：33 干净 / 27 错误，其中 ~48% 错误属 Windows 专用 TU（windows.h/afx/MFC/oaidl，对应已砍的 webdbm/GUI 范围），Linux 相关真实错误率约 23%，主要类别：bool→bool* 64 位转换、宏残留、缺 include。剩余规模估计 ~150 个错误 TU，量级与 REVIVAL.md 预估一致（1–3 个月）。415 个 .c 需单建 gcc C 编译路径；desc→CMake 最小骨架（目标：先链接出一个子系统静态库）
+- [ ] B5（续）：64 位清理持续；**旧内核层全量扫描完成（2026-12-19）**：`tools/legacycompile.py`，638 个旧 TU → **356 干净（56%）**，188 个 Windows 专用（砍单排除），**剩余 94 个 Linux 侧错误 TU** 是下一阶段全部工作量。分布：34 个 sqlcatype（缺 include 上下文，desc 顺序家族）、18 个宏/变体旗标残缺、6 个 tak00_PrivilegeSet（B4 已知修法）、36 个零散单发。另：ven38NMP 标记 Reliant-Unix-only 可排除；semsnd/semrcv 为平台信号量胶水需查 desc 条件。desc→CMake 最小骨架（目标：先链接出一个子系统静态库）
 
 ### 线 C：可运行验证（+1 个月）
 - [ ] 建实例 → dbmcli/sqlcli 走通 → CRUD → 崩溃重启不丢数据
