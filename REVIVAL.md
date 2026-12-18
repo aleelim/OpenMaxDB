@@ -31,9 +31,8 @@ not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
 ## 2. 路线图
 
 ### 线 A：法律与社区启动（1–2 周）
-- [ ] GitHub org `openmaxdb` 注册
-- [ ] 现有源码导入为初始 commit（保留 Debian 补丁为已知基底）
-- [ ] 治理文档：CONTRIBUTING / 行为准则 / 上面的商标声明
+- [x] GitHub 初始仓库 `aleelim/OpenMaxDB` 已建并推送 master（2026-12-18）；org `openmaxdb` 暂缓，后续可在 GitHub 页面 Transfer
+- [x] 治理文档：LICENSE（GPL v2）/ CONTRIBUTING / 行为准则 / 上面的商标声明（2026-12-18）
 - [ ] （可选）致函 SAP 说明社区 fork
 
 ### 线 B：构建复活（1–3 个月）— 技术主线
