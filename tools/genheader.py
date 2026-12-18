@@ -60,6 +60,11 @@ def generate(name):
         sys.stderr.write('SKIP (no source): %s\n' % name)
         return False
     incs = desc_includes(name)
+    # union with universal bases (production vmake passes the full kernel
+    # include context; desc chains alone are sometimes incomplete)
+    for base in ('gsp00', 'ggg00'):
+        if base not in incs:
+            incs = [base] + incs
     for inc in incs:
         generate(inc)
     con = os.path.join(OUT, name + '.con')
@@ -82,6 +87,19 @@ def generate(name):
     cmd += [con, typ]
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=OUT, env=env)
     if r.returncode != 0 or not os.path.exists(hdr):
+        # fallback: some modules embed their C header verbatim in the Code
+        # part (old generated output pasted inline); extract it as-is
+        cod = os.path.join(OUT, name + '.cod')
+        if os.path.exists(cod):
+            body = open(cod, encoding='latin-1', errors='replace').read()
+            if len(body.strip()) > 0:
+                guard = name.upper() + '_H'
+                hdrtext = ('/* some common prolog for every module\n */\n\n'
+                           '#ifndef %s\n#define %s\n\n' % (guard, guard)
+                           + body + '\n#endif\n')
+                open(hdr, 'w').write(hdrtext)
+                sys.stderr.write('C-EXTRACT %s\n' % name)
+                return True
         sys.stderr.write('FAIL %s: %s\n' % (name, (r.stderr or r.stdout).strip()[-200:]))
         return False
     return True

@@ -15,6 +15,18 @@
 #include "gsp00_2.h"
 #endif
 
+#ifndef GGG00_H
+#include "ggg00.h"
+#endif
+
+#ifndef GSP00_H
+#include "gsp00.h"
+#endif
+
+#ifndef GSP03_H
+#include "gsp03.h"
+#endif
+
 #ifndef GSP03_1_H
 #include "gsp03_1.h"
 #endif
@@ -49,7 +61,6 @@
  *               T Y P E S                *
  ******************************************/
 
-typedef struct tgg00_SelectFieldsParam tgg00_SelectFieldsParam;
 typedef tgg00_SelectFieldsParam   *tak262_SelectFieldsParamPtr;
 typedef struct tak_dml_info tak_dml_info;
 typedef tak_dml_info              *tak262_dmli_ptr;
@@ -113,3 +124,79 @@ typedef struct                     tak262compile_glob
     tak_ap_node         cp_node;
     tak_sysbufferaddress cp_base_table;
     tak_columnset       cp_out_params;
+
+typedef struct                     tak262LoopInfo
+{
+    tsp00_Int4          lp_ConditionStackEntry;
+    tsp00_Int4          lp_BreakStackEntry;
+    tsp00_Int4          lp_TryCatchLevel;
+    pasbool             lp_InLoop;
+} tak262LoopInfo;
+
+typedef struct                     tak262DebugExecuteInfo
+{
+    integer             dei_type;
+    tsp00_Int4          dei_position;
+    tsp00_Int4          dei_breakPos;
+    tsp00_KnlIdentifier dei_identifier1;
+    tsp00_KnlIdentifier dei_identifier2;
+} tak262DebugExecuteInfo;
+
+typedef struct                     tak262trigger_lkey
+{
+    union
+    {
+    /* 1 */
+        struct tak262trigger_lkey_1
+        {
+            tsp00_Int2          r_len_F;
+            tsp00_Int2          k_len_F;
+            tsp00_Int2          k_f1_F;
+            tsp00_Int2          k_f2_F;
+            tsp00_C4            tg_c4_F;
+            tgg00_Surrogate     tg_tabid_F;
+            tsp00_C2            tg_link_F;
+        } C_1;
+    /* 2 */
+        struct tak262trigger_lkey_2
+        {
+            tsp00_Int2          r1_len_F;
+            tsp00_Int2          k1_len_F;
+            tsp00_Int2          k1_f1_F;
+            tsp00_Int2          k1_f2_F;
+            tsp00_C14           c14_F;
+        } C_2;
+    } variant;
+#if defined (__cplusplus)
+    /* accessor functions */
+    tsp00_Int2         &r_len                  ()  { return this->variant.C_1.r_len_F; };
+    tsp00_Int2         &k_len                  ()  { return this->variant.C_1.k_len_F; };
+    tsp00_Int2         &k_f1                   ()  { return this->variant.C_1.k_f1_F; };
+    tsp00_Int2         &k_f2                   ()  { return this->variant.C_1.k_f2_F; };
+    tsp00_C4           &tg_c4                  ()  { return this->variant.C_1.tg_c4_F; };
+    tgg00_Surrogate    &tg_tabid               ()  { return this->variant.C_1.tg_tabid_F; };
+    tsp00_C2           &tg_link                ()  { return this->variant.C_1.tg_link_F; };
+    tsp00_Int2         &r1_len                 ()  { return this->variant.C_2.r1_len_F; };
+    tsp00_Int2         &k1_len                 ()  { return this->variant.C_2.k1_len_F; };
+    tsp00_Int2         &k1_f1                  ()  { return this->variant.C_2.k1_f1_F; };
+    tsp00_Int2         &k1_f2                  ()  { return this->variant.C_2.k1_f2_F; };
+    tsp00_C14          &c14                    ()  { return this->variant.C_2.c14_F; };
+    /* const accessor functions */
+    const tsp00_Int2   &r_len                  () const  { return this->variant.C_1.r_len_F; };
+    const tsp00_Int2   &k_len                  () const  { return this->variant.C_1.k_len_F; };
+    const tsp00_Int2   &k_f1                   () const  { return this->variant.C_1.k_f1_F; };
+    const tsp00_Int2   &k_f2                   () const  { return this->variant.C_1.k_f2_F; };
+    const tsp00_C4     &tg_c4                  () const  { return this->variant.C_1.tg_c4_F; };
+    const tgg00_Surrogate &tg_tabid               () const  { return this->variant.C_1.tg_tabid_F; };
+    const tsp00_C2     &tg_link                () const  { return this->variant.C_1.tg_link_F; };
+    const tsp00_Int2   &r1_len                 () const  { return this->variant.C_2.r1_len_F; };
+    const tsp00_Int2   &k1_len                 () const  { return this->variant.C_2.k1_len_F; };
+    const tsp00_Int2   &k1_f1                  () const  { return this->variant.C_2.k1_f1_F; };
+    const tsp00_Int2   &k1_f2                  () const  { return this->variant.C_2.k1_f2_F; };
+    const tsp00_C14    &c14                    () const  { return this->variant.C_2.c14_F; };
+#endif    /* defined (__cplusplus) */
+} tak262trigger_lkey;
+typedef ARRAY_TYPE_MSP00 (         tak262TriggerParamBuffer, tsp00_Buf, 3);
+
+
+#endif

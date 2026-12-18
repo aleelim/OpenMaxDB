@@ -15,6 +15,10 @@
 #include "gsp00_2.h"
 #endif
 
+#ifndef GGG00_H
+#include "ggg00.h"
+#endif
+
 #ifndef GSP00_H
 #include "gsp00.h"
 #endif
@@ -2679,10 +2683,9 @@ typedef struct                     tgg00_Lkey
 } tgg00_Lkey;
 typedef tgg00_Lkey                *tgg00_LkeyPtr;
     /* UH 2003-02-03 */
-typedef struct tgg00_WaitContext tgg00_WaitContext;
 typedef tgg00_WaitContext         *tgg00_WaitContextPtr;
 
- struct                     tgg00_WaitContext
+typedef struct                     tgg00_WaitContext
 {
     tgg00_WaitContextPtr wcNextWaiting_gg00;
     tsp00_TaskId        wcWaitingTaskId_gg00;
@@ -2693,7 +2696,7 @@ typedef tgg00_WaitContext         *tgg00_WaitContextPtr;
 
 #endif
 
-} ;
+} tgg00_WaitContext;
     /* PTS 1110096 E.Z. */
 
 typedef struct                     tgg00_OneCurrSeqInfo
@@ -4673,7 +4676,6 @@ typedef struct                     tgg00_MessBufHeader
     tgg00_MessBufStruct mb_struct;
     pasbool             mb_fill1;
 } tgg00_MessBufHeader;
-typedef struct tgg00_MessBlock tgg00_MessBlock;
 typedef tgg00_MessBlock           *tgg00_MessBlockPtr;
 
 typedef struct                     tgg00_MessBufTrailer
@@ -4944,7 +4946,7 @@ typedef struct                     tgg00_MessBufTrailer
 #endif    /* defined (__cplusplus) */
 } tgg00_MessBufTrailer;
 
- struct                     tgg00_MessBlock
+typedef struct                     tgg00_MessBlock
 {
     union
     {
@@ -5283,7 +5285,7 @@ typedef struct                     tgg00_MessBufTrailer
     const tsp00_C8     &mb_ptr_space12_8       () const  { return this->variant.C_12.mb_ptr_space12_8_F; };
     const tgg00_ValueListPtr &mb_valuearr            () const  { return this->variant.C_12.mb_valuearr_F; };
 #endif    /* defined (__cplusplus) */
-} ;
+} tgg00_MessBlock;
 
 typedef struct                     tgg00_VarColPosList
 {

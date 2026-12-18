@@ -15,6 +15,14 @@
 #include "gsp00_2.h"
 #endif
 
+#ifndef GGG00_H
+#include "ggg00.h"
+#endif
+
+#ifndef GSP00_H
+#include "gsp00.h"
+#endif
+
 #ifndef GUT00_H
 #include "gut00.h"
 #endif
@@ -85,3 +93,35 @@ typedef struct                     states_td
     pasbool             trace_kb;
     pasbool             trace_ra;
     pasbool             trace_sp;
+    SET_VAR_MSP00 (           debugging, tgg00_Debug_Enum, bd_idx_create, 8);
+    tsp00_Line          blankline;
+} states_td;
+
+typedef struct                     hexbuf_line
+{
+    union
+    {
+    /* 1 */
+        struct hexbuf_line_1
+        {
+            tsp00_Line          ln_F;
+        } C_1;
+    /* 2 */
+        struct hexbuf_line_2
+        {
+            tsp00_C4            prefix_F;
+        } C_2;
+    } variant;
+#if defined (__cplusplus)
+    /* accessor functions */
+    tsp00_Line         &ln                     ()  { return this->variant.C_1.ln_F; };
+    tsp00_C4           &prefix                 ()  { return this->variant.C_2.prefix_F; };
+    /* const accessor functions */
+    const tsp00_Line   &ln                     () const  { return this->variant.C_1.ln_F; };
+    const tsp00_C4     &prefix                 () const  { return this->variant.C_2.prefix_F; };
+#endif    /* defined (__cplusplus) */
+} hexbuf_line;
+typedef ARRAY_TYPE_MSP00 (         tta01_small_stack, tgg00_StackEntry, 100);
+
+
+#endif

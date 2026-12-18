@@ -15,6 +15,14 @@
 #include "gsp00_2.h"
 #endif
 
+#ifndef GGG00_H
+#include "ggg00.h"
+#endif
+
+#ifndef GSP00_H
+#include "gsp00.h"
+#endif
+
 #ifndef VSP001_H
 #include "vsp001.h"
 #endif
@@ -114,7 +122,6 @@
  *               T Y P E S                *
  ******************************************/
 
-typedef struct tgg00_PageHeader tgg00_PageHeader;
 typedef tgg00_PageHeader          *PageHeaderPtr_t;
 typedef tsp11_ConfParamName       *tgg01_ConfParamNameAddr;
 
