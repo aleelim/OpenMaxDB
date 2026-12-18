@@ -15,14 +15,6 @@
 #include "gsp00_2.h"
 #endif
 
-#ifndef GGG00_H
-#include "ggg00.h"
-#endif
-
-#ifndef GSP00_H
-#include "gsp00.h"
-#endif
-
 #ifndef VSP008_H
 #include "vsp008.h"
 #endif
@@ -92,6 +84,7 @@ typedef struct                     tmblock_ptr
     const tsp00_MoveObjPtr &mobj                   () const  { return this->variant.C_false.mobj_F; };
 #endif    /* defined (__cplusplus) */
 } tmblock_ptr;
+typedef struct tsp00_MoveObjPtr tsp00_MoveObjPtr;
 typedef tsp00_MoveObjPtr          *t_MoveObjPtrPtr;
 
 typedef struct                     tcreate_inst_params

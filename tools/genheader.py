@@ -31,7 +31,8 @@ def locate(name):
     return None
 
 def desc_includes(name):
-    # parse "name inc=a,b dep=..." from module desc files (handle '\' continuations)
+    # parse "name inc=a,b dep=..." from module desc files (handle '\' continuations).
+    # returns None when the module has no desc entry at all
     for f in os.listdir(DESC):
         if not f.endswith('.com'):
             continue
@@ -47,7 +48,7 @@ def desc_includes(name):
             if m:
                 incs = [i.lstrip('+-') for i in m.group(1).split(',') if i and not i.startswith(':')]
                 return incs
-    return []
+    return None
 
 done = set()
 
@@ -60,11 +61,12 @@ def generate(name):
         sys.stderr.write('SKIP (no source): %s\n' % name)
         return False
     incs = desc_includes(name)
-    # union with universal bases (production vmake passes the full kernel
-    # include context; desc chains alone are sometimes incomplete)
-    for base in ('gsp00', 'ggg00'):
-        if base not in incs:
-            incs = [base] + incs
+    if incs is None:
+        # no desc entry at all: default to the universal bases (production
+        # vmake passes the full kernel include context for include-only
+        # modules). never include the module itself (would pre-register its
+        # own types and defeat forward-declaration emission)
+        incs = [b for b in ('gsp00', 'ggg00') if b != name]
     for inc in incs:
         generate(inc)
     con = os.path.join(OUT, name + '.con')

@@ -15,14 +15,6 @@
 #include "gsp00_2.h"
 #endif
 
-#ifndef GGG00_H
-#include "ggg00.h"
-#endif
-
-#ifndef GSP00_H
-#include "gsp00.h"
-#endif
-
 #ifndef VPA00SQLTYPES.H_H
 #include "vpa00sqltypes.h.h"
 #endif
