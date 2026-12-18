@@ -41,7 +41,8 @@ not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
 - [x] **B3 完成（2026-12-18）**：编译剖面解密——基础旗标来自 toolvars.pl.tt 第 476 行：`-D$SQLVERSION(-DREL30) -DLINUX -DX86_64 -DSAG` + BIT64；per-file 旗标来自 desc regex 规则（`regex(.*\.cpp$) -except`）。batchcompile.py 用此剖面全量驱动
 - [x] **B4 主体完成（2026-12-18）**：**171/269 desc TUs 编译干净（现存文件 86%）**。修复链：25 个 Debian dpatch 实际是构建期补丁（dpkg-source 不含）→ 全部应用；ptoc00 前向声明机制修复（类型注册移到 emit 后）；-J 提取专用 include 选项断开循环；concom not-in 支持；剩余 ~9 个真实尾部问题
 - [x] **B4 尾部完成（2026-12-18）**：在册 TU 173/173 语法干净，0 错误。决策与修复：① 18+2 个 liveCache/CppSQL Windows COM 接口文件维持排除（无使用场景、依赖 IDL 链、COM 绑定，REVIVAL.md §3 已定）；② RegUpd_Main 排除（依赖被砍 wd 模块的生成头 sapdbwa_define.h）；③ vak001.h 非法重复 typedef 修复（现代 C++，权威类型在 vsp001.h 数组 typedef）；④ 4 个 TU 补 pascal 基础头显式 include（ggg00/ggg04/gak00/gkb00/vsp001，替代 vmake 的 desc 隐式顺序）；⑤ 构建期占位符用影子 include 目录模拟 setbuildinfo.pl；⑥ 编译剖面补 `-DSAPDB_FAST`（55 个文件引用变体宏，补齐后 Kernel_Version 的缺陷代码不再触发）
-- [ ] B5：64 位清理持续（-fpermissive 已对齐 gcc4 行为；reinterpret_cast 类错误在 BIT64 下多已被 SAP 自己用 #ifdef 处理）
+- [x] **B5 里程碑 1（2026-12-18）**：`tools/realcompile.py` 真编译驱动（-c -O0）；SAPDB 现代 C++ 层 **173/173 TU 全部产出 x86-64 ELF .o**（13MB），一次通过、零新错误。范围提醒：当前只覆盖 desc/SAPDB/*.com（现代层）；旧内核层（desc 根目录 *.com/*.lib/*.lnk + 两字母目录）尚未纳入，是 desc→CMake 迁移与链接阶段的主体
+- [ ] B5（续）：64 位清理持续；旧内核层 TU 纳入扫描；desc→CMake 最小骨架（目标：先链接出一个子系统静态库）
 
 ### 线 C：可运行验证（+1 个月）
 - [ ] 建实例 → dbmcli/sqlcli 走通 → CRUD → 崩溃重启不丢数据
