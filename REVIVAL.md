@@ -38,8 +38,8 @@ not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
 
 ### 线 B：构建复活（1–3 个月）— 技术主线
 - [x] **B1 完成（2026-12-18）**：go/no-go 通过。关键发现：生产转换器是 Python 版 ptoc00（C 版 ptoc/pgenc 是独立实现，也已建成作对照）；管线 = mfspl(拆 VDN) → mfcod(提 const/type) → ptoc00 -i。ptoc00 已移植 Python3 并成功生成 ggg00.h/gsp00.h（结构正确：guard/defines/typedefs）
-- [ ] B2（进行中）：genheader.py 驱动已工作（gbd00/vsp001/vsp002 已生成入库），继续生成全部 VDN 模块头文件
-- [ ] B3：imf/vmake 复活（vmake.c 已有 configure 产物；desc→编译命令编排待跑通）
+- [x] **B2 完成（2026-12-18）**：544/547 VDN 模块转换成功，492 个生成头文件已按 desc 注册表过滤入库（Makefile/README 等非模块文件正确排除）。5 个已知缺口（vgg10c/vpa04tc/vpc30c/vpc32c/vpa00global.h，非 const/type 内容）
+- [ ] **B3（下一步）**：desc 驱动编译编排。诊断结论：冒烟编译已到达真实 C++ 层（RTESync_Spinlock 默认构造），但手动猜 -D 剖面不可行——desc 行内嵌每模块旗标（如 `vut10 inc=+vsp001,... -Kt -DELTYPESP`），必须由 desc 解析生成编译命令
 - [ ] B4（已开始）：gcc 11 全量编译修复。首个内核 TU Log_ActionInsDelRec.cpp 头文件全部解析通过，剩余为真实 C++ 语义错误（如 RTESync_Spinlock 构造）
 - [ ] B5：64 位清理 + glibc API 更新（已修 getline/sigvec/static-声明/new.h 等模式）
 
