@@ -201,7 +201,6 @@ class PtoC00:
         typename = tokenAsString (startToken)
         if self.verbose:
             print(typename)
-        self.types [typename] = type
         self.typeNames.append (typename)
         self.handleConcom (startToken)
         self.processPreComments ([startToken])
@@ -209,16 +208,20 @@ class PtoC00:
         attribute = lastToken.getAttribute ('postComment')
         if attribute != None:
             if attribute == 'ptoc00Ignore':
+                self.types [typename] = type
                 self.outstream.write ('/* %s ignored */\n' % typename)
                 return
             if attribute [:15] == 'ptoc00Redefine=':
+                self.types [typename] = type
                 self.outstream.write ('typedef %-26s %s;\n' % (attribute [15:], typename))
                 return
         declarator = self.declarators [type.__class__]
         try:
             declarator.handleType (typename, type)
+            self.types [typename] = type
         except ConstNotDeclared as value:
             file, lineno, colno = startToken.pos
+            self.types [typename] = type
             sys.stderr.write ("Error (line %d): %s: '%s'\n"
                     % (lineno, CONST_NOT_DECLARED_MSG, value))
             self.errors = self.errors + 1
