@@ -31,6 +31,7 @@
 
 
 #include	"mf.h"
+static	int	def_section ( );
 
 
 static	FILE		*glvfp;

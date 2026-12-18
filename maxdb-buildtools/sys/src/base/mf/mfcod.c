@@ -31,6 +31,7 @@
 
 
 #include	"mf.h"
+static	int	cod_section ( );
 
 
 static	FILE		*confp;

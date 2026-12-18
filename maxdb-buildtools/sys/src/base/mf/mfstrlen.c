@@ -31,6 +31,8 @@
 
 
 #include	"mf.h"
+static	int	assignment ( );
+static	int	correcture ( );
 
 
 static	char		variable[SYMSIZ];

@@ -86,7 +86,7 @@ char			*copy();
 char			*malloc();
 char			*realloc();
 char			*basename();
-char			*getline();
+char			*ptoc_getline();
 struct symtab		*slookup();
 struct symtab		*defined();
 struct symtab		*fdefined();

@@ -21,6 +21,7 @@
 #
 
 
+import stringcompat  # noqa: py3 shim
 import string
 import regex
 import re
@@ -28,8 +29,14 @@ import os
 
 _sourceRE = regex.compile ('[ghv]\([a-z][a-z]\)[0-9]+', regex.casefold)
 
-notInHierarchy = 'ytools.notInHierarchy'
-notFound = 'ytools.notFound'
+class YutilError(Exception):
+    pass
+
+class notInHierarchy (YutilError):
+    pass
+
+class notFound (YutilError):
+    pass
 
 _cachedVPath = None
 
@@ -37,16 +44,16 @@ def getVPath ():
     global _cachedVPath
     if _cachedVPath != None:
         return _cachedVPath
-    list = string.splitfields (os.environ ['VMAKE_PATH'], ',')
-    list = map (os.path.normpath, list)
-    _cachedVPath = list
-    return list
+    vpaths = string.splitfields (os.environ ['VMAKE_PATH'], ',')
+    vpaths = list(map (os.path.normpath, vpaths))
+    _cachedVPath = vpaths
+    return vpaths
 
 def stripOwn (fname):
     """Remove $OWN from the filename, raise an exception if this is not possible"""
     own = os.environ ['OWN']
     if fname [:len (own)] != own:
-        raise notInHierarchy, fname
+        raise notInHierarchy(fname)
     return fname [len (own) + 1:]
 
 def ownName (fname, defaultPath = None):
@@ -81,7 +88,7 @@ def findFile (fname, defaultPath = None, startlevel = 1):
         expanded = '%s/%s' % (vpath, fname)
         if os.path.exists (expanded):
             return expanded
-    raise notFound, fname
+    raise notFound(fname)
 
 def findRelativeFile (relPath, startlevel = 1, vpath = None):
     startlevel = startlevel - 1     # 1 means $OWN
@@ -108,7 +115,7 @@ _upperviewRE = re.compile ('(?P<original>[^ ]+) copied to (?P<local>.*)', re.IGN
 _notFoundRE = re.compile (r'\s+(?P<relative>\S+)\s+NOT found in')
 
 def iview (source, level = 0, getOriginal = 0):
-    cmd = _iviewCmd + ' -l' + `level` + ' ' + source
+    cmd = _iviewCmd + ' -l' + repr(level) + ' ' + source
     data = os.popen (cmd, 'r').read ()
     if not data:
         #rint 'no data'

@@ -23,12 +23,16 @@
 #
 
 
+import stringcompat  # noqa: py3 shim
 import sys
 import string
 import re
 import os
 import tempfile
 import stat
+
+class PtocError(Exception):
+    pass
 
 def find (fname, searchPath = None, defaultExtension = None):
     return findMulti (fname, searchPath, [defaultExtension])
@@ -136,7 +140,7 @@ def createDirs (path, includesFile = None):
         partpath = "."
     for d in dirlist:
         partpath = partpath + ossep + d
-        print 'createDirs: ', partpath
+        print('createDirs: ', partpath)
         if not ospath.isdir (partpath):
             os.mkdir (partpath, 0)
 
@@ -349,15 +353,14 @@ def writeTmpFile (text, kind = 't'):
 if sys.platform == 'win32':
     def isWritable (fname):
         mode = os.stat (fname)
-        return 0200 & mode [0]
+        return 0o200 & mode [0]
 elif os.name == 'posix':
     def isWriteble (fname):
         # check for user, group, world
-        raise 'isWritable () not implemented'
+        raise PtocError('isWritable () not implemented')
 else:
     def isWriteble (fname):
-        raise 'isWritable () not implemented'
-
+        raise PtocError('isWritable () not implemented')
 class TempFile:
     def __init__ (self):
         self.fname = tmpname = tempfile.mktemp ()

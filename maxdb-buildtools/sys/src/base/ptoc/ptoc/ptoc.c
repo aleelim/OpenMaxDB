@@ -274,6 +274,9 @@ int	onintr ();
 
 char	*getenv ();
 
+static init_globals ();
+static sete ();
+
 main(argc, argv)
 	int argc;
 	char **argv;
@@ -284,7 +287,7 @@ main(argc, argv)
 	int j;
 	int docpp;
 
-/*JH*/  init_globals () ;
+init_globals ();
 
 
 	argc--, argv++;
@@ -716,6 +719,9 @@ suffix(cp)
 		return (*cp);
 	return (0);
 }
+
+static init_globals ();
+static sete ();
 
 static  init_globals ()
 {

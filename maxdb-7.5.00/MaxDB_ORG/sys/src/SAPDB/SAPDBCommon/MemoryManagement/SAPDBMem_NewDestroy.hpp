@@ -40,7 +40,7 @@
 #include <windows.h>
 #include <new>
 #else
-#include <new.h>
+#include <new>
 #endif
 
 #if defined LINUX

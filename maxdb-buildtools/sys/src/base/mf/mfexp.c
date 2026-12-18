@@ -31,6 +31,7 @@
 
 
 #include	"mf.h"
+static	int	exp_section ( );
 
 
 static	char		extkey[WRDSIZ];

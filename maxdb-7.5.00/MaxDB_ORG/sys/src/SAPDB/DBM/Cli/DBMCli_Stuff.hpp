@@ -43,7 +43,7 @@
   includes
   -----------------------------------------------------------------------------
 */
-#include <new.h>
+#include <new>
 #include "DBM/Cli/DBMCli_Common.hpp"
 #include "SAPDB/ToolsCommon/Tools_DynamicUTF8String.hpp"
 

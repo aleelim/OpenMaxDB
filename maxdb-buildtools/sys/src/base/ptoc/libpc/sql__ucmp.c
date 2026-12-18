@@ -33,7 +33,7 @@ sql__ucmp ( unsigned char    *s1,
             unsigned char    *s2,
             int              n )
 {
-#if defined ( __alpha )  || defined ( _WIN32 )
+#if defined ( __alpha ) || defined ( _WIN32 ) || defined (__x86_64__)
     return (memcmp (s1, s2, n));
 #else
 #if defined(I386) && !defined(M_I86) && !defined(M_I386)

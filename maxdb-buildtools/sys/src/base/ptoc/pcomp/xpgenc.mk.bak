@@ -1,4 +1,5 @@
 # @(#)pcomp/make.head		2.0.6  1997-05-12  SQL DBS
+#	New makefile for eyacc-version; EF4: 11-08-86 WB
 
 include ../Makedefs
 
@@ -9,13 +10,21 @@ MKDEP   = ../tools/makedepend/makedepend
 TWS     = ../tools/tws/tws
 YACC    = ../tools/eyacc/eyacc
 MKRULES = ../tools/makedepend/mkrules
-XINSTALL= ../tools/install/install
+XINSTALL = sh ../tools/install/install
 
 INCL    = -I../common
 INKL    = -I../include
-DEFS    = -DOPTIMIZING -DFLEX -DNO_ENUM
+DEFS    = -DOPTIMIZING -DFLEX -DNO_ENUM -D__PTOCLIB__
 CFLAGS  = $(CCFLAGS) -c $(DEFS) $(INCL) $(INKL) $(DEBUG) $(PGENC_CCFLAGS)
 PFLAGS  = $(PCFLAGS) -ypc $(DEFS) $(INCL) $(DEBUG)
+
+LIBSQLPTC = ../libpc/libsqlptc.a
+
+ifneq ($(CCFLAGS32),)
+CFLAGS += $(CCFLAGS32)
+LDFLAGS += $(CCFLAGS32)
+LIBSQLPTC = ../libpc/libsqlptc_32.a
+endif
 
 USRLIB  = $(ROOT)/usr/lib
 OWN	= bin
@@ -25,15 +34,15 @@ PFX	=
 include make.files
 
 
-pgenc:  Version.o $(OBJECTS) $(PGRAMOBJ) $(OPTOBJ) ../libpc/libsqlptc.a
+pgenc:  Version.o $(OBJECTS) $(PGRAMOBJ) $(OPTOBJ) $(LIBSQLPTC)
 	$(LD) $(OPTIONS) $(LDFLAGS) $(PGENC_LDFLAGS) -o pgenc Version.o \
 		$(OBJECTS) $(PGRAMOBJ) $(OPTOBJ) \
-		../libpc/libsqlptc.a
+		$(LIBSQLPTC)
 
-xpgenc: Version.o $(OBJECTS) $(PGRAMOBJ) $(OPTOBJ) ../libpc/libsqlptc.a
+xpgenc: Version.o $(OBJECTS) $(PGRAMOBJ) $(OPTOBJ) $(LIBSQLPTC)
 	$(LD) $(OPTIONS) $(LDFLAGS) $(PGENC_LDFLAGS) -o pgenc Version.o \
 		$(OBJECTS) $(PGRAMOBJ) $(OPTOBJ) \
-		../libpc/libsqlptc.a
+		$(LIBSQLPTC)
 
 cfiles: $(XCFILES)
 
@@ -57,11 +66,16 @@ y.tab.c y.tab.h ../pcomp/y.tab.c ../pcomp/y.tab.h : \
 	../pgram/f.body.h
 	rm -f y.tab.c y.tab.h
 	$(YACC) ../pgram/pgram.y > y.out
-	./fixgram y.tab.c
+	/bin/sh ./fixgram y.tab.c
 
 tokens.i tokenstrings.c ../pcomp/tokens.i ../pcomp/tokenstrings.c: y.tab.h
 	rm -f tokens.i tokenstrings.c
-	./fixtokens y.tab.h
+	/bin/sh ./fixtokens y.tab.h
+
+libptc/whoami.h: ../libpc/whoami.h
+	rm -rf libptc
+	mkdir libptc
+	cp ../libpc/whoami.h libptc/whoami.h
 
 # END OF MAKEHEAD
 

@@ -21,10 +21,17 @@
 #
 
 
+import stringcompat  # noqa: py3 shim
 import sys
-from string import splitfields
+import stringcompat  # noqa: py3 shim
+from string import splitfields, join as _join  # patched below
 from mylib import readConfig
 from ptoc.ptoc00Lib import PtoC00VPath, PtoC00Vmake
+
+# py3 shims (2005 string module API)
+import string as _s
+splitfields = lambda s, sep=None: s.split(sep)
+join = lambda seq, sep=' ': sep.join(seq)
 
 def buildIncludes (fname, options):
     if options.include:

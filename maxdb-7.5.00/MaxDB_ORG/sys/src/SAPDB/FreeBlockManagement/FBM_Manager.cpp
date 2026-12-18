@@ -46,7 +46,7 @@
 *  INCLUDES                                                                 *
 *===========================================================================*/
 
-#include <new.h>                                  // SYSTEM: required for placement new
+#include <new>                                  // SYSTEM: required for placement new
 #include "hgg08.h"                                // region identifier
 #include "hgg01.h"                                // region identifier
 #include "Container/Container_Vector.hpp"

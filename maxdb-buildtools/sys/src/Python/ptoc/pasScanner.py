@@ -21,12 +21,17 @@
 #
 
 
+import stringcompat  # noqa: py3 shim
 import sys
+import stringcompat
 from string import letters, digits, hexdigits, whitespace, lower, split, index, find
 import oldregex
 regex = oldregex
 
-from SyntaxNode import SyntaxNode
+from .SyntaxNode import SyntaxNode
+
+class PtocError(Exception):
+    pass
 
 InvalidCharacter = 'pascalScanner.InvalidCharacter'
 
@@ -43,7 +48,7 @@ keywordID = 3
 
 def buildOperatorList ():
     operators = split ('<> <= >= := .. < > = : , . ; [ ] ( ) + - * - / ^ @')
-    result = map (lambda str: (str, len (str)), operators)
+    result = [(str, len (str)) for str in operators]
     return result
 
 def buildKeywordList ():
@@ -73,7 +78,7 @@ class Scanner:
     def currentPos (self):
         return (self.stream.lineno, self.colno)
 
-    def next (self):
+    def __next__ (self):
         if self.currentToken:
             result = self.currentToken
             self.currentToken = None
@@ -101,7 +106,7 @@ class Scanner:
             _identRE.match (line, colno)
             value = _identRE.group (0)
             lowValue = lower (value)
-            if _keywords.has_key (lowValue):
+            if lowValue in _keywords:
                 token = Keyword (lowValue)
             else:
                 token = Identifier (value)
@@ -113,7 +118,7 @@ class Scanner:
                     colno = colno + oplen
                     break
             else:
-                raise InvalidCharacter, c
+                raise InvalidCharacter(c)
         token.pos = pos
         if self.keepComments:
             if comment:
@@ -131,8 +136,8 @@ class Scanner:
 
     def nextFew (self, count):
         result = []
-        for i in xrange (count):
-            result.append (self.next ())
+        for i in range (count):
+            result.append (next(self))
         return result
 
     def pushback (self, token):
@@ -213,7 +218,7 @@ class Scanner:
             token, colno = self.readHexNumber (line, colno + 2)
         else:
             if _numberRE.match (line, colno) == -1:
-                raise 'Invalid Number', line [colno:-1]
+                raise PtocError('Invalid Number: %s' % (line [colno:-1],))
             value = _numberRE.group (0)
             colno = colno + len (value)
             if (line [colno] == '.') and (_numberRE.match (line, colno + 1) != -1):
@@ -226,7 +231,7 @@ class Scanner:
 
     def readHexNumber (self, line, colno):
         if _hexnumberRE.match (line, colno) == -1:
-            raise 'Invalid Hexnumber', line [colno:-1]
+            raise PtocError('Invalid Hexnumber: %s' % (line [colno:-1],))
         value = _hexnumberRE.group (0)
         colno = colno + len (value)
         token = HexLiteral (value)
@@ -286,7 +291,7 @@ hexValues = {
 
 def translateHexstring (value):
     result = ''
-    for i in xrange (0, len(value), 2):
+    for i in range (0, len(value), 2):
         highbyte = hexValues [value [i]]
         lowbyte = hexValues [value [i + 1]]
         ascii = chr (highbyte * 16 + lowbyte)

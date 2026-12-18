@@ -33,6 +33,15 @@
 
 
 #include	"mf.h"
+static	int	check_procedure ( );
+static	int	check_procnames ( );
+static	int	find_uncoded_procedures ( );
+static	int	fwd_section ( );
+static	int	get_definition ( );
+static	int	gpc_section ( );
+static	int	get_definition ( );
+static	int	fwd_section ( );
+static	int	gpc_section ( );
 
 
 #define         MAXGPCDEFS              256

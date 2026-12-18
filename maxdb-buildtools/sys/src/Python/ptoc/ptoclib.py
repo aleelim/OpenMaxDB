@@ -19,14 +19,19 @@
 #    ========== licence end
 #
 
+import stringcompat  # noqa: py3 shim
 import sys
+import stringcompat
 from string import upper, join
 
 from vdnStream import VDNStream
-from pasScanner import *
+from .pasScanner import *
 from ptoc00lib import ConcomCopy
-from parserUtil import readUntil, readNested, tokenUntil, tokenUntilAny
-from pasParser import parseRoutDcl, nestedStatements
+from .parserUtil import readUntil, readNested, tokenUntil, tokenUntilAny
+from .pasParser import parseRoutDcl, nestedStatements
+
+class PtocError(Exception):
+    pass
 
 class PtoC:
     def __init__ (self, fname, includes):
@@ -78,7 +83,7 @@ class PtoC:
         scanner = self.scanner
         try:
             while 1:
-                token = scanner.next ()
+                token = next(scanner)
                 keyword = token.value
                 if keyword == 'var':
                     vars = self.readVarDecls ()
@@ -89,8 +94,7 @@ class PtoC:
                     self.exports [dcl.name] = dcl
                     self.writeRoutDcl (dcl)
                 else:
-                    raise 'SyntaxError', 'VAR/PROCEDURE/FUNCTION expected instead of ' + token.value
-                
+                    raise PtocError('SyntaxError: %s' % ('VAR/PROCEDURE/FUNCTION expected instead of ' + token.value,))
         except EOFError:
             pass
 
@@ -106,7 +110,7 @@ class PtoC:
         modifier = 'static'
         try:
             while 1:
-                token = scanner.next ()
+                token = next(scanner)
                 keyword = token.value
                 if keyword == 'var':
                     vars = self.readVarDecls ()
@@ -123,9 +127,9 @@ class PtoC:
                     self.routines.append (dcl)
                     dcl.codeTokens = self.skipBody ()
                 else:
-                    raise 'SyntaxError', (
-                            'VAR/PROCEDURE/FUNCTION expected instead of '
-                            + token.value, token.getAttribute ('pos'))
+                    raise PtocError('SyntaxError: %s'
+                            % ('VAR/PROCEDURE/FUNCTION expected instead of '
+                            + token.value))
         except EOFError:
             pass
 
@@ -154,7 +158,7 @@ class PtoC:
         begin = vars [-1]
         del vars [-1]
         codeBody = readNested (self.scanner, begin, nestedStatements)
-        codeBody.append (self.scanner.next ())
+        codeBody.append (next(self.scanner))
         self.concom.hideText = 1
         return vars + codeBody
 
@@ -193,7 +197,7 @@ class PtoC:
                     del stack [-1]
             else:
                 keyword = current.value
-                print keyword, len (stack)
+                print(keyword, len (stack))
                 doIndent = 1
                 if keyword == 'if':
                     expr = tokenUntil (tokens, pos + 1, keywordID, 'then')
@@ -221,7 +225,7 @@ class PtoC:
                     stack.append ('begin')
                     doIndent = None
                 elif keyword == 'end':
-                    print 'found end'
+                    print('found end')
                     outstream.write ('%s}\n' % indent [:-4])
                     doIndent = None
                 elif keyword == 'with':
@@ -229,7 +233,7 @@ class PtoC:
                     outstream.write ('%s/* with statement */\n' % indent)
                     pos = pos + len (vars)
                 else:
-                    raise 'SyntaxError', 'invalid keyword ' + keyword
+                    raise PtocError('SyntaxError: %s' % ('invalid keyword ' + keyword,))
                 if doIndent:
                     stack.append (keyword)
                 else:
@@ -240,6 +244,6 @@ class PtoC:
     def writeSimpleStmt (self, tokens, indent):
         if tokens [-1].value != ';':
             tokens.append (Operator (';'))
-        strlist = map (lambda token: token.value, tokens)
+        strlist = [token.value for token in tokens]
         tokenString = join (strlist)
         self.outstream.write ('%s%s\n' % (indent, tokenString))

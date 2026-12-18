@@ -1,0 +1,202 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+#ifndef GSP00_2_H
+#include "gsp00_2.h"
+#endif
+
+#ifndef GSP00_H
+#include "gsp00.h"
+#endif
+
+#ifndef /WORK/MAXDB/MAXDB-7.5.00/MAXDB_ORG/SYS/SRC/GG/GGG00_H
+#include "/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/gg/ggg00.h"
+#endif
+
+int main (int argc, char *argv[])
+{
+    fprintf (stdout, "--- %s ---\n", argv [1]);
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_AggSet :", sizeof (tgg00_AggSet));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_AggrDescrRec :", sizeof (tgg00_AggrDescrRec));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_AuxBuffers :", sizeof (tgg00_AuxBuffers));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_AuxBuffersPtr :", sizeof (tgg00_AuxBuffersPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_BasisError :", sizeof (tgg00_BasisError));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_BdInvRange :", sizeof (tgg00_BdInvRange));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_BdInvSet :", sizeof (tgg00_BdInvSet));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_BdSetResultRecord :", sizeof (tgg00_BdSetResultRecord));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_BdUseSet :", sizeof (tgg00_BdUseSet));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_BufLenInfo :", sizeof (tgg00_BufLenInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ColStatInfo :", sizeof (tgg00_ColStatInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ColStatInfoPtr :", sizeof (tgg00_ColStatInfoPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ColumnDistinctValues :", sizeof (tgg00_ColumnDistinctValues));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ColumnSet :", sizeof (tgg00_ColumnSet));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_CurrSeqInfo :", sizeof (tgg00_CurrSeqInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_CurrSeqInfoPtr :", sizeof (tgg00_CurrSeqInfoPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_DataPart :", sizeof (tgg00_DataPart));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_DataPartPtr :", sizeof (tgg00_DataPartPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_DateTimeFormat :", sizeof (tgg00_DateTimeFormat));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_DbSpaceInfo :", sizeof (tgg00_DbSpaceInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Debug :", sizeof (tgg00_Debug));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_DiagType :", sizeof (tgg00_DiagType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_DirectoryMonitorOp :", sizeof (tgg00_DirectoryMonitorOp));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_DoubleBuf :", sizeof (tgg00_DoubleBuf));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_DumpStateSet :", sizeof (tgg00_DumpStateSet));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ErrorText :", sizeof (tgg00_ErrorText));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_FetchDesc :", sizeof (tgg00_FetchDesc));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_FetchState :", sizeof (tgg00_FetchState));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_FieldDescrRec :", sizeof (tgg00_FieldDescrRec));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_FileId :", sizeof (tgg00_FileId));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_FileIdHead :", sizeof (tgg00_FileIdHead));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_FileIdPtr :", sizeof (tgg00_FileIdPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_FilePos :", sizeof (tgg00_FilePos));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Filename :", sizeof (tgg00_Filename));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_FiletypeSet :", sizeof (tgg00_FiletypeSet));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Filetypes :", sizeof (tgg00_Filetypes));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_HandlingSet :", sizeof (tgg00_HandlingSet));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_HashPrimeList :", sizeof (tgg00_HashPrimeList));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_HeaderRec :", sizeof (tgg00_HeaderRec));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_IndexCounter :", sizeof (tgg00_IndexCounter));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_IndexMode :", sizeof (tgg00_IndexMode));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Info :", sizeof (tgg00_Info));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_InstanceType :", sizeof (tgg00_InstanceType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_InvListKind :", sizeof (tgg00_InvListKind));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_JoinSearchLevel :", sizeof (tgg00_JoinSearchLevel));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_KernelGlobals :", sizeof (tgg00_KernelGlobals));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_KeyLen :", sizeof (tgg00_KeyLen));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_KeylistBuf :", sizeof (tgg00_KeylistBuf));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_LinkChainInfo :", sizeof (tgg00_LinkChainInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Linkset :", sizeof (tgg00_Linkset));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Lkey :", sizeof (tgg00_Lkey));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_LkeyPtr :", sizeof (tgg00_LkeyPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Lock :", sizeof (tgg00_Lock));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_LockReqMode :", sizeof (tgg00_LockReqMode));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_LockReqState :", sizeof (tgg00_LockReqState));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_LogBody :", sizeof (tgg00_LogBody));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_LogPos :", sizeof (tgg00_LogPos));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_LongQual :", sizeof (tgg00_LongQual));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_LongresultBuf :", sizeof (tgg00_LongresultBuf));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MaxstackArr :", sizeof (tgg00_MaxstackArr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MediaName :", sizeof (tgg00_MediaName));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MessBlock :", sizeof (tgg00_MessBlock));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MessBlockPtr :", sizeof (tgg00_MessBlockPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MessBufHeader :", sizeof (tgg00_MessBufHeader));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MessBufStruct :", sizeof (tgg00_MessBufStruct));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MessBufTrailer :", sizeof (tgg00_MessBufTrailer));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MessType :", sizeof (tgg00_MessType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MessType2 :", sizeof (tgg00_MessType2));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MiscSet :", sizeof (tgg00_MiscSet));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MonitorPart :", sizeof (tgg00_MonitorPart));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_MonitorRec :", sizeof (tgg00_MonitorRec));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ObjColDesc :", sizeof (tgg00_ObjColDesc));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ObjFileNo :", sizeof (tgg00_ObjFileNo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ObjFileType :", sizeof (tgg00_ObjFileType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ObjFrameVers :", sizeof (tgg00_ObjFrameVers));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ObjPagePos :", sizeof (tgg00_ObjPagePos));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ObjState :", sizeof (tgg00_ObjState));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ObjTransInfo :", sizeof (tgg00_ObjTransInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_OidSpace :", sizeof (tgg00_OidSpace));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_OneCurrSeqInfo :", sizeof (tgg00_OneCurrSeqInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_PageCheckTrailer :", sizeof (tgg00_PageCheckTrailer));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_PageCheckType :", sizeof (tgg00_PageCheckType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_PageHeadStr :", sizeof (tgg00_PageHeadStr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_PageHeader :", sizeof (tgg00_PageHeader));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_PageMode :", sizeof (tgg00_PageMode));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_PagePos :", sizeof (tgg00_PagePos));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_PageTrailer :", sizeof (tgg00_PageTrailer));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_PageType :", sizeof (tgg00_PageType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_PageType2 :", sizeof (tgg00_PageType2));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_QualBuf :", sizeof (tgg00_QualBuf));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_QualBufPtr :", sizeof (tgg00_QualBufPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_QualKind :", sizeof (tgg00_QualKind));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Rec :", sizeof (tgg00_Rec));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_RecBody :", sizeof (tgg00_RecBody));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_RecPart :", sizeof (tgg00_RecPart));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_RecPtr :", sizeof (tgg00_RecPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_RecoveryMode :", sizeof (tgg00_RecoveryMode));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_RefInfoIndex :", sizeof (tgg00_RefInfoIndex));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ReferenceInfo :", sizeof (tgg00_ReferenceInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_RegionType :", sizeof (tgg00_RegionType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_RootList :", sizeof (tgg00_RootList));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_RootListPtr :", sizeof (tgg00_RootListPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SampleInfo :", sizeof (tgg00_SampleInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SampleInfoPtr :", sizeof (tgg00_SampleInfoPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SaveRestoreInputParam :", sizeof (tgg00_SaveRestoreInputParam));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SelectBuffer :", sizeof (tgg00_SelectBuffer));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SelectFieldsParam :", sizeof (tgg00_SelectFieldsParam));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SelectParamPtr :", sizeof (tgg00_SelectParamPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SeqInfo :", sizeof (tgg00_SeqInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ServerdbNo :", sizeof (tgg00_ServerdbNo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ServerdbType :", sizeof (tgg00_ServerdbType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SfpInitPart :", sizeof (tgg00_SfpInitPart));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ShowKind :", sizeof (tgg00_ShowKind));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SrVtrace2Type :", sizeof (tgg00_SrVtrace2Type));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StEntryAddr :", sizeof (tgg00_StEntryAddr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackDesc :", sizeof (tgg00_StackDesc));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackEntry :", sizeof (tgg00_StackEntry));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackEntryType :", sizeof (tgg00_StackEntryType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackList :", sizeof (tgg00_StackList));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackListPtr :", sizeof (tgg00_StackListPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackOpBuildIn :", sizeof (tgg00_StackOpBuildIn));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackOpFunc :", sizeof (tgg00_StackOpFunc));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackOpFuncSet :", sizeof (tgg00_StackOpFuncSet));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackOpOutput :", sizeof (tgg00_StackOpOutput));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_StackOpType :", sizeof (tgg00_StackOpType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SubtransNo :", sizeof (tgg00_SubtransNo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Surrogate :", sizeof (tgg00_Surrogate));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_SysInfoKey :", sizeof (tgg00_SysInfoKey));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Syskey :", sizeof (tgg00_Syskey));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TableKind :", sizeof (tgg00_TableKind));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TableStatInfo :", sizeof (tgg00_TableStatInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TableStatInfoPtr :", sizeof (tgg00_TableStatInfoPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TapeCount :", sizeof (tgg00_TapeCount));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TapeNames :", sizeof (tgg00_TapeNames));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TempDataCache :", sizeof (tgg00_TempDataCache));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TempDataCachePtr :", sizeof (tgg00_TempDataCachePtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_Tfn :", sizeof (tgg00_Tfn));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TfnLog :", sizeof (tgg00_TfnLog));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TfnTemp :", sizeof (tgg00_TfnTemp));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TimeoutGlobals :", sizeof (tgg00_TimeoutGlobals));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TransChild :", sizeof (tgg00_TransChild));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TransChildPtr :", sizeof (tgg00_TransChildPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TransContext :", sizeof (tgg00_TransContext));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TransContextPtr :", sizeof (tgg00_TransContextPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TransIndex :", sizeof (tgg00_TransIndex));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TransState :", sizeof (tgg00_TransState));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TreeStatInfo :", sizeof (tgg00_TreeStatInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TreeStatInfoPtr :", sizeof (tgg00_TreeStatInfoPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TriggerInfo :", sizeof (tgg00_TriggerInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TriggerInfoQualBuf :", sizeof (tgg00_TriggerInfoQualBuf));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TwoFileIds :", sizeof (tgg00_TwoFileIds));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TwoKeys :", sizeof (tgg00_TwoKeys));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_TwoKeysPtr :", sizeof (tgg00_TwoKeysPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_UnivTrans :", sizeof (tgg00_UnivTrans));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_UnivTransPtr :", sizeof (tgg00_UnivTransPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_UserId :", sizeof (tgg00_UserId));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_UserMonitorInfo :", sizeof (tgg00_UserMonitorInfo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_UserMonitorInfoPtr :", sizeof (tgg00_UserMonitorInfoPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_UserRef :", sizeof (tgg00_UserRef));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_UtilCmdId :", sizeof (tgg00_UtilCmdId));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ValueList :", sizeof (tgg00_ValueList));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_ValueListPtr :", sizeof (tgg00_ValueListPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_VarColPosList :", sizeof (tgg00_VarColPosList));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_VfFileref :", sizeof (tgg00_VfFileref));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_VoidPtr :", sizeof (tgg00_VoidPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_VtraceKey :", sizeof (tgg00_VtraceKey));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_VtraceState :", sizeof (tgg00_VtraceState));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_VtraceType :", sizeof (tgg00_VtraceType));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_WaitContext :", sizeof (tgg00_WaitContext));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_WaitContextPtr :", sizeof (tgg00_WaitContextPtr));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg00_stopper :", sizeof (tgg00_stopper));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg90_Cint2 :", sizeof (tgg90_Cint2));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg90_Cint4 :", sizeof (tgg90_Cint4));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg90_Cint6 :", sizeof (tgg90_Cint6));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg90_Cint8 :", sizeof (tgg90_Cint8));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg91_FileVersion :", sizeof (tgg91_FileVersion));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg91_ObjAnyBody :", sizeof (tgg91_ObjAnyBody));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg91_PageRef :", sizeof (tgg91_PageRef));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg91_SessionNo :", sizeof (tgg91_SessionNo));
+    fprintf (stdout, "%-32.32s%8d\n", "tgg91_TransNo :", sizeof (tgg91_TransNo));
+    exit (0);
+    return 0;
+}

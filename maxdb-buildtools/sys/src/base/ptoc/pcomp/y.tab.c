@@ -1,5 +1,5 @@
+#include "../pgram/0.h"
 /* @(#)pgram/f.head.h
-
 
     ========== licence begin LGPL
     Copyright (C) 2002 SAP AG
@@ -19,9 +19,7 @@
     Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
     ========== licence end
 
-
-*/
-#include "../pgram/0.h"
+ */
 
 
 #include "../common/csg.def"
@@ -43,6 +41,7 @@
 #else
 int EndCardNum;
 #endif
+int XformAll(long,int);
 
 extern yyerrflag;
 

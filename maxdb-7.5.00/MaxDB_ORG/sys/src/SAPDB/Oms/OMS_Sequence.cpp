@@ -47,7 +47,7 @@
 #include "Oms/OMS_Handle.hpp"
 #include "Oms/OMS_Session.hpp"
 #include "ggg00.h"
-#include <new.h>
+#include <new>
 
 struct OmsSequenceBody
 {

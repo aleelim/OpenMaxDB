@@ -31,6 +31,7 @@
 
 
 #include	"mf.h"
+static	int	glp_section ( );
 
 
 static	FILE		*prgfp;

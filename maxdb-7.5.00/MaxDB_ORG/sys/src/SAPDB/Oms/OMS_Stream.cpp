@@ -51,7 +51,7 @@
 #include "Oms/OMS_ObjectContainer.hpp"
 #include "SAPDBCommon/SAPDB_MemCopyMove.hpp"
 #include "hsp20.h"
-#include <new.h>
+#include <new>
 
 class OMS_StreamBufferChunk
 {

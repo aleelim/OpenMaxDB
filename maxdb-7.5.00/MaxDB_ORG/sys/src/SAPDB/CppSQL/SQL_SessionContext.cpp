@@ -75,7 +75,7 @@
 #include "heo02.h"
 #include "heo03.h"
 #include "hsp02.h"
-#include <new.h>
+#include <new>
 #endif
 
 #include "hsp81.h"

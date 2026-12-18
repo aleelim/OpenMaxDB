@@ -21,6 +21,7 @@
 #
 
 
+import stringcompat  # noqa: py3 shim
 import sys
 import string
 import os
@@ -62,28 +63,28 @@ def loadClass (className, moduleName = None):
         moduleName = className
     globals = {}
     locals = {}
-    exec "from %s import %s; result = %s" % (moduleName, className, className) in globals, locals
+    exec("from %s import %s; result = %s" % (moduleName, className, className), globals, locals)
     return locals ['result']
 
 def loadFunction (functionName, moduleName):
     globals = {}
     locals = {}
-    exec "from %s import %s; result = %s" % (moduleName, functionName, functionName) in globals, locals
+    exec("from %s import %s; result = %s" % (moduleName, functionName, functionName), globals, locals)
     return locals ['result']
 
 def loadDynamic (itemName, moduleName):
     globals = {}
     locals = {}
-    exec "from %s import %s; result = %s" % (moduleName, itemName, itemName) in globals, locals
+    exec("from %s import %s; result = %s" % (moduleName, itemName, itemName), globals, locals)
     return locals ['result']
 
 def readConfig (fname, *keys):
     dict = {}
-    execfile (fname, dict)
+    exec(compile(open(fname, "rb").read(), fname, 'exec'), dict)
     if not keys:
         return dict
     resultList = []
-    tupleType = types.TupleType
+    tupleType = tuple
     for key in keys:
         if type (key) == tupleType:
             key, default = key
@@ -105,7 +106,7 @@ def lookup (dict, key, default = None):
         if default != None:
             result = default
         else:
-            raise KeyError, key
+            raise KeyError(key)
     return result
 
 def timeString (timeval = None):

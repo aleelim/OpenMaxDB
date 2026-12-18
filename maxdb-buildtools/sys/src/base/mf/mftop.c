@@ -32,6 +32,7 @@
 
 
 #include	"mf.h"
+static	int	prg_section ( );
 
 
 static	FILE		*topfp;

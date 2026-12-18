@@ -325,7 +325,7 @@ int asm_esc;
 int PasclInitial();
 int OpenInput();
 int initialize();
-int getline();
+int ptoc_getline();
 int yyparse();
 SymbolTableRange InputPtr;
 SymbolTableRange OutputPtr;

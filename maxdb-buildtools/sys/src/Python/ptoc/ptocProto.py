@@ -21,6 +21,7 @@
 #
 
 
+import stringcompat  # noqa: py3 shim
 import sys
 import os
 
@@ -48,7 +49,7 @@ def main (options, args):
             outdir = givenOut
         try:
             proto.convert (arg, outdir, not options.quiet, options.unconditional)
-        except ptocProtoLib.NeedImfException, exc:
+        except ptocProtoLib.NeedImfException as exc:
             sys.stderr.write (exc.show (arg) + '\n')
             error = 1
     proto.saveCache ()

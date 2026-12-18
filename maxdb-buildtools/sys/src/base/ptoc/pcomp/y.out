@@ -1,0 +1,4311 @@
+
+state 0
+	$accept : _program $end 
+
+	YCONST  shift 12
+	YPROCEDURE  shift 18
+	YLABEL  shift 11
+	YFUNCTION  shift 19
+	YPROGRAM  shift 4
+	YTYPE  shift 13
+	YVAR  shift 14
+	.  error
+
+
+state 1
+	$accept :  program_$end 
+
+	$end  accept
+	.  error
+
+
+state 2
+	program :  program_head_block . 
+
+	YBEGIN  shift 24
+	YCONST  shift 12
+	YPROCEDURE  shift 18
+	YLABEL  shift 11
+	YFUNCTION  shift 19
+	YTYPE  shift 13
+	YVAR  shift 14
+	.  error
+
+
+state 3
+	program :  dcl_list_
+	dcl_list :  dcl_list_dcl 
+	dcl_list :  dcl_list_error 
+
+	$end  reduce 2
+	error  shift 26
+	YCONST  shift 12
+	YPROCEDURE  shift 18
+	YLABEL  shift 11
+	YFUNCTION  shift 19
+	YTYPE  shift 13
+	YVAR  shift 14
+	.  error
+
+
+state 4
+	program_head :  YPROGRAM_id ; 
+	program_head :  YPROGRAM_id ( id_list ) ; 
+	program_head :  YPROGRAM_error 
+
+	error  shift 28
+	id  shift 27
+	.  error
+
+
+state 5
+	dcl_list :  dcl_
+
+	.  reduce 10
+
+
+state 6
+	dcl :  label_decl_
+
+	.  reduce 13
+
+
+7: shift/reduce conflict (shift 30, red'n 14) on error
+state 7
+	dcl :  const_decl_
+	const_decl :  const_decl_id = exp ; 
+	const_decl :  const_decl_error 
+
+	$end  reduce 14
+	error  shift 30
+	YBEGIN  reduce 14
+	YCONST  reduce 14
+	YPROCEDURE  reduce 14
+	YLABEL  reduce 14
+	YFUNCTION  reduce 14
+	YTYPE  reduce 14
+	YVAR  reduce 14
+	id  shift 29
+	.  error
+
+
+8: shift/reduce conflict (shift 32, red'n 15) on error
+state 8
+	dcl :  type_decl_
+	type_decl :  type_decl_id = type_def ; 
+	type_decl :  type_decl_error 
+
+	$end  reduce 15
+	error  shift 32
+	YBEGIN  reduce 15
+	YCONST  reduce 15
+	YPROCEDURE  reduce 15
+	YLABEL  reduce 15
+	YFUNCTION  reduce 15
+	YTYPE  reduce 15
+	YVAR  reduce 15
+	id  shift 31
+	.  error
+
+
+9: shift/reduce conflict (shift 34, red'n 16) on error
+state 9
+	dcl :  var_decl_
+	var_decl :  var_decl_id_list : type_def ; 
+	var_decl :  var_decl_error 
+
+	$end  reduce 16
+	error  shift 34
+	YBEGIN  reduce 16
+	YCONST  reduce 16
+	YPROCEDURE  reduce 16
+	YLABEL  reduce 16
+	YFUNCTION  reduce 16
+	YTYPE  reduce 16
+	YVAR  reduce 16
+	id  shift 35
+	.  error
+
+
+state 10
+	dcl :  proc_dcl_
+
+	.  reduce 17
+
+
+state 11
+	label_decl :  YLABEL_label_list ; 
+
+	number  shift 38
+	.  error
+
+
+state 12
+	const_decl :  YCONST_id = exp ; 
+	const_decl :  YCONST_error 
+
+	error  shift 40
+	id  shift 39
+	.  error
+
+
+state 13
+	type_decl :  YTYPE_id = type_def ; 
+	type_decl :  YTYPE_error 
+
+	error  shift 42
+	id  shift 41
+	.  error
+
+
+state 14
+	var_decl :  YVAR_id_list : type_def ; 
+	var_decl :  YVAR_error 
+
+	error  shift 44
+	id  shift 35
+	.  error
+
+
+state 15
+	proc_dcl :  proc_name_; block ; 
+	proc_dcl :  proc_name_; id ; 
+	proc_dcl :  proc_name_error 
+
+	error  shift 46
+	;  shift 45
+	.  error
+
+
+state 16
+	proc_name :  proc_head_parameters 
+
+	(  shift 48
+	.  reduce 78
+
+
+state 17
+	proc_name :  func_head_parameters : id 
+	proc_name :  func_head_parameters 
+
+	same as 16
+
+
+state 18
+	proc_head :  YPROCEDURE_id 
+
+	id  shift 50
+	.  error
+
+
+state 19
+	func_head :  YFUNCTION_id 
+
+	id  shift 51
+	.  error
+
+
+state 20
+	program :  program_head block_. 
+
+	.  shift 52
+	.  error
+
+
+state 21
+	block :  dcl_list_begin_block 
+	dcl_list :  dcl_list_dcl 
+	dcl_list :  dcl_list_error 
+
+	error  shift 26
+	YBEGIN  shift 24
+	YCONST  shift 12
+	YPROCEDURE  shift 18
+	YLABEL  shift 11
+	YFUNCTION  shift 19
+	YTYPE  shift 13
+	YVAR  shift 14
+	.  error
+
+
+state 22
+	block :  begin_block_
+
+	.  reduce 9
+
+
+state 23
+	begin_block :  begin_statement_list YEND 
+
+	error  shift 61
+	YBEGIN  shift 24
+	YCASE  shift 80
+	YEND  reduce 94
+	YFOR  shift 85
+	YGOTO  shift 64
+	YIF  shift 79
+	YREPEAT  shift 86
+	YWHILE  shift 74
+	YWITH  shift 87
+	id  shift 60
+	number  shift 38
+	Yassert  shift 71
+	;  reduce 94
+	.  error
+
+
+state 24
+	begin :  YBEGIN_
+
+	.  reduce 89
+
+
+state 25
+	dcl_list :  dcl_list dcl_
+
+	.  reduce 11
+
+
+state 26
+	dcl_list :  dcl_list error_
+
+	.  reduce 12
+
+
+state 27
+	program_head :  YPROGRAM id_; 
+	program_head :  YPROGRAM id_( id_list ) ; 
+
+	;  shift 88
+	(  shift 89
+	.  error
+
+
+state 28
+	program_head :  YPROGRAM error_
+
+	.  reduce 5
+
+
+state 29
+	const_decl :  const_decl id_= exp ; 
+
+	=  shift 90
+	.  error
+
+
+state 30
+	const_decl :  const_decl error_
+
+	.  reduce 25
+
+
+state 31
+	type_decl :  type_decl id_= type_def ; 
+
+	=  shift 91
+	.  error
+
+
+state 32
+	type_decl :  type_decl error_
+
+	.  reduce 29
+
+
+state 33
+	id_list :  id_list_, id 
+	var_decl :  var_decl id_list_: type_def ; 
+
+	,  shift 92
+	:  shift 93
+	.  error
+
+
+state 34
+	var_decl :  var_decl error_
+
+	.  reduce 33
+
+
+state 35
+	id_list :  id_
+
+	.  reduce 6
+
+
+state 36
+	label_decl :  YLABEL label_list_; 
+	label_list :  label_list_, label 
+
+	;  shift 94
+	,  shift 95
+	.  error
+
+
+state 37
+	label_list :  label_
+
+	.  reduce 19
+
+
+state 38
+	label :  number_
+
+	.  reduce 21
+
+
+state 39
+	const_decl :  YCONST id_= exp ; 
+
+	=  shift 96
+	.  error
+
+
+state 40
+	const_decl :  YCONST error_
+
+	.  reduce 24
+
+
+state 41
+	type_decl :  YTYPE id_= type_def ; 
+
+	=  shift 97
+	.  error
+
+
+state 42
+	type_decl :  YTYPE error_
+
+	.  reduce 28
+
+
+state 43
+	id_list :  id_list_, id 
+	var_decl :  YVAR id_list_: type_def ; 
+
+	,  shift 92
+	:  shift 98
+	.  error
+
+
+state 44
+	var_decl :  YVAR error_
+
+	.  reduce 32
+
+
+state 45
+	proc_dcl :  proc_name ;_block ; 
+	proc_dcl :  proc_name ;_id ; 
+
+	YBEGIN  shift 24
+	YCONST  shift 12
+	YPROCEDURE  shift 18
+	YLABEL  shift 11
+	YFUNCTION  shift 19
+	YTYPE  shift 13
+	YVAR  shift 14
+	id  shift 100
+	.  error
+
+
+state 46
+	proc_dcl :  proc_name error_
+
+	.  reduce 71
+
+
+state 47
+	proc_name :  proc_head parameters_
+
+	.  reduce 72
+
+
+state 48
+	parameters :  (_parameter_list ) 
+
+	YPROCEDURE  shift 18
+	YFUNCTION  shift 19
+	YVAR  shift 105
+	.  reduce 84
+
+
+state 49
+	proc_name :  func_head parameters_: id 
+	proc_name :  func_head parameters_
+
+	:  shift 108
+	.  reduce 74
+
+
+state 50
+	proc_head :  YPROCEDURE id_
+
+	.  reduce 75
+
+
+state 51
+	func_head :  YFUNCTION id_
+
+	.  reduce 76
+
+
+state 52
+	program :  program_head block ._
+
+	.  reduce 1
+
+
+state 53
+	block :  dcl_list begin_block_
+
+	.  reduce 8
+
+
+state 54
+	begin_block :  begin statement_list_YEND 
+	statement_lsth :  statement_list_; 
+
+	YEND  shift 109
+	;  shift 110
+	.  error
+
+
+state 55
+	statement_list :  statement_
+
+	.  reduce 91
+
+
+state 56
+	statement_list :  statement_lsth_statement 
+
+	error  shift 61
+	YBEGIN  shift 24
+	YCASE  shift 80
+	YEND  reduce 94
+	YFOR  shift 85
+	YGOTO  shift 64
+	YIF  shift 79
+	YREPEAT  shift 86
+	YUNTIL  reduce 94
+	YWHILE  shift 74
+	YWITH  shift 87
+	id  shift 60
+	number  shift 38
+	Yassert  shift 71
+	;  reduce 94
+	.  error
+
+
+state 57
+	statement :  label_: statement 
+
+	:  shift 112
+	.  error
+
+
+state 58
+	statement :  simple_stmnt_
+
+	.  reduce 96
+
+
+state 59
+	statement :  struc_stmnt_
+
+	.  reduce 97
+
+
+state 60
+	statement :  id_error 
+	lval :  id_
+	procedure_call :  id_
+	procedure_call :  id_( w_exp_list ) 
+
+	error  shift 113
+	YELSE  reduce 116
+	YEND  reduce 116
+	YOTHERWISE  reduce 116
+	YUNTIL  reduce 116
+	.  reduce 109
+	;  reduce 116
+	(  shift 114
+	:  reduce 109
+	^  reduce 109
+	[  reduce 109
+	.  error
+
+
+state 61
+	statement :  error_
+
+	.  reduce 99
+
+
+state 62
+	simple_stmnt :  assignment_
+
+	.  reduce 104
+
+
+state 63
+	simple_stmnt :  procedure_call_
+
+	.  reduce 105
+
+
+state 64
+	simple_stmnt :  YGOTO_label 
+
+	number  shift 38
+	.  error
+
+
+state 65
+	simple_stmnt :  assert_
+
+	.  reduce 107
+
+
+state 66
+	struc_stmnt :  conditional_
+
+	.  reduce 100
+
+
+state 67
+	struc_stmnt :  loop_
+
+	.  reduce 101
+
+
+state 68
+	struc_stmnt :  with_stmnt_
+
+	.  reduce 102
+
+
+state 69
+	struc_stmnt :  begin_block_
+
+	.  reduce 103
+
+
+state 70
+	assignment :  lval_: = exp 
+	lval :  lval_. id 
+	lval :  lval_^ 
+	lvalarrayhead :  lval_[ exp 
+
+	.  shift 117
+	:  shift 116
+	^  shift 118
+	[  shift 119
+	.  error
+
+
+state 71
+	assert :  Yassert_exp 
+
+	error  shift 122
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	(  shift 132
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 72
+	conditional :  if_clause_statement 
+	conditional :  if_clause_statement else_clause statement 
+
+	error  shift 61
+	YBEGIN  shift 24
+	YCASE  shift 80
+	YELSE  reduce 94
+	YEND  reduce 94
+	YFOR  shift 85
+	YGOTO  shift 64
+	YIF  shift 79
+	YREPEAT  shift 86
+	YOTHERWISE  reduce 94
+	YUNTIL  reduce 94
+	YWHILE  shift 74
+	YWITH  shift 87
+	id  shift 60
+	number  shift 38
+	Yassert  shift 71
+	;  reduce 94
+	.  error
+
+
+state 73
+	conditional :  case_clause_push_root YOF case_body pop_root YEND 
+	conditional :  case_clause_push_root YOF case_body pop_root push_root otherwise_opt_colon statement_list pop_root YEND 
+
+	.  reduce 87
+
+
+state 74
+	loop :  YWHILE_exp YDO statement 
+
+	same as 71
+
+
+state 75
+	loop :  for_statement_
+
+	.  reduce 136
+
+
+state 76
+	loop :  repeat_statement_
+
+	.  reduce 137
+
+
+state 77
+	with_stmnt :  with_head_statement 
+
+	same as 72
+
+
+state 78
+	lval :  lvalarray_
+
+	.  reduce 110
+
+
+state 79
+	if_clause :  YIF_exp YTHEN 
+
+	same as 71
+
+
+state 80
+	case_clause :  YCASE_exp 
+
+	same as 71
+
+
+state 81
+	for_statement :  for_head_statement 
+
+	same as 72
+
+
+state 82
+	repeat_statement :  repeat_statement_list YUNTIL exp 
+
+	error  shift 61
+	YBEGIN  shift 24
+	YCASE  shift 80
+	YFOR  shift 85
+	YGOTO  shift 64
+	YIF  shift 79
+	YREPEAT  shift 86
+	YUNTIL  reduce 94
+	YWHILE  shift 74
+	YWITH  shift 87
+	id  shift 60
+	number  shift 38
+	Yassert  shift 71
+	;  reduce 94
+	.  error
+
+
+state 83
+	with_head :  with_list_YDO 
+	with_list :  with_list_, vref 
+
+	YDO  shift 149
+	,  shift 150
+	.  error
+
+
+state 84
+	lvalarray :  lvalarrayhead_] 
+	lvalarrayhead :  lvalarrayhead_, exp 
+
+	,  shift 152
+	]  shift 151
+	.  error
+
+
+state 85
+	for_head :  YFOR_id : = exp YTO exp YDO 
+	for_head :  YFOR_id : = exp YDOWNTO exp YDO 
+
+	id  shift 153
+	.  error
+
+
+state 86
+	repeat :  YREPEAT_
+
+	.  reduce 141
+
+
+state 87
+	with_list :  YWITH_vref 
+
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	(  shift 132
+	[  shift 135
+	.  error
+
+
+state 88
+	program_head :  YPROGRAM id ;_
+
+	.  reduce 3
+
+
+state 89
+	program_head :  YPROGRAM id (_id_list ) ; 
+
+	id  shift 35
+	.  error
+
+
+state 90
+	const_decl :  const_decl id =_exp ; 
+
+	same as 71
+
+
+state 91
+	type_decl :  type_decl id =_type_def ; 
+
+	YPACKED  shift 171
+	id  shift 163
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 169
+	-  shift 170
+	(  shift 164
+	^  shift 162
+	.  reduce 46
+
+
+state 92
+	id_list :  id_list ,_id 
+
+	id  shift 173
+	.  error
+
+
+state 93
+	var_decl :  var_decl id_list :_type_def ; 
+
+	same as 91
+
+
+state 94
+	label_decl :  YLABEL label_list ;_
+
+	.  reduce 18
+
+
+state 95
+	label_list :  label_list ,_label 
+
+	same as 64
+
+
+state 96
+	const_decl :  YCONST id =_exp ; 
+
+	same as 71
+
+
+state 97
+	type_decl :  YTYPE id =_type_def ; 
+
+	same as 91
+
+
+state 98
+	var_decl :  YVAR id_list :_type_def ; 
+
+	same as 91
+
+
+state 99
+	proc_dcl :  proc_name ; block_; 
+
+	;  shift 179
+	.  error
+
+
+state 100
+	proc_dcl :  proc_name ; id_; 
+
+	;  shift 180
+	.  error
+
+
+state 101
+	parameters :  ( parameter_list_) 
+	parameter_list :  parameter_list_; formal_parameter 
+
+	;  shift 182
+	)  shift 181
+	.  error
+
+
+state 102
+	parameter_list :  formal_parameter_
+
+	.  reduce 79
+
+
+state 103
+	formal_parameter :  passed_by_id_list : id 
+
+	same as 89
+
+
+state 104
+	formal_parameter :  formal_proc_
+
+	.  reduce 82
+
+
+state 105
+	passed_by :  YVAR_
+
+	.  reduce 83
+
+
+state 106
+	formal_proc :  proc_head_parameters 
+
+	same as 16
+
+
+state 107
+	formal_proc :  func_head_parameters : id 
+
+	same as 16
+
+
+state 108
+	proc_name :  func_head parameters :_id 
+
+	id  shift 186
+	.  error
+
+
+state 109
+	begin_block :  begin statement_list YEND_
+
+	.  reduce 90
+
+
+state 110
+	statement_lsth :  statement_list ;_
+
+	.  reduce 93
+
+
+state 111
+	statement_list :  statement_lsth statement_
+
+	.  reduce 92
+
+
+state 112
+	statement :  label :_statement 
+
+	same as 72
+
+
+state 113
+	statement :  id error_
+
+	.  reduce 98
+
+
+state 114
+	procedure_call :  id (_w_exp_list ) 
+
+	error  shift 122
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	(  shift 132
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 115
+	simple_stmnt :  YGOTO label_
+
+	.  reduce 106
+
+
+state 116
+	assignment :  lval :_= exp 
+
+	=  shift 191
+	.  error
+
+
+state 117
+	lval :  lval ._id 
+
+	id  shift 192
+	.  error
+
+
+state 118
+	lval :  lval ^_
+
+	.  reduce 112
+
+
+state 119
+	lvalarrayhead :  lval [_exp 
+
+	same as 71
+
+
+state 120
+	assert :  Yassert exp_
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 118
+
+
+state 121
+	exp :  arith_exp_
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	YAND  shift 207
+	YDIV  shift 203
+	YMOD  shift 204
+	YOR  shift 208
+	+  shift 199
+	-  shift 200
+	|  shift 206
+	*  shift 201
+	/  shift 202
+	&  shift 205
+	.  reduce 147
+
+
+state 122
+	exp :  error_
+
+	.  reduce 150
+
+
+state 123
+	arith_exp :  exp_part_
+
+	.  reduce 157
+
+
+state 124
+	arith_exp :  +_arith_exp 
+
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	(  shift 132
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 125
+	arith_exp :  -_arith_exp 
+
+	same as 124
+
+
+state 126
+	exp_part :  primary_
+	vref :  primary_^ 
+
+	^  shift 211
+	.  reduce 170
+
+
+state 127
+	exp_part :  ~_primary 
+
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	(  shift 132
+	[  shift 135
+	.  error
+
+
+state 128
+	exp_part :  @_primary 
+
+	same as 127
+
+
+state 129
+	primary :  constant_
+
+	.  reduce 173
+
+
+state 130
+	primary :  id_error 
+	primary :  id_( w_exp_list ) 
+	vref :  id_
+
+	error  shift 214
+	YAND  reduce 182
+	YDIV  reduce 182
+	YDO  reduce 182
+	Ydotdot  reduce 182
+	YTO  reduce 182
+	YELSE  reduce 182
+	YEND  reduce 182
+	YIN  reduce 182
+	YMOD  reduce 182
+	YOF  reduce 182
+	YOR  reduce 182
+	YOTHERWISE  reduce 182
+	YTHEN  reduce 182
+	YDOWNTO  reduce 182
+	YUNTIL  reduce 182
+	id  reduce 182
+	+  reduce 182
+	-  reduce 182
+	|  reduce 182
+	*  reduce 182
+	/  reduce 182
+	&  reduce 182
+	.  reduce 182
+	;  reduce 182
+	(  shift 215
+	)  reduce 182
+	,  reduce 182
+	=  reduce 182
+	:  reduce 182
+	^  reduce 182
+	[  reduce 182
+	]  reduce 182
+	<  reduce 182
+	>  reduce 182
+	.  error
+
+
+state 131
+	primary :  vref_
+	vref :  vref_. id 
+	arrayhead :  vref_[ exp 
+
+	.  shift 216
+	[  shift 217
+	.  reduce 175
+
+
+state 132
+	primary :  (_exp ) 
+
+	same as 71
+
+
+state 133
+	primary :  YNIL_
+
+	.  reduce 178
+
+
+state 134
+	primary :  YNOT_primary 
+
+	same as 127
+
+
+state 135
+	primary :  [_s_exp_list ] 
+	primary :  [_] 
+
+	error  shift 122
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	(  shift 132
+	[  shift 135
+	]  shift 221
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 136
+	constant :  number_
+
+	.  reduce 206
+
+
+state 137
+	constant :  character_
+
+	.  reduce 207
+
+
+state 138
+	constant :  string_
+
+	.  reduce 208
+
+
+state 139
+	vref :  arrayref_
+
+	.  reduce 183
+
+
+state 140
+	arrayref :  arrayhead_] 
+	arrayhead :  arrayhead_, exp 
+
+	,  shift 225
+	]  shift 224
+	.  error
+
+
+141: shift/reduce conflict (shift 227, red'n 119) on YELSE
+state 141
+	conditional :  if_clause statement_
+	conditional :  if_clause statement_else_clause statement 
+
+	YELSE  shift 227
+	.  reduce 119
+
+
+state 142
+	conditional :  case_clause push_root_YOF case_body pop_root YEND 
+	conditional :  case_clause push_root_YOF case_body pop_root push_root otherwise_opt_colon statement_list pop_root YEND 
+
+	YOF  shift 228
+	.  error
+
+
+state 143
+	loop :  YWHILE exp_YDO statement 
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YDO  shift 229
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  error
+
+
+state 144
+	with_stmnt :  with_head statement_
+
+	.  reduce 143
+
+
+state 145
+	if_clause :  YIF exp_YTHEN 
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	YTHEN  shift 230
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  error
+
+
+state 146
+	case_clause :  YCASE exp_
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 125
+
+
+state 147
+	for_statement :  for_head statement_
+
+	.  reduce 138
+
+
+state 148
+	statement_lsth :  statement_list_; 
+	repeat_statement :  repeat statement_list_YUNTIL exp 
+
+	YUNTIL  shift 231
+	;  shift 110
+	.  error
+
+
+state 149
+	with_head :  with_list YDO_
+
+	.  reduce 144
+
+
+state 150
+	with_list :  with_list ,_vref 
+
+	same as 87
+
+
+state 151
+	lvalarray :  lvalarrayhead ]_
+
+	.  reduce 113
+
+
+state 152
+	lvalarrayhead :  lvalarrayhead ,_exp 
+
+	same as 71
+
+
+state 153
+	for_head :  YFOR id_: = exp YTO exp YDO 
+	for_head :  YFOR id_: = exp YDOWNTO exp YDO 
+
+	:  shift 234
+	.  error
+
+
+state 154
+	with_list :  YWITH vref_
+	primary :  vref_
+	vref :  vref_. id 
+	arrayhead :  vref_[ exp 
+
+	.  shift 216
+	^  reduce 175
+	[  shift 217
+	.  reduce 145
+
+
+state 155
+	vref :  primary_^ 
+
+	^  shift 211
+	.  error
+
+
+state 156
+	program_head :  YPROGRAM id ( id_list_) ; 
+	id_list :  id_list_, id 
+
+	)  shift 235
+	,  shift 92
+	.  error
+
+
+state 157
+	const_decl :  const_decl id = exp_; 
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	;  shift 236
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  error
+
+
+state 158
+	type_decl :  type_decl id = type_def_; 
+
+	;  shift 237
+	.  error
+
+
+state 159
+	type_def :  simple_type_
+
+	.  reduce 34
+
+
+state 160
+	type_def :  string_type_
+
+	.  reduce 35
+
+
+state 161
+	type_def :  structured_type_
+
+	.  reduce 36
+
+
+state 162
+	type_def :  ^_id 
+
+	id  shift 238
+	.  error
+
+
+state 163
+	simple_type :  id_
+	string_type :  id_[ const_exp ] 
+	const_primary :  id_
+
+	Ydotdot  reduce 205
+	[  shift 239
+	.  reduce 38
+
+
+state 164
+	simple_type :  (_id_list ) 
+
+	same as 89
+
+
+state 165
+	simple_type :  const_exp_Ydotdot const_exp 
+
+	Ydotdot  shift 241
+	.  error
+
+
+state 166
+	structured_type :  packed_YSET YOF simple_type 
+	structured_type :  packed_YFILE YOF type_def 
+	structured_type :  packed_YARRAY [ array_domain ] YOF type_def 
+	record_type :  packed_record_head field_list YEND 
+
+	YARRAY  shift 244
+	YFILE  shift 243
+	YRECORD  shift 246
+	YSET  shift 242
+	.  error
+
+
+state 167
+	structured_type :  record_type_
+
+	.  reduce 45
+
+
+state 168
+	const_exp :  const_primary_
+
+	.  reduce 201
+
+
+state 169
+	const_exp :  +_const_primary 
+
+	id  shift 248
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	.  error
+
+
+state 170
+	const_exp :  -_const_primary 
+
+	same as 169
+
+
+state 171
+	packed :  YPACKED_
+
+	.  reduce 47
+
+
+state 172
+	const_primary :  constant_
+
+	.  reduce 204
+
+
+state 173
+	id_list :  id_list , id_
+
+	.  reduce 7
+
+
+state 174
+	var_decl :  var_decl id_list : type_def_; 
+
+	;  shift 250
+	.  error
+
+
+state 175
+	label_list :  label_list , label_
+
+	.  reduce 20
+
+
+state 176
+	const_decl :  YCONST id = exp_; 
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	;  shift 251
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  error
+
+
+state 177
+	type_decl :  YTYPE id = type_def_; 
+
+	;  shift 252
+	.  error
+
+
+state 178
+	var_decl :  YVAR id_list : type_def_; 
+
+	;  shift 253
+	.  error
+
+
+state 179
+	proc_dcl :  proc_name ; block ;_
+
+	.  reduce 69
+
+
+state 180
+	proc_dcl :  proc_name ; id ;_
+
+	.  reduce 70
+
+
+state 181
+	parameters :  ( parameter_list )_
+
+	.  reduce 77
+
+
+state 182
+	parameter_list :  parameter_list ;_formal_parameter 
+
+	YPROCEDURE  shift 18
+	YFUNCTION  shift 19
+	YVAR  shift 105
+	.  reduce 84
+
+
+state 183
+	id_list :  id_list_, id 
+	formal_parameter :  passed_by id_list_: id 
+
+	,  shift 92
+	:  shift 255
+	.  error
+
+
+state 184
+	formal_proc :  proc_head parameters_
+
+	.  reduce 85
+
+
+state 185
+	formal_proc :  func_head parameters_: id 
+
+	:  shift 256
+	.  error
+
+
+state 186
+	proc_name :  func_head parameters : id_
+
+	.  reduce 73
+
+
+state 187
+	statement :  label : statement_
+
+	.  reduce 95
+
+
+state 188
+	procedure_call :  id ( w_exp_list_) 
+	w_exp_list :  w_exp_list_, w_exp 
+
+	)  shift 257
+	,  shift 258
+	.  error
+
+
+state 189
+	w_exp_list :  w_exp_
+
+	.  reduce 193
+
+
+state 190
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+	w_exp :  exp_
+	w_exp :  exp_: exp 
+	w_exp :  exp_: exp : exp 
+	w_exp :  exp_octhex 
+	w_exp :  exp_: exp octhex 
+
+	YIN  shift 194
+	id  shift 261
+	=  shift 196
+	:  shift 259
+	<  shift 197
+	>  shift 198
+	.  reduce 195
+
+
+state 191
+	assignment :  lval : =_exp 
+
+	same as 71
+
+
+state 192
+	lval :  lval . id_
+
+	.  reduce 111
+
+
+state 193
+	lvalarrayhead :  lval [ exp_
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 114
+
+
+state 194
+	exp :  exp YIN_arith_exp 
+
+	same as 124
+
+
+state 195
+	exp :  exp relation_arith_exp 
+
+	same as 124
+
+
+state 196
+	relation :  =_
+
+	.  reduce 151
+
+
+state 197
+	relation :  <_
+	relation :  <_= 
+	relation :  <_> 
+
+	=  shift 265
+	>  shift 266
+	.  reduce 152
+
+
+state 198
+	relation :  >_
+	relation :  >_= 
+
+	=  shift 267
+	.  reduce 153
+
+
+state 199
+	arith_exp :  arith_exp +_arith_exp 
+
+	same as 124
+
+
+state 200
+	arith_exp :  arith_exp -_arith_exp 
+
+	same as 124
+
+
+state 201
+	arith_exp :  arith_exp *_arith_exp 
+
+	same as 124
+
+
+state 202
+	arith_exp :  arith_exp /_arith_exp 
+
+	same as 124
+
+
+state 203
+	arith_exp :  arith_exp YDIV_arith_exp 
+
+	same as 124
+
+
+state 204
+	arith_exp :  arith_exp YMOD_arith_exp 
+
+	same as 124
+
+
+state 205
+	arith_exp :  arith_exp &_arith_exp 
+
+	same as 124
+
+
+state 206
+	arith_exp :  arith_exp |_arith_exp 
+
+	same as 124
+
+
+state 207
+	arith_exp :  arith_exp YAND_arith_exp 
+
+	same as 124
+
+
+state 208
+	arith_exp :  arith_exp YOR_arith_exp 
+
+	same as 124
+
+
+state 209
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+	arith_exp :  + arith_exp_
+
+	YAND  shift 207
+	YDIV  shift 203
+	YMOD  shift 204
+	*  shift 201
+	/  shift 202
+	&  shift 205
+	.  reduce 168
+
+
+state 210
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+	arith_exp :  - arith_exp_
+
+	YAND  shift 207
+	YDIV  shift 203
+	YMOD  shift 204
+	*  shift 201
+	/  shift 202
+	&  shift 205
+	.  reduce 169
+
+
+state 211
+	vref :  primary ^_
+
+	.  reduce 185
+
+
+state 212
+	exp_part :  ~ primary_
+	vref :  primary_^ 
+
+	^  shift 211
+	.  reduce 171
+
+
+state 213
+	exp_part :  @ primary_
+	vref :  primary_^ 
+
+	^  shift 211
+	.  reduce 172
+
+
+state 214
+	primary :  id error_
+
+	.  reduce 174
+
+
+state 215
+	primary :  id (_w_exp_list ) 
+
+	same as 114
+
+
+state 216
+	vref :  vref ._id 
+
+	id  shift 279
+	.  error
+
+
+state 217
+	arrayhead :  vref [_exp 
+
+	same as 71
+
+
+state 218
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+	primary :  ( exp_) 
+
+	YIN  shift 194
+	)  shift 281
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  error
+
+
+219: shift/reduce conflict (shift 211, red'n 179) on ^
+state 219
+	primary :  YNOT primary_
+	vref :  primary_^ 
+
+	^  shift 211
+	.  reduce 179
+
+
+state 220
+	primary :  [ s_exp_list_] 
+	s_exp_list :  s_exp_list_, s_exp 
+
+	,  shift 283
+	]  shift 282
+	.  error
+
+
+state 221
+	primary :  [ ]_
+
+	.  reduce 181
+
+
+state 222
+	s_exp_list :  s_exp_
+
+	.  reduce 189
+
+
+state 223
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+	s_exp :  exp_
+	s_exp :  exp_Ydotdot exp 
+
+	Ydotdot  shift 284
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 191
+
+
+state 224
+	arrayref :  arrayhead ]_
+
+	.  reduce 186
+
+
+state 225
+	arrayhead :  arrayhead ,_exp 
+
+	same as 71
+
+
+state 226
+	conditional :  if_clause statement else_clause_statement 
+
+	same as 72
+
+
+state 227
+	else_clause :  YELSE_
+
+	.  reduce 124
+
+
+state 228
+	conditional :  case_clause push_root YOF_case_body pop_root YEND 
+	conditional :  case_clause push_root YOF_case_body pop_root push_root otherwise_opt_colon statement_list pop_root YEND 
+
+	error  shift 122
+	YEND  reduce 128
+	YNOT  shift 134
+	YNIL  shift 133
+	YOTHERWISE  reduce 128
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	;  reduce 128
+	(  shift 132
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 229
+	loop :  YWHILE exp YDO_statement 
+
+	same as 72
+
+
+state 230
+	if_clause :  YIF exp YTHEN_
+
+	.  reduce 123
+
+
+state 231
+	repeat_statement :  repeat statement_list YUNTIL_exp 
+
+	same as 71
+
+
+state 232
+	with_list :  with_list , vref_
+	primary :  vref_
+	vref :  vref_. id 
+	arrayhead :  vref_[ exp 
+
+	.  shift 216
+	^  reduce 175
+	[  shift 217
+	.  reduce 146
+
+
+state 233
+	lvalarrayhead :  lvalarrayhead , exp_
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 115
+
+
+state 234
+	for_head :  YFOR id :_= exp YTO exp YDO 
+	for_head :  YFOR id :_= exp YDOWNTO exp YDO 
+
+	=  shift 294
+	.  error
+
+
+state 235
+	program_head :  YPROGRAM id ( id_list )_; 
+
+	;  shift 295
+	.  error
+
+
+state 236
+	const_decl :  const_decl id = exp ;_
+
+	.  reduce 23
+
+
+state 237
+	type_decl :  type_decl id = type_def ;_
+
+	.  reduce 27
+
+
+state 238
+	type_def :  ^ id_
+
+	.  reduce 37
+
+
+state 239
+	string_type :  id [_const_exp ] 
+
+	id  shift 248
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 169
+	-  shift 170
+	.  error
+
+
+state 240
+	id_list :  id_list_, id 
+	simple_type :  ( id_list_) 
+
+	)  shift 297
+	,  shift 92
+	.  error
+
+
+state 241
+	simple_type :  const_exp Ydotdot_const_exp 
+
+	same as 239
+
+
+state 242
+	structured_type :  packed YSET_YOF simple_type 
+
+	YOF  shift 299
+	.  error
+
+
+state 243
+	structured_type :  packed YFILE_YOF type_def 
+
+	YOF  shift 300
+	.  error
+
+
+state 244
+	structured_type :  packed YARRAY_[ array_domain ] YOF type_def 
+
+	[  shift 301
+	.  error
+
+
+state 245
+	record_type :  packed record_head_field_list YEND 
+
+	id  shift 35
+	.  reduce 56
+
+
+state 246
+	record_head :  YRECORD_
+
+	.  reduce 51
+
+
+state 247
+	const_exp :  + const_primary_
+
+	.  reduce 202
+
+
+state 248
+	const_primary :  id_
+
+	.  reduce 205
+
+
+state 249
+	const_exp :  - const_primary_
+
+	.  reduce 203
+
+
+state 250
+	var_decl :  var_decl id_list : type_def ;_
+
+	.  reduce 31
+
+
+state 251
+	const_decl :  YCONST id = exp ;_
+
+	.  reduce 22
+
+
+state 252
+	type_decl :  YTYPE id = type_def ;_
+
+	.  reduce 26
+
+
+state 253
+	var_decl :  YVAR id_list : type_def ;_
+
+	.  reduce 30
+
+
+state 254
+	parameter_list :  parameter_list ; formal_parameter_
+
+	.  reduce 80
+
+
+state 255
+	formal_parameter :  passed_by id_list :_id 
+
+	id  shift 306
+	.  error
+
+
+state 256
+	formal_proc :  func_head parameters :_id 
+
+	id  shift 307
+	.  error
+
+
+state 257
+	procedure_call :  id ( w_exp_list )_
+
+	.  reduce 117
+
+
+state 258
+	w_exp_list :  w_exp_list ,_w_exp 
+
+	error  shift 122
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	(  shift 132
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 259
+	w_exp :  exp :_exp 
+	w_exp :  exp :_exp : exp 
+	w_exp :  exp :_exp octhex 
+
+	same as 71
+
+
+state 260
+	w_exp :  exp octhex_
+
+	.  reduce 198
+
+
+state 261
+	octhex :  id_
+
+	.  reduce 200
+
+
+state 262
+	assignment :  lval : = exp_
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 108
+
+
+state 263
+	exp :  exp YIN arith_exp_
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	YAND  shift 207
+	YDIV  shift 203
+	YMOD  shift 204
+	YOR  shift 208
+	+  shift 199
+	-  shift 200
+	|  shift 206
+	*  shift 201
+	/  shift 202
+	&  shift 205
+	.  reduce 148
+
+
+state 264
+	exp :  exp relation arith_exp_
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	YAND  shift 207
+	YDIV  shift 203
+	YMOD  shift 204
+	YOR  shift 208
+	+  shift 199
+	-  shift 200
+	|  shift 206
+	*  shift 201
+	/  shift 202
+	&  shift 205
+	.  reduce 149
+
+
+state 265
+	relation :  < =_
+
+	.  reduce 154
+
+
+state 266
+	relation :  < >_
+
+	.  reduce 156
+
+
+state 267
+	relation :  > =_
+
+	.  reduce 155
+
+
+state 268
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp + arith_exp_
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	YAND  shift 207
+	YDIV  shift 203
+	YMOD  shift 204
+	*  shift 201
+	/  shift 202
+	&  shift 205
+	.  reduce 158
+
+
+state 269
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp - arith_exp_
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	YAND  shift 207
+	YDIV  shift 203
+	YMOD  shift 204
+	*  shift 201
+	/  shift 202
+	&  shift 205
+	.  reduce 159
+
+
+state 270
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp * arith_exp_
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	.  reduce 160
+
+
+state 271
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp / arith_exp_
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	.  reduce 161
+
+
+state 272
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp YDIV arith_exp_
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	.  reduce 162
+
+
+state 273
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp YMOD arith_exp_
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	.  reduce 163
+
+
+state 274
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp & arith_exp_
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	.  reduce 164
+
+
+state 275
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp | arith_exp_
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	YAND  shift 207
+	YDIV  shift 203
+	YMOD  shift 204
+	*  shift 201
+	/  shift 202
+	&  shift 205
+	.  reduce 165
+
+
+state 276
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp YAND arith_exp_
+	arith_exp :  arith_exp_YOR arith_exp 
+
+	.  reduce 166
+
+
+state 277
+	arith_exp :  arith_exp_+ arith_exp 
+	arith_exp :  arith_exp_- arith_exp 
+	arith_exp :  arith_exp_* arith_exp 
+	arith_exp :  arith_exp_/ arith_exp 
+	arith_exp :  arith_exp_YDIV arith_exp 
+	arith_exp :  arith_exp_YMOD arith_exp 
+	arith_exp :  arith_exp_& arith_exp 
+	arith_exp :  arith_exp_| arith_exp 
+	arith_exp :  arith_exp_YAND arith_exp 
+	arith_exp :  arith_exp_YOR arith_exp 
+	arith_exp :  arith_exp YOR arith_exp_
+
+	YAND  shift 207
+	YDIV  shift 203
+	YMOD  shift 204
+	*  shift 201
+	/  shift 202
+	&  shift 205
+	.  reduce 167
+
+
+state 278
+	primary :  id ( w_exp_list_) 
+	w_exp_list :  w_exp_list_, w_exp 
+
+	)  shift 310
+	,  shift 258
+	.  error
+
+
+state 279
+	vref :  vref . id_
+
+	.  reduce 184
+
+
+state 280
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+	arrayhead :  vref [ exp_
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 187
+
+
+state 281
+	primary :  ( exp )_
+
+	.  reduce 177
+
+
+state 282
+	primary :  [ s_exp_list ]_
+
+	.  reduce 180
+
+
+state 283
+	s_exp_list :  s_exp_list ,_s_exp 
+
+	error  shift 122
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	(  shift 132
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 284
+	s_exp :  exp Ydotdot_exp 
+
+	same as 71
+
+
+state 285
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+	arrayhead :  arrayhead , exp_
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 188
+
+
+state 286
+	conditional :  if_clause statement else_clause statement_
+
+	.  reduce 120
+
+
+state 287
+	conditional :  case_clause push_root YOF case_body_pop_root YEND 
+	conditional :  case_clause push_root YOF case_body_pop_root push_root otherwise_opt_colon statement_list pop_root YEND 
+	case_body :  case_body_; case_stmnt 
+
+	;  shift 314
+	.  reduce 88
+
+
+state 288
+	case_body :  case_stmnt_
+
+	.  reduce 126
+
+
+state 289
+	case_stmnt :  case_const_list_: statement 
+	case_const_list :  case_const_list_, case_const 
+
+	,  shift 316
+	:  shift 315
+	.  error
+
+
+state 290
+	case_const_list :  case_const_
+
+	.  reduce 130
+
+
+state 291
+	case_const :  exp_
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 132
+
+
+state 292
+	loop :  YWHILE exp YDO statement_
+
+	.  reduce 135
+
+
+state 293
+	repeat_statement :  repeat statement_list YUNTIL exp_
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 142
+
+
+state 294
+	for_head :  YFOR id : =_exp YTO exp YDO 
+	for_head :  YFOR id : =_exp YDOWNTO exp YDO 
+
+	same as 71
+
+
+state 295
+	program_head :  YPROGRAM id ( id_list ) ;_
+
+	.  reduce 4
+
+
+state 296
+	string_type :  id [ const_exp_] 
+
+	]  shift 318
+	.  error
+
+
+state 297
+	simple_type :  ( id_list )_
+
+	.  reduce 39
+
+
+state 298
+	simple_type :  const_exp Ydotdot const_exp_
+
+	.  reduce 40
+
+
+state 299
+	structured_type :  packed YSET YOF_simple_type 
+
+	id  shift 320
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 169
+	-  shift 170
+	(  shift 164
+	.  error
+
+
+state 300
+	structured_type :  packed YFILE YOF_type_def 
+
+	same as 91
+
+
+state 301
+	structured_type :  packed YARRAY [_array_domain ] YOF type_def 
+
+	YPACKED  shift 171
+	id  shift 163
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 169
+	-  shift 170
+	(  shift 164
+	^  shift 162
+	.  reduce 46
+
+
+state 302
+	record_type :  packed record_head field_list_YEND 
+
+	YEND  shift 324
+	.  error
+
+
+state 303
+	field_list :  fixed_part_variant_part 
+	fixed_part :  fixed_part_; field 
+	fixed_part :  fixed_part_error 
+
+	error  shift 327
+	YCASE  shift 329
+	YEND  reduce 58
+	;  shift 326
+	)  reduce 58
+	.  error
+
+
+state 304
+	fixed_part :  field_
+
+	.  reduce 53
+
+
+state 305
+	id_list :  id_list_, id 
+	field :  id_list_: type_def 
+
+	,  shift 92
+	:  shift 330
+	.  error
+
+
+state 306
+	formal_parameter :  passed_by id_list : id_
+
+	.  reduce 81
+
+
+state 307
+	formal_proc :  func_head parameters : id_
+
+	.  reduce 86
+
+
+state 308
+	w_exp_list :  w_exp_list , w_exp_
+
+	.  reduce 194
+
+
+state 309
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+	w_exp :  exp : exp_
+	w_exp :  exp : exp_: exp 
+	w_exp :  exp : exp_octhex 
+
+	YIN  shift 194
+	id  shift 261
+	=  shift 196
+	:  shift 331
+	<  shift 197
+	>  shift 198
+	.  reduce 196
+
+
+state 310
+	primary :  id ( w_exp_list )_
+
+	.  reduce 176
+
+
+state 311
+	s_exp_list :  s_exp_list , s_exp_
+
+	.  reduce 190
+
+
+state 312
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+	s_exp :  exp Ydotdot exp_
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 192
+
+
+state 313
+	conditional :  case_clause push_root YOF case_body pop_root_YEND 
+	conditional :  case_clause push_root YOF case_body pop_root_push_root otherwise_opt_colon statement_list pop_root YEND 
+
+	YEND  shift 333
+	.  reduce 87
+
+
+state 314
+	case_body :  case_body ;_case_stmnt 
+
+	error  shift 122
+	YEND  reduce 128
+	YNOT  shift 134
+	YNIL  shift 133
+	YOTHERWISE  reduce 128
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	;  reduce 128
+	(  shift 132
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 315
+	case_stmnt :  case_const_list :_statement 
+
+	error  shift 61
+	YBEGIN  shift 24
+	YCASE  shift 80
+	YEND  reduce 94
+	YFOR  shift 85
+	YGOTO  shift 64
+	YIF  shift 79
+	YREPEAT  shift 86
+	YOTHERWISE  reduce 94
+	YWHILE  shift 74
+	YWITH  shift 87
+	id  shift 60
+	number  shift 38
+	Yassert  shift 71
+	;  reduce 94
+	.  error
+
+
+state 316
+	case_const_list :  case_const_list ,_case_const 
+
+	error  shift 122
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	(  shift 132
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 317
+	for_head :  YFOR id : = exp_YTO exp YDO 
+	for_head :  YFOR id : = exp_YDOWNTO exp YDO 
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YTO  shift 338
+	YIN  shift 194
+	YDOWNTO  shift 339
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  error
+
+
+state 318
+	string_type :  id [ const_exp ]_
+
+	.  reduce 41
+
+
+state 319
+	structured_type :  packed YSET YOF simple_type_
+
+	.  reduce 42
+
+
+state 320
+	simple_type :  id_
+	const_primary :  id_
+
+	Ydotdot  reduce 205
+	.  reduce 38
+
+
+state 321
+	structured_type :  packed YFILE YOF type_def_
+
+	.  reduce 43
+
+
+state 322
+	structured_type :  packed YARRAY [ array_domain_] YOF type_def 
+	array_domain :  array_domain_, type_def 
+
+	,  shift 341
+	]  shift 340
+	.  error
+
+
+state 323
+	array_domain :  type_def_
+
+	.  reduce 48
+
+
+state 324
+	record_type :  packed record_head field_list YEND_
+
+	.  reduce 50
+
+
+state 325
+	field_list :  fixed_part variant_part_
+
+	.  reduce 52
+
+
+state 326
+	fixed_part :  fixed_part ;_field 
+
+	id  shift 35
+	.  reduce 56
+
+
+state 327
+	fixed_part :  fixed_part error_
+
+	.  reduce 55
+
+
+328: shift/reduce conflict (shift 122, red'n 66) on error
+state 328
+	variant_part :  variant_case_variant_list 
+
+	error  shift 122
+	YEND  reduce 66
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	;  reduce 66
+	(  shift 132
+	)  reduce 66
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 329
+	variant_case :  YCASE_variant_tag YOF 
+
+	id  shift 348
+	.  error
+
+
+state 330
+	field :  id_list :_type_def 
+
+	same as 91
+
+
+state 331
+	w_exp :  exp : exp :_exp 
+
+	same as 71
+
+
+state 332
+	w_exp :  exp : exp octhex_
+
+	.  reduce 199
+
+
+state 333
+	conditional :  case_clause push_root YOF case_body pop_root YEND_
+
+	.  reduce 121
+
+
+state 334
+	conditional :  case_clause push_root YOF case_body pop_root push_root_otherwise_opt_colon statement_list pop_root YEND 
+
+	YOTHERWISE  shift 353
+	.  error
+
+
+state 335
+	case_body :  case_body ; case_stmnt_
+
+	.  reduce 127
+
+
+state 336
+	case_stmnt :  case_const_list : statement_
+
+	.  reduce 129
+
+
+state 337
+	case_const_list :  case_const_list , case_const_
+
+	.  reduce 131
+
+
+state 338
+	for_head :  YFOR id : = exp YTO_exp YDO 
+
+	same as 71
+
+
+state 339
+	for_head :  YFOR id : = exp YDOWNTO_exp YDO 
+
+	same as 71
+
+
+state 340
+	structured_type :  packed YARRAY [ array_domain ]_YOF type_def 
+
+	YOF  shift 356
+	.  error
+
+
+state 341
+	array_domain :  array_domain ,_type_def 
+
+	same as 91
+
+
+state 342
+	fixed_part :  fixed_part ; field_
+
+	.  reduce 54
+
+
+state 343
+	variant_part :  variant_case variant_list_
+	variant_list :  variant_list_; variant 
+	variant_list :  variant_list_error 
+
+	error  shift 359
+	YEND  reduce 59
+	;  shift 358
+	)  reduce 59
+	.  error
+
+
+state 344
+	variant_list :  variant_
+
+	.  reduce 63
+
+
+state 345
+	variant :  variant_head_( field_list ) 
+
+	(  shift 360
+	.  error
+
+
+state 346
+	variant_head :  case_const_list_: 
+	case_const_list :  case_const_list_, case_const 
+
+	,  shift 316
+	:  shift 361
+	.  error
+
+
+state 347
+	variant_case :  YCASE variant_tag_YOF 
+
+	YOF  shift 362
+	.  error
+
+
+state 348
+	id_list :  id_
+	variant_tag :  id_
+
+	YOF  reduce 61
+	.  reduce 6
+
+
+state 349
+	id_list :  id_list_, id 
+	variant_tag :  id_list_: id 
+
+	,  shift 92
+	:  shift 363
+	.  error
+
+
+state 350
+	field :  id_list : type_def_
+
+	.  reduce 57
+
+
+state 351
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+	w_exp :  exp : exp : exp_
+
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  reduce 197
+
+
+state 352
+	conditional :  case_clause push_root YOF case_body pop_root push_root otherwise_opt_colon_statement_list pop_root YEND 
+
+	same as 23
+
+
+state 353
+	otherwise_opt_colon :  YOTHERWISE_
+	otherwise_opt_colon :  YOTHERWISE_: 
+
+	:  shift 365
+	.  reduce 133
+
+
+state 354
+	for_head :  YFOR id : = exp YTO exp_YDO 
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YDO  shift 366
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  error
+
+
+state 355
+	for_head :  YFOR id : = exp YDOWNTO exp_YDO 
+	exp :  exp_YIN arith_exp 
+	exp :  exp_relation arith_exp 
+
+	YDO  shift 367
+	YIN  shift 194
+	=  shift 196
+	<  shift 197
+	>  shift 198
+	.  error
+
+
+state 356
+	structured_type :  packed YARRAY [ array_domain ] YOF_type_def 
+
+	same as 91
+
+
+state 357
+	array_domain :  array_domain , type_def_
+
+	.  reduce 49
+
+
+358: shift/reduce conflict (shift 122, red'n 66) on error
+state 358
+	variant_list :  variant_list ;_variant 
+
+	error  shift 122
+	YEND  reduce 66
+	YNOT  shift 134
+	YNIL  shift 133
+	id  shift 130
+	number  shift 136
+	string  shift 138
+	character  shift 137
+	+  shift 124
+	-  shift 125
+	;  reduce 66
+	(  shift 132
+	)  reduce 66
+	[  shift 135
+	~  shift 127
+	@  shift 128
+	.  error
+
+
+state 359
+	variant_list :  variant_list error_
+
+	.  reduce 65
+
+
+state 360
+	variant :  variant_head (_field_list ) 
+
+	same as 245
+
+
+state 361
+	variant_head :  case_const_list :_
+
+	.  reduce 68
+
+
+state 362
+	variant_case :  YCASE variant_tag YOF_
+
+	.  reduce 60
+
+
+state 363
+	variant_tag :  id_list :_id 
+
+	id  shift 371
+	.  error
+
+
+state 364
+	statement_lsth :  statement_list_; 
+	conditional :  case_clause push_root YOF case_body pop_root push_root otherwise_opt_colon statement_list_pop_root YEND 
+
+	;  shift 110
+	.  reduce 88
+
+
+state 365
+	otherwise_opt_colon :  YOTHERWISE :_
+
+	.  reduce 134
+
+
+state 366
+	for_head :  YFOR id : = exp YTO exp YDO_
+
+	.  reduce 139
+
+
+state 367
+	for_head :  YFOR id : = exp YDOWNTO exp YDO_
+
+	.  reduce 140
+
+
+state 368
+	structured_type :  packed YARRAY [ array_domain ] YOF type_def_
+
+	.  reduce 44
+
+
+state 369
+	variant_list :  variant_list ; variant_
+
+	.  reduce 64
+
+
+state 370
+	variant :  variant_head ( field_list_) 
+
+	)  shift 373
+	.  error
+
+
+state 371
+	variant_tag :  id_list : id_
+
+	.  reduce 62
+
+
+state 372
+	conditional :  case_clause push_root YOF case_body pop_root push_root otherwise_opt_colon statement_list pop_root_YEND 
+
+	YEND  shift 374
+	.  error
+
+
+state 373
+	variant :  variant_head ( field_list )_
+
+	.  reduce 67
+
+
+state 374
+	conditional :  case_clause push_root YOF case_body pop_root push_root otherwise_opt_colon statement_list pop_root YEND_
+
+	.  reduce 122
+
+
+nonterminal program
+	0	1
+
+nonterminal program_head
+	0	2
+
+nonterminal block
+	2	20
+	45	99
+
+nonterminal dcl_list
+	0	3
+	2	21
+	45	21
+
+nonterminal id_list
+	9	33
+	14	43
+	89	156
+	103	183
+	164	240
+	245	305
+	326	305
+	329	349
+	360	305
+
+nonterminal begin_block
+	2	22
+	21	53
+	23	69
+	45	22
+	56	69
+	72	69
+	77	69
+	81	69
+	82	69
+	112	69
+	226	69
+	229	69
+	315	69
+	352	69
+
+nonterminal dcl
+	0	5
+	2	5
+	3	25
+	21	25
+	45	5
+
+nonterminal label_decl
+	0	6
+	2	6
+	3	6
+	21	6
+	45	6
+
+nonterminal const_decl
+	0	7
+	2	7
+	3	7
+	21	7
+	45	7
+
+nonterminal type_decl
+	0	8
+	2	8
+	3	8
+	21	8
+	45	8
+
+nonterminal var_decl
+	0	9
+	2	9
+	3	9
+	21	9
+	45	9
+
+nonterminal proc_dcl
+	0	10
+	2	10
+	3	10
+	21	10
+	45	10
+
+nonterminal label_list
+	11	36
+
+nonterminal label
+	11	37
+	23	57
+	56	57
+	64	115
+	72	57
+	77	57
+	81	57
+	82	57
+	95	175
+	112	57
+	226	57
+	229	57
+	315	57
+	352	57
+
+nonterminal exp
+	71	120
+	74	143
+	79	145
+	80	146
+	90	157
+	96	176
+	114	190
+	119	193
+	132	218
+	135	223
+	152	233
+	191	262
+	215	190
+	217	280
+	225	285
+	228	291
+	231	293
+	258	190
+	259	309
+	283	223
+	284	312
+	294	317
+	314	291
+	316	291
+	328	291
+	331	351
+	338	354
+	339	355
+	358	291
+
+nonterminal type_def
+	91	158
+	93	174
+	97	177
+	98	178
+	300	321
+	301	323
+	330	350
+	341	357
+	356	368
+
+nonterminal simple_type
+	91	159
+	93	159
+	97	159
+	98	159
+	299	319
+	300	159
+	301	159
+	330	159
+	341	159
+	356	159
+
+nonterminal string_type
+	91	160
+	93	160
+	97	160
+	98	160
+	300	160
+	301	160
+	330	160
+	341	160
+	356	160
+
+nonterminal structured_type
+	91	161
+	93	161
+	97	161
+	98	161
+	300	161
+	301	161
+	330	161
+	341	161
+	356	161
+
+nonterminal const_exp
+	91	165
+	93	165
+	97	165
+	98	165
+	239	296
+	241	298
+	299	165
+	300	165
+	301	165
+	330	165
+	341	165
+	356	165
+
+nonterminal packed
+	91	166
+	93	166
+	97	166
+	98	166
+	300	166
+	301	166
+	330	166
+	341	166
+	356	166
+
+nonterminal array_domain
+	301	322
+
+nonterminal record_type
+	91	167
+	93	167
+	97	167
+	98	167
+	300	167
+	301	167
+	330	167
+	341	167
+	356	167
+
+nonterminal record_head
+	166	245
+
+nonterminal field_list
+	245	302
+	360	370
+
+nonterminal fixed_part
+	245	303
+	360	303
+
+nonterminal variant_part
+	303	325
+
+nonterminal field
+	245	304
+	326	342
+	360	304
+
+nonterminal variant_case
+	303	328
+
+nonterminal variant_list
+	328	343
+
+nonterminal variant_tag
+	329	347
+
+nonterminal variant
+	328	344
+	358	369
+
+nonterminal variant_head
+	328	345
+	358	345
+
+nonterminal case_const_list
+	228	289
+	314	289
+	328	346
+	358	346
+
+nonterminal proc_name
+	0	15
+	2	15
+	3	15
+	21	15
+	45	15
+
+nonterminal proc_head
+	0	16
+	2	16
+	3	16
+	21	16
+	45	16
+	48	106
+	182	106
+
+nonterminal parameters
+	16	47
+	17	49
+	106	184
+	107	185
+
+nonterminal func_head
+	0	17
+	2	17
+	3	17
+	21	17
+	45	17
+	48	107
+	182	107
+
+nonterminal parameter_list
+	48	101
+
+nonterminal formal_parameter
+	48	102
+	182	254
+
+nonterminal passed_by
+	48	103
+	182	103
+
+nonterminal formal_proc
+	48	104
+	182	104
+
+nonterminal push_root
+	73	142
+	313	334
+
+nonterminal pop_root
+	287	313
+	364	372
+
+nonterminal begin
+	2	23
+	21	23
+	23	23
+	45	23
+	56	23
+	72	23
+	77	23
+	81	23
+	82	23
+	112	23
+	226	23
+	229	23
+	315	23
+	352	23
+
+nonterminal statement_list
+	23	54
+	82	148
+	352	364
+
+nonterminal statement
+	23	55
+	56	111
+	72	141
+	77	144
+	81	147
+	82	55
+	112	187
+	226	286
+	229	292
+	315	336
+	352	55
+
+nonterminal statement_lsth
+	23	56
+	82	56
+	352	56
+
+nonterminal simple_stmnt
+	23	58
+	56	58
+	72	58
+	77	58
+	81	58
+	82	58
+	112	58
+	226	58
+	229	58
+	315	58
+	352	58
+
+nonterminal struc_stmnt
+	23	59
+	56	59
+	72	59
+	77	59
+	81	59
+	82	59
+	112	59
+	226	59
+	229	59
+	315	59
+	352	59
+
+nonterminal conditional
+	23	66
+	56	66
+	72	66
+	77	66
+	81	66
+	82	66
+	112	66
+	226	66
+	229	66
+	315	66
+	352	66
+
+nonterminal loop
+	23	67
+	56	67
+	72	67
+	77	67
+	81	67
+	82	67
+	112	67
+	226	67
+	229	67
+	315	67
+	352	67
+
+nonterminal with_stmnt
+	23	68
+	56	68
+	72	68
+	77	68
+	81	68
+	82	68
+	112	68
+	226	68
+	229	68
+	315	68
+	352	68
+
+nonterminal assignment
+	23	62
+	56	62
+	72	62
+	77	62
+	81	62
+	82	62
+	112	62
+	226	62
+	229	62
+	315	62
+	352	62
+
+nonterminal procedure_call
+	23	63
+	56	63
+	72	63
+	77	63
+	81	63
+	82	63
+	112	63
+	226	63
+	229	63
+	315	63
+	352	63
+
+nonterminal assert
+	23	65
+	56	65
+	72	65
+	77	65
+	81	65
+	82	65
+	112	65
+	226	65
+	229	65
+	315	65
+	352	65
+
+nonterminal lval
+	23	70
+	56	70
+	72	70
+	77	70
+	81	70
+	82	70
+	112	70
+	226	70
+	229	70
+	315	70
+	352	70
+
+nonterminal lvalarray
+	23	78
+	56	78
+	72	78
+	77	78
+	81	78
+	82	78
+	112	78
+	226	78
+	229	78
+	315	78
+	352	78
+
+nonterminal lvalarrayhead
+	23	84
+	56	84
+	72	84
+	77	84
+	81	84
+	82	84
+	112	84
+	226	84
+	229	84
+	315	84
+	352	84
+
+nonterminal w_exp_list
+	114	188
+	215	278
+
+nonterminal if_clause
+	23	72
+	56	72
+	72	72
+	77	72
+	81	72
+	82	72
+	112	72
+	226	72
+	229	72
+	315	72
+	352	72
+
+nonterminal else_clause
+	141	226
+
+nonterminal case_clause
+	23	73
+	56	73
+	72	73
+	77	73
+	81	73
+	82	73
+	112	73
+	226	73
+	229	73
+	315	73
+	352	73
+
+nonterminal case_body
+	228	287
+
+nonterminal otherwise_opt_colon
+	334	352
+
+nonterminal case_stmnt
+	228	288
+	314	335
+
+nonterminal case_const
+	228	290
+	314	290
+	316	337
+	328	290
+	358	290
+
+nonterminal for_statement
+	23	75
+	56	75
+	72	75
+	77	75
+	81	75
+	82	75
+	112	75
+	226	75
+	229	75
+	315	75
+	352	75
+
+nonterminal repeat_statement
+	23	76
+	56	76
+	72	76
+	77	76
+	81	76
+	82	76
+	112	76
+	226	76
+	229	76
+	315	76
+	352	76
+
+nonterminal for_head
+	23	81
+	56	81
+	72	81
+	77	81
+	81	81
+	82	81
+	112	81
+	226	81
+	229	81
+	315	81
+	352	81
+
+nonterminal repeat
+	23	82
+	56	82
+	72	82
+	77	82
+	81	82
+	82	82
+	112	82
+	226	82
+	229	82
+	315	82
+	352	82
+
+nonterminal with_head
+	23	77
+	56	77
+	72	77
+	77	77
+	81	77
+	82	77
+	112	77
+	226	77
+	229	77
+	315	77
+	352	77
+
+nonterminal with_list
+	23	83
+	56	83
+	72	83
+	77	83
+	81	83
+	82	83
+	112	83
+	226	83
+	229	83
+	315	83
+	352	83
+
+nonterminal vref
+	71	131
+	74	131
+	79	131
+	80	131
+	87	154
+	90	131
+	96	131
+	114	131
+	119	131
+	124	131
+	125	131
+	127	131
+	128	131
+	132	131
+	134	131
+	135	131
+	150	232
+	152	131
+	191	131
+	194	131
+	195	131
+	199	131
+	200	131
+	201	131
+	202	131
+	203	131
+	204	131
+	205	131
+	206	131
+	207	131
+	208	131
+	215	131
+	217	131
+	225	131
+	228	131
+	231	131
+	258	131
+	259	131
+	283	131
+	284	131
+	294	131
+	314	131
+	316	131
+	328	131
+	331	131
+	338	131
+	339	131
+	358	131
+
+nonterminal arith_exp
+	71	121
+	74	121
+	79	121
+	80	121
+	90	121
+	96	121
+	114	121
+	119	121
+	124	209
+	125	210
+	132	121
+	135	121
+	152	121
+	191	121
+	194	263
+	195	264
+	199	268
+	200	269
+	201	270
+	202	271
+	203	272
+	204	273
+	205	274
+	206	275
+	207	276
+	208	277
+	215	121
+	217	121
+	225	121
+	228	121
+	231	121
+	258	121
+	259	121
+	283	121
+	284	121
+	294	121
+	314	121
+	316	121
+	328	121
+	331	121
+	338	121
+	339	121
+	358	121
+
+nonterminal relation
+	120	195
+	143	195
+	145	195
+	146	195
+	157	195
+	176	195
+	190	195
+	193	195
+	218	195
+	223	195
+	233	195
+	262	195
+	280	195
+	285	195
+	291	195
+	293	195
+	309	195
+	312	195
+	317	195
+	351	195
+	354	195
+	355	195
+
+nonterminal exp_part
+	71	123
+	74	123
+	79	123
+	80	123
+	90	123
+	96	123
+	114	123
+	119	123
+	124	123
+	125	123
+	132	123
+	135	123
+	152	123
+	191	123
+	194	123
+	195	123
+	199	123
+	200	123
+	201	123
+	202	123
+	203	123
+	204	123
+	205	123
+	206	123
+	207	123
+	208	123
+	215	123
+	217	123
+	225	123
+	228	123
+	231	123
+	258	123
+	259	123
+	283	123
+	284	123
+	294	123
+	314	123
+	316	123
+	328	123
+	331	123
+	338	123
+	339	123
+	358	123
+
+nonterminal primary
+	71	126
+	74	126
+	79	126
+	80	126
+	87	155
+	90	126
+	96	126
+	114	126
+	119	126
+	124	126
+	125	126
+	127	212
+	128	213
+	132	126
+	134	219
+	135	126
+	150	155
+	152	126
+	191	126
+	194	126
+	195	126
+	199	126
+	200	126
+	201	126
+	202	126
+	203	126
+	204	126
+	205	126
+	206	126
+	207	126
+	208	126
+	215	126
+	217	126
+	225	126
+	228	126
+	231	126
+	258	126
+	259	126
+	283	126
+	284	126
+	294	126
+	314	126
+	316	126
+	328	126
+	331	126
+	338	126
+	339	126
+	358	126
+
+nonterminal constant
+	71	129
+	74	129
+	79	129
+	80	129
+	87	129
+	90	129
+	91	172
+	93	172
+	96	129
+	97	172
+	98	172
+	114	129
+	119	129
+	124	129
+	125	129
+	127	129
+	128	129
+	132	129
+	134	129
+	135	129
+	150	129
+	152	129
+	169	172
+	170	172
+	191	129
+	194	129
+	195	129
+	199	129
+	200	129
+	201	129
+	202	129
+	203	129
+	204	129
+	205	129
+	206	129
+	207	129
+	208	129
+	215	129
+	217	129
+	225	129
+	228	129
+	231	129
+	239	172
+	241	172
+	258	129
+	259	129
+	283	129
+	284	129
+	294	129
+	299	172
+	300	172
+	301	172
+	314	129
+	316	129
+	328	129
+	330	172
+	331	129
+	338	129
+	339	129
+	341	172
+	356	172
+	358	129
+
+nonterminal s_exp_list
+	135	220
+
+nonterminal arrayref
+	71	139
+	74	139
+	79	139
+	80	139
+	87	139
+	90	139
+	96	139
+	114	139
+	119	139
+	124	139
+	125	139
+	127	139
+	128	139
+	132	139
+	134	139
+	135	139
+	150	139
+	152	139
+	191	139
+	194	139
+	195	139
+	199	139
+	200	139
+	201	139
+	202	139
+	203	139
+	204	139
+	205	139
+	206	139
+	207	139
+	208	139
+	215	139
+	217	139
+	225	139
+	228	139
+	231	139
+	258	139
+	259	139
+	283	139
+	284	139
+	294	139
+	314	139
+	316	139
+	328	139
+	331	139
+	338	139
+	339	139
+	358	139
+
+nonterminal arrayhead
+	71	140
+	74	140
+	79	140
+	80	140
+	87	140
+	90	140
+	96	140
+	114	140
+	119	140
+	124	140
+	125	140
+	127	140
+	128	140
+	132	140
+	134	140
+	135	140
+	150	140
+	152	140
+	191	140
+	194	140
+	195	140
+	199	140
+	200	140
+	201	140
+	202	140
+	203	140
+	204	140
+	205	140
+	206	140
+	207	140
+	208	140
+	215	140
+	217	140
+	225	140
+	228	140
+	231	140
+	258	140
+	259	140
+	283	140
+	284	140
+	294	140
+	314	140
+	316	140
+	328	140
+	331	140
+	338	140
+	339	140
+	358	140
+
+nonterminal s_exp
+	135	222
+	283	311
+
+nonterminal w_exp
+	114	189
+	215	189
+	258	308
+
+nonterminal octhex
+	190	260
+	309	332
+
+nonterminal const_primary
+	91	168
+	93	168
+	97	168
+	98	168
+	169	247
+	170	249
+	239	168
+	241	168
+	299	168
+	300	168
+	301	168
+	330	168
+	341	168
+	356	168
+
+68/95 terminals, 86/150 nonterminals
+209/300 grammar rules, 375/700 states
+7 shift/reduce, 0 reduce/reduce conflicts reported
+50/400 working sets used
+memory: states,etc. 2614/4000, parser 1300/2500
+231/600 distinct lookahead sets
+396 extra closures
+1744 action entries
+1269 action entries saved through merging 57 states
+410 goto entries
+1314 entries saved by goto default
+10 lookahead sets saved

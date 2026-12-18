@@ -19,12 +19,16 @@
 #    ========== licence end
 #
 
+import stringcompat  # noqa: py3 shim
 import sys
 import string
-from parserUtil import readUntil, splitTokens, tokenUntil, tokenUntilAny, tokenNested
-from pasScanner import *
+from .parserUtil import readUntil, splitTokens, tokenUntil, tokenUntilAny, tokenNested
+from .pasScanner import *
 
-class SyntaxError:
+class PtocError(Exception):
+    pass
+
+class SyntaxError (Exception):
     def __init__ (self, token, msg = ''):
         self.token = token
         self.msg = msg
@@ -40,7 +44,7 @@ class SyntaxError:
         sys.stderr.write (errmsg + '\n')
 
     def formatError (self):
-        return 'SyntaxError near %: %s' % (`self.token`, self.msg)
+        return 'SyntaxError near %: %s' % (repr(self.token), self.msg)
 
 class TokenExpected (SyntaxError):
     def __init__ (self, token, expectedList):
@@ -51,16 +55,16 @@ class TokenExpected (SyntaxError):
         expectedList = self.expectedList
         token = self.token
         if (type (expectedList) != type ([])) or (len (expectedList) == 1):
-            result = 'Found %s, expected %s' % (`token`, expectedList [0])
+            result = 'Found %s, expected %s' % (repr(token), expectedList [0])
         else:
             result = 'Found %s, expected one of %s' % (
-                    `token`, string.joinfields (expectedList, ', '))
+                    repr(token), string.joinfields (expectedList, ', '))
         return result
 
 def readConstPart (scanner, handler):
     inConsts = 1
     while inConsts:
-        startToken = scanner.next ()
+        startToken = next(scanner)
         if startToken.id != identifierID:
             inConsts = None
             scanner.pushback (startToken)
@@ -80,7 +84,7 @@ _recordToken = (keywordID, 'record')
 def readTypePart (scanner, handler):
         inTypes = 1
         while inTypes:
-            startToken = scanner.next ()
+            startToken = next(scanner)
             if startToken.id != identifierID:
                 inTypes = None
                 scanner.pushback (startToken)
@@ -88,16 +92,16 @@ def readTypePart (scanner, handler):
             nextFew = scanner.nextFew (2)
             if nextFew [0].asTuple () != _equalToken:
                 raise TokenExpected (nextFew [0], ['='])
-                raise 'SyntaxError', 'found %s instead of =' % nextFew [0].value
+                raise PtocError('SyntaxError: %s' % ('found %s instead of =' % nextFew [0].value,))
             kindToken = nextFew [1].asTuple ()
             if kindToken == _packedToken:
-                nextOne = scanner.next ()
+                nextOne = next(scanner)
                 kindToken = nextOne.asTuple ()
                 nextFew.append (nextOne)
             if kindToken == _recordToken:
                 #print 'reading record', startToken.value
                 rest = readUntil (scanner, keywordID, 'end')
-                rest.append (scanner.next ())
+                rest.append (next(scanner))
             else:
                 #print 'reading other type', kindToken, startToken.value
                 rest = readUntil (scanner, operatorID, ';')
@@ -112,21 +116,21 @@ class RoutDcl:
         self.parms = []
 
 def parseRoutDcl (scanner, startToken):
-    nameToken = scanner.next ()
+    nameToken = next(scanner)
     routdcl = RoutDcl (nameToken.value)
-    nextOne = scanner.next ()
+    nextOne = next(scanner)
     tokens = [startToken, nameToken, nextOne]
     if nextOne.value == '(':
         parmTokens = readUntil (scanner, operatorID, ')', nextOne)
         tokens = tokens + parmTokens
-        nextOne = scanner.next ()
+        nextOne = next(scanner)
         routdcl.parms = breakParmTokens (parmTokens)
     tokens.append (nextOne)
     if nextOne.value == ':':
-        typetoken = scanner.next ()
+        typetoken = next(scanner)
         routdcl.returnType = typetoken.value
         tokens.append (nextOne)     # read ;
-        tokens.append (scanner.next ())
+        tokens.append (next(scanner))
     routdcl.dcltokens = tokens
     return routdcl
 
@@ -143,8 +147,6 @@ def breakParmTokens (tokens):
         parmname = tokens [pos].value
         if tokens [pos + 1].value != ':':
             raise TokenExpected (tokens [pos + 1], [':'])
-            raise 'SyntaxError', (': expected instead of ' + tokens [pos + 1].value,
-                                    tokens [pos + 1].pos)
         type = tokens [pos + 2].value
         result.append ((var, parmname, type))
         pos = pos + 4
@@ -172,7 +174,7 @@ def parseTypes (tokens):
         elif tokens [1].value == '..':
             result = RangeDcl (tokens)
         else:
-            raise 'Cannot parse', tokens
+            raise PtocError('Cannot parse: %s' % (tokens,))
     return result
 
 class DerivedDcl:
@@ -221,7 +223,7 @@ class EnumerationDcl:
 
     def declareValues (self, dict):
         elements = self.elements
-        for i in xrange (len (elements)):
+        for i in range (len (elements)):
             dict [elements [i]] = i
 
     def typename (self):

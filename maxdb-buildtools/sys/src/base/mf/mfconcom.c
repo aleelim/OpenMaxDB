@@ -35,6 +35,7 @@ src dst 'machine' 'kind' 'trace' 'compiler' 'os' 'osspec' \n"
 #endif
 
 #include	"mf.h"
+static	int	mf_section ( );
 
 #define         TOKENSIZE               8
 #ifdef	MSDOS

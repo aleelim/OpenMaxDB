@@ -31,6 +31,8 @@
 
 
 #include	"mf.h"
+static	int	clr_section ( );
+static	int	nextbody ( );
 
 
 static  char            clearproc[SYMSIZ];

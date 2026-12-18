@@ -56,7 +56,7 @@ OpenInput (file)
  *                 filename = filchar;
  *                 preprocessed = 1;
  *         }
- *         if(getline() == -1) {
+ *         if(ptoc_getline() == -1) {
  *                 Perror(filename, "No lines in file");
  *                 pexit(NOSTART);
  *         }
@@ -79,7 +79,7 @@ readch()
 	if (*bufp == '\n' && bufp >= charbuf) {
 		if (eofline) return (-1);
 		eofline = 0;
-		if (getline() < 0)
+		if (ptoc_getline() < 0)
 			eofline = 1;
 	}
 	c = *++bufp;
@@ -131,7 +131,7 @@ int	yyLinpt;
  * from the input stream in the
  * line buffer, returning -1 at YEOF.
  */
-getline()
+ptoc_getline()
 {
 	register char *cp;
 	register CHAR c;

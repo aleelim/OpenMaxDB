@@ -4,6 +4,7 @@
 # Author: Daniel Dittmar
 
 
+import stringcompat  # noqa: py3 shim
 import string
 import re
 import oldregex
@@ -11,16 +12,19 @@ regex = oldregex
 import time
 import os
 import stat
-import cPickle
+import pickle
 import md5
-import StringIO
+import io
 
 import fileutil
 from vmake import yutil, vdnStream
-from pasScanner import *
-from pasParser import *
-import parserUtil
+from .pasScanner import *
+from .pasParser import *
+from . import parserUtil
 from ptoc00lib import MultiFileStream
+
+class PtocError(Exception):
+    pass
 
 __version = 1.09
 
@@ -85,15 +89,15 @@ class PtocProto:
                 lastDigest = extractDigest (headerName)
                 if digest == lastDigest:
                     continue
-            print headerName
+            print(headerName)
             iputNames.append (headerName)
-            (self.outstream, self.currentIncludes) = (StringIO.StringIO (), {})
+            (self.outstream, self.currentIncludes) = (io.StringIO (), {})
             self.genPrototypes (declarations)
             self.genOutfile (headerName, digest, licence,
                 self.outstream, self.currentIncludes)
         if self.iput:
             if os.environ.get ('DEPOT'):
-                print iputNames
+                print(iputNames)
                 safeShell ('perl -d -S p4put.pl -d"implicit submit by ptocproto" ' + string.join (iputNames))
             else :
                 safeShell ('iput ' + string.join (iputNames))
@@ -118,7 +122,7 @@ class PtocProto:
                 refKind = match.group (1)
             else:
                 refKind = 'Both'
-        except yutil.notFound, f:
+        except yutil.notFound as f:
             refKind = 'Both'
         self.translateRefType (refKind)
 
@@ -137,7 +141,7 @@ class PtocProto:
         self.closeOutstream (outstream)
 
     def calculateMinimalIncludes (self, includesDict):
-        required = includesDict.keys ()
+        required = list(includesDict.keys ())
         result = []
         vmakeIncludes = self.includes
         for incl in vmakeIncludes:
@@ -196,18 +200,18 @@ class PtocProto:
         hasErrors = None
         for line in lines:
             if line [:5] == 'ERROR':
-                print string.strip (line)
+                print(string.strip (line))
                 hasErrors = 1
             include = getModule (line)
             if (include != None) and (include != module):
                 self.parseInclude (include)
                 includes.append (include)
         if hasErrors:
-            raise 'files missing, please p4 sync first'
+            raise PtocError('files missing, please p4 sync first')
         return includes
 
     def writeDigest (self, outstream, digest):
-        hexStrings = map (lambda ch: r'\x%02x' % ord (ch), digest)
+        hexStrings = [r'\x%02x' % ord (ch) for ch in digest]
         digestString = string.join (hexStrings, '')
         outstream.write ("""
 /*===========================================================================*
@@ -229,7 +233,7 @@ class PtocProto:
         concom.attachScanner (scanner)
         try:
             while 1:
-                token = scanner.next ()
+                token = next(scanner)
                 if token.id != keywordID:
                     raise TokenExpected (token, ['VAR', 'PROCEDURE', 'FUNCTION'])
                 self.handleInlineC (token, outstream)
@@ -259,24 +263,24 @@ class PtocProto:
                     + ' not generated, type too complex */\n')
             else:
                 outstream.write ('externPascal %s;\n' % self.pasVar2cVar (declaration))
-            token = scanner.next ()
+            token = next(scanner)
             scanner.pushback (token)
             if token.value in ['var', 'procedure', 'function']:
                 break
         outstream.write ('\n')
 
     def genProcedure (self, outstream, scanner):
-        nameToken = scanner.next ()
+        nameToken = next(scanner)
         outstream.write ('externPascal void %s (' % nameToken.value)
         allParams = self.genParamString (scanner)
         outstream.write (allParams + ');\n\n')
-        scanner.next () # skip ;
+        next(scanner) # skip ;
 
     def genFunction (self, outstream, scanner):
-        nameToken = scanner.next ()
+        nameToken = next(scanner)
         allParams = self.genParamString (scanner)
-        scanner.next ()
-        returnToken = scanner.next ()
+        next(scanner)
+        returnToken = next(scanner)
         returntype = returnToken.value
         typetag = self.getTypetag (returntype)
         if typetag == 'enum':
@@ -284,7 +288,7 @@ class PtocProto:
         outstream.write ('externPascal %s %s (' % (returntype, nameToken.value))
         self.requireInclude (returnToken.value)
         outstream.write (allParams + ');\n\n')
-        scanner.next () # skip ;
+        next(scanner) # skip ;
 
     def handleInlineC (self, token, outstream):
         comments = token.getAttribute ('preComment')
@@ -297,7 +301,7 @@ class PtocProto:
         outstream.write ('\n')
 
     def genParamString (self, scanner):
-        nextToken = scanner.next ()
+        nextToken = next(scanner)
         if nextToken.value == '(':
             paramTokens = parserUtil.readUntil (scanner, operatorID, ')') [:-1]
         else:
@@ -360,7 +364,7 @@ class PtocProto:
     def loadCache (self):
         try:
             fname = os.environ ['TMP'] + '/proto.cache'
-            t = cPickle.load (open (fname, 'r'))
+            t = pickle.load (open (fname, 'r'))
             if t[0] == _cacheFormatVersion:
                 version, self.includeTimes, self.typedefs = t
             else:
@@ -375,12 +379,12 @@ class PtocProto:
     def saveCache (self):
         t = _cacheFormatVersion, self.includeTimes, self.typedefs
         fname = os.environ ['TMP'] + '/proto.cache'
-        cPickle.dump (t, open (fname, 'w'))
+        pickle.dump (t, open (fname, 'w'))
 
     def parseInclude (self, module):
         #expanded = yutil.findFile (module)
         expandedList = self.expandInclude (module)
-        expandedList = filter (os.path.exists, expandedList)
+        expandedList = list(filter (os.path.exists, expandedList))
         if len (expandedList) == 0:
             raise NeedImfException (module)
         parsingNecessary = None
@@ -408,17 +412,17 @@ class PtocProto:
         self.scanner = scanner
         try:
             while 1:
-                token = scanner.next ()
+                token = next(scanner)
                 if token.id != keywordID:
                     raise TokenExpected (token, ['CONST', 'TYPE'])
-                    raise SyntaxError, (token, token.value, 'CONST or TYPE expected')
+                    raise SyntaxError(token, token.value, 'CONST or TYPE expected')
                 if token.value == 'const':
                     readConstPart (scanner, self.handleConstantDecl)
                 elif token.value == 'type':
                     readTypePart (scanner, self.handleTypeDecl)
                 else:
                     raise TokenExpected (token, ['CONST', 'TYPE'])
-                    raise SyntaxError, (token, token.value, 'CONST or TYPE expected')
+                    raise SyntaxError(token, token.value, 'CONST or TYPE expected')
         except EOFError:
             pass
         del self.scanner
@@ -583,11 +587,11 @@ def ignoreConcom (line, stream):
 def getDefinePart (source):
     pos = defineRE.search (source)
     if pos == -1:
-        raise 'Source contains no Define part'
+        raise PtocError('Source contains no Define part')
     partStart = defineRE.regs [0][1]
     partEnd = string.find (source, '.CM', partStart)
     if partEnd == -1:
-        raise 'End of Define part not found'
+        raise PtocError('End of Define part not found')
     return source [partStart:partEnd]
 
 def getExportInfo (module, source = None):
@@ -697,7 +701,7 @@ def handleConComLines (lines, outstream):
     re = concomRE
     for line in lines:
         if re.match (line) == -1:
-            raise 'Concom error', line
+            raise PtocError('Concom error: %s' % (line,))
         keyword, parmstring = re.group (1, 2)
         keyword = lower (keyword)
         parmstring = string.strip (parmstring)
@@ -716,8 +720,7 @@ def handleConComLines (lines, outstream):
         elif keyword == 'define':
             outstream.write ('\n#define %s\n\n' % string.strip (parmstring))
         else:
-            raise 'Invalid Concom keyword', ('%s in %s' % (keyword, line))
-
+            raise PtocError('Invalid Concom keyword: %s' % ('%s in %s' % (keyword, line),))
 inRE = regex.compile (' *\([$a-z]+\) *in *[[]\(.*\)]', regex.casefold)
 eqRE = regex.compile (' *\([$a-z]+\) *= *\([a-z0-9]+\)', regex.casefold)
 
@@ -728,12 +731,10 @@ def expression (parmstring):
         return 'defined (%s)' % eqRE.group (2)
     elif inRE.match (parmstring) != -1:
         words = string.split (inRE.group (2), ',')
-        words = map (lambda word: 'defined (%s)' % string.strip (word), words)
+        words = ['defined (%s)' % string.strip (word) for word in words]
         return string.join (words, ' || ')
     else:
-        raise 'Invalid Concom expression', parmstring
-
-
+        raise PtocError('Invalid Concom expression: %s' % (parmstring,))
 class VDNMemoryStream:
     def __init__ (self, part, concomHandler):
         self.part = part

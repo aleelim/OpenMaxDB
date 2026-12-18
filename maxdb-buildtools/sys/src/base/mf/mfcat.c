@@ -31,6 +31,7 @@
 
 
 #include	"mf.h"
+static	int	append ( );
 
 
 static	int		empty;

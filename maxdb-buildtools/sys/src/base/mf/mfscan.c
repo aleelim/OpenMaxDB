@@ -26,6 +26,14 @@
 
 
 #include	"mf.h"
+static	int	skipbrace ( );
+static	int	skipcomtdr ( );
+static	int	skipparcomtdr ( );
+static	int	skipparenth ( );
+static	int	skipstring ( );
+static	int	skiptdr ( );
+static	int	skiptdrange ( );
+static	int	skipwhtspc ( );
 
 
 /*============================================================================*/

@@ -221,7 +221,7 @@ pexit(c)
 {
 
 	if (opt('l') && c != DIED && c != NOSTART)
-		while (getline() != -1)
+		while (ptoc_getline() != -1)
 			continue;
 	yyflush();
 	switch (c) {

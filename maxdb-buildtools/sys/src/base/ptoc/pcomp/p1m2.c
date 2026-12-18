@@ -39,7 +39,7 @@ unsigned char _GetFirstChar();
 int CurrentFile;
 int OpenInput();
 int initialize();
-int getline();
+int ptoc_getline();
 int sql__exit();
 int P1m2I();
 int ErrorMsg();

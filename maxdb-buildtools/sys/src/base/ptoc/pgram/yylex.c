@@ -136,7 +136,7 @@ initialize()
 		filename = filearray;
 		preprocessed = 1;
 	}
-	if(getline() == -1) {
+	if(ptoc_getline() == -1) {
 		Perror(filename, "No lines in file");
 		pexit(NOSTART);
 	}

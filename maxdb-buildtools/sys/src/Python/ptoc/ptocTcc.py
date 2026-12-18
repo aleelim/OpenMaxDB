@@ -21,6 +21,7 @@
 #
 
 
+import stringcompat  # noqa: py3 shim
 import sys
 
 from ptoc import ptocProtoLib

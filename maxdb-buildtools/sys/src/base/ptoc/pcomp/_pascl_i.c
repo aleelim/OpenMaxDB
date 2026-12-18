@@ -95,7 +95,7 @@ int IsProcedure();
 int EvalSys();
 int OpenInput();
 int initialize();
-int getline();
+int ptoc_getline();
 int P1m2I();
 int ErrorMsg();
 int DclError();

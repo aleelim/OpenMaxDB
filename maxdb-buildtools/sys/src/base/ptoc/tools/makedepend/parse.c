@@ -33,7 +33,7 @@ find_includes(filep, file, file_red, recursion)
 	register char   *linep;
 	register int	type;
 
-	while (linep = getline(filep)) {
+	while (linep = ptoc_getline(filep)) {
 		switch(type = deftype(linep, filep, file_red, file, TRUE)) {
 		case IF:
 			type = find_includes(filep, file,
@@ -108,7 +108,7 @@ gobble(filep, file, file_red)
 	register char   *linep;
 	register int	type;
 
-	while (linep = getline(filep)) {
+	while (linep = ptoc_getline(filep)) {
 		switch(type = deftype(linep, filep, file_red, file, FALSE)) {
 		case IF:
 		case IFFALSE:

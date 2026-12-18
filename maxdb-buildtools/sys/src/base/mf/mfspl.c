@@ -31,6 +31,11 @@
 
 
 #include	"mf.h"
+static	int	split ( );
+static	int	chkmodnam ( );
+static	int	makdef ( );
+static	int	makuse ( );
+static	int	makcod ( );
 
 
 static  char            base_name[WRDSIZ];

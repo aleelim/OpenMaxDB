@@ -19,9 +19,11 @@
 #    ========== licence end
 #
 
+import stringcompat  # noqa: py3 shim
 import sys
 import os
 path = os.path
+import stringcompat
 from string import join, joinfields, splitfields, lower, upper, center, \
         strip, atoi, atol
 
@@ -36,9 +38,12 @@ except ImportError:
 import oldregex
 regex = oldregex
 from vmake import vdnStream
-from pasScanner import *
-from pasParser import *
-from parserUtil import stringUntil, stringUntilAny
+from .pasScanner import *
+from .pasParser import *
+from .parserUtil import stringUntil, stringUntilAny
+
+class PtocError(Exception):
+    pass
 
 if os.environ ['RELVER'] > 'R71':
     includeFile = 'gsp00_2'
@@ -129,8 +134,7 @@ class PtoC00:
     def error (self, text):
         sys.stderr.write ('ptoc00: Error: %s\n' % text)
         self.outstream.flush ()
-        raise 'Compile Error', text
-
+        raise PtocError('Compile Error: %s' % (text,))
     def warning (self, text):
         sys.stderr.write ('ptoc00: Warning: %s\n' % text)
 
@@ -139,7 +143,7 @@ class PtoC00:
         try:
             scanner = self.scanner
             while 1:
-                token = scanner.next ()
+                token = next(scanner)
                 if token.id != keywordID:
                     raise TokenExpected (token, ['CONST', 'TYPE'])
                 if scanner.concomLine:
@@ -154,7 +158,7 @@ class PtoC00:
                     readTypePart (scanner, self.handleTypeDecl)
                 else:
                     raise TokenExpected (token, ['CONST', 'TYPE'])
-                    raise SyntaxError, (token, token.value, 'CONST or TYPE expected')
+                    raise SyntaxError(token, token.value, 'CONST or TYPE expected')
         except EOFError:
             if scanner.concomLine:
                 self.handleConComLines (scanner.concomLine)
@@ -168,10 +172,10 @@ class PtoC00:
     def handleConstantDecl (self, tokens):
         constname = tokens [0].value
         if self.verbose:
-            print constname
+            print(constname)
         self.handleConcom (tokens [0])
         self.processPreComments (tokens)
-        constdef = map (tokenAsString, tokens [2:-1])
+        constdef = list(map (tokenAsString, tokens [2:-1]))
         defAsString = join (constdef)
         if len (constdef) > 1:
             defAsString = '(' + defAsString + ')'
@@ -193,7 +197,7 @@ class PtoC00:
     def handleTypeDecl (self, startToken, type):
         typename = tokenAsString (startToken)
         if self.verbose:
-            print typename
+            print(typename)
         self.types [typename] = type
         self.typeNames.append (typename)
         self.handleConcom (startToken)
@@ -210,7 +214,7 @@ class PtoC00:
         declarator = self.declarators [type.__class__]
         try:
             declarator.handleType (typename, type)
-        except ConstNotDeclared, value:
+        except ConstNotDeclared as value:
             file, lineno, colno = startToken.pos
             sys.stderr.write ("Error (line %d): %s: '%s'\n"
                     % (lineno, ConstNotDeclared, value))
@@ -224,7 +228,7 @@ class PtoC00:
                 numval = self.constants [val]
                 numval = int (numval)
             except KeyError:
-                raise ConstNotDeclared, val
+                raise ConstNotDeclared(val)
                 #if self.warnings:
                 #    self.warning ('constant %s not defined' % val)
         return numval
@@ -271,7 +275,7 @@ class PtoC00:
 
 
     def instantiateTemplates (self):
-        allNames = self.enumTypes.keys () + self.setTypes.keys ()
+        allNames = list(self.enumTypes.keys ()) + list(self.setTypes.keys ())
         if len (allNames) > 0:
             write = self.outstream.write;
             write ('\nstruct t%s_TemplateDummy {\n' % self.prefix)
@@ -355,7 +359,7 @@ class PtoC00:
         re = self.concomRE
         for line in lines:
             if re.match (line) == -1:
-                raise 'Concom error', line
+                raise PtocError('Concom error: %s' % (line,))
             keyword, parmstring = re.group (1, 2)
             keyword = lower (keyword)
             if keyword == 'ifdef':
@@ -369,8 +373,7 @@ class PtoC00:
             elif keyword == 'if':
                 self.outstream.write ('\n#if %s\n\n' % self.expression (parmstring))
             else:
-                raise 'Invalid Concom keyword', ('%s in %s' % (keyword, line))
-
+                raise PtocError('Invalid Concom keyword: %s' % ('%s in %s' % (keyword, line),))
     inRE = regex.compile (' *\([$a-z]+\) *in *[[]\(.*\)]', regex.casefold)
     eqRE = regex.compile (' *\([$a-z]+\) *= *\([a-z0-9]+\)', regex.casefold)
 
@@ -381,13 +384,12 @@ class PtoC00:
             return 'defined (%s)' % eqRE.group (2)
         elif inRE.match (parmstring) != -1:
             words = splitfields (inRE.group (2), ',')
-            words = map (lambda word: 'defined (%s)' % strip (word), words)
+            words = ['defined (%s)' % strip (word) for word in words]
             return joinfields (words, ' || ')
         else:
-            raise 'Invalid Concom expression', parmstring
-
+            raise PtocError('Invalid Concom expression: %s' % (parmstring,))
     def genSizeof (self, sourceFile):
-        from excludeCpp import exclude
+        from .excludeCpp import exclude
         typeNames = self.typeNames
         typeNames.sort ()
         outstream = open (sourceFile + '.cpp', "w")
@@ -578,7 +580,7 @@ class SetDeclarator (CppDeclarator):
                     if self.ptoc00.types [elemtypeName].__class__ == RangeDcl:
                         isEnum = None
                 except KeyError:
-                    self.ptoc00.error ('no upper bound defined for ' + `elementType`)
+                    self.ptoc00.error ('no upper bound defined for ' + repr(elementType))
         elif elementType.__class__ == RangeDcl:
             lowerBound, upperBound = elementType.range ()
             maxSymbol = upperBound
@@ -613,7 +615,7 @@ class SetDeclarator (CppDeclarator):
                     if self.ptoc00.types [elemtypeName].__class__ == RangeDcl:
                         fmt = fmt2
                 except KeyError:
-                    self.ptoc00.error ('no upper bound defined for ' + `elementType`)
+                    self.ptoc00.error ('no upper bound defined for ' + repr(elementType))
         elif elementType.__class__ == RangeDcl:
             lowerBound, upperBound = elementType.range ()
             maxSymbol = upperBound
@@ -651,7 +653,7 @@ class PointerDeclarator (CppDeclarator):
     def handleType (self, typename, type):
         pointedToType = type.type
         if (pointedToType.__class__ == DerivedDcl) \
-                and (not self.ptoc00.types.has_key (pointedToType.typename ())):
+                and (pointedToType.typename () not in self.ptoc00.types):
             tname = pointedToType.typename ()
             if not self.ptoc00.forwardTypes.get (tname):
                 self.write ('typedef struct %s %s;\n' % (tname, tname))
@@ -697,8 +699,8 @@ class ArrayDeclarator (CppDeclarator):
                 upperBound = maxSymbol
             elif indexType.__class__ == RangeDcl:
                 lowerBound, upperBound = indexType.range ()
-                lowerBound = `self.constval (lowerBound)`
-                upperBound = `self.constval (upperBound)`
+                lowerBound = repr(self.constval (lowerBound))
+                upperBound = repr(self.constval (upperBound))
             else:
                 maxSymbol, maxValue= self.ptoc00.enumMaxima [upperBound]
                 lowerBound = '0'
@@ -722,7 +724,7 @@ class ArrayDeclarator (CppDeclarator):
             lower1, upper1 = self.mapBounds (bounds [1])
             bounds = (upper0, lower0, upper1, lower1)
         else:
-            print 'Arrays with %d dimensions not implemented' % len (bounds)
+            print('Arrays with %d dimensions not implemented' % len (bounds))
         if elementType in ['char', 'tsp00_Byte', 'tsp00_Char']:
             result = fmt % bounds
         else:
@@ -783,8 +785,8 @@ class ArrayDeclarator (CppDeclarator):
             else:
                 fmt = arrayTemplate
         else:
-            print ('Arrays with %d dimensions not implemented'
-                    % len (type.bounds))
+            print(('Arrays with %d dimensions not implemented'
+                    % len (type.bounds)))
         return modifier + self.basicTypeString (type, fmt)
 
 class RecordDeclarator (CppDeclarator):
@@ -793,7 +795,7 @@ class RecordDeclarator (CppDeclarator):
             enumTypeName = 't%s_%s' % (self.ptoc00.prefix, name)
             declarator = self.getDeclarator (enum)
             declarator.handleType (enumTypeName + '_', enum, None)
-        if self.ptoc00.forwardTypes.has_key (typename):
+        if typename in self.ptoc00.forwardTypes:
             typedef, endName = '', ''
         else:
             typedef, endName = 'typedef', typename
@@ -868,7 +870,7 @@ class ConcomCopy:
         if self.doCopy:
             re = self.concomRE
             if re.match (line) == -1:
-                raise 'Concom error', line
+                raise PtocError('Concom error: %s' % (line,))
             keyword, parmstring = re.group (1, 2)
             keyword = lower (keyword)
             if keyword == 'ifdef':
@@ -882,8 +884,7 @@ class ConcomCopy:
             elif keyword == 'if':
                 self.outstream.write ('\n#if %s\n\n' % self.concomcExpression (parmstring))
             else:
-                raise 'Invalid Concom keyword', ('%s in %s' % (keyword, line))
-
+                raise PtocError('Invalid Concom keyword: %s' % ('%s in %s' % (keyword, line),))
     inRE = regex.compile (' *\([$a-z]+\) *in *[[]\(.*\)]', regex.casefold)
     eqRE = regex.compile (' *\([$a-z]+\) *= *\([a-z0-9]+\)', regex.casefold)
 
@@ -894,12 +895,10 @@ class ConcomCopy:
             return 'defined (%s)' % eqRE.group (2)
         elif inRE.match (parmstring) != -1:
             words = splitfields (inRE.group (2), ',')
-            words = map (lambda word: 'defined (%s)' % strip (word), words)
+            words = ['defined (%s)' % strip (word) for word in words]
             return joinfields (words, ' || ')
         else:
-            raise 'Invalid Concom expression', parmstring
-
-
+            raise PtocError('Invalid Concom expression: %s' % (parmstring,))
 class TokenBoundConcom:
     def attachScanner (self, scanner):
         self.scanner = scanner
@@ -912,11 +911,11 @@ class TokenBoundConcom:
 def stringAsString (token):
     if token.escapeAll:
         prefix = '' # "(unsigned char *) "
-        list = map (fullEscapeChar, token.value)
+        chars = list(map (fullEscapeChar, token.value))
     else:
         prefix = ""
-        list = map (escapeChar, token.value)
-    return '%s "%s"' % (prefix, joinfields (list, ''))
+        chars = list(map (escapeChar, token.value))
+    return '%s "%s"' % (prefix, joinfields (chars, ''))
 
 def charAsString (token):
     ch = ord (token.value)
@@ -961,20 +960,20 @@ def tokenAsString (token):
 def buildEscapedMap ():
     map = "0123456789ABCDEF"
     result = [''] * 256
-    for c in xrange (0, 32):
-        highbyte = map [c / 16]
+    for c in range (0, 32):
+        highbyte = map [c // 16]
         lowbyte = map [c % 16]
         result [c] = '\\x%c%c' % (highbyte, lowbyte)
     result [ord ('\n')] = '\\n'
     result [ord ('\r')] = '\\r'
-    for c in xrange (32, 127):
+    for c in range (32, 127):
         ch = chr (c)
         result [c] = ch
     result [ord ('\\')] = '\\\\'
     result [ord ("'")] = "\\'"
     result [ord ('"')] = '\\"'
-    for c in xrange (127, 256):
-        highbyte = map [c / 16]
+    for c in range (127, 256):
+        highbyte = map [c // 16]
         lowbyte = map [c % 16]
         result [c] = '\\x%c%c' % (highbyte, lowbyte)
     return result
@@ -982,8 +981,8 @@ def buildEscapedMap ():
 def buildFullEscapeMap ():
     map = "0123456789ABCDEF"
     result = [''] * 256
-    for c in xrange (0, 256):
-        highbyte = map [c / 16]
+    for c in range (0, 256):
+        highbyte = map [c // 16]
         lowbyte = map [c % 16]
         result [c] = '\\x%c%c' % (highbyte, lowbyte)
     return result
@@ -1015,17 +1014,17 @@ class ConstantExtractor:
         try:
             scanner = self.scanner
             while 1:
-                token = scanner.next ()
+                token = next(scanner)
                 if token.id != keywordID:
                     raise TokenExpected (token, ['CONST', 'TYPE'])
-                    raise SyntaxError, (token, token.value, 'CONST or TYPE expected')
+                    raise SyntaxError(token, token.value, 'CONST or TYPE expected')
                 if token.value == 'const':
                     readConstPart (scanner, self.handleConstantDecl)
                 elif token.value == 'type':
                     readTypePart (scanner, self.handleTypeDecl)
                 else:
                     raise TokenExpected (token, ['CONST', 'TYPE'])
-                    raise SyntaxError, (token, token.value, 'CONST or TYPE expected')
+                    raise SyntaxError(token, token.value, 'CONST or TYPE expected')
         except EOFError:
             pass
 
@@ -1042,7 +1041,7 @@ class ConstantExtractor:
 
     def handleConstantDecl (self, tokens):
         constname = tokens [0].value
-        constdef = map (tokenAsString, tokens [2:-1])
+        constdef = list(map (tokenAsString, tokens [2:-1]))
         defAsString = join (constdef)
         if len (constdef) > 1:
             defAsString = '(' + defAsString + ')'
@@ -1179,7 +1178,7 @@ class MultiFileStream:
             self.lines.insert (0, firstline)
             self.lineno = -1
         except IndexError:
-            raise EOFError, self.fname
+            raise EOFError(self.fname)
 
     def readline (self):
         line = self.__basicReadLine ()

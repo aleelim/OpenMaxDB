@@ -26,15 +26,18 @@ Allows navigation through part names and transparent
 handling of conditional compiling
 """
 
+import stringcompat  # noqa: py3 shim
+import stringcompat
 from string import lower
 import regex
-import yutil
+from . import yutil
 
 _partSequence = [None, 'define', 'use', 'synonym', 'specification',
         'description', 'code']
 _partStart = '%s *:.*\n$'
 _partEnd = '\.CM \*-END-\* *%s'
-InvalidPartName = 'vdnStream.InvalidPartName'
+class InvalidPartName (Exception):
+    pass
 
 def _partREs (partName):
     startRE = regex.compile (_partStart % partName, regex.casefold)
@@ -73,7 +76,7 @@ class VDNStream:
     def __basicReadLine (self):
         result = self.stream.readline ()
         if not result or (self.endpartRE.match (result) != -1):
-            raise EOFError, self.currentPart
+            raise EOFError(self.currentPart)
         self.lineno = self.lineno + 1
         return result
 
@@ -90,6 +93,6 @@ class VDNStream:
             while line and (re.match (line) == -1):
                 lineno = lineno + 1
                 line = self.readline ()
-        except KeyError: # EOFError:
+        except EOFError:
             raise InvalidPartName
 

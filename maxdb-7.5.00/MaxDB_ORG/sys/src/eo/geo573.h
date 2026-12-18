@@ -47,7 +47,7 @@
 #if defined(WIN32)
 #include <new>
 #else
-#include <new.h>
+#include <new>
 #endif
 
 /*===========================================================================*

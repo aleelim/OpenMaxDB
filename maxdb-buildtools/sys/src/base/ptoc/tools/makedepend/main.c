@@ -86,22 +86,7 @@ struct  sigvec {
 };
 #endif	/* _IBMR2 || OSF1 */
 
-struct sigvec sig_vec = {
-	catch,
-	 (1<<(SIGINT -1))
-	|(1<<(SIGQUIT-1))
-	|(1<<(SIGBUS-1))
-	|(1<<(SIGILL-1))
-	|(1<<(SIGSEGV-1))
-	|(1<<(SIGHUP-1))
-	|(1<<(SIGPIPE-1))
-#ifdef LINUX
-	,
-#else
-	|(1<<(SIGSYS-1)),
-#endif
-	0
-};
+
 
 main(argc, argv)
 	int	argc;
@@ -332,7 +317,7 @@ match(str, list)
  * Get the next line.  We only return lines beginning with '#' since that
  * is all this program is ever interested in.
  */
-char *getline(filep)
+char *ptoc_getline(filep)
 	register struct filepointer	*filep;
 {
 	register char	*p,	/* walking pointer */

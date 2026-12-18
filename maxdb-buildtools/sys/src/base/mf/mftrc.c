@@ -31,6 +31,8 @@
 
 
 #include	"mf.h"
+static	int	nextbody ( );
+static	int	trc_section ( );
 
 
 static  char            testproc[SYMSIZ];

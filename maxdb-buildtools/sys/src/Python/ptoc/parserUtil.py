@@ -28,10 +28,10 @@ def readUntil (scanner, tokenid, value, startToken = None):
     if startToken:
         result.append (startToken)
     searchval = (tokenid, value)
-    token = scanner.next ()
+    token = next(scanner)
     while searchval != token.asTuple ():
         result.append (token)
-        token = scanner.next ()
+        token = next(scanner)
     result.append (token)
     return result
 
@@ -43,7 +43,7 @@ def readNested (scanner, startToken, tokenPatterns):
     top = dict [(startToken.id, startToken.value)]
     stack = [top]
     while len (stack) > 0:
-        token = scanner.next ()
+        token = next(scanner)
         result.append (token)
         tokenTuple = token.asTuple ()
         if tokenTuple == top:

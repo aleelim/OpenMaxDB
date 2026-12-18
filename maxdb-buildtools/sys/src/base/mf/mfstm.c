@@ -31,6 +31,7 @@
 
 
 #include	"mf.h"
+static	int	stm_section ( );
 
 
 static	FILE		*fwdfp;

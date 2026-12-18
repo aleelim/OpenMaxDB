@@ -22,6 +22,7 @@
 #
 
 
+import stringcompat  # noqa: py3 shim
 import sys
 import string
 from glob import glob
@@ -47,7 +48,7 @@ if os.name == 'nt':
         elif len (fnames) == 1:
             return fnames
         else:
-            return filter (lambda fname: not os.path.isdir (fname), fnames)
+            return [fname for fname in fnames if not os.path.isdir (fname)]
 else:
     def simpleGlob (fname):
         # under UNIX, globbing is done by the shell
@@ -66,7 +67,7 @@ def expandFileArgs (fileArgs):
 
 class Options:
     def __init__ (self, **defaults):
-        for key, value in defaults.items ():
+        for key, value in list(defaults.items ()):
             setattr (self, name, value)
 
     def setValue (self, name, value, typechar):
@@ -96,10 +97,10 @@ class Options:
     __getitem__ = get
 
     def fillOptions (self, fname = None, **defaults):
-        for key, value in defaults.items ():
+        for key, value in list(defaults.items ()):
             setattr (self, key, value)
         if fname:
-            execfile (fname, defaults)
+            exec(compile(open(fname, "rb").read(), fname, 'exec'), defaults)
 
     def buildExtendedList (self, attrname, sepchar = ','):
         args = getattr (self, attrname)
@@ -123,10 +124,10 @@ class Options:
         return result
 
     def dump (self, stream = sys.stdout, indent = ''):
-        keys = self.__dict__.keys ()
+        keys = list(self.__dict__.keys ())
         keys.sort ()
         for key in keys:
-            stream.write ("%s%s: %s\n" % (indent, key, `getattr (self, key)`))
+            stream.write ("%s%s: %s\n" % (indent, key, repr(getattr (self, key))))
 
 def _buildDescDict (optionDesc):
     dictResult = {}
@@ -180,7 +181,7 @@ def usage (optionDesc, key, docString):
         elif typechar == ':':
             fullTag = "-%s <%s>" % (tag, varname)
             if default is not None:
-                addOn = ' (default %s)' % `default`
+                addOn = ' (default %s)' % repr(default)
             else:
                 addOn = ''
         else:
@@ -193,7 +194,7 @@ def usage (optionDesc, key, docString):
         sys.exit (0)
 
 def version (verstring):
-    print verstring
+    print(verstring)
     sys.exit (0)
 
 def defaultToArgv (args):
@@ -232,7 +233,7 @@ def parseArgs (optionDesc, docString, args = None):
                 opts.setValue (varname, value, typechar)
             else:
                 inOptions = None
-    except KeyError, key:
+    except KeyError as key:
         usage (optionDesc, str (key), docString)
     except IndexError:
         pass
@@ -242,7 +243,7 @@ def executeFile (fname, args = []):
     if type (args) == type (''):
         args = string.split (args)
     module = {}
-    execfile (fname, module)
+    exec(compile(open(fname, "rb").read(), fname, 'exec'), module)
     optMain2 (module ['main'], module ['_options'] (), args)
 
 trapKeyboardInterrupt = 1

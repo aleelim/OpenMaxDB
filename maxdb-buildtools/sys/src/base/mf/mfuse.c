@@ -31,6 +31,10 @@
 
 
 #include	"mf.h"
+static	int	nxtalorln ( );
+static	int	nxtkworln ( );
+static	int	nxtsyorln ( );
+static	int	use_section ( );
 
 
 #define		TYPLIN		88
