@@ -1,0 +1,137 @@
+&if $OS in [ WIN32 ]
+bin/dbmrfc.exe
+bin/irconf.exe
+bin/irtrace.exe
+pgm/librfc32u.dll
+pgm/libsapucum.dll   
+pgm/libsapu16vc71.dll
+pgm/icuuc26.dll      
+pgm/icudt26l.dll     
+pgm/icuin26.dll
+bin/xtcpupd.exe
+bin/SDBINST.EXE
+bin/sdbpack.exe
+bin/sdbregview.exe
+bin/sdbuninst.exe
+bin/sdbverify.exe
+bin/sqlcli.exe
+bin/x_ping.exe
+bin/xtcpupd.exe
+bin/xsysrc.exe
+bin/xuser.exe
+&if $MACH == AMD64
+install/perl58.dll
+&else
+install/perl56.dll
+&endif
+install/sdbrun.dll
+install/SDBINST.TGZ
+pgm/dbmcli.exe
+pgm/dbmcli_HelpInst.exe
+pgm/dbmgetf.exe
+pgm/regupd.exe
+pgm/sapni.dll
+pgm/sqlping.exe
+pgm/sqltcp.dll
+pgm/sqltcp1.dll
+pgm/sqltcp2.dll
+pgm/sqltcpn.dll
+&if not defined BIT64
+pgm/sqluser72.dll
+pgm/sqluser73.dll
+&endif
+&if $MACH != AMD64
+pgm/sqluser74.dll
+&endif
+pgm/sqluser74n.dll
+Support/Mapfiles/dbmcli.map
+Support/Mapfiles/dbmgetf.map
+Support/Mapfiles/dbmrfc.map
+Support/Mapfiles/irconf.map
+Support/Mapfiles/irtrace.map
+Support/Mapfiles/sapni.map
+Support/Mapfiles/sqltcp.map
+Support/Mapfiles/sqltcp1.map
+Support/Mapfiles/sqltcp2.map
+Support/Mapfiles/sqltcpn.map
+&if not defined BIT64
+Support/Mapfiles/sqluser72.map
+Support/Mapfiles/sqluser73.map
+&endif
+&if $MACH != AMD64
+Support/Mapfiles/sqluser74.map
+&endif
+Support/Mapfiles/sqluser74n.map
+Support/Mapfiles/xtcpupd.map
+&if $_MSC_VER in [ 13, 14 ]
+symbols/dbmcli.pdb
+symbols/irconf.pdb
+symbols/sapni.pdb
+symbols/sqltcp.pdb
+symbols/sqltcp1.pdb
+symbols/sqltcp2.pdb
+symbols/sqltcpn.pdb
+&if $MACH != AMD64
+symbols/sqluser74.pdb
+&endif
+symbols/sqluser74n.pdb
+symbols/xtcpupd.pdb
+&else
+symbols/dbmcli.dbg
+symbols/irconf.dbg
+symbols/sapni.dbg
+symbols/sqltcp.dbg
+symbols/sqltcp1.dbg
+symbols/sqltcp2.dbg
+symbols/sqltcpn.dbg
+&if not defined BIT64
+symbols/sqluser72.dbg
+symbols/sqluser73.dbg
+&endif
+&if $MACH != AMD64
+symbols/sqluser74.dbg
+&endif
+symbols/sqluser74n.dbg
+symbols/xtcpupd.dbg
+&endif
+&else
+bin/dbmcli
+bin/dbmgetf
+bin/dbmrfc
+bin/irconf
+bin/irtrace
+bin/getdbroot 06511
+bin/SDBINST
+bin/sdbconfig
+bin/sdbpack
+bin/sdbregview
+bin/sdbuninst
+bin/sdbverify
+bin/sqlcli
+bin/x_ping
+bin/xsysrc
+bin/xuser
+bin/starter/sdbstarter 04510
+install/SDBRUN
+install/SDBINST.TGZ
+lib/libsapni.$SOEXT
+lib/libsapu16.$SOEXT
+&if $OSSPEC in [ AIX ]
+lib/libicuuc26.$SOEXT
+lib/libicudata26.$SOEXT
+lib/libicui18n26.$SOEXT
+&elif $OSSPEC in [ LINUX ] &&  ($MACH == X86_64 || ($MACH == IA64 && $LNX_VER == SLES_9))
+lib/libicuuc.$SOEXT.30  
+lib/libicudata.$SOEXT.30
+lib/libicui18n.$SOEXT.30
+&else
+lib/libicuuc.$SOEXT.26  
+lib/libicudata.$SOEXT.26
+lib/libicui18n.$SOEXT.26
+&endif
+pgm/regupd
+&if $OSSPEC == HPUX 
+pgm/rmfile
+&endif
+pgm/sqlping
+&endif

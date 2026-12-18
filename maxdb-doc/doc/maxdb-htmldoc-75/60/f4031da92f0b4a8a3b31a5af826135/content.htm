@@ -1,0 +1,464 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:02:40 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="86B97AF256D0674F8C4BCD348F390927">
+
+<meta name="LOIO_GUID" content="60F4031DA92F0B4A8A3B31A5AF826135">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Array Statement (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.UserInputLong { font-weight:bold;}p.NoteParagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l12:level1 { margin-left:28.1pt; text-indent:-16.6pt; font-family:Symbol; }@list l24:level1 { margin-left:28.1pt; text-indent:-16.6pt; font-family:Symbol; }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "60f4031da92f0b4a8a3b31a5af826135";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Array Statement</span>&nbsp;<A HREF="../../60/f4031da92f0b4a8a3b31a5af826135/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+array statements to read or change more than one data record in a data table
+
+with only a single <A HREF="../../79/b7d725dd094dc1a815a3fde78526d8/content.htm">embedded SQL
+statement</a>. An array statement executes an SQL statement multiple times in
+
+a loop, and applies each array element as a parameter in a row of the database
+
+table.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have the following options when you formulate an array statement:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You specify
+
+all parameters in a <A HREF="../../f5/c49051f80f444391b45ddee1f1e37e/content.htm">static SQL
+statement</a> in <A HREF="../../cc/1b9d15dd6cfd41aed91820d527bd92/content.htm">array host
+variables</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You use the
+
+FOR clause together with a descriptor and array program variables in a <A HREF="../../9d/05b8d660f77f4387d6d054d7655ecb/content.htm">dynamic SQL
+statement</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>EXEC&nbsp;SQL [&lt;session_spec&gt;] </span><span
+
+class="UserInputLong"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US;font-weight:normal'>[FOR&nbsp;&lt;loop_parameter&gt;]
+
+&lt;sql_statement&gt;;</span></span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l12 level1  lfo9'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US;font-weight:normal'>Specify</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> </span><span class=
+
+"UserInputLong"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;session_spec&gt;</span></span><span
+
+ class="UserInputLong"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US;font-weight:normal'>, when
+
+you are working with <A HREF="../../f6/540fedf59c43499150952848808a5d/content.htm">multiple database
+sessions</a>.</span></span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l24 level1  lfo8'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The value of
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;loop_parameter&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> determines the number of loop
+
+repeats. If the array variable has more or fewer components than specified in
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;loop_parameter&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>, a warning appears in the <A HREF="../../1a/8e56e94229ed49807b2c3698a9e000/content.htm">precompiler
+log</a> and the statement is executed with the lowest dimension. This also
+
+applies if you use multiple array variables that do not have the same number
+
+of elements.</span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If errors occur in the database kernel while the
+
+array statement is being executed, the statement is terminated, and the number
+
+of successfully processed records is entered under </span><b><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>sqlerrd[2]</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> in the <A HREF="../../5a/624f3db8fad824e10000000a114084/content.htm">structure
+sqlca</a>.</span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The SQL statement SELECT&nbsp;INTO is not permitted
+
+for array statements in the <A HREF="../../d5/1440769b9e9448b401ad6d57bb419a/content.htm">SQL mode</a>
+
+INTERNAL.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Example</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Example of a static array statement:</span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1028" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+/* Array Insert */</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL BEGIN DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+int hno[3];</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+int zip[3];</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+float price[3];</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char *name[3], *loc[3];</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL END DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+hno[0]<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>= 10;
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+name[0]<span style="mso-spacerun: yes">&nbsp; </span>= "Excelsior";
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+zip[0]<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>= 89073;
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+loc[0]<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>= "Philadelphia";
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+price[0] = 135.00;</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+hno[1]<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>= 30;
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+name[1]<span style="mso-spacerun: yes">&nbsp; </span>= "Flora";
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+zip[1]<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>= 48159;
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+loc[1]<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>= "Atlanta";
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+price[1] = 45.00;</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+hno[2]<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>= 20;
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+name[2]<span style="mso-spacerun: yes">&nbsp; </span>= "Continental";
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+zip[2]<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>= 86165;
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+loc[2]<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>= "Cincinnati";
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+price[2] = 70.00;</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL INSERT INTO HOTEL VALUES (:hno, :name, :zip, :loc,
+
+:price);</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,100 @@
+#! /bin/sh -e
+## 10_installsources.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Make installsrouces.pl point to the right directory.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad --exclude=CVS --exclude=.svn ./installsources.pl /tmp/dpep-work.fgpnuM/maxdb-7.5.00-7.5.00.30/installsources.pl
+--- ./installsources.pl	2005-08-01 20:43:00.000000000 +0200
++++ /tmp/dpep-work.fgpnuM/maxdb-7.5.00-7.5.00.30/installsources.pl	2005-08-01 20:45:36.000000000 +0200
+@@ -29,9 +29,9 @@
+ 
+ package SAPDB::Sources::Install;
+ 
++use Getopt::Long;
+ use Cwd;
+ 
+-$tool;
+ $curDir=cwd();
+ 
+ sub jmpDir{
+@@ -77,6 +77,9 @@
+ 	print "\t\t******************************\n\n";
+ 	my @ARGV=@_;
+ 	my $ready=1;
++        my $opt_toolPath;
++        Getopt::Long::GetOptions(
++            "t=s" => \$opt_toolPath) or die "Invalid arguments";
+ 	my $errtext="\nMaxDB sources not correctly installed\n";
+ 	SAPDB::Sources::Install::Registry::read() or "cannot find devtool path\n";
+ 	jmpDir($curDir);
+@@ -84,7 +87,11 @@
+ 	testSubDirs("$curDir/MaxDB_ORG") or $ready=0;
+ 	die $errtext unless $ready;
+ 	print "your sources are in \"$curDir\"\n";
+-	$tool=$SAPDB::Sources::Install::Registry::values{'ToolPath'};
++        if ( $opt_toolPath ) {
++            $tool = $opt_toolPath;
++        } else {
++            $tool=$SAPDB::Sources::Install::Registry::values{'ToolPath'};
++        }
+ 	-d $tool or print "DevTools not found \n" and $ready=0;
+ 	unless($ready){
+ 		$ready=getTool();
+@@ -100,7 +107,8 @@
+ 		'§MIN' => $SAPDB::Sources::Install::Version::MINOR,
+ 		'§COR' => $SAPDB::Sources::Install::Version::CORRECTION_LEVEL,
+ 		'§BLDPRFX' => $SAPDB::Sources::Install::Version::BUILDPRAEFIX,
+-		'§DEV' => "$curDir/MaxDB_DEV",
++                '§DEVTOOL' => "$tool",
++ 		'§DEV ' => "$curDir/MaxDB_DEV ",
+ 		'§ORG' => "$curDir/MaxDB_ORG",
+                 '§LCSTATE' => 'RAMP'
+ 	);
+@@ -123,7 +131,6 @@
+ #use Win32API::Registry 0.13 qw( :ALL );
+ $ini_file="/usr/spool/sql/ini/SAP_DBDev.ini";
+ $ini_key='software\SAP\SAP DBDev';
+-%values;
+ 
+ sub readWin{
+ 	require Win32API::Registry;
+@@ -195,11 +202,6 @@
+ 
+ package SAPDB::Sources::Install::Version;
+ use FileHandle;
+-$RELVER;
+-$MAJOR;
+-$MINOR;
+-$CORRECTION_LEVEL;
+-$BUILDPRAEFIX;
+ 
+ sub validEntries {
+     foreach my $entry (@_) {
+@@ -310,7 +312,6 @@
+ $skeleton_file='iprofile.tmp';
+ $ext = $^O =~ /^mswin/i ? '.bat' : '';
+ $goscript="initDev_MaxDB$ext";
+-@filebuf;
+ 
+ sub readSkeleton{
+ 	$skeleton_file="$SAPDB::Sources::Install::tool/$skeleton_file";

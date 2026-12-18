@@ -1,0 +1,504 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:07:09 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E7CD28403A97E801E10000000A155106">
+
+<meta name="LOIO_GUID" content="84D8D1FB570411D4AA82006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Updating the Statistics Information (MaxDB: Database Manager GUI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }p.NoteIcon15 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph15 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText15 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}span.Object15 { font-family:Arial; font-style:italic;}span.ScreenOutput15 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "84d8d1fb570411d4aa82006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Updating the Statistics
+
+Information</span>&nbsp;<A HREF="../../84/d8d1fb570411d4aa82006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Various statistics are compiled for each database
+
+instance, such as the number of table entries, the size of the tables and
+
+indexes, and the value distribution (various values) of indexes and columns.
+
+This information is required by the <A HREF="../../fb/36fe3b34334a7be10000000a114084/content.htm">SQL Optimizer</a> to
+
+define the best strategy for executing complex SQL statements. The statistics
+
+information is stored in the database catalog.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>If the
+
+database size or the values it contains have changed considerably, you have to
+
+update the statistics. Do this about once a week.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>The
+
+statistics values can be updated for certain tables, columns, or for all base
+
+tables.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database instance is in the ONLINE operational state.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Select
+
+the required database instance in the <A HREF="../../84/d8d174570411d4aa82006094b92fad/content.htm">list of database
+instances</a>. Choose </span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Instance</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> </span><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> </span><span class=
+
+"Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Tuning</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> </span><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US; mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type: symbol;mso-symbol-font-family:Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> <i>Optimizer
+
+Statistics.</i></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database system contains an internal list of the tables whose statistics need
+
+to be updated.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><b><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Updating statistics entries for all
+
+tables</span></b><span lang="EN-US" style='mso-ansi-language:EN-US'><br>
+
+You can update the statistics entries for all tables in this internal list. To
+
+do this, do not enter a search argument under </span><span class=
+
+"ScreenOutput15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Search</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>; instead, just enter *.<br>
+
+<b>Updating statistics entries for selected tables</b><br>
+
+You can update the statistics entries for selected tables in this internal
+
+list. To do this, enter appropriate search arguments for the owner, table
+
+name, and column name under </span><span class="ScreenOutput15"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>Search</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can determine the size of a sample. To do this, enter appropriate information
+
+under </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>Estimate</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'margin-left:59.4pt;border-collapse:collapse;border:none;mso-border-alt: solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:  .5pt  solid  windowtext;mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="192" valign="top" style=
+
+'width:2.0in;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText15"><span class="ScreenOutput15"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>Use
+
+estimate value</span></span></p>
+
+</td>
+
+<td width="288" valign="top" style=
+
+'width:3.0in;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText15"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Select
+
+this option.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="192" valign="top" style=
+
+'width:2.0in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText15"><span class="ScreenOutput15"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>Rows</span></span></p>
+
+</td>
+
+<td width="288" valign="top" style=
+
+'width:3.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText15"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Number of
+
+rows to be checked</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2;mso-yfti-lastrow:yes'>
+
+<td width="192" valign="top" style=
+
+'width:2.0in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText15"><span class="ScreenOutput15"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>Percent</span></span></p>
+
+</td>
+
+<td width="288" valign="top" style=
+
+'width:3.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText15"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Percentage
+
+of rows to be checked</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The update is only performed across the number of
+
+rows or the specified percentage, based on the total number of database
+
+tables. This option, therefore, is faster.</span></p>
+
+
+
+<p class="NoteIcon15"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The significance of the random sample depends on the
+
+size of the tables and the physical position of the data. Measurements have
+
+shown that for large tables (more than 1 million entries), samples of more
+
+than 20000 rows produce good results.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Independently of the internal list, you can display
+
+all tables for which statistics can be updated. To do this, select
+
+</span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Select from tables</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> under </span><span class="Object15"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Advanced</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>. </span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Updating Table
+
+Statistics</span></h3>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+</span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Actions</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> </span><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US; mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type: symbol;mso-symbol-font-family:Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> </span><span class=
+
+"Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Search</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>. </span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>A list
+
+of the tables is displayed that matches your criteria under </span><span
+
+class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Search</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> or </span><span class="Object15"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>Advanced</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>. From the </span><span class=
+
+"ScreenOutput15"><span lang="EN-US" style='mso-ansi-language:EN-US'>Update
+
+Statistics Date</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>and </span><span class="ScreenOutput15"><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'>Update Statistics
+
+Time</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>, you
+
+can tell when the statistics for this table were last updated.<br>
+
+If you want to update the statistics for <b>one of the tables</b> in the list,
+
+simply select the relevant entry. If you want to update the statistics for
+
+<b>all</b> of the tables, choose </span><span class="Object15"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>Actions</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> </span><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> <i>Mark All.<br>
+
+</i>Select </span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Include update columns for marked
+
+tables</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> (under
+
+</span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Advanced</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>) if you want to update column statistics as well as
+
+the table statistics. You can display the columns of a table by double
+
+clicking. Select the required columns.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+</span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Actions </span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> </span><span class=
+
+"Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Execute</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> to update the statistics for the selected
+
+tables.<br>
+
+If you have not selected any tables, the statistics of those tables are
+
+updated that are in the internal list of the database system.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

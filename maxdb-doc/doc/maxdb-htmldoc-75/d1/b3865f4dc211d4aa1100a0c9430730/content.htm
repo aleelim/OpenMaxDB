@@ -1,0 +1,225 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:17:22 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="9490C3DBCE6C0D4FBFE535850EF90C67">
+
+<meta name="LOIO_GUID" content="D1B3865F4DC211D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Commands for External Backup IDs (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "d1b3865f4dc211d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/syntaxic.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Commands for External Backup IDs</span>&nbsp;<A HREF="../../d1/b3865f4dc211d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Backups created with <A HREF="../../9f/ead18c5567db49ab61c120520b4fa5/content.htm">external backup
+tools</a> can be identified uniquely by means of an <A HREF="../../3b/28d4d42cbad94cbeb1881f7383e8e5/content.htm">external backup
+ID</a>. These IDs are logged in the <A HREF="../../5d/6a400bf928584687acf902548dccf4/content.htm">backup history</a>.
+
+They can be called up using the <A HREF="../../d1/b3865c4dc211d4aa1100a0c9430730/content.htm">commands for the
+backup history</a> and must be entered when <A HREF="../../30/f7c7f55be311d4aa1500a0c9430730/content.htm">restoring using
+external backup tools</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>To
+
+enable restores without a backup history, the external backup IDs of the
+
+backups currently in the backup tool can, however, also be determined using
+
+the <A HREF="../../1b/00b5d645ba11d4aa1100a0c9430730/content.htm">DBM
+commands</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have the DBM operator authorization <A HREF="../../23/41401c45d711d4aa1100a0c9430730/content.htm">Backup</a> or <A HREF="../../4a/c7414645d011d4aa1100a0c9430730/content.htm">DBInfoRead</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="349" valign="top" style=
+
+'width:261.9pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../30/f7c7c85be311d4aa1500a0c9430730/content.htm">Displaying
+External Backup IDs</a></span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>backup_ext_ids_list</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="349" valign="top" style=
+
+'width:261.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../30/f7c7cb5be311d4aa1500a0c9430730/content.htm">Scrolling in the
+External Backup IDs</a></span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>backup_ext_ids_listnext</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="349" valign="top" style=
+
+'width:261.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../30/f7c7ce5be311d4aa1500a0c9430730/content.htm">Releasing the
+Memory Occupied by the External Backup IDs</a></span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>backup_ext_ids_forget</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="349" valign="top" style=
+
+'width:261.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../30/f7c7c55be311d4aa1500a0c9430730/content.htm">Fetching External
+Backup IDs</a></span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>backup_ext_ids_get</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

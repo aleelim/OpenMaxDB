@@ -1,0 +1,396 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:52:58 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="68E289412D1F3E448DAF5E0320131DE7">
+
+<meta name="LOIO_GUID" content="1807FA1ABC6F8E4F8DB08F3C35DB925F">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Inquire Function (MaxDB: Backint for MaxDB)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoFooter {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; tab-stops:center 235.15pt right 470.3pt; font-size:10.0pt; font-family:Arial; }p.MsoCaption { margin-top:6.0pt; margin-right:0in; margin-bottom:6.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.TableHeading2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "1807fa1abc6f8e4f8db08f3c35db925f";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Inquire Function</span>&nbsp;<A HREF="../../18/07fa1abc6f8e4f8db08f3c35db925f/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use the inquire function to query information about any <A HREF="../../68/662ffac1ab5c4f96e491cbcd529494/content.htm">backups</a> managed by
+
+the <A HREF="../../9f/ead18c5567db49ab61c120520b4fa5/content.htm">external
+backup tool</a>. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+function is called with the user ID, the backup ID, and the file name or pipe
+
+name. The user ID must be specified, but the backup ID and file name or pipe
+
+name are optional. The content of the output file for this function depends on
+
+the information specified in the request.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If the
+
+input list contains multiple entries, Backint for MaxDB generates the output
+
+for the individual entries, and displays it in the order they were
+
+entered.</span></p>
+
+
+
+<p class="MsoCaption"><span lang="EN-US" style='mso-ansi-language:EN-US'>There
+
+are four possible cases:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; mso-table-layout-alt:fixed;border:none;mso-border-alt:solid windowtext .75pt; mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+
+<tr>
+
+<td width="235" valign="top" style=
+
+'width:2.45in;border:solid windowtext .75pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableHeading2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Entries in the Input File</span></p>
+
+</td>
+
+<td width="336" valign="top" style=
+
+'width:3.5in;border:solid windowtext .75pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableHeading2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Entries in the Output File</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="235" valign="top" style=
+
+'width:2.45in;border:solid windowtext .75pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Neither backup ID nor file name or pipe name
+
+specified<br>
+
+ </span><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+#NULL</span></b></span></p>
+
+</td>
+
+<td width="336" valign="top" style=
+
+'width:3.5in;border-top:none;border-left:none; border-bottom:solid windowtext .75pt;border-right:solid windowtext .75pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoFooter" style='tab-stops:.25in'><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>List of backup IDs for a user ID sorted by the date
+
+the backup was created (latest backup first)<br>
+
+ One list entry consists of one backup ID.<br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+#BACKUP &lt;backup_id&gt;</span></span></p>
+
+
+
+<p class="MsoFooter" style='tab-stops:.25in'><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>If no backup IDs exist for the specified user ID,
+
+Backint for MaxDB does not create any output.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="235" valign="top" style=
+
+'width:2.45in;border:solid windowtext .75pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Backup
+
+ID specified, file name or pipe name not specified:<br>
+
+ </span><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;backup_id&gt;</span></b></span></p>
+
+</td>
+
+<td width="336" valign="top" style=
+
+'width:3.5in;border-top:none;border-left:none; border-bottom:solid windowtext .75pt;border-right:solid windowtext .75pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>List
+
+of files or pipes that belong to the backup ID<br>
+
+ Each list entry consists of the specified backup ID and a file name or pipe
+
+name.<br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+#BACKUP &lt;backup_id&gt; &lt;file_name&gt;<br>
+
+ |#BACKUP &lt;backup_id&gt; &lt;pipe_name&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If no
+
+files and/or pipes exist for the specified backup ID, Backint for MaxDB does
+
+not create any output.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="235" valign="top" style=
+
+'width:2.45in;border:solid windowtext .75pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>File
+
+name or pipe name specified,<br>
+
+ backup ID not specified:<br>
+
+ </span><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+#NULL &lt;file_name&gt; |#NULL &lt;pipe_name&gt;</span></b></span></p>
+
+</td>
+
+<td width="336" valign="top" style=
+
+'width:3.5in;border-top:none;border-left:none; border-bottom:solid windowtext .75pt;border-right:solid windowtext .75pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>List
+
+of backup IDs that belong to the specified file or pipe, sorted by the date
+
+the backup was created (latest backup first)<br>
+
+ Each list entry consists of a backup ID and the specified file name or pipe
+
+name.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>(</span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+#BACKUP &lt;backup_id&gt; &lt;file_name&gt; <br>
+
+ |#BACKUP &lt;backup_id&gt; &lt;pipe_name&gt;</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If no
+
+backup exists for the specified file or pipe, MaxDB generates output that
+
+contains the keyword </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+#NOTFOUND</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+(#NOTFOUND &lt;file_name&gt;)<br>
+
+ (#NOTFOUND &lt;pipe_name&gt;)</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="235" valign="top" style=
+
+'width:2.45in;border:solid windowtext .75pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Both
+
+backup ID and file name or pipe name specified:<br>
+
+ </span><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;backup_id&gt; &lt;file_name&gt; <br>
+
+ |&lt;backup_id&gt; &lt;pipe_name&gt;</span></b></span></p>
+
+</td>
+
+<td width="336" valign="top" style=
+
+'width:3.5in;border-top:none;border-left:none; border-bottom:solid windowtext .75pt;border-right:solid windowtext .75pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+backup specified by the backup ID and the file name or pipe name:<br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+#BACKUP &lt;backup_id&gt; &lt;file_name&gt; <br>
+
+ |#BACKUP &lt;backup_id&gt; &lt;pipe_name&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If no
+
+backup with the specified backup ID exists for the specified file or pipe,
+
+MaxDB generates output that contains the keyword </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+#NOTFOUND</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>(#NOTFOUND
+
+&lt;file_name&gt;)<br>
+
+ (#NOTFOUND &lt;pipe_name&gt;)</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

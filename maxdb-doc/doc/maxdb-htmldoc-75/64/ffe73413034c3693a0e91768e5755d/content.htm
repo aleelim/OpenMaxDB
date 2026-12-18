@@ -1,0 +1,336 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:03:12 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="7504A490E1D4AD44AD48095BB5FBA898">
+
+<meta name="LOIO_GUID" content="64FFE73413034C3693A0E91768E5755D">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Example for Using a Descriptor (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "64ffe73413034c3693a0e91768e5755d";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/examplic.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Example for Using a Descriptor</span>&nbsp;<A HREF="../../64/ffe73413034c3693a0e91768e5755d/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+EXEC SQL BEGIN DECLARE SECTION;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+char stmnt [255];</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+EXEC SQL END DECLARE SECTION;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+strcpy (stmnt, "select hno, name, price from hotel");</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+EXEC SQL PREPARE SEL FROM :stmnt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+EXEC SQL EXECUTE SEL;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+EXEC SQL PREPARE FET FROM 'FETCH USING DESCRIPTOR';</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+EXEC SQL DESCRIBE FET;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+/* Bind each column to a piece of memory */</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+for (i=0;i&lt;sqlda.sqln;i++) {<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>sqlvartype *sqlvar =
+
+&amp;sqlda.sqlvar[i];</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp; </span>switch(sqlvar-&gt;coltype){<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>case (sqlfixed) :
+
+{<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>if
+
+(sqlvar-&gt;colfrac == 0) {<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>sqlvar-&gt;hostvartype = sqlvint4;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>sqlvar-&gt;hostcolsize = sizeof(int);</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>sqlvar-&gt;hostvaraddr = malloc(sizeof(int));<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>else
+
+{<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>sqlvar-&gt;hostvartype = sqlvreal4;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>sqlvar-&gt;hostcolsize = sizeof(float);</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>sqlvar-&gt;hostvaraddr = malloc(sizeof(float));<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>}<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>break;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>}<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>case (sqlchar) :
+
+{<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>sqlvar-&gt;hostvartype = sqlvchar;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>sqlvar-&gt;hostcolsize = sqlda.sqlvar[0].collength;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>sqlvar-&gt;hostvaraddr = malloc(sizeof(int));</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>break;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>}<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>default : {<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>/* TODO:
+
+support more datatypes */</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>}<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>}<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>/* Process result
+
+table */</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>EXEC SQL EXECUTE FET
+
+USING DESCRIPTOR;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>while (sqlca.sqlcode
+
+== 0) {<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>EXEC SQL
+
+EXECUTE FET USING DESCRIPTOR;<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

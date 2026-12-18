@@ -1,0 +1,174 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:03:42 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="07CDD434946A9D479E57D991A42B7CF8">
+
+<meta name="LOIO_GUID" content="6ABA7C9346348A4B95E8664A473BE3DD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Architecture of the Loader (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "6aba7c9346348a4b95e8664a473be3dd";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1026" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Architecture of the Loader</span>&nbsp;<A HREF="../../6a/ba7c9346348a4b95e8664a473be3dd/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../59/7cf98f30a0f540b2d08d3468108aab/content.htm">Loader</a> has a
+
+client-server architecture, but can also be used as a standalone executable
+
+program (client and server in one program).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+client is the user interface of the <A HREF="../../7d/517a0f0369b5438b5955ea425e1a6c/content.htm">Loader server</a> and
+
+forwards the commands that need to be processed.</span><span lang="EN-US">
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>The Loader server
+
+itself is, in turn, a client with regard to a <A HREF="../../a6/1c02c809f92d4b8d86368712ecba3b/content.htm">database
+instance</a>.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>It processes the commands, transforms the data in
+
+the data flows, and communicates with the database kernel.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+Loader can be used with remote connections; that is, the Loader and the
+
+database instance can be installed on different computers.</span><span lang=
+
+"DE"> </span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>In practice, the following configuration is
+
+frequently used:<br>
+
+All Loader components are on one computer, and the database instance is on
+
+another computer.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE"><img border="0" src=  "TEMPLATE_image002.gif"></span></p>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoListNumber4" style=
+
+'margin-left:0in;text-indent:0in;mso-list:none'><span lang="DE">...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>At the
+
+request of the client (for example,<span style="mso-spacerun: yes">&nbsp;
+
+</span>Loader CLI), the Loader is started directly, <b>without</b> the <A HREF="../../0c/4a5c1bd2420240b8a044100222d7a2/content.htm">X server</a>
+
+being called.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Communication
+
+between the Loader and the database kernel is established via the X
+
+server.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

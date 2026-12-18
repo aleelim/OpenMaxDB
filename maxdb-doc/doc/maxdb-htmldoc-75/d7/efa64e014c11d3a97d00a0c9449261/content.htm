@@ -1,0 +1,281 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:18:11 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="C3F981F7221E9247B48E5E4A33A87242">
+
+<meta name="LOIO_GUID" content="D7EFA64E014C11D3A97D00A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>DROP Definition (drop_definition) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "d7efa64e014c11d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">DROP Definition (drop_definition)</span>&nbsp;<A HREF="../../d7/efa64e014c11d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">You can delete table properties by
+
+specifying a DROP definition in the <A HREF="../../6d/117c1ad14811d2a97400a0c9449261/content.htm">ALTER TABLE
+statement</a>.</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;drop_definition&gt;
+
+::= DROP &lt;column_name&gt;,... [&lt;cascade_option&gt;] [RELEASE SPACE]<br>
+
+| DROP (&lt;column_name&gt;,...) [&lt;cascade_option&gt;] [RELEASE SPACE]<br>
+
+| DROP CONSTRAINT &lt;constraint_name&gt; | DROP PRIMARY KEY
+
+</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../fa/1e3161aa3211d2a97100a0c9449261/content.htm">column_name</a>, <A HREF="../../d7/efa648014c11d3a97d00a0c9449261/content.htm">cascade_option</a>, <A HREF="../../fa/1e315baa3211d2a97100a0c9449261/content.htm">constraint_name</a></span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<h5><span lang="EN-US">Dropping a column: DROP &lt;column_name&gt;</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Each column name must be a column of
+
+the table identified by the ALTER TABLE statement. The column must be neither
+
+a key column nor a foreign key column of a <A HREF="../../6d/117c5fd14811d2a97400a0c9449261/content.htm">referential CONSTRAINT
+definition</a> of the table.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The columns are marked as dropped in
+
+the metadata of the table. A DROP definition does not automatically reduce the
+
+memory requirements of the underlying table. </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>RELEASE
+
+SPACE</span></span><span lang="EN-US"> forces the column values of the dropped
+
+columns to be dropped in every row in the table. With large tables, in
+
+particular, this may take more time, since extensive copy operations have to
+
+be carried out.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Any privileges and comments for the
+
+columns to be dropped are also dropped.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If one of the columns to be dropped
+
+occurs as a <A HREF="../../a5/298aa13dae11d3a98200a0c9449261/content.htm">selected column</a> in
+
+a view definition, the specified column in the view table is dropped. <br>
+
+If this view table is used in the <A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm">FROM clause</a> of
+
+another view table, the described procedure is applied recursively to this
+
+view table.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">If one of the columns to be dropped occurs in
+
+the <A HREF="../../0f/486fa82f9611d3a98100a0c9449261/content.htm">QUERY
+specification</a> of a view definition and if no <A HREF="../../d7/efa648014c11d3a97d00a0c9449261/content.htm">CASCADE condition</a>
+
+is specified or if the CASCADE condition <b>CASCADE</b> is specified in the
+
+DROP definition, the view definition is dropped with all the view tables,
+
+privileges, and synonyms that depend on it.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">If one of the columns to be dropped occurs in
+
+the QUERY specification of a view definition, and if<span style=
+
+"mso-spacerun: yes">&nbsp; </span>the CASCADE condition <b>RESTRICT</b> is
+
+specified in the DROP definition, the ALTER TABLE statement fails.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Existing indexes referring to columns
+
+to be dropped are also dropped. The storage space for the dropped indexes is
+
+released.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">All <A HREF="../../6d/117c5cd14811d2a97400a0c9449261/content.htm">CONSTRAINT
+definitions</a> that contain one of the dropped columns are
+
+dropped.</span></p>
+
+
+
+<h5><span lang="EN-US">Dropping a constraint: DROP CONSTRAINT
+
+&lt;constraint_name&gt;</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The constraint name must identify a
+
+CONSTRAINT definition in the table. This definition is then deleted from the
+
+metadata of the table.</span></p>
+
+
+
+<h5><span lang="EN-US">Dropping a key: DROP PRIMARY KEY</span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The table must have a key defined by the
+
+user.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The table must not contain more than 1023
+
+columns (<A HREF="../../41/bf33c977c7f240832dcd166653ec29/content.htm">technical
+specifications</a>).</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The maximum permissible length of a row must
+
+not exceed 8088 bytes.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The key columns must not be a referenced
+
+column of a <A HREF="../../6d/117c5fd14811d2a97400a0c9449261/content.htm">referential CONSTRAINT
+definition</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The key is replaced by the key column
+
+SYSKEY generated by the database system. With large tables, in particular,
+
+this may take more time, since extensive copy operations have to be carried
+
+out.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

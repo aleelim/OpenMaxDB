@@ -1,0 +1,247 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:13:13 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="D9D8EC703A999E449219E2AA666D9B3D">
+
+<meta name="LOIO_GUID" content="AC738EF13F4A11D3A98200A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>LOCK Option (lock_option) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ac738ef13f4a11d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">LOCK Option (lock_option)</span>&nbsp;<A HREF="../../ac/738ef13f4a11d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The LOCK option requests a <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">lock</a> for each
+
+selected row.</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;lock_option&gt;
+
+::= <br>
+
+&nbsp;&nbsp;WITH LOCK [(IGNORE)|(NOWAIT)] [EXCLUSIVE|OPTIMISTIC] [ISOLATION
+
+LEVEL &lt;unsigned_integer&gt;]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../d7/fa5199a62b11d2a97100a0c9449261/content.htm">unsigned_integer</a>
+
+may only have the values 0, 1, 2, 3, 10, 15, 20, or 30</span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<h5><span lang="EN-US">IGNORE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>(IGNORE)</span></span><span
+
+ lang="EN-US"> is not specified and a lock collision occurs, the system waits
+
+for a locked row to be released (but only as long as is specified by the
+
+database parameter <A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">special database
+parameter</a> REQUEST_TIMEOUT).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If </span><span lang="EN-US" style=
+
+'font-family:"Courier New"'>(IGNORE)</span><span lang="EN-US"> is specified,
+
+the system does not wait for a locked row to be released by another
+
+transaction. Instead, it ignores this row if a lock collision occurs. If there
+
+is no collision, the requested lock is set. </span><span lang="EN-US" style=
+
+'font-family:"Courier New"'>(IGNORE)</span><span lang="EN-US"> can only be
+
+specified in isolation level 1.</span></p>
+
+
+
+<h5><span lang="EN-US">NOWAIT</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>(NOWAIT)</span></span><span
+
+ lang="EN-US"> is not specified and a lock collision occurs, the system waits
+
+for the locked data object to be released (but only as long as is specified by
+
+the database parameter REQUEST_TIMEOUT).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>(NOWAIT)</span></span><span
+
+ lang="EN-US"> is specified, the database system does not wait until another
+
+user has released a data object. Instead, it returns a message if a collision
+
+occurs. If there is no collision, the requested lock is set. </span></p>
+
+
+
+<h5><span lang="EN-US">EXCLUSIVE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">An <A HREF="../../bb/db5eadb832e642bffc9c8a07c4b193/content.htm">exclusive lock</a> is
+
+defined. As long as the locked row has not been changed or deleted, the
+
+exclusive lock can be released using the <A HREF="../../5e/eba676440a11d3a98200a0c9449261/content.htm">UNLOCK
+statement</a>.</span></p>
+
+
+
+<h5><span lang="EN-US">OPTIMISTIC</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">An <A HREF="../../50/eff4bb41124f4783ac34ab5c6a3588/content.htm">optimistic lock</a> is
+
+defined on rows. This is only meaningful in connection with the <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation levels</a>
+
+0, 1, 10, and 15. </span></p>
+
+
+
+<h5><span lang="EN-US">Share Lock</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If neither EXCLUSIVE nor OPTIMISTIC is
+
+specified, a <A HREF="../../a1/980ba1f5028c4aae4fbbf95bdb18c6/content.htm">share lock</a> is set
+
+on the corresponding rows. </span></p>
+
+
+
+<h5><span lang="EN-US">ISOLATION LEVEL</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The locks are set independently of the
+
+ISOLATION specification (</span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>isolation_spec</span></span><span
+
+ lang="EN-US">) of the <A HREF="../../5e/eba667440a11d3a98200a0c9449261/content.htm">CONNECT statement</a>.
+
+The isolation level of the LOCK option can have a higher or lower value than
+
+that in the CONNECT statement. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If an isolation level is specified by
+
+the <span style='text-transform:uppercase'>lock </span>option, it is only
+
+valid for the duration of the SQL statement which contains the LOCK option
+
+specification. Afterwards, the isolation level that was specified in the
+
+CONNECT statement is applicable again. In the case of a <A HREF="../../40/1312122fa511d3a98100a0c9449261/content.htm">SELECT statement
+(named_select_statement)</a>, <A HREF="../../40/1312152fa511d3a98100a0c9449261/content.htm">SELECT statement
+(select_statement)</a>, or an <A HREF="../../40/1311f42fa511d3a98100a0c9449261/content.htm">OPEN CURSOR
+statement</a>, for which the result table is not actually physically
+
+generated, the specified isolation level is valid for this SQL statement and
+
+all <A HREF="../../40/1311f72fa511d3a98100a0c9449261/content.htm">FETCH
+statements</a> that refer to the result table. The isolation level that was
+
+specified in the CONNECT statement is applicable for other SQL statements that
+
+were executed in the meantime.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

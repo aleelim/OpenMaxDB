@@ -1,0 +1,319 @@
+maxdb-7.5.00 (7.5.00.34-7) unstable; urgency=high
+
+  * do not try to build python2.3 packages any more; fixes FTBS rc bug,
+    therefore urgency high (Closes: #409463).
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sun,  4 Feb 2007 11:22:07 +0100
+
+maxdb-7.5.00 (7.5.00.34-6) unstable; urgency=medium
+
+  * allow generation of documentation with doxygen 1.5, closes release
+    critical bug, therefore urgency medium (Closes: #398413).
+
+ -- Martin Kittel <debian@martin-kittel.de>  Tue, 21 Nov 2006 21:04:31 +0100
+
+maxdb-7.5.00 (7.5.00.34-5) unstable; urgency=high
+
+  * applied upstream fix for remote buffer overflow
+    (CVE-2006-4305); therefore urgency high. (Closes #386182).
+  * properly handle private python modules in maxdb-server-7.5.00
+  
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 23 Sep 2006 12:02:44 +0200
+
+maxdb-7.5.00 (7.5.00.34-4) unstable; urgency=medium
+
+  * fix failing postinst in maxdb-server-7.5.00; therefore urgency medium
+
+ -- Martin Kittel <debian@martin-kittel.de>  Thu, 10 Aug 2006 18:23:16 +0200
+
+maxdb-7.5.00 (7.5.00.34-3) unstable; urgency=low
+
+  * update python packages to comply with new python policy; use
+    python-central because it can handle symlinks in the site-packages
+    directory (Closes: #373463).
+  * update standards version (no changes required).
+  * make init-scripts POSIX compliant, thanks to Danijel Tasov for
+    reporting and providing a patch (Closes: #378319).
+  * temporarily reduce optimization for file vpa01c to work around gcc-4.1
+    bug , thanks to Julien Danjou for reporting (Closes: #378305).
+
+ -- Martin Kittel <debian@martin-kittel.de>  Tue, 18 Jul 2006 19:48:25 +0200
+
+maxdb-7.5.00 (7.5.00.34-2) unstable; urgency=low
+
+  * fix webtools init script for non-i386 platforms
+  * 51_remove_relocatables: sync .lib files with missed upstream changes
+    to .rel files; this should fix problems with libsqlod75 in general and
+    WebSQL in particular
+
+ -- Martin Kittel <debian@martin-kittel.de>  Fri, 17 Mar 2006 19:40:36 +0100
+
+maxdb-7.5.00 (7.5.00.34-1) unstable; urgency=low
+
+  * New upstream release
+  * Updated patches as necessary:
+      - 14_remove_unnecessary_buildtargets
+      - 51_remove_relocatables
+      - 71_gcc4_compile_fixes
+  * removed superfluous patch:
+      - 45_dbmstart_dbmstop
+  * updated patches to apply cleanly
+      - 10_add_lib_version_info
+      - 10_do_not_register_instance
+      - 20_patch_maxdb_paths
+      - 52_assembly_replacements
+      - 53_python_create_dbproc_returns_cursor
+      - 60_sqldbc_doc
+      - 64_default_unicode
+      - 65_autostart
+  
+ -- Martin Kittel <debian@martin-kittel.de>  Sat,  4 Mar 2006 10:13:03 +0100
+
+maxdb-7.5.00 (7.5.00.31-1) unstable; urgency=low
+
+  * New upstream release
+  * add workaround for compile error in Data_Chain.hpp, thanks to Matt
+    Kraai for reporting (Closes: #336278).
+  * 52_assembly_replacements: correction to get rid of executable stack in
+    libsqlod.so
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat,  5 Nov 2005 16:25:48 +0100
+
+maxdb-7.5.00 (7.5.00.30-3) unstable; urgency=low
+
+  * libsqldbc75: fixed typo in Conflicts that prevented the package from
+    successfully conflicting with libsqldbc7.5.00
+
+ -- Martin Kittel <debian@martin-kittel.de>  Thu,  1 Sep 2005 22:19:52 +0200
+
+maxdb-7.5.00 (7.5.00.30-2) unstable; urgency=low
+
+  * moved symlinks to python from python-maxdb to maxdb-server-7.5.00,
+    otherwise they will be missing once the python-maxdb package is
+    upgraded to version 7.6.00; this would break loading of the system
+    tables
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sun, 14 Aug 2005 12:36:35 +0200
+
+maxdb-7.5.00 (7.5.00.30-1) unstable; urgency=low
+
+  * New upstream release
+  * renamed libsqldbc7.5.00 and libsqlod7.5.00 to libsqldbc75 and
+    libsqlod75 due to new C++ ABI
+  * added build dependency on libc6.1-dev >= 2.3.4 on ia64 due to bug
+    #318429
+  * maxdb-server-7.5.00: 
+     - added symlink to dbmcli in the installation run-directory because
+       it is needed there by the MaxDB java testframe to run regression
+       tests
+     - call dbmstop from installation path and not from independent path
+       in prerm
+  * maxdb-server:
+    - removed dbmstart and dbmstop from package; they belong to the
+      dependent programs; x_start and x_stop is what should be used
+      instead
+    - added adduser to dependencies
+    - removed dependency on virtual package maxdb-database-server as it led
+      to an undefined processing order of maxdb-server and maxdb-server-7.5.00
+      during installation which might result in errors during the initial
+      installation of the packages
+  * libsqlod75-dev: removed broken static libs
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sun,  7 Aug 2005 16:49:26 +0200
+
+maxdb-7.5.00 (7.5.00.26-2) UNRELEASED; urgency=low
+
+  * maxdb-webtools: downported changes to allow this version of the
+    webtools to be used with databases running release 7.6; 7.6 will not
+    include the webtools package any more
+        67_webdbm76.dpatch
+  * added debian stamp to release version string in knldiag
+  * applied patches provided by Johannes Vetter to dbapi.py:
+        66_dbapi_py_imports.dpatch
+        74_dbapi_date_time_format.dpatch
+    (Closes: #311516, #316051)
+  * maxdb-server-7.5.00: add link to dbmcli to /usr/lib/maxdb/7.5.00/bin;
+    some programs (e.g. the MaxDB java testframe) try to execute dbmcli
+    directly from there
+  * maxdb-server: do not exit in postinst script if x_server update fails;
+    this can happen e.g. if you install the package in a chroot
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 23 Jul 2005 22:39:26 +0200
+
+maxdb-7.5.00 (7.5.00.26-1) unstable; urgency=high
+
+  * New upstream release
+  * updated patches and removed those that are not needed any more
+  * This release closes the buffer overflows in the web tools mentioned in
+    some iDefense advisories (Closes: #306454).
+
+ -- Martin Kittel <debian@martin-kittel.de>  Tue, 26 Apr 2005 21:21:30 +0200
+
+maxdb-7.5.00 (7.5.00.24-2) unstable; urgency=low
+
+  * fix build errors on non-i386 platforms
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sun, 27 Mar 2005 11:50:02 +0200
+
+maxdb-7.5.00 (7.5.00.24-1) unstable; urgency=low
+
+  * New upstream release
+  * updated patches and removed those that are not needed any more
+  
+ -- Martin Kittel <debian@martin-kittel.de>  Thu, 17 Mar 2005 21:05:03 +0100
+
+maxdb-7.5.00 (7.5.00.23-3) UNRELEASED; urgency=low
+
+  * added packages for python2.4
+  * install python packages with new module name 'sdb' by default and
+    symlink 'sapdb' to it
+  * python-maxdb-loader now depends on python-maxdb as it should
+  * moved sqldbc_cons from libsqldbc7.5.00 to libsqldbc7.5.00-dev to avoid
+    conflict with libsqldbc76
+  * added dbmstart and dbmstop to maxdb-server-7.5.00 to be able to start
+    and stop 7.5.00 database from init-scripts in 7.6.00
+  * fixed lost startup options during autostart via x_start
+
+ -- Martin Kittel <debian@martin-kittel.de>  Fri,  4 Mar 2005 18:27:17 +0100
+
+maxdb-7.5.00 (7.5.00.23-2) unstable; urgency=low
+
+  * adjustments to build on ia64 and amd64
+  * added files missing in original source tarball from CVS
+  * for the record: the vulnerabilities in maxdb-webtools mentioned in
+    CAN-2005-0081 have been resolved in 7.5.00.23 (Closes: #291380)
+  * for the record: the vulnerabilities in maxdb-webtools mentioned in
+    CAN-2005-0111 had been resolved since 7.5.00.18
+  * applied upstream patch for generic cmpxchg implementation necessary for
+    amd64
+  * applied upstream patch for problems with python interface and columns
+    of type Varchar Unicode
+  * maxdb-server: fixed bug in restart case of init script
+  * generalized check for NPTL support and whether to deactivate it in
+    init-scripts
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 29 Jan 2005 17:47:38 +0100
+
+maxdb-7.5.00 (7.5.00.23-1) unstable; urgency=low
+
+  * New upstream release
+  * removed patches applied upstream
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 15 Jan 2005 13:32:08 +0100
+
+maxdb-7.5.00 (7.5.00.19-1) unstable; urgency=low
+
+  * New upstream release
+  * applied upstream patch for python driver crash on certain 'Create
+    Dbproc' statements
+  * applied upstream patch for fetch relative and key equal fetch strategies
+  * added general changelog generated from MaxDB website
+
+ -- Martin Kittel <debian@martin-kittel.de>  Thu,  4 Nov 2004 19:30:14 +0100
+
+maxdb-7.5.00 (7.5.00.18-1) unstable; urgency=low
+
+  * New upstream release
+  * add depends on maxdb-database-server to maxdb-server and Provides:
+    maxdb-database-server to maxdb-server-7.5.00 to make dependencies more
+    transparent
+  * libsqldbc7.5.00: add generation of doxygen documentation to build
+    process and include result in libsqldbc7.5.00-dev
+  * maxdb-server-7.5.00: add hard link for x_stop
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sun, 26 Sep 2004 09:57:59 +0200
+
+maxdb-7.5.00 (7.5.00.16-1) unstable; urgency=low
+
+  * New upstream release
+  * maxdb-server: added option to init script to have databases started in
+    the background
+  * libsqldbc7.5.00, libsqlod7.5.00: build correctly using -fPIC all the way
+  * added patch for possible sigsegv in Script_loaderPython.c during error
+    analysis
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 21 Aug 2004 22:45:34 +0200
+
+maxdb-7.5.00 (7.5.00.15-1) unstable; urgency=low
+
+  * New upstream release (Closes: #256809)
+  * libsqldbc7.5.00-dev: fixed Makefile include and lib paths for
+    HelloWorld.cpp example file
+  * added MaxDB homepage to libsqldbc7.5.00 and libsqldbc7.5.00-dev
+    package descriptions in control file
+  * removed patches already present upstream
+  * adjusted references to MaxDB homepage to its new location
+  * correct Section: of libsqldbc7.5.00 to libs and of libsqldbc7.5.00-dev
+    to libdevel
+  * maxdb-server-7.5.00: removed x_backup program as it is deprecated
+
+ -- Martin Kittel <debian@martin-kittel.de>  Fri,  9 Jul 2004 20:53:11 +0200
+
+maxdb-7.5.00 (7.5.00.12-2) unstable; urgency=low
+
+  * maxdb-server-dbg-7.5.00: redo lost change of priority to extra
+  * added packages libsqldbc7.5.00 and libsqldbc7.5.00-dev
+  * applied upstream patch for libSQLDBC and long values
+  * maxdb-server, maxdb-server-dbg-7.5.00: explicitely override file
+    permissions for critical files on every update. (Closes: #250020).
+  * removed dependency on coreutils since that package is essential
+  * add convenience wrapper scripts for dbmcli and sqlcli to use rlwrap if
+    available
+  * maxdb-dbmcli: add dedicated dbmcli man-page
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 19 Jun 2004 10:59:38 +0200
+
+maxdb-7.5.00 (7.5.00.12-1) unstable; urgency=low
+
+  * New upstream release
+  * maxdb-server, maxdb-server-7.5.00, maxdb-serverdbg-7.5.00: removed
+    dependency on stat - stat is available in stable only.
+  * fixed maxdb inter-package dependencies (Closes: #247172).
+  * revised some of the HOWTOs to reflect improvements in WebDBM behaviour.
+  * /etc/default/maxdb-server: no need to specify administrator passwords
+    for databases any more
+  * maxdb-server: patch for segfault in dbmstart and dbmstop if no
+    arguments are given; fix run directory lookup in dbmstart
+  * make pythons scripts executable and use /usr/bin/python as interpreter
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sun,  9 May 2004 18:10:51 +0200
+
+maxdb-7.5.00 (7.5.00.08-3) unstable; urgency=low
+
+  * python2.3-maxdb: move all Python modules to below site-packages/sapdb,
+    thanks to Javier Vilalta Bautista for reporting (Closes: #243777).
+  * maxdb-server-7.5.00: add upstream patch to remove unintentional calls
+    to bd13CheckNode.
+  * maxdb-webtools: actually include DB creation fix for WebDBM
+  * maxdb-server, maxdb-server-7.5.00, maxdb-server-7.5.00-dbg: add
+    dependency on stat or coreutils.
+  * maxdb-server, maxdb-server-7.5.00: reduce number of files belonging to
+    sdb,sdba.
+  * maxdb-server-7.5.00: fix restart case in init-script.
+  * switch to dpatch for patch handling.
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 17 Apr 2004 16:19:00 +0200
+
+maxdb-7.5.00 (7.5.00.08-2) unstable; urgency=low
+
+  * maxdb-server: configure of package should not fail even if start
+    x_server via init script fails
+  * maxdb-server: added dependency to dpkg >= 1.10.11 because of --group
+    option in start-stop-daemon
+  * python2.3-maxdb: added changes from V7.6 to Python modules
+  * python2.3-maxdb: added fixes from mailing list for memory leaks in
+    sapdb.sql
+  * added some documentation to ease the very very first steps
+  * maxdb-server-7.5.00: incorporate upstream fix to allow MD5 password
+    verification
+  * maxdb-webtools: incorporate upstream fix to allow DB creation from
+    WebDBM
+
+ -- Martin Kittel <debian@martin-kittel.de>  Tue, 16 Mar 2004 18:46:13 +0100
+
+maxdb-7.5.00 (7.5.00.08-1) unstable; urgency=low
+
+  * Initial Release.
+
+ -- Martin Kittel <debian@martin-kittel.de>  Fri, 16 Jan 2004 21:53:42 +0100
+

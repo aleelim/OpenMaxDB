@@ -1,0 +1,545 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:13:08 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A43C26405F2C1A5DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="AC1B0E408230C442E10000000A1550B0">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Overview of DBM Commands for Analyzing the Database Instance (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ac1b0e408230c442e10000000a1550b0";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/syntaxic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Overview of DBM Commands for Analyzing the
+
+Database Instance</span>&nbsp;<A HREF="../../ac/1b0e408230c442e10000000a1550b0/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.5pt  solid  windowtext;  mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../dc/b277538fe811d5aab3006094b92fad/content.htm">Activating an
+Event</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>event_set</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be141d481611d4aa1100a0c9430730/content.htm">Displaying the
+Diagnosis History</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>diag_histlist</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../24/a967194c2d11d4aa1100a0c9430730/content.htm">Displaying
+Options for the Text Version of the Database Trace</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><a name="_Hlt522693631"></a><a name="_Hlt522691983"><span
+style='mso-bookmark:_Hlt522693631'><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>trace_protopt</span></span></a></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/77751b4d0111d4aa1100a0c9430730/content.htm">Displaying the
+Logged Activities of the Database Trace</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>trace_show</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../5b/6eb977e97bfa48ac89bfe3752ec975/content.htm">Calling the
+Database Analyzer</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dban_start</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/77751e4d0111d4aa1100a0c9430730/content.htm">Deactivating the
+Database Trace</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>trace_off</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:6'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../24/a967104c2d11d4aa1100a0c9430730/content.htm">Editing Log Files
+of the Database Instance</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>file_operation</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:7'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../dc/b2775c8fe811d5aab3006094b92fad/content.htm">Ending an Event
+Session</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>event_release</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:8'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ee/db962ea2b67d479ab250c5deaeafb3/content.htm">Ending the
+Database Analyzer</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dban_stop</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:9'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../24/a9671c4c2d11d4aa1100a0c9430730/content.htm">Scrolling Through
+a Database File</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><a name="_Hlt522436712"><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>file_getnext</span></a></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:10'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../dc/b277568fe811d5aab3006094b92fad/content.htm">Deactivating an
+Event</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>event_delete</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:11'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/7775094d0111d4aa1100a0c9430730/content.htm">Activating the
+Database Trace</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>trace_on</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:12'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../8c/0f472399c4ff45a8bb33db93fd46f5/content.htm">Determining the
+Status of the Database Analyzer</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dban_state</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:13'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../24/a967164c2d11d4aa1100a0c9430730/content.htm">Creating the Text
+Version of the Database Trace</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>trace_prot</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:14'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../dc/b277508fe811d5aab3006094b92fad/content.htm">Creating a List
+of Events and Statuses</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>event_list</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:15'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/7775054d0111d4aa1100a0c9430730/content.htm">Creating a List
+of the Database Files</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>file_getlist</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:16'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/7775214d0111d4aa1100a0c9430730/content.htm">Deleting the
+Content of the Database Trace</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>trace_clear</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:17'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/7775154d0111d4aa1100a0c9430730/content.htm">Opening a
+Database File</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>file_getfirst</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:18'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/7775024d0111d4aa1100a0c9430730/content.htm">Packing Database
+Files</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>diag_pack</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:19'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/7775244d0111d4aa1100a0c9430730/content.htm">Backing Up a
+Database File</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>file_backup</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:20'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../dc/b277598fe811d5aab3006094b92fad/content.htm">Waiting for an
+Event</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>event_wait</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:21;mso-yfti-lastrow:yes'>
+
+<td width="415" valign="top" style=
+
+'width:311.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/7775274d0111d4aa1100a0c9430730/content.htm">Restoring a
+Database File</a></span></p>
+
+</td>
+
+<td width="168" valign="top" style=
+
+'width:1.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>file_restore</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

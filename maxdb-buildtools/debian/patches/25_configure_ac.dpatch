@@ -1,0 +1,581 @@
+#! /bin/sh -e
+## 25_configure_ac.dpatch by <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: patch configure.ac for debian platforms
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad --exclude=CVS --exclude=.svn ./basescripts.mk.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/basescripts.mk.in
+--- ./basescripts.mk.in	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/basescripts.mk.in	2005-07-06 19:04:48.000000000 +0200
+@@ -6,8 +6,9 @@
+ MACH=@sapdb_mach@
+ OS=@sapdb_os@
+ OSSPEC=@sapdb_osspec@
++MFCONCOM_OPTS=@mfconcom_opts@
+ 
+-MFCONCOM=$(TOOL)/pgm/mfconcom -n -RELVER=RTOOL
++MFCONCOM=$(TOOL)/pgm/mfconcom $(MFCONCOM_OPTS) -n -RELVER=RTOOL
+ MFCONCOMFLAGS=$(MACH) FAST N PTOC $(OS) $(OSSPEC)
+ 
+ SRC=@buildroot@/sys/src
+diff -urNad --exclude=CVS --exclude=.svn ./configure.ac /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/configure.ac
+--- ./configure.ac	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/configure.ac	2005-07-06 19:05:54.000000000 +0200
+@@ -1,5 +1,5 @@
+ # Process this file with autoconf to produce a configure script.
+-AC_INIT(sapdb-build-tools, 0.9, sapdb.general@listserv.sap.com)
++AC_INIT(sapdb-build-tools, 0.9-debian, sapdb.general@listserv.sap.com)
+ AC_CONFIG_SRCDIR([basescripts.mk.in])
+ # use one devconfig.h.in instead of configure'ing each independantly
+ # but: copy to each subproject for easier -I options
+@@ -67,6 +67,7 @@
+ AC_FUNC_UTIME_NULL
+ AC_FUNC_VPRINTF
+ AC_CHECK_FUNCS([btowc bzero getcwd gethostbyaddr gethostbyname getpass memset mkdir putenv re_comp regcomp rmdir socket sqrt strcasecmp strchr strcspn strdup strerror strncasecmp strrchr strstr strtol tzset utime])
++AC_CHECK_FUNCS([sigvec sigvector], break)
+ SOCKET_LIBS=""
+ AC_CHECK_LIB(nsl, gethostname, SOCKET_LIBS="$SOCKET_LIBS -lnsl")
+ AC_CHECK_LIB(socket, accept, SOCKET_LIBS="$SOCKET_LIBS -lsocket")
+@@ -124,8 +125,52 @@
+ *)            sapdb_fpic=""      ;;
+ esac
+ 
++
++AC_MSG_CHECKING([pointer size])
++# compile will fail for sizeof (void*) == 4, this indicates a 32bit build
++# we have to use C++ here, because in C gcc will simply ignore the extra
++# elements
++AC_LANG(C++)
++AC_COMPILE_IFELSE([int main() { int  testv [[sizeof (void*)]] = {1, 2, 3, 4, 5, 6, 7, 8}; return 0; }],msg="64bit",msg="32bit")
++AC_MSG_RESULT([$msg])
++AC_LANG(C)
++
++if test ${msg} = 64bit; then
++    BUILDTYPE="64bit"
++    CFLAGS="${CFLAGS} -DBIT64"
++    MFCONCOM_OPTS="-BIT64=1"
++else
++    BUILDTYPE="32bit"
++fi
++
++
++if test "${BUILDTYPE}" = "64bit"; then
++    case "${sapdb_mach}" in
++        X86_64*)        CCFLAGS32="-m32" ;;
++        S39X0*)         CCFLAGS32="-m31" ;;
++    esac
++fi
++
++if test -n "${CCFLAGS32}"; then
++# check if 32bit objects can be linked
++    SAVECCFLAGS=${CPPFLAGS}
++    CPPFLAGS=${CCFLAGS32}
++    AC_MSG_CHECKING([whether 32bit libraries are available])
++    AC_LINK_IFELSE([#include <stdio.h> int main() { printf ("Hello 32\n"); return 0; }],,CCFLAGS32="")
++    if test -n "${CCFLAGS32}"; then
++        AC_MSG_RESULT([ok])
++    else
++        AC_MSG_RESULT([failed])
++    fi
++    CPPFLAGS=${SAVECCFLAGS}
++fi
++						
+ AC_SUBST(tool, `pwd`)
+ AC_SUBST(buildroot, `pwd`)
++AC_SUBST(BUILDTYPE, ${BUILDTYPE})
++AC_SUBST(CFLAGS, ${CFLAGS})
++AC_SUBST(CCFLAGS32, ${CCFLAGS32})
++AC_SUBST(mfconcom_opts, ${MFCONCOM_OPTS})
+ 
+ AC_CONFIG_FILES([sys/src/base/Makefile
+                  sys/src/base/Makedefs
+diff -urNad --exclude=CVS --exclude=.svn ./devconfig.h.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/devconfig.h.in
+--- ./devconfig.h.in	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/devconfig.h.in	2005-07-06 19:04:48.000000000 +0200
+@@ -1,4 +1,4 @@
+-/* config.h.in.  Generated from configure.ac by autoheader.  */
++/* devconfig.h.in.  Generated from configure.ac by autoheader.  */
+ 
+ /* Define to one of `_getb67', `GETB67', `getb67' for Cray-2 and Cray-YMP
+    systems. This function is required for `alloca.c' support on those systems.
+@@ -8,35 +8,33 @@
+ /* Define to 1 if using `alloca.c'. */
+ #undef C_ALLOCA
+ 
++/* Define to 1 if you have the `access' function. */
++#undef HAVE_ACCESS
++
+ /* Define to 1 if you have `alloca', as a function or macro. */
+ #undef HAVE_ALLOCA
+ 
+-/* Define to 1 if you have <alloca.h> and it should be used (not on Ultrix).
+-   */
++/* Define to 1 if you have the <alloca.h> header file. */
+ #undef HAVE_ALLOCA_H
+ 
+ /* Define to 1 if you have the <ar.h> header file. */
+ #undef HAVE_AR_H
+ 
+-/* Define to 1 if you have the <arpa/inet.h> header file. */
+-#undef HAVE_ARPA_INET_H
+-
+ /* Define to 1 if you have the `btowc' function. */
+ #undef HAVE_BTOWC
+ 
+ /* Define to 1 if you have the `bzero' function. */
+ #undef HAVE_BZERO
+ 
+-/* Define to 1 if you have the <dirent.h> header file, and it defines `DIR'.
+-   */
++/* Define to 1 if you have the `chmod' function. */
++#undef HAVE_CHMOD
++
++/* Define to 1 if you have the <dirent.h> header file. */
+ #undef HAVE_DIRENT_H
+ 
+ /* Define to 1 if you don't have `vprintf' but do have `_doprnt.' */
+ #undef HAVE_DOPRNT
+ 
+-/* Define to 1 if you have the <fcntl.h> header file. */
+-#undef HAVE_FCNTL_H
+-
+ /* Define to 1 if you have the `fork' function. */
+ #undef HAVE_FORK
+ 
+@@ -58,24 +56,19 @@
+ /* Define to 1 if you have the `c' library (-lc). */
+ #undef HAVE_LIBC
+ 
+-/* Define to 1 if you have the <libintl.h> header file. */
+-#undef HAVE_LIBINTL_H
+-
+ /* Define to 1 if you have the `ist' library (-list). */
+ #undef HAVE_LIBIST
+ 
+ /* Define to 1 if you have the `m' library (-lm). */
+ #undef HAVE_LIBM
+ 
+-/* Define to 1 if you have the <limits.h> header file. */
+-#undef HAVE_LIMITS_H
++/* Define to 1 if you have the `link' function. */
++#undef HAVE_LINK
+ 
+-/* Define to 1 if your system has a working `malloc' function. */
++/* Define to 1 if your system has a GNU libc compatible `malloc' function, and
++   to 0 otherwise. */
+ #undef HAVE_MALLOC
+ 
+-/* Define to 1 if you have the <malloc.h> header file. */
+-#undef HAVE_MALLOC_H
+-
+ /* Define to 1 if you have the <memory.h> header file. */
+ #undef HAVE_MEMORY_H
+ 
+@@ -88,11 +81,8 @@
+ /* Define to 1 if you have the <ndir.h> header file, and it defines `DIR'. */
+ #undef HAVE_NDIR_H
+ 
+-/* Define to 1 if you have the <netdb.h> header file. */
+-#undef HAVE_NETDB_H
+-
+-/* Define to 1 if you have the <netinet/in.h> header file. */
+-#undef HAVE_NETINET_IN_H
++/* Define to 1 if you have the <prototypes.h> header file. */
++#undef HAVE_PROTOTYPES_H
+ 
+ /* Define to 1 if you have the `putenv' function. */
+ #undef HAVE_PUTENV
+@@ -106,6 +96,12 @@
+ /* Define to 1 if you have the `rmdir' function. */
+ #undef HAVE_RMDIR
+ 
++/* Define to 1 if you have the `sigvec' function. */
++#undef HAVE_SIGVEC
++
++/* Define to 1 if you have the `sigvector' function. */
++#undef HAVE_SIGVECTOR
++
+ /* Define to 1 if you have the `socket' function. */
+ #undef HAVE_SOCKET
+ 
+@@ -116,9 +112,6 @@
+    zero-length file name argument. */
+ #undef HAVE_STAT_EMPTY_STRING_BUG
+ 
+-/* Define to 1 if you have the <stddef.h> header file. */
+-#undef HAVE_STDDEF_H
+-
+ /* Define to 1 if you have the <stdint.h> header file. */
+ #undef HAVE_STDINT_H
+ 
+@@ -158,6 +151,9 @@
+ /* Define to 1 if you have the `strtol' function. */
+ #undef HAVE_STRTOL
+ 
++/* Define to 1 if `fl_fstmoff' is member of `struct fl_hdr'. */
++#undef HAVE_STRUCT_FL_HDR_FL_FSTMOFF
++
+ /* Define to 1 if `st_rdev' is member of `struct stat'. */
+ #undef HAVE_STRUCT_STAT_ST_RDEV
+ 
+@@ -169,11 +165,8 @@
+    */
+ #undef HAVE_SYS_NDIR_H
+ 
+-/* Define to 1 if you have the <sys/param.h> header file. */
+-#undef HAVE_SYS_PARAM_H
+-
+-/* Define to 1 if you have the <sys/socket.h> header file. */
+-#undef HAVE_SYS_SOCKET_H
++/* Define to 1 if you have the <sys/select.h> header file. */
++#undef HAVE_SYS_SELECT_H
+ 
+ /* Define to 1 if you have the <sys/stat.h> header file. */
+ #undef HAVE_SYS_STAT_H
+@@ -181,7 +174,7 @@
+ /* Define to 1 if you have the <sys/types.h> header file. */
+ #undef HAVE_SYS_TYPES_H
+ 
+-/* Define to 1 if you have <sys/wait.h> that is POSIX.1 compatible. */
++/* Define to 1 if you have the <sys/wait.h> header file. */
+ #undef HAVE_SYS_WAIT_H
+ 
+ /* Define to 1 if you have the `tzset' function. */
+@@ -193,9 +186,6 @@
+ /* Define to 1 if you have the `utime' function. */
+ #undef HAVE_UTIME
+ 
+-/* Define to 1 if you have the <utime.h> header file. */
+-#undef HAVE_UTIME_H
+-
+ /* Define to 1 if `utime(file, NULL)' sets file's timestamp to the present. */
+ #undef HAVE_UTIME_NULL
+ 
+@@ -208,11 +198,8 @@
+ /* Define to 1 if you have the `vprintf' function. */
+ #undef HAVE_VPRINTF
+ 
+-/* Define to 1 if you have the <wchar.h> header file. */
+-#undef HAVE_WCHAR_H
+-
+-/* Define to 1 if you have the <wctype.h> header file. */
+-#undef HAVE_WCTYPE_H
++/* Define to 1 if you have the <wait.h> header file. */
++#undef HAVE_WAIT_H
+ 
+ /* Define to 1 if `fork' works. */
+ #undef HAVE_WORKING_FORK
+@@ -239,6 +226,9 @@
+ /* Define to the version of this package. */
+ #undef PACKAGE_VERSION
+ 
++/* Define to 1 if the C compiler supports function prototypes. */
++#undef PROTOTYPES
++
+ /* Define as the return type of signal handlers (`int' or `void'). */
+ #undef RETSIGTYPE
+ 
+@@ -250,12 +240,15 @@
+    release 3. */
+ #undef SETVBUF_REVERSED
+ 
++/* The size of a `long int *', as computed by sizeof. */
++#undef SIZEOF_LONG_INT_P
++
+ /* If using the C implementation of alloca, define if you know the
+    direction of stack growth for your system; otherwise it will be
+    automatically deduced at run-time.
+-        STACK_DIRECTION > 0 => grows toward higher addresses
+-        STACK_DIRECTION < 0 => grows toward lower addresses
+-        STACK_DIRECTION = 0 => direction of growth unknown */
++	STACK_DIRECTION > 0 => grows toward higher addresses
++	STACK_DIRECTION < 0 => grows toward lower addresses
++	STACK_DIRECTION = 0 => direction of growth unknown */
+ #undef STACK_DIRECTION
+ 
+ /* Define to 1 if you have the ANSI C header files. */
+@@ -264,12 +257,22 @@
+ /* Define to 1 if your <sys/time.h> declares `struct tm'. */
+ #undef TM_IN_SYS_TIME
+ 
++/* Define to 1 if your processor stores words with the most significant byte
++   first (like Motorola and SPARC, unlike Intel and VAX). */
++#undef WORDS_BIGENDIAN
++
++/* Define like PROTOTYPES; this can be used by system headers. */
++#undef __PROTOTYPES
++
+ /* Define to empty if `const' does not conform to ANSI C. */
+ #undef const
+ 
+ /* Define to `int' if <sys/types.h> doesn't define. */
+ #undef gid_t
+ 
++/* Define to rpl_malloc if the replacement function should be used. */
++#undef malloc
++
+ /* Define to `int' if <sys/types.h> does not define. */
+ #undef mode_t
+ 
+@@ -287,6 +290,3 @@
+ 
+ /* Define as `fork' if `vfork' does not work. */
+ #undef vfork
+-
+-/* Define to 1 if aix style ar lib */
+-#undef HAVE_STRUCT_FL_HDR_FL_FSTMOFF
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/base/Makedefs.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/Makedefs.in
+--- ./sys/src/base/Makedefs.in	2005-07-06 19:04:46.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/Makedefs.in	2005-07-06 19:04:48.000000000 +0200
+@@ -29,10 +29,10 @@
+ RM        =rm -f
+ 
+ OPTFLAGS  =-O2
+-C_FLAGS   =-I../inc -I/usr/include/ncurses -DSVR4 -D@sapdb_osspec@ -Dunix
++C_FLAGS   =-I../inc -I/usr/include/ncurses -DSVR4 -D@sapdb_osspec@ -Dunix @CFLAGS@
+ N_FLAGS   =-DDEBUG
+ A_FLAGS   =rc
+-L_FLAGS   =-L../lib
++L_FLAGS   =-L../lib @LDFLAGS@
+ 
+ ICFLAGS   =$(C_FLAGS) $(OPTFLAGS)
+ INFLAGS   =$(C_FLAGS) $(N_FLAGS)
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/base/concom/Makefile.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/concom/Makefile.in
+--- ./sys/src/base/concom/Makefile.in	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/concom/Makefile.in	2005-07-06 19:04:48.000000000 +0200
+@@ -45,7 +45,7 @@
+ 
+ llib-lcoco.ln :	cocomain.c concom.y
+ 	$(MAKE) -k cocomain.ln y.tab.ln
+-	lint $(LD_FLAGS) cocomain.ln y.tab.ln -list
++	lint $(LDFLAGS) cocomain.ln y.tab.ln -list
+ 	echo >llib-lcoco.ln
+ 	: ------------------------------------------------------------- :
+ 
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/base/ptoc/Makedefs.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/Makedefs.in
+--- ./sys/src/base/ptoc/Makedefs.in	2005-07-06 19:04:46.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/Makedefs.in	2005-07-06 19:04:48.000000000 +0200
+@@ -22,7 +22,9 @@
+ CCFLAGS32 = -m31 
+ endif
+ 
+-
+-CCFLAGS = -D$(OSSPEC) -D$(MACH) -DSYSV -DCC $(OPTIMIZE) $(CCOPTS) $(PICOPTS)
++CFLAGS  = @CFLAGS@
++CCFLAGS = -D$(OSSPEC) -D$(MACH) -DSYSV -DCC $(OPTIMIZE) $(CCOPTS) $(PICOPTS) @CFLAGS@
+ PCFLAGS = -D$(OSSPEC) -D$(MACH) -DSYSV -O  -e
+ 
++LFLAGS  = @LDFLAGS@
++LDFLAGS = @LDFLAGS@ 
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/base/ptoc/Makefile.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/Makefile.in
+--- ./sys/src/base/ptoc/Makefile.in	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/Makefile.in	2005-07-06 19:04:48.000000000 +0200
+@@ -31,6 +31,10 @@
+ GRP     = dummy
+ PFX	=
+ 
++CFLAGS  = @CFLAGS@
++CCFLAGS = @CCFLAGS@
++LDFLAGS = @LDFLAGS@
++LFLAGS  = @LFLAGS@
+ 
+ SUBDIR	= tools ptoc pcomp
+ 
+@@ -61,7 +65,7 @@
+ libinstall: dirs libs
+ 	cd libpc ; $(MAKE) install SGS=$(SGS) OWN=$(OWN) GRP=$(GRP)\
+ 			BINDIR=$(BINDIR) LIBDIR=$(LIBDIR) USRLIB=$(LIBDIR)
+-	
++
+ allinst: install libinstall
+ 
+ dirs:
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/base/ptoc/libpc/Makefile.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/libpc/Makefile.in
+--- ./sys/src/base/ptoc/libpc/Makefile.in	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/libpc/Makefile.in	2005-07-06 19:04:48.000000000 +0200
+@@ -241,21 +241,46 @@
+ 	$(AR) cru libsqlptc.a $(OBJS)
+ 	$(RANLIB) libsqlptc.a
+ 
+-libsqlptc_p.a:    $(OBJS)
++libsqlptc_p.a: libpc_prof   $(OBJS)
+ 	cd libpc_prof; $(AR) cru ../libsqlptc_p.a $(OBJS)
+ 	$(RANLIB) libsqlptc_p.a
+ 
+-libsqlptc_32.a:    $(OBJS)
++libsqlptc_32.a:  libpc_32  $(OBJS)
+ ifneq ($(CCFLAGS32),)
+ 	cd libpc_32; $(AR) cru ../libsqlptc_32.a $(OBJS)
+ 	$(RANLIB) libsqlptc_32.a
+ endif
+ 
++libpc_prof:
++	-mkdir libpc_prof
++libpc_32:
++	-mkdir libpc_32
++
+ install : libsqlptc.a libsqlptc_p.a
++ifeq (@BUILDTYPE@, 64bit)
++	-mkdir $(LIB)/lib64 
++	cp libsqlptc.a $(LIB)/lib64
++	cp libsqlptc_p.a $(LIB)/lib64
++	$(RANLIB) $(LIB)/lib64/libsqlptc.a
++	$(RANLIB) $(LIB)/lib64/libsqlptc_p.a
++ifneq ($(CCFLAGS32),)
++	cp libsqlptc_32.a $(LIB)
++	cp libsqlptc_p.a $(LIB)
++	$(RANLIB) $(LIB)/libsqlptc_32.a
++	$(RANLIB) $(LIB)/libsqlptc_p.a
++else
+ 	cp libsqlptc.a $(LIB)
+ 	cp libsqlptc_p.a $(LIB)
+ 	$(RANLIB) $(LIB)/libsqlptc.a
+ 	$(RANLIB) $(LIB)/libsqlptc_p.a
++endif
++else
++# simple 32bit case
++	cp libsqlptc.a $(LIB)
++	cp libsqlptc_p.a $(LIB)
++	$(RANLIB) $(LIB)/libsqlptc.a
++	$(RANLIB) $(LIB)/libsqlptc_p.a
++endif
+ 	if [ -f libsqlptc.o  ] ; then cp libsqlptc.o  $(LIB); fi
+ 	if [ -f libsqlptc.sl ] ; then cp libsqlptc.sl $(LIB); fi
+ 	if [ -f libsqlptc.so ] ; then cp libsqlptc.so $(LIB); fi
+@@ -269,6 +294,8 @@
+ 
+ clean:
+ 	rm -f libsqlptc.a libsqlptc_p.a *.o libpc_prof/*.o Version.c
++	rm -f libsqlptc.a libsqlptc_32.a libsqlptc_p.a *.o \
++	  libpc_prof/*.o libpc_32/*.o Version.c
+ 
+ depend:	sources
+ 	/bin/grep '^#[ 	]*include' $(SRCS) | grep -v libptc/ | sed \
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/base/ptoc/pcomp/Makefile.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/Makefile.in
+--- ./sys/src/base/ptoc/pcomp/Makefile.in	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/Makefile.in	2005-07-06 19:04:48.000000000 +0200
+@@ -31,7 +31,7 @@
+ 
+ xmkpgenc: xpgenc.mk
+ 	$(MAKE) -f xpgenc.mk pgenc
+-	
++
+ 
+ mkpgenc: pgenc.mk
+ 	$(MAKE) -f pgenc.mk pgenc
+@@ -62,7 +62,7 @@
+ 	$(MAKE) -f pgenc.mk y.tab.c tokens.i
+ 	$(MKDEP)  -f pgenc.mk -I ../include $(DEBUG) y.tab.c $(SOURCES)
+ 	rm maketail
+-	
++
+ xpgenc.mk: make.head
+ 	$(MKRULES) -p2 $(SOURCES) > maketail
+ 	cat make.head maketail > xpgenc.mk
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/base/ptoc/tools/makedepend/main.c /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/tools/makedepend/main.c
+--- ./sys/src/base/ptoc/tools/makedepend/main.c	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/base/ptoc/tools/makedepend/main.c	2005-07-06 19:04:48.000000000 +0200
+@@ -1,23 +1,27 @@
+ /* @(#)tools/makedepend/main.c
+  */
+-#ifdef hpux
+-#define sigvec sigvector
+-#endif /* hpux */
+ #include	<sys/signal.h>
+ 
+ #ifdef SYSV
+ #include <unistd.h>
+ #endif
+ 
++#include "../../include/devconfig.h"
+ #include "def.h"	/* 1992-Jul-13 J.Bruehe  take system includes first */
+ 
+-#if u3b || M32 || u3b15 || u3b5 || u3b2 || pyr || sun || ultrix
+-#define sigvec sigvector
+-#endif /* several */
+-
+-#if __hp9000s700 || __ia64
+-#define sigvec sigvectorit
+-#endif /* hpux */
++#if ! defined(HAVE_SIGVEC)
++# if defined(HAVE_SIGVECTOR)
++#  define sigvec sigvector
++# elif defined(HAVE_SIGVECTORIT)
++#  define sigvec sigvectorit
++# else
++   struct  sigvec {
++           int     (*sv_handler)();        /* signal handler */
++           int     sv_mask;                /* signal mask to apply */
++           int     sv_flags;               /* see signal options below */
++   };
++# endif
++#endif
+ 
+ #ifdef DEBUG
+ int	debug;
+@@ -72,19 +76,7 @@
+ boolean	verbose = FALSE;
+ boolean	show_where_not = FALSE;
+ 
+-#if _IBMR2 || OSF1 || LINUX	/* 1992-Jul-13 J.Bruehe  type is machine specific */
+-void	catch();
+-#else
+-int	catch();
+-#endif
+-
+-#if !( _IBMR2 || OSF1 || LINUX || HP9 || FREEBSD )	/* 1992-Jul-13 J.Bruehe  here, from <sys/signal.h> */
+-struct  sigvec {
+-        int     (*sv_handler)();        /* signal handler */
+-        int     sv_mask;                /* signal mask to apply */
+-        int     sv_flags;               /* see signal options below */
+-};
+-#endif	/* _IBMR2 || OSF1 */
++RETSIGTYPE catch();
+ 
+ struct sigvec sig_vec = {
+ 	catch,
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/tt/bison/Makefile.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/tt/bison/Makefile.in
+--- ./sys/src/tt/bison/Makefile.in	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/tt/bison/Makefile.in	2005-07-06 19:04:48.000000000 +0200
+@@ -35,8 +35,8 @@
+ # -DHAVE_STRERROR	If you have strerror function.
+ DEFS = @DEFS@
+ 
+-CFLAGS = -g
+-LDFLAGS =
++CFLAGS = @CFLAGS@
++LDFLAGS = @LDFLAGS@
+ 
+ LIBS = @LIBS@
+ 
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/tt/flex/Makefile.in /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/tt/flex/Makefile.in
+--- ./sys/src/tt/flex/Makefile.in	2005-07-06 19:01:29.000000000 +0200
++++ /tmp/dpep-work.bWVp7B/maxdb-buildtools-562049/sys/src/tt/flex/Makefile.in	2005-07-06 19:04:48.000000000 +0200
+@@ -17,7 +17,7 @@
+ CFLAGS = @CFLAGS@
+ CPPFLAGS = @CPPFLAGS@
+ DEFS = @DEFS@
+-LDFLAGS = 
++LDFLAGS =  @LDFLAGS@
+ LIBS = @LIBS@
+ 
+ # Installation targeting.  Files will be installed under the tree

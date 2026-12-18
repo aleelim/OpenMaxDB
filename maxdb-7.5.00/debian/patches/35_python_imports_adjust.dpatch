@@ -1,0 +1,100 @@
+#! /bin/sh -e
+## 35_python_imports_adjust.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Python modules should not try different python versions on load.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbm.py /tmp/dpep.XZesof/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbm.py
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbm.py	2005-04-20 20:24:43.000000000 +0200
++++ /tmp/dpep.XZesof/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbm.py	2005-04-20 20:24:50.000000000 +0200
+@@ -18,19 +18,5 @@
+ #    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ #    ========== licence end
+ 
+-try:
+-    from pythondef.dbm import *
+-    from pythondef.dbm import _buildInfo
+-except ImportError:
+-    def importVersionSpecific ():
+-        import sys
+-        pythonVersion = sys.version [:3]
+-        shortVersion = pythonVersion [0] + pythonVersion [2]
+-        subpackage = 'python-py%s' % shortVersion
+-        if hasattr (sys, 'maxunicode') and (sys.maxunicode > 65535):
+-            subpackage = subpackage + 'ucs4'
+-        module = __import__ (subpackage + '.dbm', globals (), locals (), ['*'])
+-        globals ().update (module.__dict__)
+-    importVersionSpecific ()
+-    del importVersionSpecific
+-
++from pythondef.dbm import *
++from pythondef.dbm import _buildInfo
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loader.py /tmp/dpep.XZesof/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loader.py
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loader.py	2005-04-20 20:24:43.000000000 +0200
++++ /tmp/dpep.XZesof/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loader.py	2005-04-20 20:24:50.000000000 +0200
+@@ -18,19 +18,5 @@
+ #    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ #    ========== licence end
+ 
+-try:
+-    from pythondef.loader import *
+-    from pythondef.loader import _buildInfo
+-except ImportError:
+-    def importVersionSpecific ():
+-        import sys
+-        pythonVersion = sys.version [:3]
+-        shortVersion = pythonVersion [0] + pythonVersion [2]
+-        subpackage = 'python-py%s' % shortVersion
+-        if hasattr (sys, 'maxunicode') and (sys.maxunicode > 65535):
+-            subpackage = subpackage + 'ucs4'
+-        module = __import__ (subpackage + '.loader', globals (), locals (), ['*'])
+-        globals ().update (module.__dict__)
+-    importVersionSpecific ()
+-    del importVersionSpecific
+-
++from pythondef.loader import *
++from pythondef.loader import _buildInfo
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sql.py /tmp/dpep.XZesof/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sql.py
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sql.py	2005-04-20 20:24:43.000000000 +0200
++++ /tmp/dpep.XZesof/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sql.py	2005-04-20 20:24:50.000000000 +0200
+@@ -18,19 +18,5 @@
+ #    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ #    ========== licence end
+ 
+-try:
+-    from pythondef.sql import *
+-    from pythondef.sql import _buildInfo
+-except ImportError:
+-    def importVersionSpecific ():
+-        import sys
+-        pythonVersion = sys.version [:3]
+-        shortVersion = pythonVersion [0] + pythonVersion [2]
+-        subpackage = 'python-py%s' % shortVersion
+-        if hasattr (sys, 'maxunicode') and (sys.maxunicode > 65535):
+-            subpackage = subpackage + 'ucs4'
+-        module = __import__ (subpackage + '.sql', globals (), locals (), ['*'])
+-        globals ().update (module.__dict__)
+-    importVersionSpecific ()
+-    del importVersionSpecific
+-
++from pythondef.sql import *
++from pythondef.sql import _buildInfo

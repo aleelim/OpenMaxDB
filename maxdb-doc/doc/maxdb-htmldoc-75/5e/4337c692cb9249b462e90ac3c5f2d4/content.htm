@@ -1,0 +1,499 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:02:19 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="BAC4966D02C65C44BA8A5DBEE9D37E42">
+
+<meta name="LOIO_GUID" content="5E4337C692CB9249B462E90AC3C5F2D4">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Installing and Updating the Database Software (MaxDB: Installation Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}p.NoteParagraph2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "5e4337c692cb9249b462e90ac3c5f2d4";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Installing and Updating the Database
+
+Software</span>&nbsp;<A HREF="../../5e/4337c692cb9249b462e90ac3c5f2d4/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Implementation
+
+Considerations</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can install or update the database software either interactively, or in the
+
+background.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can install complete <A HREF="../../a7/54393c3eb3036be10000000a11402f/content.htm">installation
+profiles</a>, or just install or update individual <A HREF="../../80/5b3c3cf0344e4de10000000a11402f/content.htm">software
+components</a>. The installation program itself decides whether it is dealing
+
+with a new installation or an update. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+system <A HREF="../../d7/08443ca607d75ce10000000a11402f/content.htm">logs</a> the
+
+installation process.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Before
+
+you start the installation or upgrade of the database software:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Make sure you
+
+have taken precautions against the most common errors that can cause an
+
+installation or update to crash (see <A HREF="../../3c/fe4f3e58717937e10000000a114084/content.htm">Troubleshooting</a>).</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Inform
+
+yourself about the advantages and disadvantages of interactive and background
+
+installations.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Decide
+
+whether you need one or more database instances.</span></p>
+
+
+
+<p class="NoteIcon2"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/recommen.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you plan to run multiple database instances, we
+
+recommend a separate (parallel) software installation for each database
+
+instance. This makes subsequent updates easier, since any errors will only
+
+affect one database instance.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose an
+
+appropriate installation profile, or decide whether, in special cases, you
+
+only need to install or update one or more individual software components.
+
+However, you can install individual components in the background
+
+only.</span></p>
+
+
+
+<p class="NoteIcon2"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/recommen.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>We recommend strongly that you always perform your
+
+installation or update with installation profiles. This is a simple and secure
+
+way of choosing the database software installation that meets your
+
+needs.</span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Conventions</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>See <A HREF="../../34/fce67819f97245a073d79c87daaa24/content.htm">Variables</a>, <A HREF="../../00/67bcbbc3eea34cb5d4f11b1f9102a5/content.htm">Supported
+Operating Systems and Platforms</a>, <A HREF="../../f5/79cbc15e25954690932796279eaf03/content.htm">Authorization Concept
+for UNIX Operating Systems</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Interactive
+
+Installation/Update</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In an
+
+interactive installation or update, you install complete installation
+
+profiles. The installation program SDBINST queries all necessary information,
+
+and offers you defaults and options for the installation profiles and
+
+installation paths. The program then installs the software package and
+
+registers it.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Background
+
+Installation/Update</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In a
+
+background installation or update, you use options to specify the information
+
+needed by SDBINST. The actual installation process then runs in the
+
+background.</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Advantages of
+
+Installation in the Background</span></h4>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Performing an
+
+installation or an upgrade in the background takes less time.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have the
+
+option of installing or updating individual software components (parts of
+
+installation profiles).</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You can use
+
+an embedding in a call script to generate identical database software
+
+installations on different servers.</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Disadvantages of
+
+Installation in the Background</span></h4>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You must
+
+enter all the required options in the call script correctly and completely.
+
+</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The system
+
+determines some options from the software packages only at runtime. This means
+
+that the system cannot check the completeness of the information at the start
+
+of the installation. It starts the installation, and then interrupts it only
+
+when any information is missing.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Installation/Update
+
+with Installation Profiles</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can choose between various combinations of software components. Each
+
+individual combination fulfils a different purpose. You choose the
+
+installation profile that is appropriate for your needs, and do not need to
+
+worry about the sequence of the installation, or any dependencies between
+
+software components, to obtain a fully functioning software
+
+installation.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>To
+
+perform a <b>standard</b> installation or update of the <b>entire database
+
+software package</b>, choose the installation profile <i>all</i>.</span></p>
+
+
+
+<p class="NoteIcon2"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1028" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For a short description of the <b>standard</b>
+
+installation or update of the <b>entire database software package</b>, see the
+
+documentation <A HREF="../../7d/e0e17e60420b4ea28123288530d77b/content.htm">Database Software
+Installation Guide</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Installation/Update of
+
+Software Components</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+install individual components of the database software to just update parts of
+
+your database software installation. We recommend this installation procedure
+
+in special cases only.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In
+
+this procedure, you must take into account the dependencies between the
+
+individual software components. Otherwise, you see an error message that tells
+
+you about this, and the system terminates the installation.</span></p>
+
+
+
+<p class="NoteIcon2"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1029" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Background Installation of the Software Component
+
+Precompiler (CPC &lt;version&gt;)</span></b></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You want to update only the C++ Precompiler in your
+
+existing software installation. You start the installation of the software
+
+component <span class="Object">CPC SDK &lt;version&gt;</span>. The system
+
+recognizes that this component requires a new version of the software
+
+component <span class="Object">CPC Base</span>. You are reminded that the
+
+package <span class="Object">CPC SDK &lt;version&gt;</span> depends on the
+
+package <span class="Object">CPC Base</span>, which must be installed first.
+
+The installation terminates.</span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>This means that, if there are many dependencies, you
+
+will have to restart the installation many times (each time with a different
+
+installation package).</span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You can avoid this problem by using, for example,
+
+the installation profile <span class=
+
+"Object">C&nbsp;Precompiler</span>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../a0/ffa6853f8696499a859ead96d97e55/content.htm">Installing/Updating
+Software on UNIX</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../2d/10b4fec9d3c44abc6edcf2d3ca2c32/content.htm">Installing/Updating
+Software on Linux</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../b9/483e3ed87b561ee10000000a114084/content.htm">Installing/Updating
+Software on Microsoft Windows</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

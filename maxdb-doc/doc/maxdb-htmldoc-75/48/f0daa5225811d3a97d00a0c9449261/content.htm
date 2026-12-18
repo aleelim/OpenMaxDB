@@ -1,0 +1,332 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:00:09 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="CBEF0DBF2FAD5D4685D014FCA0A79A0E">
+
+<meta name="LOIO_GUID" content="48F0DAA5225811D3A97D00A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>CREATE USER Statement (create_user_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "48f0daa5225811d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">CREATE USER Statement
+
+(create_user_statement)</span>&nbsp;<A HREF="../../48/f0daa5225811d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The CREATE USER statement
+
+(</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>create_user_statement</span></span><span
+
+ lang="EN-US">) defines a <A HREF="../../b7/deb93a4b15cb42a14afde79c88f2d9/content.htm">user</a>. The
+
+existence and the properties of the user are recorded in the database catalog
+
+in the form of metadata.</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;create_user_statement&gt;
+
+::= CREATE USER &lt;user_name&gt; PASSWORD &lt;password&gt;<br>
+
+[&lt;user_mode&gt;] <br>
+
+[TIMEOUT &lt;unsigned_integer&gt;] [COSTWARNING &lt;unsigned_integer&gt;]
+
+[COSTLIMIT &lt;unsigned_integer&gt;] [[NOT] EXCLUSIVE] [DEFAULTCODE &lt;ASCII
+
+| UNICODE&gt;]<br>
+
+| CREATE USER &lt;user_name&gt; PASSWORD &lt;password&gt; LIKE
+
+&lt;source_user&gt;<br>
+
+| CREATE USER &lt;user_name&gt; PASSWORD &lt;password&gt; USERGROUP
+
+&lt;usergroup_name&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../44/c276abb11d11d2a97100a0c9449261/content.htm">user_name</a>, <A HREF="../../6a/bfda4422ef11d3a97d00a0c9449261/content.htm">user_mode</a>, <A HREF="../../d7/fa5199a62b11d2a97100a0c9449261/content.htm">unsigned_integer</a>,
+
+<A HREF="../../44/c276a8b11d11d2a97100a0c9449261/content.htm">usergroup_name</a></span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The current user must be a <A HREF="../../48/0c160e85a546448bce36208d0256dc/content.htm">database administrator
+(DBA user)</a>. The user is the owner of the created user. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The specified user name must not be
+
+identical to the name of an existing user, a <A HREF="../../3c/67d08a05c93d43bc4220eb3df48dfc/content.htm">user group</a>, or a
+
+<A HREF="../../48/8af5b0a54f11d2a97100a0c9449261/content.htm">role</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The password (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>password</span></span><span
+
+ lang="EN-US">) must be specified when an database session is started. It
+
+ensures that only authorized users can access the database system.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Unsigned integers (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>unsigned_integer</span></span><span
+
+ lang="EN-US">) must always be greater than 0.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Unlimited disk space is available to
+
+the user for the storage of his or her private and temporary tables (in the
+
+context of the sizes specified for the data volumes during the
+
+installation).</span></p>
+
+
+
+<h5><span lang="EN-US">TIMEOUT</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The <A HREF="../../5f/04a521376fa44a910797138d4ed497/content.htm">timeout value</a> is
+
+specified in seconds and must be between 30 and 32400.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Only the <A HREF="../../df/ce87b70c35b441af249146c65f5776/content.htm">database system
+administrator (SYSDBA user)</a> can define users with the timeout value
+
+0.</span></p>
+
+
+
+<h5><span lang="EN-US">COSTWARNING/COSTLIMIT</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">COSTWARNING and COSTLIMIT limit costs
+
+by preventing users from executing <span style=
+
+'text-transform:uppercase'>query </span>statements or <span style=
+
+'text-transform:uppercase'>insert </span>statements in the form of
+
+INSERT...SELECT... beyond a specified degree of complexity.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Before these SQL statements are
+
+executed, the costs expected to result from this statement are estimated. This
+
+SELECT costs estimate can be output with the <A HREF="../../40/13120c2fa511d3a98100a0c9449261/content.htm">EXPLAIN statement</a>.
+
+In interactive mode, the estimated SELECT cost value is compared with the
+
+COSTWARNING and COSTLIMIT values specified for the user. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The COSTWARNING and COSTLIMIT values
+
+are ignored with <span style='text-transform:uppercase'>query
+
+</span>statements or <span style='text-transform:uppercase'>insert
+
+</span>statements in the form INSERT...SELECT... which are embedded in a
+
+programming language.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">COSTWARNING</span></b><span lang=
+
+"EN-US">: specifies the estimated SELECT cost value beyond which the user
+
+receives a warning. In this case, the user is asked whether he or she really
+
+wants to execute the SQL statement.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">COSTLIMIT</span></b><span lang=
+
+"EN-US">: specifies the estimated SELECT cost value beyond which the SQL
+
+statement is not executed.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The COSTLIMIT value must be greater
+
+than the COSTWARNING value.</span></p>
+
+
+
+<h5><span lang="EN-US">EXCLUSIVE</span></h5>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">EXCLUSIVE</span></b><span lang=
+
+"EN-US">: prevents the user from opening two different database sessions
+
+simultaneously.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">NOT EXCLUSIVE</span></b><span lang=
+
+"EN-US">: allows the user to open several database sessions
+
+simultaneously.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the EXCLUSIVE condition is not
+
+specified, EXCLUSIVE is assumed implicitly (without NOT).</span></p>
+
+
+
+<h5><span lang="EN-US">DEFAULTCODE &lt;ASCII | UNICODE&gt;</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The value of the <A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">special database
+parameter</a> DEFAULT_CODE is overridden with the <A HREF="../../6e/d1df3b48c90134e10000000a114084/content.htm">code attribute</a>
+
+specified in DEFAULTCODE for the objects of the specified user.</span></p>
+
+
+
+<h5><span lang="EN-US">LIKE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The current user must have owner
+
+authorization over the source user (</span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>source_user</span></span><span
+
+ lang="EN-US">).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the source user <b>is not a member
+
+of a user group</b>, the new user receives the same user class and values for
+
+PERMLIMIT, TEMPLIMIT, TIMEOUT, COSTWARNING, COSTLIMIT, and EXCLUSIVE as the
+
+source user. The new user receives all the privileges that the source user was
+
+granted by other users.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the source user is a <b>member of a
+
+user group</b>, a new member is created in this user group with the new user
+
+name.</span></p>
+
+
+
+<h5><span lang="EN-US">USERGROUP</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The user issuing the SQL statement
+
+must be the owner of the specified user group. The new user then becomes a
+
+member of this user group.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

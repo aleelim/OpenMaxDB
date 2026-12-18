@@ -1,0 +1,381 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:10:42 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="EF42FEFFD816BF448C633C243B26B229">
+
+<meta name="LOIO_GUID" content="9BF193F418D0479D90A3837290483471">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Handling Errors with WHENEVER Statements (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.TableHeading { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; font-weight:bold; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "9bf193f418d0479d90a3837290483471";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Handling Errors with WHENEVER Statements</span>&nbsp;<A HREF="../../9b/f193f418d0479d90a3837290483471/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use WHENEVER statements to program standard error handling procedures for
+
+errors and exceptions that can occur when <A HREF="../../b8/ca38971c204a0eb21106120fa1cfcf/content.htm">embedded SQL
+statements</a> are executed.</span><span lang="EN-US"> </span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>You can check four different types of
+
+database system <A HREF="../../5a/624f3db8fad824e10000000a114084/content.htm">messages</a>, and
+
+choose from four standard reactions to these messages.</span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Use a WHENEVER statement if, for example, the
+
+application program does not query the values of the messages </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcode</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>or
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlwarn0</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+after an SQL statement.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="TableHeading"><span lang="DE" style=
+
+'font-family:"Courier New"'>EXEC&nbsp;SQL&nbsp;WHENEVER&nbsp;&lt;condition&gt;&nbsp;&lt;action&gt;;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Where
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;condition&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> is one of the following
+
+cases:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>SQLWARNING</span></b></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlwarn0</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> has
+
+the value </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+W</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>.<br>
+
+ At least one warning exists.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>SQLERROR</span></b></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcode</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> has a
+
+negative value.</span><span lang="DE"><br>
+
+ </span><span lang="EN-US" style='mso-ansi-language:EN-US'>An error has
+
+occurred.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>NOT&nbsp;FOUND</span></b></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcode</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> has
+
+the value 100 (ROW NOT FOUND). No table row found.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>SQLEXCEPTION</span></b></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcode</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> has a
+
+positive value greater than 100. An exception has occurred.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;action&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>, specify one of the possible <A HREF="../../b6/e3119586db4403bb375e72890ac5a4/content.htm">actions for
+WHENEVER statements</a>.</span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>SQLERROR</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> occurs, the application program
+
+must terminate, and the error must be analyzed.</span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you call an error handling function
+
+</span><b><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>&lt;action&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> that also contains SQL
+
+statements, and these SQL statements can send error messages, then start the
+
+function with a WHENEVER CONTINUE statement to avoid endless loops.</span></p>
+
+
+
+<p class="NoteIcon1"><b><span lang="DE"><img border="0" src=  "h-00100010000_image002.gif">Example</span></b></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>EXEC SQL WHENEVER SQLEND
+
+CALL CheckSQLCode(&amp;sqlca);</span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>EXEC SQL SELECT DIRECT
+
+NAME, LOC<br>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>INTO :name, :loc FROM HOTEL KEY HNO = :hno;</span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>void
+
+CheckSQLCode(sqlcatype *sqlca)</span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ <br>
+
+</span></span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>{<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>if (sqlca-&gt;sqlcode != 0)
+
+{<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>code =
+
+sqlca-&gt;sqlcode;<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>EXEC SQL WHENEVER
+
+SQLERROR CONTINUE;<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>EXEC SQL INSERT INTO
+
+ERROR VALUES (:code);<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>}<br>
+
+}</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

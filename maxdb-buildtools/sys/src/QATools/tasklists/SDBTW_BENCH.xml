@@ -1,0 +1,320 @@
+<tasklist>
+
+	<!-- 1. Level: Only one start task allowed -->
+
+	<headtask>
+		<tasklistname>§OS_NAME§ TestServer §HOSTNAME§</tasklistname>
+		<taskname>Test §HOSTNAME§: Starter</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<user>makefact</user>
+		<platform>§PLATFORM§</platform>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/starter.log</logfile>
+		<successor>§HOSTNAME§: Monday Lunch Benchmark Scheduler</successor>
+		<successor>§HOSTNAME§: Workday Evening Benchmark Scheduler</successor>
+		<successor>§HOSTNAME§: Housekeeping Scheduler</successor>
+	</headtask>
+	
+	<!-- 2. Level: Scheduler Tasks -->
+	
+	<task>
+		<taskname>§HOSTNAME§: Weekend Test Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<returncode>0</returncode>
+		<export>
+			<varname>WORK_PROFILE</varname>
+			<content>weekend</content>
+		</export>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/weekend_test_scheduler.log</logfile>
+	    <executiontime>0 3 * * 6</executiontime>
+		<successor>§HOSTNAME§: Test Lock Machine</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Workday Test Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<returncode>0</returncode>
+		<export>
+			<varname>WORK_PROFILE</varname>
+			<content>workday</content>
+		</export>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/workday_test_scheduler.log</logfile>
+	    <executiontime>0 1 * * 2-5</executiontime>
+		<successor>§HOSTNAME§: Test Lock Machine</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<returncode>0</returncode>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/housekeeping_scheduler.log</logfile>
+	    <executiontime>0 0 * * 2-6</executiontime>
+		<successor>§HOSTNAME§: Housekeeping Stop Tasks</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Workday Evening Benchmark Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<returncode>0</returncode>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/workday_evening_benchmark_scheduler.log</logfile>
+	    <executiontime>30 18 * * 1-5</executiontime>
+		<successor>§HOSTNAME§: Benchmark Stop Tasks</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Monday Lunch Benchmark Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<returncode>0</returncode>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/monday_lunch_benchmark_scheduler.log</logfile>
+	    <executiontime>0 12 * * 1</executiontime>
+		<successor>§HOSTNAME§: Benchmark Stop Tasks</successor>
+	</task>
+
+	<!-- Test task chain -->
+
+	<task>
+		<taskname>§HOSTNAME§: Test Lock Machine</taskname>
+		<command>perl §TESTDBPATH§\file_sema.pl -name §TESTDBPATH§\Locks\§HOSTNAME§ -timeout=10 -lock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/test_lock_machine.log</logfile>
+		<successor>§HOSTNAME§: Test Select Packages</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Test Select Packages</taskname>
+		<command>perl §TESTDBPATH§\test_selector.pl -profile %WORK_PROFILE%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>TESTGROUPS</varname>
+		</export>
+		<export>
+			<varname>SYNC_LOW</varname>
+		</export>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/test_selector_%DATE%.log</logfile>
+		<successor>§HOSTNAME§: Test Run Test#0</successor>
+		<successor>§HOSTNAME§: Test Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Test Run Test</taskname>
+		<command>perl §TESTDBPATH§\testdb.pl %TEST_PKGS% %TESTGROUPS% -test_profile %WORK_PROFILE% %SYNC_LOW%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/test_run_%DATE%.log</logfile>
+		<error_continue>CONTINUE</error_continue>
+		<successor>§HOSTNAME§: Test Unlock Machine 2#0</successor>
+		<successor>§HOSTNAME§: Test Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Test Unlock Machine</taskname>
+		<command>perl §TESTDBPATH§\file_sema.pl -name §TESTDBPATH§\Locks\§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<startdir>§STARTDIR§</startdir>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/test_unlock_machine.log</logfile>
+		<timeoutaction>BREAK</timeoutaction>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Test Unlock Machine 2</taskname>
+		<command>perl §TESTDBPATH§\file_sema.pl -name §TESTDBPATH§\Locks\§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/test_unlock_machine.log</logfile>
+		<timeoutaction>BREAK</timeoutaction>
+	</task>
+
+	<!-- Housekeeping task chain -->
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Stop Tasks</taskname>
+		<command>/devtool/local/bin/perl /sapmnt/depot/prodprojects/DTM/§DTMVER§/cfg/scripts/stopTaskList.pl -debug -level=1</command>
+		<host>§DTMSERVER§</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/stop_tasks.log</logfile>
+		<timeoutaction>BREAK</timeoutaction>
+		<successor>§HOSTNAME§: Housekeeping Reboot Machine</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Reboot Machine</taskname>
+		<command>/devtool/local/bin/perl /sapmnt/depot/prodprojects/DTM/§DTMVER§/cfg/scripts/sendCmdAndWait.pl -host §HOSTNAME§ -user makefact -force_rc=0 -cmd_timeout=60 -post_sleep §REBOOTTIME§ §REBOOTCMD§</command>
+		<host>ls0103</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/reboot_machine_%DATE%.log</logfile>
+		<successor>§HOSTNAME§: Housekeeping Init Machine Lock</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Init Machine Lock</taskname>
+		<command>perl §TESTDBPATH§\file_sema.pl -name §TESTDBPATH§\Locks\§HOSTNAME§ -timeout=10 -init=1 -forcable=0 -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/init_machine_lock.log</logfile>
+		<successor>§HOSTNAME§: Housekeeping Clear Release Locks</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Clear Release Locks</taskname>
+		<command>perl §TESTDBPATH§\test_selector.pl -clear_locks -no_test</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/housekeeping_clear_release_locks.log</logfile>
+	</task>
+
+	<!-- Benchmark task chain -->
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Stop Tasks</taskname>
+		<command>/devtool/local/bin/perl /sapmnt/depot/prodprojects/DTM/§DTMVER§/cfg/scripts/stopTaskList.pl -debug -level=1</command>
+		<host>§DTMSERVER§</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/stop_tasks.log</logfile>
+		<timeoutaction>BREAK</timeoutaction>
+		<successor>§HOSTNAME§: Benchmark Reboot Machine</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Reboot Machine</taskname>
+		<command>/devtool/local/bin/perl /sapmnt/depot/prodprojects/DTM/§DTMVER§/cfg/scripts/sendCmdAndWait.pl -host §HOSTNAME§ -user makefact -force_rc=0 -cmd_timeout=60 -post_sleep §REBOOTTIME§ §REBOOTCMD§</command>
+		<host>ls0103</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/reboot_machine_%DATE%.log</logfile>
+		<successor>§HOSTNAME§: Benchmark Init Machine Lock</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Init Machine Lock</taskname>
+		<command>perl §TESTDBPATH§\file_sema.pl -name §TESTDBPATH§\Locks\§HOSTNAME§ -timeout=10 -init=1 -forcable=0 -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/init_machine_lock.log</logfile>
+		<successor>§HOSTNAME§: Benchmark Run Test</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Run Test</taskname>
+		<command>perl §TESTDBPATH§\benchmark.pl -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/benchmark_%DATE%.log</logfile>
+		<successor>§HOSTNAME§: Benchmark Unlock Machine 2#0</successor>
+		<successor>§HOSTNAME§: Benchmark Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Unlock Machine</taskname>
+		<command>perl §TESTDBPATH§\file_sema.pl -name §TESTDBPATH§\Locks\§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/benchmark_unlock_machine.log</logfile>
+		<timeoutaction>BREAK</timeoutaction>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Unlock Machine 2</taskname>
+		<command>perl §TESTDBPATH§\file_sema.pl -name §TESTDBPATH§\Locks\§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<startdir>§STARTDIR§</startdir>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/benchmark_unlock_machine.log</logfile>
+		<timeoutaction>BREAK</timeoutaction>
+	</task>
+
+
+</tasklist>

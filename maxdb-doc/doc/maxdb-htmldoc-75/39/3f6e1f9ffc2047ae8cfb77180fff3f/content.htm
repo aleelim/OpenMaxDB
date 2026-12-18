@@ -1,0 +1,616 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:58:04 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="6BC752FF804B334C91338B3CEF6B91FC">
+
+<meta name="LOIO_GUID" content="393F6E1F9FFC2047AE8CFB77180FFF3F">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Example for Creating a Table with Java (MaxDB: JDBC Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.UserInput { font-weight:bold;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "393f6e1f9ffc2047ae8cfb77180fff3f";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/examplic.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Example for Creating a Table with
+
+Java</span>&nbsp;<A HREF="../../39/3f6e1f9ffc2047ae8cfb77180fff3f/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+the following example to find out how to connect to the database system with
+
+the Java interface. It then shows you how to use an SQL statement supported by
+
+the Loader to create a table, and how to end the connection with the Loader.
+
+The individual steps are listed in the comments in the example.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="DE" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>import
+
+com.sap.dbtech.powertoys.*;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="DE" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>import
+
+com.sap.dbtech.rte.comm.RTEException;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="DE" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>&nbsp;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+public class LoaderDemo</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;
+
+</span>public</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>LoaderDemo
+
+()</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>public static void
+
+main (String [] args)</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&nbsp;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Loader session;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>try {</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>// </span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../5d/f5281c0a54d84bb166fa645437fc0a/content.htm">Connect to the
+Loader</a></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>session = Loader.dbLoader (null, null);</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>catch (RTEException rteExc) {</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>System.out.println ("connect failed: " + rteExc.toString
+
+());</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>return;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>try {</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>// </span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../c7/3c935aaffcd748b75e78087eaa0307/content.htm">Execute Loader
+commands</a>:</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><span
+
+style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+// </span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Log on to
+
+the database instance</span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>session.cmd ("use serverdb TST");</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>session.cmd ("use user TESTUSER TEST");</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>// </span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Create a table with Java</span></p>
+
+
+
+<p class="MsoNormal" style='mso-layout-grid-align:none;text-autospace:none'>
+
+<span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>String result = session.cmd ("CREATE TABLE LOADERTEST
+
+("</span></span></p>
+
+
+
+<p class="MsoNormal" style='mso-layout-grid-align:none;text-autospace:none'>
+
+<span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>+ "TESTCOL VARCHAR (20) )");</span></span></p>
+
+
+
+<p class="MsoNormal" style='mso-layout-grid-align:none;text-autospace:none'>
+
+<span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>System.out.println (result);</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>catch (RTEException rteExc) {</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>System.out.println
+
+("connection broken: " + rteExc.toString ());</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>catch (LoaderException LoaderExc) {</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>System.out.println ("command failed: " + LoaderExc.toString
+
+());</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal" style='mso-layout-grid-align:none;text-autospace:none'>
+
+<span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>finally {</span></span></p>
+
+
+
+<p class="MsoNormal" style='mso-layout-grid-align:none;text-autospace:none'>
+
+<span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+try {</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>// </span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../6d/54bdb89442b047913d93422afeee19/content.htm">End the
+connection to the Loader</a></span></p>
+
+
+
+<p class="MsoNormal" style='mso-layout-grid-align:none;text-autospace:none'>
+
+<span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>session.release ();</span></span></p>
+
+
+
+<p class="MsoNormal" style='mso-layout-grid-align:none;text-autospace:none'>
+
+<span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal" style='mso-layout-grid-align:none;text-autospace:none'>
+
+<span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>catch (RTEException rteExc) {</span></span></p>
+
+
+
+<p class="MsoNormal" style='mso-layout-grid-align:none;text-autospace:none'>
+
+<span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>// ignore</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+}</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

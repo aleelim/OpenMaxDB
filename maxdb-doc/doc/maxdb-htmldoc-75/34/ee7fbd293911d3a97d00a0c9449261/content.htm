@@ -1,0 +1,142 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:57:43 PM -->
+<HTML>
+
+<HEAD>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+
+<title>DELETE statement (MaxDB: Reference Manual)</title>
+
+<META NAME="LOIO_GUID" CONTENT="34EE7FBD293911D3A97D00A0C9449261">
+
+<META NAME="PHIO_GUID" CONTENT="3CB64E3C659A8D2CE10000000A114084">
+
+<META NAME="Template" CONTENT="U:\DB interface packs\BCDB9\sapkeeh.dot">
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "34ee7fbd293911d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY LINK="#0000ff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+
+
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P>DELETE statement&nbsp;<A HREF="../../34/ee7fbd293911d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>The DELETE statement deletes rows in a table.</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Syntax</P>
+
+</B></FONT><FONT FACE="Courier New" SIZE=2><P>&lt;delete_statement&gt; ::= <BR>
+
+&nbsp;&nbsp;DELETE [FROM] &lt;table_name&gt; [&lt;reference_name&gt;] [KEY &lt;key_spec&gt;,...] [WHERE &lt;search_condition&gt;]<BR>
+
+| DELETE [FROM] &lt;table_name&gt; [&lt;reference_name&gt;] WHERE CURRENT OF &lt;result_table_name&gt;</P>
+
+</FONT><FONT FACE="Arial" SIZE=2><P></FONT><A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>table&nbsp;name</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../8b/5fe534b04e11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>reference&nbsp;name</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../48/0d801bb4f211d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>key&nbsp;spec</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>search&nbsp;condition</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>result&nbsp;table&nbsp;name</FONT></A></P>
+
+<B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Explanation</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>The table name must denote an existing base table, view table (see </FONT><A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>Table</FONT></A><FONT FACE="Arial" SIZE=2>), or a </FONT><A HREF="../../48/8af5a1a54f11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>synonym</FONT></A><FONT FACE="Arial" SIZE=2>.</P>
+
+<P>The current user must have the DELETE privilege for the specified table. If the table name identifies a view table, even the owner of the view table may not have the DELETE privilege because the view table cannot be changed.</P>
+
+<B><P>Table name identifies a view table</B>: the rows of the tables on which the view tables are based are deleted.</P>
+
+<B><P>Table name identifies a join view table</B>: only the following rows are deleted:</P>
+
+
+
+<UL>
+
+<LI>Rows in the key table of the join view table</LI>
+
+<LI>Rows in base tables on which the view table is based and that have a 1:1: relationship with the key table.</LI></UL>
+
+
+
+<P>The following specifications determine the rows in the table that are deleted:</P>
+
+
+
+<UL>
+
+<LI>Optional sequence of </FONT><A HREF="../../48/0d801bb4f211d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>key specifications</FONT></A><FONT FACE="Arial" SIZE=2> and optional </FONT><A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>search condition</FONT></A><FONT FACE="Arial" SIZE=2><BR>
+
+<B>Key specification and no search condition</B>: a row with the specified key values already exists. This row is deleted. No rows are deleted if a row with the specified key values does not exist.<BR>
+
+<B>Key specification and a search condition</B>: a row containing the specified key values exists. The search condition is applied to this row. If the search condition is satisfied, then the row is deleted. No rows are deleted if a row with the specified key values does not exist or if a search condition applied to a row is not fulfilled.<BR>
+
+<B>No key specification and a search condition</B>: the search condition is applied to each row in the specified table. All rows for which the search condition is satisfied are deleted.</LI>
+
+<LI>If <B>CURRENT OF </B>is used, i.e. if the cursor position in the </FONT><A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>result table</FONT></A><FONT FACE="Arial" SIZE=2> (</FONT><FONT FACE="Courier New" SIZE=2>result_table_name</FONT><FONT FACE="Arial" SIZE=2>) is specified: no rows are deleted if the cursor is not positioned on a row in the result table.</LI>
+
+<LI>If none of the above specifications were made, all of the rows in the specified table are deleted.</LI>
+
+<LI>If no row is found that satisfies the conditions defined by the optional clauses, the following message appears: </FONT><FONT FACE="Courier New" SIZE=2>100 row not found</FONT><FONT FACE="Arial" SIZE=2>.</LI></UL>
+
+
+
+</FONT><B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>CURRENT OF</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>If CURRENT OF is specified, the table name in the </FONT><A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>FROM clause</FONT></A><FONT FACE="Arial" SIZE=2> of the QUERY statement, with which the result table was built, must be identical to the table name in the DELETE statement.</P>
+
+<P>If CURRENT OF is specified and the cursor is positioned on a row in the result table, the corresponding row is deleted. The corresponding row is the row of the table specified in the FROM clause of the query statement, from which the result table row was formed. This procedure requires that the result table was specified with FOR&nbsp;UPDATE. Afterwards, the cursor is positioned behind the result table row. It is impossible to predict whether or not the updated values in the corresponding row are visible the next time the same row of the result table is accessed.</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>DELETE rule</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>For each row deleted in the course of the delete statement which originates from a referenced table of at least one </FONT><A HREF="../../6d/117c5fd14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>referential CONSTRAINT definition</FONT></A><FONT FACE="Arial" SIZE=2>, one of the following actions is carried out - depending on the </FONT><A HREF="../../b7/3a02376c0aa215e10000009b38f889/content.htm"><FONT FACE="Arial" SIZE=2>DELETE rule</FONT></A><FONT FACE="Arial" SIZE=2> of the referential constraint definition: </P>
+
+
+
+<UL>
+
+<LI>DELETE CASCADE: all matching rows in the corresponding foreign key table are deleted.</LI>
+
+<LI>DELETE RESTRICT: if there are matching rows in the corresponding foreign key table, the delete statement fails.</LI>
+
+<LI>DELETE SET NULL: the NULL value is assigned to the respective foreign key columns of all matching rows in the corresponding foreign key table.</LI>
+
+<LI>DELETE SET DEFAULT: the DEFAULT value that was set with a </FONT><A HREF="../../d0/7638a1d21c11d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>DEFAULT specification</FONT></A><FONT FACE="Arial" SIZE=2> is assigned to the respective foreign key columns of all matching rows in the corresponding foreign key table.</LI></UL>
+
+
+
+</FONT><B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>Trigger</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>If </FONT><A HREF="../../a7/41ee1d605911d3a98800a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>triggers</FONT></A><FONT FACE="Arial" SIZE=2> that are to be executed after a DELETE statement were defined for base tables from which rows are to be deleted with the DELETE statement, they are executed accordingly. The DELETE statement will fail if one of these triggers fails.</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>Further information</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>In the case of the DELETE statement, the third entry of SQLERRD in the SQLCA is set to the number of deleted rows. If this counter has the value -1, either a significant part of the table or the entire table was deleted by the delete statement.</P>
+
+<P>If errors occur in the course of the delete statement, the statement fails, leaving the table unchanged.</P>
+
+<P>&nbsp;</P>
+
+<P>&nbsp;</P></FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY>
+
+</HTML>
+

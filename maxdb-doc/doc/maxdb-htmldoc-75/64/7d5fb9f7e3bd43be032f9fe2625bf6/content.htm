@@ -1,0 +1,213 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:03:09 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="0567856D1C27854AB8E914D3D59880FC">
+
+<meta name="LOIO_GUID" content="647D5FB9F7E3BD43BE032F9FE2625BF6">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Method cmd (MaxDB: Perl Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.TableHeading { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "647d5fb9f7e3bd43be032f9fe2625bf6";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Method cmd</span>&nbsp;<A HREF="../../64/7d5fb9f7e3bd43be032f9fe2625bf6/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="TableHeading"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>$result =
+
+$session-&gt;cmd ($cmd_string);</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+cmd </span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>is a
+
+method of the <A HREF="../../1e/a4ec744a9245478ab75bedea451490/content.htm">class DBM</a>. You use
+
+this method to send the <A HREF="../../1b/00b5d645ba11d4aa1100a0c9430730/content.htm">DBM command</a>
+
+specified under </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+$cmd_string</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>to
+
+the program <A HREF="../../de/3d4a8112d0d849afb87b9d5f4494eb/content.htm">DBM
+Server</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+result of the DBM command is returned.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If the
+
+DBM Server program registers an error, an exception of the class </span><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>DBMServError</span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> is raised.</span></p>
+
+
+
+<p class="NoteIcon7"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifying a valid DBM command</span></p>
+
+
+
+<p class="NoteParagraph7"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>$result = session-&gt;cmd
+
+('db_state');<br>
+
+print "$result\n";</span></b></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Output:</span></p>
+
+
+
+<p class="NoteParagraph7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+State</span></span></p>
+
+
+
+<p class="NoteParagraph7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+OFFLINE</span></span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifying an invalid DBM command</span></p>
+
+
+
+<p class="NoteParagraph7"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>$result =
+
+$session-&gt;cmd ('invalid command');<br>
+
+print "$result\n";</span></b></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Output:</span></p>
+
+
+
+<p class="NoteParagraph7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Error DBM Server: -24977 ERR_COMMAND: unknown command "invalid" at
+
+/opt/sapdb/misc/SAP/DBTech/dbm.pm line 89.</span></span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>(See also: <A HREF="../../44/39bbbfc5135749925e092e50d83bad/content.htm">Method
+rawCmd</a>)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

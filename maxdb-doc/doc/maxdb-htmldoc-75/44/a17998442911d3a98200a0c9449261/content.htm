@@ -1,0 +1,205 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:59:10 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="0BC67B0B272FA44A95AD88742A7B60D7">
+
+<meta name="LOIO_GUID" content="44A17998442911D3A98200A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>SET Statement (set_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "44a17998442911d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>SET Statement
+
+(set_statement)</span>&nbsp;<A HREF="../../44/a17998442911d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+SET statement alters the properties of a <A HREF="../../b4/856a7f8b6c9c44a3d68c917e514557/content.htm">database session</a>.
+
+</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;set_statement&gt; ::= SET ROLE ALL [EXCEPT &lt;role_name&gt;] | SET ROLE
+
+NONE<br>
+
+| SET ROLE &lt;role_name&gt; [IDENTIFIED BY &lt;password&gt;]<br>
+
+| SET ISOLATION LEVEL &lt;unsigned_integer&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../fa/1e3167aa3211d2a97100a0c9449261/content.htm">role_name</a>, <A HREF="../../8b/5fe531b04e11d2a97100a0c9449261/content.htm">password</a>, <A HREF="../../d7/fa5199a62b11d2a97100a0c9449261/content.htm">unsigned_integer</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>SET ROLE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE">DEFAULT ROLE in the <A HREF="../../48/f0dab1225811d3a97d00a0c9449261/content.htm">ALTER USER
+statement</a> or <A HREF="../../48/f0dab4225811d3a97d00a0c9449261/content.htm">ALTER USERGROUP
+statement</a> specifies which of the <A HREF="../../48/8af5b0a54f11d2a97100a0c9449261/content.htm">roles</a> assigned to
+
+the current user or user group is active in the user session or group member
+
+session. If a role is active, the current user has all the privileges that are
+
+included in the role. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">If the ALTER USER statement or ALTER
+
+USERGROUP statement assigns a role to the current user that is activated
+
+automatically when a session is opened, then this role is deactivated when the
+
+SET statement is executed, if it has not been identified by the SET ROLE
+
+specification in the SET statement.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="DE">ALL</span></b><span lang="DE">: all roles
+
+assigned to the current user are active. EXCEPT can be used to exclude
+
+specified roles from activation.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>NONE</span></b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>: none of the roles is active.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="DE">Role name specified</span></b><span lang=
+
+"DE">: the roles specified here must exist and be assigned to the current
+
+user. If a password exists for the role, it must be defined in the <span
+
+style='text-transform:uppercase'>set </span>statement in addition to the owner
+
+of the role.<br>
+
+The role identified with role name is activated.</span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>ISOLATION
+
+LEVEL</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE">Specifying an <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation level</a>
+
+changes the <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">lock behavior</a> for
+
+all subsequent SQL statements of the current database session. The isolation
+
+level is set using an integer without a plus/minus sign after the keywords
+
+ISOLATION LEVEL. </span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>The following values are permissible: 0, 1, 2, 3,
+
+10, 15, 20, and 30.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

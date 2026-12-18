@@ -1,0 +1,207 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:05:03 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="3AAD5C43194A684E8ABAA5C576AF8CF1">
+
+<meta name="LOIO_GUID" content="71310B3F85B2754CA602B778789C743E">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Importing Another Manual Log Backup (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "71310b3f85b2754ca602b778789c743e";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Importing Another Manual Log Backup</span>&nbsp;<A HREF="../../71/310b3f85b2754ca602b778789c743e/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If it
+
+is possible to create another manual (interactive) <A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm">log backup</a> in the
+
+original instance, then you can start the standby instance without losing
+
+data, which means that it is in the same state as the original
+
+instance.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have set
+
+up a <A HREF="../../51/bce93985ac6b47854ec8de980a6e0e/content.htm">standby
+instance</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The standby
+
+instance has not been in the <A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm">operational state</a>
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ONLINE</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> since
+
+it was last initialized.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../eb/b33412a8dd7d47b4eaa815fedee9f2/content.htm">log volumes</a> of the
+
+original instance are not damaged.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You can
+
+create a log backup in the original instance in the operational state
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ADMIN</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="DE">...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Create an
+
+interactive log backup in the original instance.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Import this
+
+log backup into the standby instance.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can now start operating the standby instance as an <A HREF="../../21/5ca126333e71448580e9f74edc2034/content.htm">active
+instance</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

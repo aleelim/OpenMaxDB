@@ -1,0 +1,32 @@
+INTERFACE_VERSION = "0.1"
+PACKAGE_NAME = "CPC SDK §PACKVERS"
+PACKAGE_VERSION = "0"
+SOFTWARE_VERSION = "§RELEASE"
+MODE = "§BIT"
+MIN_VERSION = "7.4.02.00"
+TYPE = "FULL"
+&if $OSSPEC == WIN32
+&if defined BIT64
+TEST_FILE = "sdk/§PACKVERS/pgm/pgm64/pc3.exe"
+&else
+TEST_FILE = "sdk/§PACKVERS/pgm/pc3.exe"
+&endif
+&else
+&if $BIT64 == 1 && ($OSSPEC == AIX || ($OSSPEC == SVR4 && $MACH == SUN) || ($OSSPEC == HPUX && $MACH == PA20W) || ($OSSPEC == LINUX && $MACH == X86_64))
+TEST_FILE = "sdk/§PACKVERS/pgm/pgm64/pc3"
+&else
+TEST_FILE = "sdk/§PACKVERS/pgm/pc3"
+&endif
+&endif
+ALLOW_SKIP = "1"
+MAGIC_MODE = "NOBIT"
+DEFAULT_USER = "sdb"
+DEFAULT_GROUP = "sdba"
+PART_OF = "C Precompiler,Development"
+IS_TOP_OF = "C Precompiler"
+REQUIRE = "CPC Base >= §RELEASE,PCR §PACKVERS = §RELEASE §BIT"
+FILELIST = "cpcsdk.lst"
+SCRIPT = "instcpcsdk"
+BUILD_STRING = "<SDB_SUBST:MAJOR_VERSION>.<SDB_SUBST:MINOR_VERSION>.<SDB_SUBST:FORMATED_CORRECTION_LEVEL> Build <SDB_SUBST:BUILD_NUMBER_EX_STRING>"
+MAKE_ID = "<SDB_SUBST:MAKEID>"
+DESC = "C++ Precompiler"

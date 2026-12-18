@@ -1,0 +1,19 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 44_remove_more_maketargets.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Do not build some of the extra targets used at SAP
+
+@DPATCH@
+diff -urNad maxdb-buildtools-562049/sys/desc/alltools.mac /tmp/dpep.yX1dqw/maxdb-buildtools-562049/sys/desc/alltools.mac
+--- maxdb-buildtools-562049/sys/desc/alltools.mac	2005-06-12 13:28:48.000000000 +0200
++++ /tmp/dpep.yX1dqw/maxdb-buildtools-562049/sys/desc/alltools.mac	2005-06-12 13:36:27.000000000 +0200
+@@ -460,7 +460,7 @@
+ :Perl/scripts/createLCPoolLink.pl
+ &endif
+ 
+-::tt/cpan/SAPDB/Install/xs.mac
++#::tt/cpan/SAPDB/Install/xs.mac
+ :Perl/scripts/prepare_inst.pl
+ 
+ # copy changelist to $TOOL/data

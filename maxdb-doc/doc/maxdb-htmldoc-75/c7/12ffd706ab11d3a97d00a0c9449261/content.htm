@@ -1,0 +1,76 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:15:59 PM -->
+<HTML>
+
+<HEAD>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+
+<title>Updateable View Table (MaxDB: Reference Manual)</title>
+
+<META NAME="LOIO_GUID" CONTENT="C712FFD706AB11D3A97D00A0C9449261">
+
+<META NAME="PHIO_GUID" CONTENT="2C2A453CAFF4F703E10000000A114084">
+
+<META NAME="Template" CONTENT="U:\DB interface packs\BCDB9\sapkeeh.dot">
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "c712ffd706ab11d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY LINK="#0000ff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+
+
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P>Updateable View Table&nbsp;<A HREF="../../c7/12ffd706ab11d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>A view table (see </FONT><A HREF="../../6d/117c44d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>CREATE VIEW statement</FONT></A><FONT FACE="Arial" SIZE=2>) is called updateable if it is not a </FONT><A HREF="../../c7/12ffd406ab11d3a97d00a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>complex view table</FONT></A><FONT FACE="Arial" SIZE=2>, and if it is not based on a complex view table.</P>
+
+<P>For join view tables, that is, view tables whose </FONT><A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>FROM clause</FONT></A><FONT FACE="Arial" SIZE=2> contains more than one table or join table, the following additional conditions must be satisfied: </P>
+
+
+
+<UL>
+
+<LI>Each base table on which the view table is based has a key defined by the user. </LI>
+
+<LI></FONT><A HREF="../../6d/117c5fd14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>Referential CONSTRAINT definitions</FONT></A><FONT FACE="Arial" SIZE=2> must exist between the base tables on which the view table is based. </LI>
+
+<LI>One of the base tables, on which the view table is based, is not a referenced table of a referential CONSTRAINT definition for a different base table of the view table. This table is the <B>key table </B>of the view table. </LI>
+
+<LI>For each base table on which the view table is based, there is a sequence of referential CONSTRAINT definitions so that the respective base table can be accessed from the key table. </LI>
+
+<LI>The referential CONSTRAINT definitions must be reflected as a </FONT><A HREF="../../8c/ccce24c71c11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>JOIN predicate</FONT></A><FONT FACE="Arial" SIZE=2> in the </FONT><A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>search condition</FONT></A><FONT FACE="Arial" SIZE=2> of the CREATE VIEW statement, that is, the condition "key column = foreign key column" must exist for every column in each referential CONSTRAINT definition. </LI>
+
+<LI>The CREATE VIEW statement must contain either the primary key or foreign key column from each referential CONSTRAINT definition as the </FONT><A HREF="../../a5/298aa13dae11d3a98200a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>selected column</FONT></A><FONT FACE="Arial" SIZE=2>, but not both. </LI>
+
+<LI>The view table must be defined with WITH CHECK OPTION. </LI></UL>
+
+
+
+</FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY>
+
+</HTML>
+

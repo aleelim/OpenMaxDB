@@ -1,0 +1,271 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:15:54 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="8771FFD8648E124E8058F5087B5D3AD8">
+
+<meta name="LOIO_GUID" content="C51312C1353B774992DAD9D81372BEAE">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>SQLFILE (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph13 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon13 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "c51312c1353b774992dad9d81372beae";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/object.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>SQLFILE</span>&nbsp;<A HREF="../../c5/1312c1353b774992dad9d81372beae/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can enable the direct transfer of file content in and out of <A HREF="../../0d/996e9f96784d7892cedae547020cce/content.htm">LONG columns</a> by
+
+using the <A HREF="../../76/edcaa4ea987840934fa0b7d9836824/content.htm">predefined data
+type</a> SQLFILE to declare <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host
+variables</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Assign
+
+the name of a file to the value of the host variable. Note the
+
+following:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If this file
+
+already exists, then its content must be a character string (of any length).
+
+The SQL statements INSERT and UPDATE write the content of the file to the LONG
+
+column.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If this file
+
+does not already exist, the SELECT statements of a LONG column generate it
+
+with the specified file name. The column content becomes the content of the
+
+file.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If this file
+
+already exists when a SELECT statement is executed, then the content of the
+
+LONG column is appended to its existing content. If you want to avoid this,
+
+you must delete the existing file before the SELECT statement is executed, for
+
+example, with an <A HREF="../../cd/575fbf6114e348ac375528d6a8e258/content.htm">EXEC COMMAND
+statement</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Any errors in
+
+the processing of the file terminate the SQL statement and trigger a <A HREF="../../5a/624f3db8fad824e10000000a114084/content.htm">database error
+message</a> </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlcode&nbsp;&lt;&nbsp;0</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteIcon13"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph13"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL BEGIN DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph13"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+SQLFILE f1[30] = "document.doc";</span></span></p>
+
+
+
+<p class="NoteParagraph13"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char title[41] = "Manual";</span></span></p>
+
+
+
+<p class="NoteParagraph13"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+SQLFILE f2[30];</span></span></p>
+
+
+
+<p class="NoteParagraph13"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL END DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph13"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL CREATE TABLE documents(title CHAR (40) KEY,<br>
+
+document LONG BYTE);</span></span></p>
+
+
+
+<p class="NoteParagraph13"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL INSERT INTO documents VALUES (:title, :f1);</span></span></p>
+
+
+
+<p class="NoteParagraph13"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+strcpy (f2, "tempdocument.doc");</span></span></p>
+
+
+
+<p class="NoteParagraph13"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL SELECT document INTO :f2 FROM documents<br>
+
+WHERE title = :title;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,280 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:16:44 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="EFEE378420A57C46B3C6D486B22244E1">
+
+<meta name="LOIO_GUID" content="CCDE997F15E711D4AA65006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Python: Example 5 (MaxDB: Loader)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.UserInput { font-weight:bold;}p.NoteParagraph1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ccde997f15e711d4aa65006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/examplic.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Python: Example 5</span>&nbsp;<A HREF="../../cc/de997f15e711d4aa65006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Example of <A HREF="../../0d/fecb5c093711d4aa63006094b92fad/content.htm">calling the Loader
+with Python Script</a></span></p>
+
+
+
+<p class="NoteIcon1"><span lang="DE"><img border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If a command is changed at runtime, for example,
+
+because user inputs are part of the command, syntax errors can easily
+
+occur.</span><span lang="DE"><br>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>The SQL method only
+
+returns SQL error codes.</span><span lang="EN-US"> </span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>You need exceptions to intercept syntax errors
+
+or other Loader errors in the <A HREF="../../a6/888a344e3b11d3aa33006094b92fad/content.htm">commands</a>.</span><span
+
+ lang="DE"> </span></p>
+
+
+
+<p class="NoteParagraph1" style='margin-left:0cm'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Start a database session<br>
+
+Log on to the database instance<br>
+
+Load data to the table using Loader commands and intercept exceptions<br>
+
+Log off</span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Reference to the Python Libraries<br>
+
+# ---------------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+import sys<br>
+
+import loader</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Parse the call arguments<br>
+
+# --------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+user_name = sys.argv [1]<br>
+
+password = sys.argv [2]<br>
+
+database_name = sys.argv [3]<br>
+
+data_path = sys.argv[4]<br>
+
+server_node = ''</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Create a database session for the Loader<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp; </span><br>
+
+# -------------------------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+session = loader.Loader (server_node, database_name)</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Log on to the database instance<br>
+
+# --------------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+session.cmd ('use user %s %s;' % (user_name, password))</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Example of Exception Handling<br>
+
+# -----------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+try:</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&nbsp;&nbsp;loadrc = session.sql ("""DATALOAD TABLE customer<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1-4<br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6-12<br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;zip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;14-18<br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;city&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20-31<br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INFILE
+
+%s\customer.dat""" %data_path )<br>
+
+&nbsp;&nbsp;print "'%s'" % loadrc</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+except loader.LoaderServError, err:</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&nbsp;&nbsp;&nbsp;&nbsp;print 'command failed:', err</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# End the database session<br>
+
+# ------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="DE" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>del
+
+session</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,1369 @@
+<tasklist>
+
+	<!-- 1. Level: Only one start task allowed -->
+
+	<headtask>
+		<tasklistname>§OS_NAME§ TestServer §HOSTNAME§</tasklistname>
+		<taskname>Test §HOSTNAME§: Starter</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<user>remuser</user>
+		<platform>§PLATFORM§</platform>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<successor>§HOSTNAME§: Housekeeping Scheduler</successor>
+		<successor>§HOSTNAME§: TP2 Benchmark Scheduler</successor>
+		<successor>§HOSTNAME§: Wisconsin Benchmark Scheduler</successor>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/starter.log</logfile>
+	</headtask>
+	
+	<!-- 2. Level: Scheduler Tasks -->
+	
+	<task>
+		<taskname>§HOSTNAME§: Workday Test Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<executiontime>0 1 * * 2-5</executiontime>
+		<returncode>0</returncode>
+		<export>
+			<varname>WORK_PROFILE</varname>
+			<content>workday</content>
+		</export>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/workday_scheduler.log</logfile>
+		<successor>01 - §HOSTNAME§: Starter</successor>
+		<successor>02 - §HOSTNAME§: Starter</successor>
+		<successor>03 - §HOSTNAME§: Starter</successor>
+		<successor>04 - §HOSTNAME§: Starter</successor>
+		<successor>05 - §HOSTNAME§: Starter</successor>
+		<successor>06 - §HOSTNAME§: Starter</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Weekend Test Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<executiontime>00 03 * * 6</executiontime>
+		<returncode>0</returncode>
+		<export>
+			<varname>WORK_PROFILE</varname>
+			<content>weekend</content>
+		</export>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/weekend_scheduler.log</logfile>
+		<successor>01 - §HOSTNAME§: Starter</successor>
+		<successor>02 - §HOSTNAME§: Starter</successor>
+		<successor>03 - §HOSTNAME§: Starter</successor>
+		<successor>04 - §HOSTNAME§: Starter</successor>
+		<successor>05 - §HOSTNAME§: Starter</successor>
+		<successor>06 - §HOSTNAME§: Starter</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<returncode>0</returncode>
+		<executiontime>0 0 * * 2-6</executiontime>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/housekeeping_scheduler.log</logfile>
+		<successor>§HOSTNAME§: Housekeeping Stop Tasks</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: TP2 Benchmark Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<returncode>0</returncode>
+		<executiontime>30 18 * * 1-5</executiontime>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/tp2_scheduler.log</logfile>
+		<successor>§HOSTNAME§: Benchmark Stop Tasks</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Wisconsin Benchmark Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<returncode>0</returncode>
+		<executiontime>00 12 * * 1</executiontime>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/wisconsin_scheduler.log</logfile>
+		<successor>§HOSTNAME§: Benchmark Stop Tasks</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Upgrade Test Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<returncode>0</returncode>
+		<executiontime>00 04 * * 6</executiontime>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/upgrade_scheduler.log</logfile>
+		<successor>Upgrade - §HOSTNAME§: Starter</successor>
+	</task>
+
+	<!-- Test task chain for changeroot 01 -->
+
+	<task>
+		<taskname>01 - §HOSTNAME§: Starter</taskname>
+		<command>sleep 10</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<state>§CHR01STATE§</state>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr01_starter.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+			<content>01</content>
+		</export>
+		<successor>01 - §HOSTNAME§: Lock Entry</successor>
+	</task>
+
+	<task>
+		<taskname>01 - §HOSTNAME§: Lock Entry</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -lock -timeout -force -debug -profile %WORK_PROFILE% -mul_chr %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr01_lock.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<successor>01 - §HOSTNAME§: Test Select</successor>
+	</task>
+
+	<task>
+		<taskname>01 - §HOSTNAME§: Test Select</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/test_selector.pl -single_mode -profile %WORK_PROFILE% -is_chr</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr01_test_select_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>01 - §HOSTNAME§: Clean-Up#0</successor>
+		<successor>01 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>01 - §HOSTNAME§: Clean-Up</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_clean.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr01_clean_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>01 - §HOSTNAME§: Destroy#0</successor>
+		<successor>01 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>01 - §HOSTNAME§: Destroy</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_destroy.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr01_destroy_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>01 - §HOSTNAME§: Install#0</successor>
+		<successor>01 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>01 - §HOSTNAME§: Install</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_install.pl -dir %CHR_DIR% %TEST_PKGS%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr01_install_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>01 - §HOSTNAME§: Run Test#0</successor>
+		<successor>01 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>01 - §HOSTNAME§: Run Test</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_test.pl -dir %CHR_DIR% -test_profile %WORK_PROFILE%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr01_run_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>01 - §HOSTNAME§: Unlock Machine 2#0</successor>
+		<successor>01 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>01 - §HOSTNAME§: Unlock Machine</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<task>
+		<taskname>01 - §HOSTNAME§: Unlock Machine 2</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<!-- Test task chain for changeroot 02 -->
+
+	<task>
+		<taskname>02 - §HOSTNAME§: Starter</taskname>
+		<command>sleep 20</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<state>§CHR02STATE§</state>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr02_starter.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+			<content>02</content>
+		</export>
+		<successor>02 - §HOSTNAME§: Lock Entry</successor>
+	</task>
+
+	<task>
+		<taskname>02 - §HOSTNAME§: Lock Entry</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -lock -timeout -force -debug -profile %WORK_PROFILE% -mul_chr %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr02_lock.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<successor>02 - §HOSTNAME§: Test Select</successor>
+	</task>
+
+	<task>
+		<taskname>02 - §HOSTNAME§: Test Select</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/test_selector.pl -single_mode -profile %WORK_PROFILE% -is_chr</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr02_test_select_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>02 - §HOSTNAME§: Clean-Up#0</successor>
+		<successor>02 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>02 - §HOSTNAME§: Clean-Up</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_clean.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr02_clean_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>02 - §HOSTNAME§: Destroy#0</successor>
+		<successor>02 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>02 - §HOSTNAME§: Destroy</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_destroy.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr02_destroy_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>02 - §HOSTNAME§: Install#0</successor>
+		<successor>02 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>02 - §HOSTNAME§: Install</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_install.pl -dir %CHR_DIR% %TEST_PKGS%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr02_install_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>02 - §HOSTNAME§: Run Test#0</successor>
+		<successor>02 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>02 - §HOSTNAME§: Run Test</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_test.pl -dir %CHR_DIR% -test_profile %WORK_PROFILE%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr02_run_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>02 - §HOSTNAME§: Unlock Machine 2#0</successor>
+		<successor>02 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>02 - §HOSTNAME§: Unlock Machine</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<task>
+		<taskname>02 - §HOSTNAME§: Unlock Machine 2</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<!-- Test task chain for changeroot 03 -->
+
+	<task>
+		<taskname>03 - §HOSTNAME§: Starter</taskname>
+		<command>sleep 30</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<state>§CHR03STATE§</state>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr03_starter.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+			<content>03</content>
+		</export>
+		<successor>03 - §HOSTNAME§: Lock Entry</successor>
+	</task>
+
+	<task>
+		<taskname>03 - §HOSTNAME§: Lock Entry</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -lock -timeout -force -debug -profile %WORK_PROFILE% -mul_chr %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr03_lock.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<successor>03 - §HOSTNAME§: Test Select</successor>
+	</task>
+
+	<task>
+		<taskname>03 - §HOSTNAME§: Test Select</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/test_selector.pl -single_mode -profile %WORK_PROFILE% -is_chr</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr03_test_select_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>03 - §HOSTNAME§: Clean-Up#0</successor>
+		<successor>03 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>03 - §HOSTNAME§: Clean-Up</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_clean.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr03_clean_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>03 - §HOSTNAME§: Destroy#0</successor>
+		<successor>03 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>03 - §HOSTNAME§: Destroy</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_destroy.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr03_destroy_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>03 - §HOSTNAME§: Install#0</successor>
+		<successor>03 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>03 - §HOSTNAME§: Install</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_install.pl -dir %CHR_DIR% %TEST_PKGS%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr03_install_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>03 - §HOSTNAME§: Run Test#0</successor>
+		<successor>03 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>03 - §HOSTNAME§: Run Test</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_test.pl -dir %CHR_DIR% -test_profile %WORK_PROFILE%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr03_run_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>03 - §HOSTNAME§: Unlock Machine 2#0</successor>
+		<successor>03 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>03 - §HOSTNAME§: Unlock Machine</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<task>
+		<taskname>03 - §HOSTNAME§: Unlock Machine 2</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<!-- Test task chain for changeroot 04 -->
+
+	<task>
+		<taskname>04 - §HOSTNAME§: Starter</taskname>
+		<command>sleep 40</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<state>§CHR04STATE§</state>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr04_starter.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+			<content>04</content>
+		</export>
+		<successor>04 - §HOSTNAME§: Lock Entry</successor>
+	</task>
+
+	<task>
+		<taskname>04 - §HOSTNAME§: Lock Entry</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -lock -timeout -force -debug -profile %WORK_PROFILE% -mul_chr %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr04_lock.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<successor>04 - §HOSTNAME§: Test Select</successor>
+	</task>
+
+	<task>
+		<taskname>04 - §HOSTNAME§: Test Select</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/test_selector.pl -single_mode -profile %WORK_PROFILE% -is_chr</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr04_test_select_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>04 - §HOSTNAME§: Clean-Up#0</successor>
+		<successor>04 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>04 - §HOSTNAME§: Clean-Up</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_clean.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr04_clean_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>04 - §HOSTNAME§: Destroy#0</successor>
+		<successor>04 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>04 - §HOSTNAME§: Destroy</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_destroy.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr04_destroy_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>04 - §HOSTNAME§: Install#0</successor>
+		<successor>04 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>04 - §HOSTNAME§: Install</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_install.pl -dir %CHR_DIR% %TEST_PKGS%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr04_install_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>04 - §HOSTNAME§: Run Test#0</successor>
+		<successor>04 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>04 - §HOSTNAME§: Run Test</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_test.pl -dir %CHR_DIR% -test_profile %WORK_PROFILE%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr04_run_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>04 - §HOSTNAME§: Unlock Machine 2#0</successor>
+		<successor>04 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>04 - §HOSTNAME§: Unlock Machine</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<task>
+		<taskname>04 - §HOSTNAME§: Unlock Machine 2</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<!-- Test task chain for changeroot 05 -->
+
+	<task>
+		<taskname>05 - §HOSTNAME§: Starter</taskname>
+		<command>sleep 50</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<state>§CHR05STATE§</state>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr05_starter.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+			<content>05</content>
+		</export>
+		<successor>05 - §HOSTNAME§: Lock Entry</successor>
+	</task>
+
+	<task>
+		<taskname>05 - §HOSTNAME§: Lock Entry</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -lock -timeout -force -debug -profile %WORK_PROFILE% -mul_chr %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr05_lock.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<successor>05 - §HOSTNAME§: Test Select</successor>
+	</task>
+
+	<task>
+		<taskname>05 - §HOSTNAME§: Test Select</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/test_selector.pl -single_mode -profile %WORK_PROFILE% -is_chr</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr05_test_select_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>05 - §HOSTNAME§: Clean-Up#0</successor>
+		<successor>05 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>05 - §HOSTNAME§: Clean-Up</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_clean.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr05_clean_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>05 - §HOSTNAME§: Destroy#0</successor>
+		<successor>05 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>05 - §HOSTNAME§: Destroy</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_destroy.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr05_destroy_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>05 - §HOSTNAME§: Install#0</successor>
+		<successor>05 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>05 - §HOSTNAME§: Install</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_install.pl -dir %CHR_DIR% %TEST_PKGS%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr05_install_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>05 - §HOSTNAME§: Run Test#0</successor>
+		<successor>05 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>05 - §HOSTNAME§: Run Test</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_test.pl -dir %CHR_DIR% -test_profile %WORK_PROFILE%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr05_run_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>05 - §HOSTNAME§: Unlock Machine 2#0</successor>
+		<successor>05 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>05 - §HOSTNAME§: Unlock Machine</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<task>
+		<taskname>05 - §HOSTNAME§: Unlock Machine 2</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<!-- Test task chain for changeroot 06 -->
+
+	<task>
+		<taskname>06 - §HOSTNAME§: Starter</taskname>
+		<command>sleep 60</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<state>§CHR06STATE§</state>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr06_starter.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+			<content>06</content>
+		</export>
+		<successor>06 - §HOSTNAME§: Lock Entry</successor>
+	</task>
+
+	<task>
+		<taskname>06 - §HOSTNAME§: Lock Entry</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -lock -timeout -force -debug -profile %WORK_PROFILE% -mul_chr %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr06_lock.log</logfile>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<successor>06 - §HOSTNAME§: Test Select</successor>
+	</task>
+
+	<task>
+		<taskname>06 - §HOSTNAME§: Test Select</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/test_selector.pl -single_mode -profile %WORK_PROFILE% -is_chr</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr06_test_select_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>06 - §HOSTNAME§: Clean-Up#0</successor>
+		<successor>06 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>06 - §HOSTNAME§: Clean-Up</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_clean.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr06_clean_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>06 - §HOSTNAME§: Destroy#0</successor>
+		<successor>06 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>06 - §HOSTNAME§: Destroy</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_destroy.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr06_destroy_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>06 - §HOSTNAME§: Install#0</successor>
+		<successor>06 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>06 - §HOSTNAME§: Install</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_install.pl -dir %CHR_DIR% %TEST_PKGS%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr06_install_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>06 - §HOSTNAME§: Run Test#0</successor>
+		<successor>06 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>06 - §HOSTNAME§: Run Test</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_test.pl -dir %CHR_DIR% -test_profile %WORK_PROFILE%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/chr06_run_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>WORK_PROFILE</varname>
+		</export>
+		<successor>06 - §HOSTNAME§: Unlock Machine 2#0</successor>
+		<successor>06 - §HOSTNAME§: Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>06 - §HOSTNAME§: Unlock Machine</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<task>
+		<taskname>06 - §HOSTNAME§: Unlock Machine 2</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock.log</logfile>
+	</task>
+
+	<!-- Test task chain for changeroot 07 / Upgrade-Tests -->
+
+	<task>
+		<taskname>Upgrade - §HOSTNAME§: Starter</taskname>
+		<command>sleep 1</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<state>§UPGRADESTATE§</state>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/upgrade_starter.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+			<content>07</content>
+		</export>
+		<successor>Upgrade - §HOSTNAME§: Clean-Up</successor>
+	</task>
+
+	<task>
+		<taskname>Upgrade - §HOSTNAME§: Clean-Up</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_clean.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/upgrade_clean_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<successor>Upgrade - §HOSTNAME§: Destroy</successor>
+	</task>
+
+	<task>
+		<taskname>Upgrade - §HOSTNAME§: Destroy</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_destroy.pl -dir %CHR_DIR%</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/upgrade_destroy_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+		<successor>Upgrade - §HOSTNAME§: Run Test</successor>
+	</task>
+
+	<task>
+		<taskname>Upgrade - §HOSTNAME§: Run Test</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_upgradetest.pl</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/upgrade_run_%DATE%.log</logfile>
+		<export>
+			<varname>CHR_DIR</varname>
+		</export>
+	</task>
+
+	<!-- Housekeeping task chain -->
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Stop Tasks</taskname>
+		<command>/devtool/local/bin/perl /sapmnt/depot/prodprojects/DTM/cons/cfg/scripts/stopTaskList.pl -debug -level=1</command>
+		<host>ls0103</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<state>§HOUSEKEEPINGSTATE§</state>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/housekeeping_stop_tasks.log</logfile>
+		<successor>§HOSTNAME§: Housekeeping Reboot</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Reboot</taskname>
+		<command>/devtool/local/bin/perl /home/DTM/cons/makefact/scripts/sendCmdAndWait.pl -host §HOSTNAME§ -user remuser -force_rc=0 -cmd_timeout=60 -post_sleep §REBOOTTIME§ §REBOOTCMD§</command>
+		<host>ls0103</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/housekeeping_reboot.log</logfile>
+		<successor>§HOSTNAME§: Housekeeping Init Machine Lock</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Init Machine Lock</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -init -forcable=1 -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/housekeeping_init_machine_lock.log</logfile>
+		<predecessorlogic>OR</predecessorlogic>
+		<successor>§HOSTNAME§: Housekeeping Clear Release Locks#0</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Clear Release Locks</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/test_selector.pl -clear_locks -no_test</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/housekeeping_clear_release_locks.log</logfile>
+	</task>
+
+	<!-- Benchmark task chain -->
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Stop Tasks</taskname>
+		<command>/devtool/local/bin/perl /sapmnt/depot/prodprojects/DTM/cons/cfg/scripts/stopTaskList.pl -debug -level=1</command>
+		<host>ls0103</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<state>§BENCHMARKSTATE§</state>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/benchmark_stop_tasks.log</logfile>
+		<successor>§HOSTNAME§: Benchmark Reboot</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Reboot</taskname>
+		<command>/devtool/local/bin/perl /home/DTM/cons/makefact/scripts/sendCmdAndWait.pl -host §HOSTNAME§ -user remuser -force_rc=0 -cmd_timeout=60 -post_sleep §REBOOTTIME§ §REBOOTCMD§</command>
+		<host>ls0103</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/benchmark_reboot.log</logfile>
+		<successor>§HOSTNAME§: Benchmark Init Machine Lock</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Init Machine Lock</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -init=1 -forcable=0 -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/benchmark_init_machine_lock.log</logfile>
+		<predecessorlogic>OR</predecessorlogic>
+		<successor>§HOSTNAME§: Benchmark Run Test</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Run Test</taskname>
+		<command>/SAP_DB/TESTDB/tinysudo /devtool/local/bin/perl /SAP_DB/TESTDB/chr_benchmark.pl</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/benchmark_run_test_%DATE%.log</logfile>
+		<successor>§HOSTNAME§: Benchmark Release Machine Lock 2#0</successor>
+		<successor>§HOSTNAME§: Benchmark Release Machine Lock#!0</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Release Machine Lock</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -init -forcable=1 -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/benchmark_release_machine_lock.log</logfile>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Benchmark Release Machine Lock 2</taskname>
+		<command>/devtool/local/bin/perl /SAP_DB/TESTDB/file_sema.pl -name /SAP_DB/TESTDB/§HOSTNAME§ -init -forcable=1 -debug</command>
+		<host>§HOSTNAME§</host>
+		<platform>§PLATFORM§</platform>
+		<user>remuser</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/benchmark_release_machine_lock.log</logfile>
+	</task>
+
+</tasklist>

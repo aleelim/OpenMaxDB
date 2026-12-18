@@ -1,0 +1,678 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:03:47 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="728926406F2C185DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="6B9CC7AC4B6311D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating a Database Instance (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}code {font-family:"Courier New"; }span.ScreenOutput { font-family:"Courier New"; }p.NoteIcon29 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph29 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.ScreenOutput29 { font-family:"Courier New"; }span.UserInputCharCharCharCharCharCharCharCharCharCharChar { font-family:"Courier New"; font-weight:bold; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "6b9cc7ac4b6311d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Creating a Database Instance</span>&nbsp;<A HREF="../../6b/9cc7ac4b6311d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You create a
+
+new <A HREF="../../a6/1c02c809f92d4b8d86368712ecba3b/content.htm">database
+instance</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>on a local
+
+or remote server</span><span lang="EN-US" style=
+
+'font-family: "Times New Roman";mso-ansi-language:EN-US'>.</span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> All <A HREF="../../fd/5ff23f6fb9f206e10000000a1550b0/content.htm">kernel variant</a>
+
+(fast and slow) are always created for this. </span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You have the
+
+authorizations of an operating system user for the server on which the
+
+database instance is to be created.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>To create a
+
+database instance on a remote server under Microsoft Windows, you must also
+
+have administrator authorizations for the database server and the
+
+authorization <i style='mso-bidi-font-style:normal'>log on as batch job.</i>
+
+For information about maintaining operating system users, see your operating
+
+system documentation.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If several
+
+versions of the database software are available on the database server, you
+
+must specify the path of the version to which this database instance is to be
+
+assigned when registering the database instance. To do this, use the option <A HREF="../../84/5b0285467f11d4aa1100a0c9430730/content.htm">-R</a></span><span
+
+lang="EN-US" style='font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>(installation
+
+directory of the database software) when calling the Database Manager
+
+CLI.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>db_create
+
+[-a|-auto] &lt;database_name&gt; &lt;dbm_user&gt;,&lt;dbm_user_password&gt;
+
+[&lt;os_user&gt;,&lt; os_user_password&gt;]</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.5pt  solid  windowtext;  mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="199" valign="top" style=
+
+'width:149.4pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput29"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-a | -auto</span></b></span></p>
+
+</td>
+
+<td width="366" valign="top" style=
+
+'width:274.5pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you use
+
+this option, under Microsoft Windows NT the service entry <i style=
+
+'mso-bidi-font-style:normal'>Start-up-type</i> in the Control Panel is set to
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>automatic</span></span><span
+
+ lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Under the
+
+UNIX operating system this parameter is ignored.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="199" valign="top" style=
+
+'width:149.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>database_name</span></span></p>
+
+</td>
+
+<td width="366" valign="top" style=
+
+'width:274.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Name of
+
+database instance, maximum length eight characters</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="199" valign="top" style=
+
+'width:149.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput29"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dbm_user</span></b></span></p>
+
+</td>
+
+<td width="366" valign="top" style=
+
+'width:274.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../3c/9ca404bc174b43a47aaa2046ad0275/content.htm">Database Manager
+Operators (DBM Operators)</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>This
+
+operator is stored on the database server when you start to create the
+
+database. Subsequent access to the database instance is possible only with
+
+this operator.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="199" valign="top" style=
+
+'width:149.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput29"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dbm_user_password</span></b></span></p>
+
+</td>
+
+<td width="366" valign="top" style=
+
+'width:274.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The DBM
+
+operator&rsquo;s password</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4'>
+
+<td width="199" valign="top" style=
+
+'width:149.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput29"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>os_user</span></b></span></p>
+
+</td>
+
+<td width="366" valign="top" style=
+
+'width:274.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Operating
+
+system user</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you want
+
+to create the database instance on a remote server, you must also specify the
+
+operating system user for this server. If the logon to the operating system
+
+fails, the database instance cannot be installed.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5;mso-yfti-lastrow:yes'>
+
+<td width="199" valign="top" style=
+
+'width:149.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput29"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>os_user_password</span></b></span></p>
+
+</td>
+
+<td width="366" valign="top" style=
+
+'width:274.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The
+
+operating system user&rsquo;s password</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon29"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><img border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph29"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>From now on, to access the new database instance, you need the data specified
+
+in </span><b style='mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;font-family:"Courier New";mso-bidi-font-family:"Times New Roman";  mso-ansi-language:EN-US'>&lt;dbm_user&gt; </span></b><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>and</span><b style='mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&lt;password&gt;</span></b><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Example</span></h3>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>In
+
+Microsoft Windows:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Log on to
+
+the Database Manager CLI, create a local database instance called </span><span
+
+class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>HOTELDB</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>, define the
+
+DBM operator </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>DAVID</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> with
+
+password </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>BLUE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>:<br>
+
+</span><span class=
+
+"UserInputCharCharCharCharCharCharCharCharCharCharChar"><span lang="EN-US"
+
+style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>dbmcli </span></span><b style='mso-bidi-font-weight: normal'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>db_create HOTELDB DAVID,BLUE</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Log on to
+
+the Database Manager CLI, create a local database instance called </span><span
+
+class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>HOTELDB</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> with the
+
+software stored under </span><span class="ScreenOutput29"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>C:\Program Files\SDB\V75</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>, define the
+
+DBM operator </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>DAVID</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> with
+
+password </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>BLUE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>:</span></p>
+
+
+
+<p class="MsoNormal"><code><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-fareast-font-family:SimSun; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>dbmcli -R "C:\Program Files\SDB\V75"&nbsp;db_create&nbsp;</span></b></code><b
+
+style='mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>HOTELDB</span></b><code><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;font-family:Arial;mso-ascii-font-family:SimSun;mso-fareast-font-family:  SimSun;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&nbsp;</span></b></code><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>DAVID,BLUE</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Log on to
+
+the Database Manager CLI, create a database instance called </span><span
+
+class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>HOTELDB</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> on the
+
+remote server </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>GENUA</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>, define the
+
+DBM operator </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>DAVID</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> with
+
+password </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>BLUE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>, log on to
+
+the remote server as operating system user </span><span class=
+
+"ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>ANNA</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> with
+
+password </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>BLACK</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>:<br>
+
+</span><span class=
+
+"UserInputCharCharCharCharCharCharCharCharCharCharChar"><span lang="EN-US"
+
+style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>dbmcli &ndash;n GENUA</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><b
+
+style='mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>db_create HOTELDB</span></b><code><b style='mso-bidi-font-weight:normal'><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:Arial;mso-ascii-font-family: SimSun;mso-fareast-font-family:SimSun;mso-bidi-font-family:"Times New Roman";  mso-ansi-language:EN-US'>&nbsp;</span></b></code><b style='mso-bidi-font-weight: normal'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>DAVID,BLUE ANNA,BLACK</span></b></p>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>In
+
+UNIX:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Log on to
+
+the Database Manager CLI, create a local database instance called </span><span
+
+class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>HOTELDB</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>, define the
+
+DBM operator </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>DAVID</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> with
+
+password </span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>BLUE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>, use option
+
+</span><span class="ScreenOutput29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&ndash;s</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> to avoid
+
+being identified as the operating system user</span></p>
+
+
+
+<p class="MsoNormal"><code><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-fareast-font-family:SimSun; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>dbmcli&nbsp;-s&nbsp;db_create&nbsp;</span></b></code><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>HOTELDB</span></b><code><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;font-family:Arial;mso-ascii-font-family:SimSun;mso-fareast-font-family:  SimSun;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&nbsp;</span></b></code><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>DAVID,BLUE</span></b></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>There is an
+
+OK message after the command has been executed successfully.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>In the event
+
+of errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../c3/c82a6ba99d11d4aa90006094b92fad/content.htm">Example: How to Create
+a Database Instance</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../e3/86d93f130f9115e10000000a155106/content.htm">Example: How to Create
+an Archive Type Database Instance</a></span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

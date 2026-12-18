@@ -1,0 +1,370 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:58:18 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="89DB0B40C6C01961E10000000A155106">
+
+<meta name="LOIO_GUID" content="3B86F067458411D3A98200A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>UPDATE STATISTICS Statement (update_statistics_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-family:Arial; font-style:italic; }p.NoteIcon7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.Object7 { font-family:Arial; font-style:italic;}span.ScreenOutput7 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "3b86f067458411d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>UPDATE STATISTICS
+
+Statement (update_statistics_statement)</span>&nbsp;<A HREF="../../3b/86f067458411d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+UPDATE STATISTICS statement (</span><span class="ScreenOutput7"><span lang=
+
+"EN-US" style=
+
+'mso-ansi-language:EN-US'>update_statistics_statement</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>) defines the storage requirements of
+
+tables and indexes as well as the value distribution of columns, and stores
+
+this information in the database catalog.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput7"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&lt;update&nbsp;statistics&nbsp;statement&gt; ::=
+
+<br>
+
+&nbsp;&nbsp;UPDATE STAT[ISTICS] COLUMN
+
+&lt;table&nbsp;name&gt;.&lt;column&nbsp;name&gt; [ESTIMATE
+
+[&lt;sample&nbsp;definition&gt;]]<br>
+
+| UPDATE STAT[ISTICS] COLUMN (&lt;column&nbsp;name&gt;,...) FOR
+
+&lt;table&nbsp;name&gt; [ESTIMATE [&lt;sample&nbsp;definition&gt;]]<br>
+
+| UPDATE STAT[ISTICS] COLUMN (*) FOR &lt;table&nbsp;name&gt; [ESTIMATE
+
+[&lt;sample&nbsp;definition&gt;]]<br>
+
+| UPDATE STAT[ISTICS] &lt;table&nbsp;name&gt; [ESTIMATE
+
+[&lt;sample&nbsp;definition&gt;]]<br>
+
+| UPDATE STAT[ISTICS] [&lt;owner&gt;.][&lt;identifier&gt;]* [ESTIMATE
+
+[&lt;sample&nbsp;definition&gt;]]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm">table_name</a>,
+
+<A HREF="../../fa/1e3161aa3211d2a97100a0c9449261/content.htm">column_name</a>, <A HREF="../../6d/117c56d14811d2a97400a0c9449261/content.htm">sample_definition</a>,
+
+<A HREF="../../8b/5fe52bb04e11d2a97100a0c9449261/content.htm">owner</a>, <A HREF="../../04/72c564a93a11d2a97100a0c9449261/content.htm">identifier</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When
+
+the <span style='text-transform:uppercase'>update statistics </span>statement
+
+is executed, information on the table, such as the number of rows, the number
+
+of pages used, the sizes of indexes, the value distribution within columns or
+
+indexes, and so on, is stored in the database catalog. These values are used
+
+by the <A HREF="../../fb/36fe3b34334a7be10000000a114084/content.htm">SQL
+Optimizer</a> to determine the best strategy for executing SQL
+
+statements.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+<span style='text-transform:uppercase'>update statistics </span>statement
+
+implicitly performs a <A HREF="../../5e/eba66a440a11d3a98200a0c9449261/content.htm">COMMIT statement</a>
+
+for each base table; i.e. the transaction within which the <span style=
+
+'text-transform:uppercase'>update statistics </span>statement has been
+
+executed is closed. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When a
+
+<A HREF="../../6d/117c4dd14811d2a97400a0c9449261/content.htm">CREATE INDEX
+statement</a> is executed, the above-mentioned information is stored in the
+
+database catalog for the index as well as for the base table for which this
+
+index is being defined. No information is stored for other indexes defined on
+
+this base table. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+statistical values stored in the database catalog can be retrieved by
+
+selecting the system table <A HREF="../../10/1d0e88b4790243ac65f7e07aeb093e/content.htm">OPTIMIZERSTATISTICS</a>.
+
+Each row of the table describes statistical values of indexes, columns or the
+
+size of a table.</span></p>
+
+
+
+<p class="NoteIcon7"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1025" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For a definition of the statistics system tables,
+
+see the </span><span class="Object7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>System Tables </span></span><span class=
+
+"Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal; mso-bidi-font-style:italic'>manual</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>, section <A HREF="../../9c/b33d40425326439dfc0366a8dcbf55/content.htm">Definition of the
+System Tables</a><span class="Object"><span style=
+
+'font-style:normal;mso-bidi-font-style: italic'>.</span></span></span></p>
+
+
+
+<h5><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;table_name&gt;</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If a
+
+table name is specified, the table must be a non-temporary base table and the
+
+user must have a privilege for it. </span></p>
+
+
+
+<h5><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;column_name&gt;</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If a
+
+column name is specified, this column must exist in specified table.
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If *
+
+is specified, all columns in the table are assumed. </span></p>
+
+
+
+<h5><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;identifier&gt;*</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifying </span><span class="ScreenOutput7"><span
+
+lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;identifier&gt;*</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> has the same effect as issuing the <span
+
+style='text-transform:uppercase'>update statistics </span>statement for all
+
+base tables for which the current user has a privilege, and whose table name
+
+begins with the </span><span class="ScreenOutput7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>identifier</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>. </span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>UPDATE STATISTICS
+
+*</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../df/ce87b70c35b441af249146c65f5776/content.htm">database system
+administrator (SYSDBA user)</a> can use UPDATE STATISTICS * to execute the
+
+<span style='text-transform:uppercase'>update statistics </span>statement for
+
+all base tables, even if the SYSDBA has not been assigned a privilege for
+
+these tables. </span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>ESTIMATE</span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+ESTIMATE and a </span><span class="ScreenOutput7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sample definition</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> are specified, the database system estimates
+
+the statistical values by selecting data at random. The number of random
+
+selects can be given as number of rows or as percentage. For a specification
+
+of 50% or more, all rows are analyzed. The runtime of the <span style=
+
+'text-transform:uppercase'>update statistics </span>statement can be
+
+considerably reduced by specifying ESTIMATE. In most cases, the precision of
+
+the statistical values determined is sufficient.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+ESTIMATE is specified without a </span><span class="ScreenOutput7"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>sample definition</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>, the database system estimates
+
+the statistical values by selecting data at random. The number of selects was
+
+defined with the CREATE TABLE statement or an ALTER TABLE statement by means
+
+of a <A HREF="../../6d/117c56d14811d2a97400a0c9449261/content.htm">sample_definition</a>
+
+for the specified table. For a specification of 50% or more, all rows are
+
+analyzed. The runtime of the <span style='text-transform:uppercase'>update
+
+statistics </span>statement can be considerably reduced by specifying
+
+ESTIMATE. In most cases, the precision of the statistical values determined is
+
+sufficient.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+ESTIMATE is not specified, the database system determines exact statistical
+
+values by considering the complete data of the table. For large tables, the
+
+runtime can be considerably long.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

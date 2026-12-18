@@ -1,0 +1,193 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:20:51 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="D48826406F2C185DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="E386D93F130F9115E10000000A155106">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Example: How to Create an Archive Type Database Instance (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.tableheading0 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}span.userinput0 { font-family:"Times New Roman"; font-weight:bold;}span.UserInput15 { font-family:"Courier New"; font-weight:bold; }span.ScreenOutput15 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "e386d93f130f9115e10000000a155106";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/examplic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Example: How to Create an Archive Type
+
+Database Instance</span>&nbsp;<A HREF="../../e3/86d93f130f9115e10000000a155106/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>To create an
+
+<A HREF="../../b9/2ac8d344d56f46971dac3fc78483e7/content.htm">archive</a>
+
+type database instance with a log volume, a normal data volume, and an archive
+
+data volume, use the following commands in the Database Manager
+
+CLI:</span></p>
+
+
+
+<p class="tableheading0"><span class="userinput0"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New";mso-bidi-font-family: "Times New Roman";mso-bidi-font-weight:normal'>dbmcli db_create HOTELDB DBM,DBM</span></span></p>
+
+
+
+<p class="tableheading0"><span class="userinput0"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New";mso-bidi-font-family: "Times New Roman";mso-bidi-font-weight:normal'>dbmcli &ndash;d HOTELDB &ndash;u DBM,DBM</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>param_startsession</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>param_init ARCHIVE</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>param_put MAXUSERTASKS 5 </span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>param_checkall </span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>param_commitsession </span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>param_addvolume 1 LOG LOG_001 F
+
+2000</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>param_addvolume 1 DATA DAT_001 F 10000
+
+</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>param_addvolume 2 DATA ARCH_001 A
+
+10000</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>db_admin</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>db_activate DBA,DBA</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>load_systab -ud DBA</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Modify the
+
+values of the database parameters according to your requirements. When you
+
+have correctly set all the parameters, the message </span><span class=
+
+"ScreenOutput15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Installation successfully finished
+
+</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>appears after
+
+the final step.</span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

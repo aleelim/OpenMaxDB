@@ -1,0 +1,175 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:06:09 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E5810DF838A75E488BE84884C7152C8E">
+
+<meta name="LOIO_GUID" content="7EC025BBF011D140BDB22B196208817E">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Releasing Locks (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "7ec025bbf011d140bdb22b196208817e";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Releasing Locks</span>&nbsp;<A HREF="../../7e/c025bbf011d140bdb22b196208817e/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">locks</a>
+
+assigned to a <A HREF="../../4b/88dd266cdd8e4dae39b3a6c6045fd6/content.htm">transaction</a> are
+
+usually released at the end of the transaction, making the respective database
+
+objects accessible again to other transactions.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+following rules apply:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The locks <A HREF="../../13/f583d9c6153947b1c81f7db75cb77c/content.htm">requested</a> by
+
+the LOCK statement are usually released when the transaction ends, provided
+
+that the <A HREF="../../5e/eba66a440a11d3a98200a0c9449261/content.htm">COMMIT statements</a>
+
+or the <A HREF="../../5e/eba66d440a11d3a98200a0c9449261/content.htm">ROLLBACK
+statements</a> that end a transaction do not also contain a <A HREF="../../5e/eba673440a11d3a98200a0c9449261/content.htm">LOCK
+statement</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The length of
+
+time for which an implicit <A HREF="../../a1/980ba1f5028c4aae4fbbf95bdb18c6/content.htm">shared lock</a> is
+
+held depends on the <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation
+level</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../bb/db5eadb832e642bffc9c8a07c4b193/content.htm">Exclusive locks</a>
+
+for rows that have not yet been modified and shared locks on rows can be
+
+released by the <A HREF="../../5e/eba676440a11d3a98200a0c9449261/content.htm">UNLOCK statement</a>
+
+before the end of the transaction. </span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Exclusive
+
+locks set implicitly cannot be released within a transaction.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Exclusive
+
+locks on updated rows, exclusive locks that were requested by an SQL statement
+
+that leads to a change (INSERT, UPDATE, DELETE), and table blocks cannot be
+
+released within a transaction, only after the transaction has
+
+ended.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,479 @@
+:
+# @(#)x_look    		Analyze a kernel diag file
+# @(#)Version: ADABAS D 6.2.7.4      1996-Aug-12
+# @(#)Version: ADABAS D 6.2.9		 1998-Jul-07
+#
+# 1998-Jul-07 G.Arnold  xparam.hlp -> xparam.pcf, 
+#                       name list generation for AIX 4.2
+#                       remove procedure _check_namelist_valid, because error if
+#                       kernel.nm faulty 
+# 1996-Aug-12 J.Bruehe  use new param names, allow leading '_'
+# 1995-Dec-29 J.Bruehe  add 'KERNELVERSION' parameter
+# 1995-Jul-05 J.Bruehe  derived from temporary 'x_crash'
+# 1995-Jun-30 J.Bruehe  add name list generation for AIX 4.1 (different format)
+# 1995-Jun-22 J.Bruehe  added '$SERVERDB' to override '$DBNAME'
+# 1995-Jun-21 J.Bruehe  added 'dbx' + logical volume analysis
+# 1995-May-18 J.Bruehe  added SUN details, restructured
+# 1995-May-09 J.Bruehe  initial version
+#
+# This tool collects information on a machine and a database kernel
+# (including important parameters) as well as the important lines
+# of the database kernel diagnostic file.
+#
+# Parameters:
+# -d DBNAME	name of the crashed DB, default: environment
+# -f diagfile	name of the kernel diag file to use, default: from param file
+# -p kernel	name of the kernel program crashed, default: 'kernel'
+# -R DBROOT	root directory of the DB software, default: environment
+#
+#############
+#
+# Additional function for AIX:
+#
+# Due to the stack management done in the ADABAS D kernel, the debuggers
+# provided by AIX are unable to generate a trace back from a core file.
+# In order to still get information about a runtime error (e.g. a division
+# by zero, signal 8, or a segmentation violation, signal 11),
+# the ADABAS runtime environment analyzes the stack on receipt of such
+# a signal and writes the return addresses found to the kernel diag file.
+#
+# These lines are similar to the following:
+# 03.09 19:30:38 20274 -11987 e81_core_handler: ABORTING due to signal 8
+# 03.09 19:30:38 20274 -11987 e81_core_handler: current inst.addr.reg 0x10008b7c
+# 03.09 19:30:38 20274 -11987 e81_core_handler: called from code addr 0x100117c4
+# 03.09 19:30:38 20274 -11987 e81_core_handler: called from code addr 0x106bf78c
+#
+# This tool then analyzes the file, reads the addresses and combines them
+# with a name list of the kernel in order to generate a trace back that
+# contains the call sequence of functions in the crashed task.
+#
+
+#######################################################################
+
+
+_check_dir ()
+# $1 , $2 , ... = name of directory to check for existence
+{
+for LOOP_VAR in $@
+do
+     if [ ! -d $LOOP_VAR ]
+     then echo "$IAM : Directory '$LOOP_VAR' is missing - ABORT"
+          exit 9
+     fi
+done
+}
+
+#######################################################################
+
+_make_valid_namelist ()
+# namelist missing or invalid, create new, attention: checksum format !
+{
+if [ $QUIET = 0 ]
+then
+    echo "$IAM : creating valid namelist '$NAMELIST'"
+fi
+
+echo "0x00000000|...  UNIX checksum: $SUM" > $NAMELIST
+echo "0x00000000|... `ls -l $DBROOT/pgm/$PROG`" >> $NAMELIST
+if [ ! -w $NAMELIST ]
+then
+    echo "$IAM : Cannot write namelist file '$NAMELIST' - ABORT"
+    exit 9
+fi
+
+if [ "`uname -srv`" = "AIX 2 3" ]
+then
+    nm -vxT $DBROOT/pgm/$PROG | fgrep '.text' | cut -c1-32 > $TMP
+    cut -c22-32 $TMP > $TMP1
+    cut -c1-20  $TMP > $TMP2
+    paste -d'\0' $TMP1 $TMP2 | uniq >> $NAMELIST
+    rm -f  $TMP $TMP1 $TMP2 
+else
+    case "`uname -sv`" in
+
+      "AIX 4" |  "AIX 5" )
+           nm -vxT $DBROOT/pgm/$PROG | grep ' [tT] ' | cut -c2-41 > $TMP
+           cut -c23-32 $TMP | sed 's/0x1/0x0/' > $TMP1
+           cut -c1-20,34-  $TMP > $TMP2
+           paste -d'|' $TMP1 $TMP2 | uniq >> $NAMELIST
+           rm -f  $TMP $TMP1 $TMP2 ;;
+      * )
+           nm -vxT $DBROOT/pgm/$PROG | fgrep '.text' | cut -c1-32 > $TMP
+           cut -c22-32 $TMP > $TMP1
+           cut -c1-20  $TMP > $TMP2
+           paste -d'\0' $TMP1 $TMP2 | uniq >> $NAMELIST
+           rm -f  $TMP $TMP1 $TMP2 ;;
+    esac
+fi
+}
+
+#######################################################################
+
+_generate_backtrace ()
+{
+if [ $QUIET = 0 ]
+then
+    echo "$IAM : merging address entries and namelist"
+fi
+if [ $VERBOSE = 1 ]
+then
+    echo "    analyzing following lines:"
+fi
+
+ed - $DIAGFIL >> $OUT << +
+H
+/corehand ABORTING/-10,/corehand ABORTING/p
+q
++
+fgrep 'corehand' $DIAGFIL | fgrep ' 0x' | sed 's/^.* 0x/0x/' > $TMP
+for ADDR in `head -35 $TMP`
+do
+    echo ' ' >> $OUT
+    fgrep $ADDR $DIAGFIL >> $OUT
+
+    case "$ADDR" in
+    0x10* ) # an address in the text segment - work on it
+            ADDR_NM=`echo $ADDR | sed 's/0x1/0x0/'`
+            echo "$ADDR_NM|ADDRESS IN BACKTRACE" > $TMP1
+            if [ $VERBOSE = 1 ]
+            then
+                echo "... `cat $TMP1`"
+            fi
+            sort $NAMELIST $TMP1 > $TMP2
+            ed - $TMP2 >> $OUT << +
+H
+/ADDRESS IN BACKTRACE/-3,/ADDRESS IN BACKTRACE/+2p
+q
++
+            ;;
+    * )     # obviously invalid
+            echo '   (not in text segment, invalid stack)' >> $OUT
+            ;;
+    esac
+done
+echo ' ' >> $OUT
+}
+
+#######################################################################
+
+IAM=`basename $0`
+DIAG=''
+PROG=kernel
+DEBUG=''	# empty - no automatic debug
+QUIET=0
+VERBOSE=0
+TMP=tmp.$$
+TMP1=tmp1.$$
+TMP2=tmp2.$$
+USAGE="$0 [ -V|-q|-v|-vv ] [ -r|-R DBROOT ] [ -d DBNAME ] [ -p kernel ] [ -f knldiag ]"
+
+if [ -n "$SERVERDB" ]
+then
+    # in 6.1.1, '$SERVERDB' takes precedence over '$DBNAME'.
+    DBNAME=$SERVERDB
+fi
+
+while [ $# -gt 0 ]
+do
+    OPTCHAR=$1
+    case "$1" in
+    -q ) QUIET=1 ; VERBOSE=0 ;;
+    -vv ) set -x ; QUIET=0 ; VERBOSE=1 ;;
+    -v ) QUIET=0 ; VERBOSE=1 ;;
+    -V ) what $0 ; exit 1 ;;
+    -r ) shift ; DBROOT=$1 export DBROOT ;;
+    -R ) shift ; DBROOT=$1 export DBROOT ;;
+    -d ) shift ; DBNAME=$1 export DBNAME ;;
+    -f ) shift ; DIAGFIL=$1 ;;
+    -p ) shift ; PROG=$1   ;;
+    * )
+        echo "Unexpected parameter '$1'"
+        echo "Usage: $USAGE"
+        echo "$0 : ABORT" ; exit 9
+        ;;
+    esac
+    if [ $# -gt 0 ]
+    then
+        shift
+    else
+        echo "Option '$OPTCHAR' needs a value"
+        echo "Usage: $USAGE"
+        echo "$0 : ABORT" ; exit 9
+    fi
+done
+
+if [ -z "$DBROOT" -o -z "$DBNAME" ]
+then
+    echo "$IAM : DBROOT and DBNAME must be set from env or as param - ABORT"
+    exit 9
+fi
+
+if [ ! -d $DBROOT/pgm -o ! -x $DBROOT/pgm/getparam ]
+then
+    echo "$IAM : DBROOT '$DBROOT' does not contain ADABAS D software - ABORT"
+    exit 9
+fi
+
+if [ ! -r /usr/spool/sql/config/$DBNAME ]
+then
+    echo "$IAM : Param file for '$DBNAME' missing or unreadable - ABORT"
+    exit 9
+fi
+
+RUNDIR=`$DBROOT/pgm/getparam $DBNAME RUNDIRECTORY`
+if [ -z "$RUNDIR" ]
+then
+    echo "$IAM : Cannot determine run directory - ABORT"
+    exit 9
+fi
+_check_dir $RUNDIR
+
+cd $RUNDIR
+if [ $QUIET = 0 ]
+then
+    echo "$IAM : running in '`pwd`'"
+fi
+
+OUT=diag.analyze
+touch $OUT
+if [ ! -w $OUT ]
+then
+    echo "$IAM : Cannot write output file '$OUT' in '`pwd`' - ABORT"
+    exit 9
+fi
+echo "Analysis of diagnostic file, starting `date`" > $OUT
+
+if [ $QUIET = 0 ]
+then
+    echo "$IAM : generating analysis info in '$OUT'"
+fi
+
+echo ' ' >> $OUT
+echo 'Analysis performed by:' >> $OUT
+id >> $OUT
+who am i >> $OUT
+echo "ulimit: `ulimit`" >> $OUT
+echo ' ' >> $OUT
+echo "DBROOT='$DBROOT' DBNAME='$DBNAME'" >> $OUT
+echo "rundirectory='`pwd`'"  >> $OUT
+ls -ld $RUNDIR      >> $OUT
+ls -altr | tail -20 >> $OUT
+df $RUNDIR >> $OUT
+echo ' ' >> $OUT
+
+if [ -z "$DIAGFIL" ]
+then
+    DIAGFIL=`$DBROOT/pgm/getparam $DBNAME _KERNELDIAGFILE`
+fi
+if [ -z "$DIAGFIL" ]
+then
+    echo "$IAM : Cannot determine diag file name - ABORT"
+    exit 9
+fi
+if [ ! -r $DIAGFIL ]
+then
+    echo "$IAM : Kernel diag file '$DIAGFIL' missing or unreadable - ABORT"
+    exit 9
+fi
+if [ ! -f $DIAGFIL ]
+then
+    echo "$IAM : Kernel diag file '$DIAGFIL' is no plain file - ABORT"
+    exit 9
+fi
+
+if [ $QUIET = 0 ]
+then
+    echo "$IAM : using diag file '$DIAGFIL'"
+fi
+
+ls -l $DIAGFIL >> $OUT
+echo ' ' >> $OUT
+
+echo "Machine information: `uname -a`" >> $OUT
+case "`uname`" in
+AIX* | BOS* )
+        lsattr -EHl sys0 -a realmem,maxuproc >> $OUT
+        # analyze 'release' and 'version': AIX 3.2 -> "2 3", 4.1 -> "1 4"
+        case "`uname -rv`" in
+        "2 3" ) lslpp -m bos.obj | sed '/State Codes:/,$d' >> $OUT ;;
+        "1 4" ) lslpp -l bos.rte >> $OUT ;;
+        * ) ;;
+        esac
+        echo "oslevel: `oslevel`"        >> $OUT
+        DEBUG=''	# AIX cannot analyze our stacks !!
+        ;;
+OSF1 )
+        /bin/df -k >> $OUT
+        DEBUG=dbx
+        ;;
+SINIX* )
+        dkconfig >> $OUT
+        df -k >> $OUT
+        DEBUG=sdb
+        ;;
+Reliant* )
+        /sbin/dkconfig -kv >> $OUT
+        df -k >> $OUT
+        DEBUG=dbx
+        ;;
+SUN* | Sun* )
+        /usr/sbin/prtconf | grep 'Memory' >> $OUT
+        DEBUG=sdb
+        ;;
+ * )
+        DEBUG=sdb
+        ;;
+esac
+echo ' ' >> $OUT
+
+case "$DEBUG" in
+adb )   echo '$c'         >debuginput
+        echo '$r'        >>debuginput
+        echo '$q'        >>debuginput ;;
+dbx )   echo 'where'      >debuginput
+        echo 'printregs' >>debuginput
+        echo 'quit'      >>debuginput ;;
+sdb )   echo 't'          >debuginput
+        echo 'x'         >>debuginput
+        echo 'q'         >>debuginput ;;
+* )     DEBUG='' # no other commands known
+        ;;
+esac
+
+echo 'Contents (partial) of $DBROOT' >> $OUT
+ls -ld $DBROOT $DBROOT/pgm $DBROOT/pgm/kernel $DBROOT/pgm/$PROG >> $OUT
+echo ' ' >> $OUT
+echo "Latest modules of program '$PROG'" >> $OUT
+what $DBROOT/pgm/$PROG | fgrep ' dated ' | sort +2 | tail -15 >> $OUT
+echo ' ' >> $OUT
+
+if [ $QUIET = 0 ]
+then
+    echo "$IAM : listing kernel parameters"
+fi
+echo 'Parameters' >> $OUT
+ls -ld /usr/spool/sql/config/$DBNAME >> $OUT
+ls -ld  $DBROOT/env/xparam.pcf >> $OUT
+head -1 $DBROOT/env/xparam.pcf >> $OUT
+echo "KERNELVERSION : `$DBROOT/pgm/getparam $DBNAME KERNELVERSION`" >> $OUT
+for PARLINE in \
+    `fgrep '#' $DBROOT/env/xparam.pcf | egrep -v 'nx|fi|iv' | tr -d ' ' `
+do
+    PARAM=`echo $PARLINE | sed 's/[^#]*#\([A-Z_][A-Z_0-9]*\)#.*/\1/'`
+    VALUE=`$DBROOT/pgm/getparam $DBNAME $PARAM 2>/dev/null`
+    if  echo $PARLINE | fgrep -v TASKCLUSTER | egrep 'c40|c64' >/dev/null 2>&1
+    then
+        if [ "$VALUE" = "NOT_USED" ]
+        then
+            echo "$PARAM : --empty--" >> $OUT
+        else
+            echo "$PARAM : $VALUE" >> $OUT
+            
+            ls -dl $VALUE  >> $OUT 2>&1
+            ls -dlL $VALUE  >> $OUT 2>&1
+        fi
+    else
+        echo "$PARAM : $VALUE" >> $OUT
+    fi
+done
+echo ' ' >> $OUT
+
+if [ $QUIET = 0 ]
+then
+    echo "$IAM : fetching parts from diagnostic file"
+fi
+echo 'Diag file: start' >> $OUT
+ls -l $DIAGFIL >> $OUT
+wc    $DIAGFIL >> $OUT
+if fgrep '============' $DIAGFIL >/dev/null
+then
+    sed -n '1,/============/p' $DIAGFIL >> $OUT
+else
+    echo '(not in proper format)'  >> $OUT
+    head -20 $DIAGFIL >> $OUT
+fi
+
+echo ' ' >> $OUT
+if tail -1 $DIAGFIL | fgrep -e '--------' >/dev/null
+then
+    # there was no wrap around in '$DIAGFIL'
+    :
+else
+    echo 'Diag file: logical end' >> $OUT
+    ed - $DIAGFIL >> $OUT << +
+H
+/------------/-60,/------------/+10p
+q
++
+fi
+
+echo ' ' >> $OUT
+echo 'Diag file: physical end' >> $OUT
+tail -30 $DIAGFIL >> $OUT
+echo ' ' >> $OUT
+
+if fgrep 'corehand' $DIAGFIL >/dev/null
+then
+    if [ $QUIET = 0 ]
+    then
+        echo "$IAM : generating traceback from diagnostic file"
+    fi
+    if [ ! -r $DBROOT/pgm/$PROG ]
+    then
+        echo "$IAM : Cannot find program '$PROG' in '$DBROOT/pgm' - ABORT"
+        exit 9
+    fi
+ 
+    SUM=`sum $DBROOT/pgm/$PROG`
+    NAMELIST=`basename $PROG`.nm
+
+    _make_valid_namelist
+
+    _generate_backtrace
+else
+    echo "$IAM : file '$DIAGFIL' does not contain a traceback"
+    echo ' ' >> $OUT
+
+    if [ -f core ]
+    then
+        ls -l core >> $OUT
+        if [ ! -z "$DEBUG" ]
+        then
+            if [ `ls -tr $DBROOT/pgm/$PROG core | tail -1` = core ]
+            then
+                if [ $QUIET = 0 ]
+                then
+                    echo "$IAM : generating traceback using '$DEBUG'"
+                fi
+                $DEBUG $DBROOT/pgm/$PROG core <debuginput >>$OUT 2>&1
+            fi
+        fi
+    fi
+fi
+
+# get info on the R/3 devspaces
+for INST in /sqldb /adabas
+do
+    if [ -d $INST ]
+    then
+        if [ $QUIET = 0 ]
+        then
+            echo "$IAM : listing R/3 devspaces in '$INST'"
+        fi
+        echo ' ' >> $OUT
+        echo 'R/3 devspaces' >> $OUT
+        ls -ltrgo $INST/*/sap*/* | cut -c1-12,23- >> $OUT
+        ls -ltr `ls -l $INST/*/sap*/* | sed 's/^.* //' | sort -u` >> $OUT 2>&1
+        echo ' ' >> $OUT
+    fi
+done
+
+echo "END OF ANALYSIS `date`" >> $OUT
+rm -f  $TMP $TMP1 $TMP2
+
+echo "$IAM : Analysis finished `date`"
+echo "    Send '`pwd`/$OUT' to your support organization"
+echo '    by fax, e-mail, modem ... for further analysis.'
+exit 0
+
+

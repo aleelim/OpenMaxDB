@@ -1,0 +1,21 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 74_dbapi_date_time_format.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Always set date-time format to internal in a connection to override
+## DP: database default. Thanks to Johannes Vetter for this patch.
+## DP: Fixes bug #316051.
+
+@DPATCH@
+diff -urNad --exclude=CVS --exclude=.svn ./MaxDB_ORG/sys/src/SAPDB/Scripting/dbapi.py /tmp/dpep-work.2Jcbcd/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/dbapi.py
+--- ./MaxDB_ORG/sys/src/SAPDB/Scripting/dbapi.py	2005-07-21 18:42:24.000000000 +0200
++++ /tmp/dpep-work.2Jcbcd/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/dbapi.py	2005-07-21 18:43:44.000000000 +0200
+@@ -107,6 +107,8 @@
+             _connectionLock.acquire ()
+             self.__connection = wrapCall (sdb.sql.connect, user, password,
+                 database, host, configString)
++            wrapCall (self.__connection.sql, 'SET FORMAT INTERNAL')
++
+         finally:
+             _connectionLock.release ()
+         if host:

@@ -1,0 +1,313 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:56:38 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="BA3C26405F2C1A5DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="30F7C7B95BE311D4AA1500A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Scrolling in the Backup History (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }span.ScreenOutput1 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "30f7c7b95be311d4aa1500a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Scrolling in the Backup History&nbsp;<A HREF="../../30/f7c7b95be311d4aa1500a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal">You read more of the <A HREF="../../5d/6a400bf928584687acf902548dccf4/content.htm">backup history</a>.
+
+Options you specified for displaying the backup history remain active.</p>
+
+
+
+<h3>Prerequisites</h3>
+
+
+
+<p class="MsoNormal"><a name="_Hlt523038691">You have the server
+authorization</a> <A HREF="../../23/41401c45d711d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt523038691'>Backup</span></a><span style=
+
+'mso-bookmark:_Hlt523038691'> or </span><A HREF="../../4a/c7414645d011d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt523038691'>DBInfoRead</span></a><span style=
+
+'mso-bookmark:_Hlt523038691'>.</span></p>
+
+
+
+ 
+
+
+
+<p class="MsoNormal">You have fetched the backup history (<A HREF="../../30/f7c7bf5be311d4aa1500a0c9430730/content.htm">Fetching the Backup
+History</a>) and executed the DBM command for <A HREF="../../30/f7c7bc5be311d4aa1500a0c9430730/content.htm">displaying the backup
+history</a>. The keyword <span class="ScreenOutput1">CONTINUE</span> in the
+
+reply shows that you have not yet read the whole file.</p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput1"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>backup_history_listnext</span></b></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>OK&lt;NL&gt;<br>
+
+[END|CONTINUE]&lt;NL&gt;<br>
+
+&lt;history_line&gt;&lt;NL&gt;<br>
+
+[&lt;media_line&gt;&lt;NL&gt;]<br>
+
+[&lt;external_backup_id-line&gt;&lt;NL&gt;]<br>
+
+&lt;history_line&gt;&lt;NL&gt;<br>
+
+[&lt;media_line&gt;&lt;NL&gt;]<br>
+
+[&lt;external_backup_id-line&gt;&lt;NL&gt;]<br>
+
+....</span></span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Values for the
+
+Individual Fields of the Reply</span></h4>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.5pt  solid  windowtext;  mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>END</span></span></p>
+
+</td>
+
+<td width="420" valign="top" style=
+
+'width:315.0pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+content of the backup history was transferred completely to the database
+
+manager.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput1">CONTINUE</span></p>
+
+</td>
+
+<td width="420" valign="top" style=
+
+'width:315.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal">The backup history contains further entries that were not
+
+transferred due to the limited storage available for replies. You can display
+
+this data by entering the above command or <A HREF="../../30/f7c7c25be311d4aa1500a0c9430730/content.htm">close the backup
+history</a>.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;history_line&gt;</span></span></p>
+
+</td>
+
+<td width="420" valign="top" style=
+
+'width:315.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal">Information about the completed backups. <span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>The individual columns are separated
+
+by |.</span></p>
+
+
+
+<p class="MsoNormal">A separate line is displayed for each backup.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput1">&lt;media_line&gt;</span></p>
+
+</td>
+
+<td width="420" valign="top" style=
+
+'width:315.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Information about the <A HREF="../../41/e7b54b9f03974191698dc2b8a57388/content.htm">backup medium</a> used
+
+for the backup.<br>
+
+ The line is prefixed with an </span><span class="ScreenOutput1"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>M:</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> and is followed by columns separated by
+
+</span><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>|</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;external_backup_id_line&gt;</span></span></p>
+
+</td>
+
+<td width="420" valign="top" style=
+
+'width:315.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If the
+
+backup was created using an external backup tool, the external backup ID is
+
+provided here. You have to specify this ID when <A HREF="../../30/f7c7e95be311d4aa1500a0c9430730/content.htm">restoring a database
+instance</a> from an external backup tool.<br>
+
+ The line is prefixed with </span><span class="ScreenOutput1"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>E:</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>, followed by columns separated with
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>|</span></span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+event of errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,178 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:35 PM -->
+<HTML>
+
+<HEAD>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+
+<title>All LONG Values to Be Inserted in One LONG Data Stream (MaxDB: Loader)</title>
+
+<META NAME="MasterDocument" CONTENT="L:\Temp\BCDOCGET+2\dst001.doc">
+
+<META NAME="LOIO_GUID" CONTENT="EBA45CDBA1CE11D5993500508B6B8B11">
+
+<META NAME="PHIO_GUID" CONTENT="E562AE3D47AFD652E10000000A114084">
+
+<META NAME="Template" CONTENT="C:\Users\My Documents\Current Work\SAP DB\Sept and Oct 02\REPMGRC1\sapkeeh.dot">
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eba45cdba1ce11d5993500508b6b8b11";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY LINK="#0000ff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+
+
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P><IMG SRC="../../images/backgrou.gif">&nbsp;All LONG Values to Be Inserted in One LONG Data Stream&nbsp;<A HREF="../../eb/a45cdba1ce11d5993500508b6b8b11/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>All LONG values to be inserted into a column are in one </FONT><A HREF="../../cd/e68254e9482740af7f451bb2db1ed4/content.htm"><FONT FACE="Arial" SIZE=2>data stream</FONT></A><FONT FACE="Arial" SIZE=2>.</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Variant 1</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>In the data stream, you specify the name of the data stream containing the LONG values with the start and end  position of the LONG value to be loaded, instead of a column value.</P><DIR>
+
+<DIR>
+
+<DIR>
+
+
+
+<P><IMG SRC="../../images/beispiel.gif"></P>
+
+</FONT><FONT FACE="Courier New" SIZE=2><P>DATALOAD TABLE sqltravel10.hotel<BR>
+
+&nbsp;&nbsp;&nbsp;hno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<BR>
+
+&nbsp;&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<BR>
+
+&nbsp;&nbsp;&nbsp;<B>info&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<BR>
+
+</B>INFILE 'hotel.data'</P>
+
+</FONT><FONT FACE="Arial" SIZE=2><P>Content of the data stream:</P>
+
+</FONT><FONT FACE="Courier New" SIZE=2><P>10,Excelsior,<B>'HOTEL.LNG' 1-880</B><BR>
+
+30,Flora,<B>'HOTEL.LNG' 881-1046</B><BR>
+
+60,Bellevue,<B>'HOTEL.LNG' 1047-1360</P></DIR>
+
+</DIR>
+
+</DIR>
+
+
+
+</FONT><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Variant 2</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>You specify the name of the data stream that contains the LONG values after the keyword </FONT><B><FONT FACE="Courier New" SIZE=2>LONGFILE</B></FONT><FONT FACE="Arial" SIZE=2>. In the data stream itself, specify only the position specifications without a preceding data stream name.</P><DIR>
+
+<DIR>
+
+<DIR>
+
+
+
+<P><IMG SRC="../../images/beispiel.gif"></P>
+
+</FONT><FONT FACE="Courier New" SIZE=2><P>DATALOAD TABLE sqltravel10.hotel<BR>
+
+&nbsp;&nbsp;&nbsp;hno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<BR>
+
+&nbsp;&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;2<BR>
+
+&nbsp;&nbsp;&nbsp;<B>info&nbsp;&nbsp;&nbsp;&nbsp;3</B><BR>
+
+INFILE 'hotel.data' <BR>
+
+<B>LONGFILE info 'HOTEL.LNG'</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>Content of the data stream:</P>
+
+</FONT><FONT FACE="Courier New" SIZE=2><P>10,Excelsior,<B>1-880</B><BR>
+
+30,Flora,<B>881-1046</B><BR>
+
+60,Bellevue,<B>1047-1360</P></DIR>
+
+</DIR>
+
+</DIR>
+
+
+
+</FONT><FONT FACE="Arial" COLOR="#000080"><P>Specifying a Code Attribute for the Media Specified with LONGFILE</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>In the load command, you can optionally specify a code attribute for data streams specified with LONGFILE. </P>
+
+<P></FONT><A HREF="../../07/78f0dedc2111d6b2d500508b6b8a93/content.htm"><FONT FACE="Arial" SIZE=2>Code Attribute for a Data Stream LONG Values</FONT></A></P><DIR>
+
+<DIR>
+
+<DIR>
+
+
+
+<FONT FACE="Arial" SIZE=2><P><IMG SRC="../../images/beispiel.gif"></P>
+
+<P>Specifying the Code Attribute ASCII</P>
+
+</FONT><FONT FACE="Courier New" SIZE=2><P>DATALOAD TABLE sqltravel10.hotel<BR>
+
+&nbsp;&nbsp;&nbsp;hno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<BR>
+
+&nbsp;&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<BR>
+
+&nbsp;&nbsp;&nbsp;<B>info&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<BR>
+
+</B>INFILE 'hotel.data'<BR>
+
+LONGFILE info 'HOTEL.LNG' <B>ASCII</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>Content of the data stream:</P>
+
+</FONT><FONT FACE="Courier New" SIZE=2><P>10,Excelsior,<B>1-880</B><BR>
+
+30,Flora,<B>881-1046</B><BR>
+
+60,Bellevue,<B>1047-1360</P></DIR>
+
+</DIR>
+
+</DIR>
+
+
+
+</FONT><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>See also:</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P></FONT><A HREF="../../07/effc147e6e11d4aa88006094b92fad/content.htm"><FONT FACE="Arial" SIZE=2>Loading LONG Values</FONT></A></P>
+
+<FONT FACE="Arial" SIZE=2><P></FONT><A HREF="../../eb/a45cd8a1ce11d5993500508b6b8b11/content.htm"><FONT FACE="Arial" SIZE=2>Each LONG Value to Be Inserted in a Separate LONG Data Stream</FONT></A></P>
+
+<FONT FACE="Arial" SIZE=2></FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY>
+
+</HTML>
+

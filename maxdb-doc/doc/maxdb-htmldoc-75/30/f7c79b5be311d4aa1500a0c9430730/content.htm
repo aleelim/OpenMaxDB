@@ -1,0 +1,210 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:56:21 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="7A25C0451972AE408E01238C47758EE3">
+
+<meta name="LOIO_GUID" content="30F7C79B5BE311D4AA1500A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Displaying the Automatic Log Backup Function (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph12 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon12 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "30f7c79b5be311d4aa1500a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Displaying the Automatic Log Backup
+
+Function</span>&nbsp;<A HREF="../../30/f7c79b5be311d4aa1500a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You determine
+
+whether the <A HREF="../../40/d90ac1d4578546ab7eb06af44f662a/content.htm">automatic log
+backup</a> function is enabled or disabled.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the DBM
+
+operator authorization <A HREF="../../23/41401945d711d4aa1100a0c9430730/content.htm">DBFileRead</a> or <A HREF="../../4a/c7414645d011d4aa1100a0c9430730/content.htm">DBInfoRead.</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+autolog_show</span></b></span></p>
+
+
+
+<p class="NoteIcon12"><span style='mso-ansi-language:EN-US'><img border="0"
+id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph12"><span class="ScreenOutput"><b><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+dbmcli -d &lt;database_name&gt; -u &lt;userid&gt;,&lt;password&gt;
+
+autolog_show</span></b></span></p>
+
+
+
+<p class="NoteParagraph12"><span class="ScreenOutput"><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK&lt;NL&gt;<br>
+
+AUTOLOG IS OFF &lt;NL&gt;</span></span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK&lt;NL&gt;<br>
+
+AUTOLOG IS (OFF | ON)&lt;NL&gt;</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+AUTOLOG IS ON</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Automatic log
+
+backup is enabled</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+AUTOLOG IS OFF</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Automatic log
+
+backup is disabled</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>In the event of
+
+errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

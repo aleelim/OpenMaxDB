@@ -1,0 +1,182 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:05:02 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="FFD3174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="712ED8BF46434F49AE82A3B9ADA912B4">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Standby Databases (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.screenoutput1 { font-family:"Times New Roman"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "712ed8bf46434f49ae82a3b9ada912b4";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1025" src=  "../../images/componen.gif"></span><span lang="EN-GB"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span>Standby Databases</span>&nbsp;<A HREF="../../71/2ed8bf46434f49ae82a3b9ada912b4/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>For a high
+
+availability of your database, MaxDB supports the setup of</span><span lang=
+
+"EN-GB" style='font-family:"Times New Roman"; mso-ansi-language:EN-GB'> <span
+
+style='mso-spacerun:yes'>&nbsp;</span></span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../51/bce93985ac6b47854ec8de980a6e0e/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>standby</span><span lang="EN-GB" style=
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>databases</span></a></span><span lang=
+
+"EN-GB" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>A standby
+
+instance is a copy of the active database instance (original instance). To
+
+keep the contents of your database up-to-date, the</span><span lang="EN-GB"
+
+style='font-family:"Times New Roman";mso-ansi-language: EN-GB'> </span><span
+
+style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>log</span><span lang="EN-GB" style=
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>backups</span></a></span><span style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>of the
+
+original instance are imported at regular intervals. The standby instance
+
+always has the </span><span lang="EN-GB" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-GB'><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>operational</span><span lang="EN-GB" style=
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>state</span></a></span><span style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span class=
+
+"screenoutput1"><span lang="EN-GB" style=
+
+'font-family:Arial;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>ADMIN</span></span><span lang="EN-GB" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>If you
+
+experience problems with the original instance, you can</span><span lang=
+
+"EN-GB" style='font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+</span><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../21/5ca126333e71448580e9f74edc2034/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>start</span><span lang="EN-GB" style=
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>operating</span></a></span><span
+
+style='font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span
+
+lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>the standby
+
+instance immediately, and carry on working without any lengthy period of
+
+downtime.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Depending on
+
+the configuration, you can also restore the standby instance to a previous
+
+status that it has had at any given point in the past.</span></p>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span style=
+
+'mso-bidi-font-family:"Times New Roman";color:navy'>See also: </span></b></p>
+
+
+
+<p class="MsoNormal"><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../cd/0bbc023569f4428f571bae780e3ebc/content.htm">Example</a></span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,178 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:54:24 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="7BD4174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="2527D9181F3B604882720CB6E19759E4">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Non-Uniform Distribution of Data Pages (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "2527d9181f3b604882720cb6e19759e4";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US;  mso-bidi-font-weight:bold'>Non-Uniform Distribution of Data Pages</span>&nbsp;<A HREF="../../25/27d9181f3b604882720cb6e19759e4/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../a9/18d089572a614cafb818b96848dfda/content.htm">Changes to the B*
+tree<span style='font-family:"Times New Roman"'>
+</span>structure</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>can lead to
+
+a non-uniform distribution of the data pages.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"'> </span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>If some
+
+branches of the</span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><A HREF="../../ff/66858a24d36f4f9a7ecb668adeece9/content.htm">B*<span style=
+'font-family:"Times New Roman"'> </span>tree</a></span><span lang="EN-US"
+
+style='font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>have more
+
+pages than others, data page distribution is not uniform.</span><span lang=
+
+"EN-US" style='mso-bidi-font-family:"Times New Roman"'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>This can
+
+affect system performance, because more accesses are generally required to
+
+find data.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Non-uniform
+
+distributions are detected by the database system when INSERT, UPDATE, or
+
+DELETE statements are performed and the tree is rebalanced when the current
+
+operation is carried out.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"'> </span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>This means
+
+that the tree is constantly maintained for optimum operation.</span><span
+
+lang="EN-US" style='mso-bidi-font-family:"Times New Roman"'> </span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>During this
+
+procedure, page entries are moved to new locations and page pointers are
+
+redirected.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman"'> </span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>As a result,
+
+data pages are used more efficiently.</span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'> </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Uniform
+
+distribution of data prevents individual data </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>areas</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> from
+
+overflowing.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The only
+
+restriction on the size of tables is the storage space available in the
+
+database system.</span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

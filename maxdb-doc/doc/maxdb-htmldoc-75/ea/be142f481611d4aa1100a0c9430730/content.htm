@@ -1,0 +1,536 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:15 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="162E32710274674C88D8F5DF040E3D42">
+
+<meta name="LOIO_GUID" content="EABE142F481611D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Checking All Database Parameters (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}span.ScreenOutput { }p.DefinitionText { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:56.7pt; tab-stops:70.9pt; font-size:11.0pt; font-family:Arial; }p.NoteParagraph15 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }p.NoteIcon15 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eabe142f481611d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Checking All Database Parameters</span>&nbsp;<A HREF="../../ea/be142f481611d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+check all database parameters using the properties, calculation formulas, and
+
+conditions stored in the description file (<A HREF="../../f6/f856c9469c11d4aa1100a0c9430730/content.htm">Configuring Database
+Instances</a>).</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have <A HREF="../../ea/be1417481611d4aa1100a0c9430730/content.htm">opened a
+parameter session</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have the server authorization <A HREF="../../05/36ca0245f111d4aa1100a0c9430730/content.htm">ParamCheckWrite</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>param_checkall
+
+[&lt;mode&gt;]</span></b></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Option </span><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;mode&gt;</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Using
+
+the parameter <b>&lt;</b>mode<b>&gt;</b>, you can control the behavior of the
+
+Database Manager for parameters with the check status <span class=
+
+"ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial'>request</span></span>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Possible values of </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>&lt;mode&gt;</span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style='mso-ansi-language:EN-US'>No
+
+entry</span></b></p>
+
+</td>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+system default values are used for all parameters (necessary for background
+
+processing).</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>GENERAL</span></p>
+
+</td>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>Only
+
+the parameters from the group General - General Database Parameters are
+
+requested during the check status </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+request</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>EXTENDED</span></p>
+
+</td>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>Only
+
+the parameters from the groups <A HREF="../../e2/26e7ec6183744eaabf88a7a3f2951e/content.htm">General Database
+Parameters</a> and <A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">Special Database
+Parameters (Extended)</a> are checked.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SUPPORT</span></p>
+
+</td>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+option is only relevant for <A HREF="../../9b/8dd96e46df024092e9e58aeb55d065/content.htm">Support</a>. All
+
+parameters (from the groups <span class="Object">General</span>, <span class=
+
+"Object">Extended</span>, and <span class="Object">Support</span>) are
+
+checked.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If an
+
+error occurs the database parameter check is canceled with an error
+
+message.</span></p>
+
+
+
+<p class="DefinitionText" style='tab-stops:.25in'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-size:10.0pt;mso-bidi-font-size:11.0pt;font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ERR<br>
+
+14,ERR_XPCHECK_CN00 : param check failure/request<br>
+
+&lt;parameter_name&gt;<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>&lt;check_status&gt;<br>
+
+&lt;user_value&gt;<br>
+
+&lt;computed_value&gt;</span></span></p>
+
+
+
+<p class="DefinitionText" style='tab-stops:.25in'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-size:10.0pt;mso-bidi-font-size:11.0pt;font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&nbsp;</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:5.4pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border:solid windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;parameter_name&gt;</span></span></p>
+
+</td>
+
+<td width="402" valign="top" style=
+
+'width:301.5pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>Name
+
+of the database parameter</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;check_status&gt;</span></span></p>
+
+</td>
+
+<td width="402" valign="top" style=
+
+'width:301.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+following are possible values for the check status:</span></p>
+
+
+
+<p class="TableText3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Mandatory</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+&ndash; An obligatory parameter has been assigned a blank value.</span></p>
+
+
+
+<p class="TableText3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Constraint</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>
+
+&ndash; a constraint could not be fulfilled.</span></p>
+
+
+
+<p class="TableText3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Request</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+&ndash; the operator input deviates both from the value transferred to the
+
+system and confirmed by it earlier, as well as from the system default
+
+value.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;user_value&gt;</span></span></p>
+
+</td>
+
+<td width="402" valign="top" style=
+
+'width:301.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>Value
+
+that the operator entered with </span><b><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>param_put</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;computed_value&gt;</span></span></p>
+
+</td>
+
+<td width="402" valign="top" style=
+
+'width:301.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Default value calculated by the system</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon15"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For open </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+requests</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> the
+
+parameter changes cannot be confirmed (<A HREF="../../ea/be1411481611d4aa1100a0c9430730/content.htm">Confirming Changes to
+the Database Parameter File</a>).</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Continuation of
+
+Procedure</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Correct the parameter in question using
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>param_putconfirm</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> (<A HREF="../../ea/be1423481611d4aa1100a0c9430730/content.htm">parameter
+correction</a>) or </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>param_put</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> (<A HREF="../../ea/be140e481611d4aa1100a0c9430730/content.htm">change a parameter
+value</a>)and carry out a new check with the command </span><b><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>param_checkall
+
+[&lt;mode&gt;]</span></b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+new parameter value is registered by the system, and is transferred to the
+
+parameter file as the valid value at the next <A HREF="../../81/d5ae8e27bfe34893ace1b5d5562cc0/content.htm">restart</a> of the
+
+database instance.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

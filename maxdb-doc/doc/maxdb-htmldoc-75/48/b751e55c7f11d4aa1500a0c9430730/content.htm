@@ -1,0 +1,337 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:59:57 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="83038485B335024AB3718E0109E1FAE7">
+
+<meta name="LOIO_GUID" content="48B751E55C7F11D4AA1500A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Starting the PythonLOAD Program (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.TableHeading1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "48b751e55c7f11d4aa1500a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Starting the PythonLOAD Program</span>&nbsp;<A HREF="../../48/b751e55c7f11d4aa1500a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>PythonLOAD is an
+
+environment programmed in the script language Python that allows load
+
+operations to be executed. As a response to the execution of this script, the
+
+system displays information about the execution status of the program as a
+
+reply.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>With this command,
+
+the PythonLOAD program is executed on the current database instance with the
+
+user specified in &lt;userid&gt; &lt;password&gt;. Specify a PythonLOAD script
+
+file &lt;file&gt;. If you specify a relative file name, it is used relative to
+
+the directory <span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial; mso-hansi-font-family:Arial'>&lt;dependent_path&gt;\env</span></span>.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>PythonLOAD options
+
+in double quotation marks are transferred uninterpreted to the PythonLOAD
+
+program.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the DBM
+
+operator authorization <A HREF="../../4a/c7414945d011d4aa1100a0c9430730/content.htm">ExecLoad</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>exec_load
+
+&lt;userid&gt; &lt;password&gt; &lt;file&gt; ["&lt;option&gt;"]</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK&lt;NL&gt;<br>
+
+&lt;errcode&gt;,&lt;errdescription&gt;&lt;NL&gt;<br>
+
+&lt;pgmcode&gt;,&lt;command&gt;&lt;NL&gt;<br>
+
+&lt;pythonload output lines&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>Values for the Individual Fields of
+
+the Reply</span></h4>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="229" valign="top" style=
+
+'width:171.9pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading1"><span class="ScreenOutput"><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal'>
+
+&lt;errcode&gt;</span></span></p>
+
+</td>
+
+<td width="300" valign="top" style=
+
+'width:225.0pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading1"><span style=
+
+'mso-ansi-language:EN-US;font-weight:normal'>Error number of the DBM server
+
+program.<br>
+
+ If successful, the error number is </span><span class="ScreenOutput"><span
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+0</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="229" valign="top" style=
+
+'width:171.9pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;errdescription&gt;</span></span></p>
+
+</td>
+
+<td width="300" valign="top" style=
+
+'width:225.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span style='mso-ansi-language:EN-US'>Description of the
+
+error</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="229" valign="top" style=
+
+'width:171.9pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;pgmcode&gt;</span></span></p>
+
+</td>
+
+<td width="300" valign="top" style=
+
+'width:225.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span style='mso-ansi-language:EN-US'>Return value of
+
+the executed program</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="229" valign="top" style=
+
+'width:171.9pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;command&gt;</span></span></p>
+
+</td>
+
+<td width="300" valign="top" style=
+
+'width:225.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span style='mso-ansi-language:EN-US'>Command executed
+
+by the DBM Server program</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="229" valign="top" style=
+
+'width:171.9pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;pythonload output lines&gt;</span></span></p>
+
+</td>
+
+<td width="300" valign="top" style=
+
+'width:225.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span style='mso-ansi-language:EN-US'>Output text of the
+
+program</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="229" valign="top" style=
+
+'width:171.9pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;NL&gt;</span></span></p>
+
+</td>
+
+<td width="300" valign="top" style=
+
+'width:225.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span style='mso-ansi-language:EN-US'>Line
+
+feed</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

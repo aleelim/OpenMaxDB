@@ -1,0 +1,325 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:59:42 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="65A6BD2C941C124C966E04553B7D5E36">
+
+<meta name="LOIO_GUID" content="48B4E437C0CA11D2A97100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Set Function (set_function_spec) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph21 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText6 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }p.NoteIcon21 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "48b4e437c0ca11d2a97100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>Set Function
+
+(set_function_spec)</span>&nbsp;<A HREF="../../48/b4e437c0ca11d2a97100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>There
+
+is a series of functions that can be applied to a set of values (rows) as an
+
+argument and supply a result. These functions are referred to as set functions
+
+(</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+set function spec</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>).</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;set_function_spec&gt; ::= COUNT (*) | &lt;distinct_function&gt; |
+
+&lt;all_function&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../48/b4e443c0ca11d2a97100a0c9449261/content.htm">COUNT (*)</a>, <A HREF="../../48/b4e43ac0ca11d2a97100a0c9449261/content.htm">distinct_function</a>,
+
+<A HREF="../../48/b4e43dc0ca11d2a97100a0c9449261/content.htm">all_function</a></span></p>
+
+
+
+<h3><span lang="DE">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">Set functions operate across groups of
+
+values but only return one value. The result comprises one row. If a set
+
+function is used in a statement, a similar function must also be applied to
+
+each of the other columns in the request. This, however, does not apply to
+
+columns that were grouped using GROUP BY. In this case, the value of the set
+
+function can be defined for each group.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The argument of a DISTINCT function or an
+
+ALL function is a <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">result table</a> or a
+
+group (the result table can be grouped using a GROUP condition).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>With
+
+the exception of the COUNT(*) function, no <A HREF="../../18/9f92c0830811d4bb3a00508b5d5211/content.htm">NULL value</a>s are
+
+included in the calculation.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>No
+
+locks are set for certain set functions, irrespective of the <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation level</a>
+
+specified when the user connected to the database.</span></p>
+
+
+
+<p class="NoteIcon21"><span lang="DE"><img border="0" id="_x0000_i1025" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph21"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Example table: <A HREF="../../27/d83c38ba7411d2a97100a0c9449261/content.htm">customer</a></span></p>
+
+
+
+<p class="NoteParagraph21"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+SELECT SUM(account) sum_account, MIN(account) min_account, <br>
+
+FIXED (AVG(account),7,2) avg_account,<br>
+
+MAX(account) max_account, COUNT(*) number<br>
+
+FROM customer WHERE city = 'Los Angeles'</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:59.4pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="96" valign="top" style=
+
+'width:72.0pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+SUM_ACCOUNT</span></span></p>
+
+</td>
+
+<td width="108" valign="top" style=
+
+'width:81.0pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+MIN_ACCOUNT</span></span></p>
+
+</td>
+
+<td width="108" valign="top" style=
+
+'width:81.0pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+AVG_ACCOUNT</span></span></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:90.0pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+MAX_ACCOUNT</span></span></p>
+
+</td>
+
+<td width="79" valign="top" style=
+
+'width:59.4pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NUMBER</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="96" valign="top" style=
+
+'width:72.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="right" style='text-align:right'><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>-164.17</span></span></p>
+
+</td>
+
+<td width="108" valign="top" style=
+
+'width:81.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="right" style='text-align:right'><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>-4167.79</span></span></p>
+
+</td>
+
+<td width="108" valign="top" style=
+
+'width:81.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="right" style='text-align:right'><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>-20.52</span></span></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:90.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="right" style='text-align:right'><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>3770.50</span></span></p>
+
+</td>
+
+<td width="79" valign="top" style=
+
+'width:59.4pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6" align="right" style='text-align:right'><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>8</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

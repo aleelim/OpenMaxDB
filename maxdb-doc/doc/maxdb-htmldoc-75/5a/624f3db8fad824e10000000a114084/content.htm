@@ -1,0 +1,714 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:01:54 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A6D4A047620CCC4598A6E779E091AF0C">
+
+<meta name="LOIO_GUID" content="5A624F3DB8FAD824E10000000A114084">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Database System Messages (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph11 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon11 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "5a624f3db8fad824e10000000a114084";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Database System Messages</span>&nbsp;<A HREF="../../5a/624f3db8fad824e10000000a114084/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Database system messages and warnings are sent using
+
+the global structure </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlca</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> (SQL
+
+Communication Area). The <A HREF="../../91/5b533d6dd60610e10000000a114084/content.htm">precompiler</a>
+
+includes this structure automatically in every MaxDB application program. At
+
+runtime of the application program, the database saves information on the
+
+execution of the last <A HREF="../../b8/ca38971c204a0eb21106120fa1cfcf/content.htm">embedded SQL
+statement</a> in the structure components, for example, information on any
+
+errors that occurred.</span></p>
+
+
+
+<p class="NoteIcon11"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Query the structure component </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcode</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>after
+
+every SQL statement.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlca</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+components have the following meaning: </span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcaid</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char&nbsp;[8]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Contains the character string <i>sqlca</i> and is
+
+used to find the </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlca</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> when
+
+analyzing a memory dump</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcabc</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+integer</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> (4
+
+byte)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifies the length of the </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlca</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> in
+
+bytes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcode</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+integer</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> (4
+
+byte)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Contains the message code of the database system
+
+message</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcode = 0</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>
+
+indicates that a statement was executed successfully.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcode &gt; 0</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> indicates problems that must be handled in the
+
+program.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlcode &lt; 0</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> indicates errors that terminated the
+
+program.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+descriptions of all the messages, see <A HREF="../../bf/e3c635d0998e4be10000009b38f839/content.htm">Messages</a>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlerrml</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+integer</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> (2
+
+byte)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifies the current length of </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlerrmc</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlerrmc</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char&nbsp;[70]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Contains an explanation of the message if
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+sqlcode</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+? 0</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlerrd</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Array
+
+of six 4 byte </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+integer</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+numbers</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlerrd [2]</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>
+
+specifies how many table rows were processed by the SQL statement.
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+-1</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> indicates
+
+that the number of processed rows is unknown.<br>
+
+ If there are errors in <A HREF="../../60/f4031da92f0b4a8a3b31a5af826135/content.htm">array statements</a>,
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlerrd [2]</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+contains the number of the last row that was processed without
+
+errors.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlerrd [5]</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>
+
+specifies the runtime of the statement in the database kernel (in
+
+seconds).</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlerrd [6]</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>
+
+specifies the position in the SQL statement at which a syntax error was found.
+
+This value is undefined for array statements. If the SQL statement did not
+
+have any errors, then </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+sqlerrd [6] = 0</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlwarn0</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char&nbsp;[1]</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlwarn0 = W <b></b></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>specifies that the SQL statement generated at least
+
+one of the warnings </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlwarn1..sqlwarnc</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If no
+
+warning exists, then </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlwarn0</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+contains a blank character.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlwarn1..sqlwarnc</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../fe/b05ba420bb4c269d55cb1fdd3bfbc0/content.htm">Warning messages
+in the structure sqlca</a> </span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlresn</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char&nbsp;[18]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Contains the name of the result table after a SELECT
+
+statement is called</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlresn</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+contains a blank character after all other calls</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="287" valign="top" style=
+
+'width:215.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqldatetime</span></b></span></p>
+
+</td>
+
+<td width="303" valign="top" style=
+
+'width:227.3pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+integer</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> (2
+
+byte)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifies which <A HREF="../../48/0d8018b4f211d2a97100a0c9449261/content.htm">date and time
+format</a> the data types DATE, TIME und TIMESTAMP have.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>1&nbsp;</span></span><span
+
+ lang="DE">INTERNAL<br>
+
+ </span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>2&nbsp;</span></span><span
+
+ lang="DE">ISO<br>
+
+ </span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>3&nbsp;</span></span><span
+
+ lang="DE">USA<br>
+
+ </span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>4&nbsp;</span></span><span
+
+ lang="DE">EUR<br>
+
+ </span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>5&nbsp;</span></span><span
+
+ lang="DE">JIS </span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+other </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlca</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+components are used for internal purposes.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

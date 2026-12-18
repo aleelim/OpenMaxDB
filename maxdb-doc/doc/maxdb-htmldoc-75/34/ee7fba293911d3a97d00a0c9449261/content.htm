@@ -1,0 +1,152 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:57:43 PM -->
+<HTML>
+
+<HEAD>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+
+<title>UPDATE Statement (MaxDB: Reference Manual)</title>
+
+<META NAME="LOIO_GUID" CONTENT="34EE7FBA293911D3A97D00A0C9449261">
+
+<META NAME="PHIO_GUID" CONTENT="52B74E3C659A8D2CE10000000A114084">
+
+<META NAME="Template" CONTENT="U:\DB interface packs\BCDB1\sapkeeh.dot">
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "34ee7fba293911d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY LINK="#0000ff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+
+
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P>UPDATE Statement&nbsp;<A HREF="../../34/ee7fba293911d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>The UPDATE statement changes column values in table rows.</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Syntax</P>
+
+</B></FONT><FONT FACE="Courier New" SIZE=2><P>&lt;update_statement&gt; ::= <BR>
+
+&nbsp;&nbsp;UPDATE [OF] &lt;table_name&gt; [&lt;reference_name&gt;] SET &lt;set_update_clause&gt;,... [KEY &lt;key_spec&gt;,...] [WHERE &lt;search_condition&gt;]<BR>
+
+| UPDATE [OF] &lt;table_name&gt; [&lt;reference_name&gt;] (&lt;column_name&gt;,...) VALUES (&lt;extended_value_spec&gt;,...) [KEY &lt;key_spec&gt;,...] [WHERE &lt;search_condition&gt;]<BR>
+
+| UPDATE [OF] &lt;table_name&gt; [&lt;reference_name&gt;] SET &lt;set_update_clause&gt;,... WHERE CURRENT OF &lt;result_table_name&gt;<BR>
+
+| UPDATE [OF] &lt;table_name&gt; [&lt;reference_name&gt;] (&lt;column_name&gt;,...) VALUES (&lt;extended_value_spec&gt;,...) WHERE CURRENT OF &lt;result_table_name&gt;</P>
+
+</FONT><FONT FACE="Arial" SIZE=2><P></FONT><A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>table&nbsp;name</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../8b/5fe534b04e11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>reference&nbsp;name</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../8d/ff61682ec511d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>set&nbsp;update&nbsp;clause</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../48/0d801bb4f211d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>key&nbsp;spec</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>search&nbsp;condition</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../fa/1e3161aa3211d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>column&nbsp;name</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../1b/2e97e1b42a11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>extended&nbsp;value&nbsp;spec</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>result&nbsp;table&nbsp;name</FONT></A></P>
+
+<B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Explanation</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>The table name must denote an existing base table, view table (see </FONT><A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>Table</FONT></A><FONT FACE="Arial" SIZE=2>), or a </FONT><A HREF="../../48/8af5a1a54f11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>synonym</FONT></A><FONT FACE="Arial" SIZE=2>.</P>
+
+<P>Columns whose values are to be updated are called <B>target columns</B>. One or more target columns and new values for these columns are specified after the table name and reference name (if necessary).</P>
+
+
+
+<UL>
+
+<LI>All target columns must identify columns in the specified table, and each target column may only be listed once.</LI>
+
+<LI>The number of specified values (</FONT><A HREF="../../1b/2e97e1b42a11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>extended_value_spec</FONT></A><FONT FACE="Arial" SIZE=2>) must be identical to the number of target columns. The i<SUP>th</SUP> value specification is assigned to the i<SUP>th</SUP> target column.</LI>
+
+<LI>The current user must have the UPDATE privilege for each target column in the specified table.<BR>
+
+If the table name identifies a view table, even the owner of the view table may not be able to update column values because the view table is not updateable.</LI>
+
+<LI>If the specified table is a view table, column values are only updated in rows in the base tables on which the view table is based. In this case, the target columns of the specified table correspond to columns in the base tables on which the view table is based. In the following paragraphs, the term target column always refers to the corresponding column in the base table.</LI></UL>
+
+
+
+<P></FONT><A HREF="../../a0/8fa5e82d2e11d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>Data type of the target column and data type of the value to be inserted</FONT></A></P>
+
+<FONT FACE="Arial" SIZE=2><P>The following specifications determine the rows in the table that are updated:</P>
+
+
+
+<UL>
+
+<LI>Optional sequence of </FONT><A HREF="../../48/0d801bb4f211d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>key specifications</FONT></A><FONT FACE="Arial" SIZE=2> and optional </FONT><A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>search condition</FONT></A><FONT FACE="Arial" SIZE=2><BR>
+
+<B>Key specification and no search condition</B>: a row with the specified key values already exists. The corresponding values are assigned to the target columns in this row. No rows are updated if a row with the specified key values does not exist.<BR>
+
+<B>Key specification and a search condition</B>: a row containing the specified key values exists. The search condition is applied to this row. If the search condition is satisfied, the corresponding values are assigned to the target columns of this row. No rows are updated if a row with the specified key values does not exist or if a search condition applied to a row is not fulfilled.<BR>
+
+<B>No key specification and a search condition</B>: the search condition is applied to each row in the specified table. The corresponding values are assigned to the target columns of all rows that satisfy the search condition.</LI>
+
+<LI>If <B>CURRENT OF </B>is used, i.e. if the cursor position in the </FONT><A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>result table</FONT></A><FONT FACE="Arial" SIZE=2> (</FONT><FONT FACE="Courier New" SIZE=2>result_table_name</FONT><FONT FACE="Arial" SIZE=2>) is specified: no rows are updated if the cursor is not positioned on a row in the result table.</LI>
+
+<LI>If none of the above specifications were made, all of the rows in the specified table are updated.</LI>
+
+<LI>If no row is found that satisfies the conditions defined by the optional clauses, the following message appears: </FONT><FONT FACE="Courier New" SIZE=2>100 row not found</FONT><FONT FACE="Arial" SIZE=2>.</LI></UL>
+
+
+
+<P>Even values in key columns that were defined by a user in a </FONT><A HREF="../../6d/117c14d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>CREATE TABLE statement</FONT></A><FONT FACE="Arial" SIZE=2> or </FONT><A HREF="../../6d/117c1ad14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>ALTER TABLE statement</FONT></A><FONT FACE="Arial" SIZE=2> can be updated. The implicit key column SYSKEY, if created, cannot be updated.</P>
+
+<P>If the table name specifies a join view table (see </FONT><A HREF="../../6d/117c44d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>CREATE VIEW statement</FONT></A><FONT FACE="Arial" SIZE=2>), columns may exist that can only be updated in conjunction with other columns (determine the </FONT><A HREF="../../8d/ff616b2ec511d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>column combination for a column or a join view table</FONT></A><FONT FACE="Arial" SIZE=2>). To update the value of the relevant column, a value must be specified for all of the columns in the column combination. This is true of all target columns that fulfill the following conditions:</P>
+
+
+
+<UL>
+
+<LI>The target columns are located in a base table that is not a key table of the join view table and does not have a 1&nbsp;:&nbsp;1 relationship with the key table of the join view table.</LI>
+
+<LI>The target columns are foreign key columns of a </FONT><A HREF="../../6d/117c5fd14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>referential CONSTRAINT definition</FONT></A><FONT FACE="Arial" SIZE=2> that is relevant for the join view table.</LI></UL>
+
+
+
+</FONT><B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>CURRENT OF</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>If CURRENT OF is specified, the table name in the </FONT><A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>FROM clause</FONT></A><FONT FACE="Arial" SIZE=2> of the QUERY statement, with which the result table was built, must be identical to the table name in the UPDATE statement.</P>
+
+<P>If CURRENT OF is specified and the cursor is positioned on a row in the result table, the corresponding values are assigned to the target columns of the corresponding row. The corresponding row is the row of the table specified in the FROM clause of the query statement, from which the result table row was formed. This procedure requires that the result table was specified with FOR&nbsp;UPDATE. It is impossible to predict whether or not the updated values in the corresponding row are visible the next time the same row of the result table is accessed.</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>Reasons for an UPDATE statement failure</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>If </FONT><A HREF="../../6d/117c5cd14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>CONSTRAINT definitions</FONT></A><FONT FACE="Arial" SIZE=2> exist for base tables in which rows were updated with the UPDATE statement, each row that was updated is checked against the CONSTRAINT definitions. The UPDATE statement fails if this is not the case for at least one modified row.</P>
+
+<P>For each row in which the value of foreign key columns has been updated with the UPDATE statement, the database system checks whether the respective resulting foreign key exists as a key or as a value of an index defined with UNIQUE (see </FONT><A HREF="../../6d/117c4dd14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>CREATE INDEX statement</FONT></A><FONT FACE="Arial" SIZE=2>) in the corresponding referenced table. The UPDATE statement fails if this is the case for at least one modified row.</P>
+
+<P>For each row in which the value of a referenced column of a </FONT><A HREF="../../6d/117c5fd14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>referential CONSTRAINT definition</FONT></A><FONT FACE="Arial" SIZE=2> is to be updated using the update statement, the database system checks whether there are rows in the corresponding foreign key table that contain the old column values as foreign keys. The UPDATE statement fails if this is the case for at least one row.</P>
+
+<P>If </FONT><A HREF="../../a7/41ee1d605911d3a98800a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>triggers</FONT></A><FONT FACE="Arial" SIZE=2> that are to be executed after an UPDATE statement were defined for base tables in which rows are to be updated with the UPDATE statement, they are executed accordingly. The UPDATE statement will fail if one of these triggers fails.</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>Further information</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>The update statement can only be used to assign a value to columns with the data type LONG if it contains a parameter or NULL specification. The assignment of values to LONG columns is therefore only possible with some database tools.</P>
+
+<P>In the case of the UPDATE statement, the third entry of SQLERRD in the SQLCA is set to the number of updated rows. Rows are also counted as updated when the old value was overwritten with a new but identical value.</P>
+
+<P>If errors occur while rows are updated, the UPDATE statement fails, leaving the table unchanged.</P>
+
+</FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY>
+
+</HTML>
+

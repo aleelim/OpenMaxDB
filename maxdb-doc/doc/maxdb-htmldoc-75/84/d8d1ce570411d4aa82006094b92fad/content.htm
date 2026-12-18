@@ -1,0 +1,486 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:06:57 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="6909294084E6E349E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="84D8D1CE570411D4AA82006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating Volumes (MaxDB: Database Manager GUI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-family:Arial; font-style:italic; }p.NoteIcon2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.Object2 { font-family:Arial; font-style:italic;}span.ScreenOutput2 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "84d8d1ce570411d4aa82006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Creating Volumes</span>&nbsp;<A HREF="../../84/d8d1ce570411d4aa82006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+want to user the Database Manager GUI to increase the storage capacity of your
+
+data area or log area. </span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+maximum number of data volumes you can create is defined in the <A HREF="../../e2/26e7ec6183744eaabf88a7a3f2951e/content.htm">general database
+parameter</a> MAXDATAVOLUMES.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+maximum number of log volumes you can create is defined in the general
+
+database parameter MAXLOGVOLUMES.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database instance is in the ONLINE operational state. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+value of the database parameter MAXDATAVOLUMES or MAXLOGVOLUMES is at least as
+
+great as the total number of existing volumes plus the volumes you want to
+
+define.</span></p>
+
+
+
+<p class="NoteIcon2"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The system checks that there is enough space
+
+available for at least one volume of each type before each start of the
+
+database instance. If there is not enough space available, it automatically
+
+increases the setting of the appropriate database parameter by 1.</span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If necessary, change the database parameter
+
+MAXDATAVOLUMES or MAXLOGVOLUMES accordingly (see <A HREF="../../84/d8d1cb570411d4aa82006094b92fad/content.htm">Changing Database
+Parameters for Volumes</a>). Later on, when the database instance is in the
+
+operational state ONLINE, this enables you to add a volume of a given type a
+
+number of times in succession without having to stop the database
+
+instance.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Select
+
+the required database instance in the <A HREF="../../84/d8d174570411d4aa82006094b92fad/content.htm">list of database
+instances</a>.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+</span><span class="Object2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Instance</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> </span><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US; mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type: symbol;mso-symbol-font-family:Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> </span><span class=
+
+"Object2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Configuration</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> </span><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> </span><span class=
+
+"Object2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Volumes</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.<br>
+
+The system displays all existing volumes of the selected type and their data,
+
+as well as the maximum number of volumes still possible according to the
+
+parameter value.</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'margin-left:23.4pt;border-collapse:collapse;border:none;mso-border-alt: solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:  .5pt  solid  windowtext;mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Name</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Name
+
+of the volume</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Size</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Size
+
+of the volume</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Type</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>File,
+
+raw device, or symbolic link</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Location</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Path
+
+of the volume</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4'>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>M. Type</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>File,
+
+raw device, or symbolic link (mirrored volume)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5;mso-yfti-lastrow:yes'>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>M. Location</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Path
+
+of the mirrored log volume</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+one of the default volume names.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+</span><span class="Object2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Actions </span></span><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family: Symbol;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:  Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span><span
+
+class="Object"><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+New.</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> Define
+
+the new volume by entering the size and path.</span></p>
+
+
+
+<p class="NoteIcon2"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You cannot increase the size of archive volumes for
+
+<A HREF="../../b9/2ac8d344d56f46971dac3fc78483e7/content.htm">Archive</a>
+
+instances at a later time; you also cannot delete data from these volumes. For
+
+this reason, set the size of these volumes to the maximum possible
+
+value.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Save
+
+your entries.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'color:navy;mso-ansi-language: EN-US'>See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../84/d8d1d1570411d4aa82006094b92fad/content.htm">Displaying, Changing,
+and Deleting Volumes</a></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

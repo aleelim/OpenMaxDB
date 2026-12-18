@@ -1,0 +1,187 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:44 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="9F9E3E401B21E801E10000000A155106">
+
+<meta name="LOIO_GUID" content="0D62D83F7745BA04E10000000A155106">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Example: How to Set Up a Hot Standby System (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput16 { font-family:"Courier New"; }span.UserInput81 { font-family:"Courier New"; font-weight:bold;}span.ScreenOutput81 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0d62d83f7745ba04e10000000a155106";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/examplic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Example: How to Set Up a Hot Standby
+
+System&nbsp;<A HREF="../../0d/62d83f7745ba04e10000000a155106/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal">You want to set up a hot standby system called <span
+
+class="ScreenOutput81">HOTELDB</span><span class="ScreenOutput16"> </span>with
+
+a master component <span class="ScreenOutput81">GENUA</span><span class=
+
+"ScreenOutput16"> </span>and a standby component <span class=
+
+"ScreenOutput81">PARMA</span>. The <span class=
+
+"ScreenOutput81">GENUA</span><span class="ScreenOutput16"> server recognizes
+
+the </span>operating system user <span class=
+
+"ScreenOutput81">DAVID</span><span class="ScreenOutput16"> </span>with
+
+password<span class="ScreenOutput16"> </span><span class=
+
+"ScreenOutput81">BLUE</span>. The hot standby system is to be addressed using
+
+the official name <span class="ScreenOutput81">HOTEL_OFFICIAL</span><span
+
+class="ScreenOutput16">.</span> <span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The </span><span class="ScreenOutput81"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>PARMA</span></span><span class=
+
+"ScreenOutput16"> server recognizes the operating system user </span><span
+
+class="ScreenOutput81"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>ANNA</span></span><span class="ScreenOutput16"><span
+
+lang="EN-US"> </span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>with password </span><span class=
+
+"ScreenOutput81"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>MAY</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>. The installation path for the database software on
+
+this server is</span><span class="ScreenOutput16"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> </span></span><span class="ScreenOutput81"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>C:\Program
+
+Files\sdb\7500</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>. </span></p>
+
+
+
+<p class="MsoNormal"><img src="h-00100080000_image002.gif"></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Open a
+
+connection to the official node </span><span class="ScreenOutput81"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>HOTEL_OFFICIAL</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>:</span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput81"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>dbmcli -n HOTEL_OFFICIAL</span></span></p>
+
+
+
+<p class="MsoNormal">Generate the database instance <span class=
+
+"ScreenOutput81">HOTELDB</span>:</p>
+
+
+
+<p class="MsoNormal"><span class="UserInput81"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>db_create HOTELDB DBM,DBM DAVID,BLUE<br>
+
+...<br>
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Set up the
+
+hot standby system:</span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput81"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>db_offline<br>
+
+hss_enable node=HOTEL_OFFICIAL lib=LIBHSSCOPY<br>
+
+db_online<br>
+
+hss_addstandby PARMA login=ANNA,MAY path="C:\Program Files\sdb\7500"<br>
+
+db_standby PARMA</span></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,243 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:53:01 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="52530E408230C442E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="19A30313234627438DFBCB0EAC35823E">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Programming Notes (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.screenoutput { }p.NoteIcon7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "19a30313234627438dfbcb0eac35823e";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Programming Notes&nbsp;<A HREF="../../19/a30313234627438dfbcb0eac35823e/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal">To optimize your application program, remember the
+
+following programming notes:</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>In <A HREF="../../40/1312152fa511d3a98100a0c9449261/content.htm">SELECT statements</a>,
+
+identify the columns that you want to select.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Use <A HREF="../../48/0d801bb4f211d2a97100a0c9449261/content.htm">key specifications</a>
+
+to identify the table rows that need to be processed. You can determine key
+
+columns from the <A HREF="../../35/f8823cb7e5d42be10000000a114027/content.htm">system tables</a>.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>SELECT statements with multiple result rows with no <A HREF="../../ac/738eeb3f4a11d3a98200a0c9449261/content.htm">ORDER clause</a>
+
+do not specify the order in which the table rows are read from the database
+
+table. In this case, the logic of your application program cannot assume that
+
+there is a specified order.,</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>You can use the <A HREF="../../40/1311fd2fa511d3a98100a0c9449261/content.htm">SINGLE SELECT
+statement</a> to process individual rows in the SQL mode INTERNAL.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Note the different way of handling <A HREF="../../6d/20c4b8382c11d3a98200a0c9449261/content.htm">named result
+tables</a> (CURSOR) in the different <A HREF="../../d5/1440769b9e9448b401ad6d57bb419a/content.htm">SQL modes</a>.</p>
+
+
+
+<p class="NoteIcon7"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For information on the special features of the SQL
+
+mode ORACLE in the MaxDB database system, see the documentation <A HREF="../../81/ee4d3c596f0b26e10000000a11402f/content.htm">SQL Mode
+ORACLE</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Inform
+
+yourself about the <A HREF="../../ed/4e51b0d1c97347a480ce878e624998/content.htm">user and role
+concept</a> of the database system.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Execute a <A HREF="../../5e/eba679440a11d3a98200a0c9449261/content.htm">RELEASE statement</a>
+
+as the final SQL statement in your application program. This releases the
+
+resources needed by the <A HREF="../../f9/e1c718091670458cdee1c0b95dc9e6/content.htm">precompiler runtime
+environment</a>.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>In the MaxDB database system, remember that DDL
+
+statements such as CREATE TABLE are also subject to the <A HREF="../../5e/eba664440a11d3a98200a0c9449261/content.htm">transaction
+concept</a>, which means that they can be undone or that they must be
+
+completed with a <A HREF="../../5e/eba66a440a11d3a98200a0c9449261/content.htm">COMMIT
+statement</a>.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Read the information about the <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">locks</a> in the
+
+database, and define a suitable <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation level</a>
+
+for your statements.</p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Program reactions to possible TIMEOUT messages. <span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>You can do this by, for example,
+
+querying the structure component </span><span class="screenoutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>sqlcode</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> after each SQL statement (see <A HREF="../../5a/624f3db8fad824e10000000a114084/content.htm">Database System
+Messages</a>).</span></p>
+
+
+
+<p class="NoteIcon7"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph7">For more information on the meaning of optimized SQL
+
+statements and the available options for creating them, see <A HREF="../../fb/36fe3b34334a7be10000000a114084/content.htm">SQL Optimizer</a>.</p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

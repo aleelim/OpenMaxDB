@@ -1,0 +1,912 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:10:23 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="837EDAD7466F7B4B82428F1AC19390F4">
+
+<meta name="LOIO_GUID" content="97CF1FE0C62511D6B2B100508B5D5211">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Interactive Installations/Updates on UNIX (MaxDB: Installation Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListBullet2 {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; text-indent:-17.3pt; tab-stops:list 59.05pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}span.ScreenOutput { }p.NoteParagraph71 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon71 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "97cf1fe0c62511d6b2b100508b5d5211";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Interactive Installations/Updates on
+
+UNIX</span>&nbsp;<A HREF="../../97/cf1fe0c62511d6b2b100508b5d5211/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+use the program SDBINST to install/update <A HREF="../../a7/54393c3eb3036be10000000a11402f/content.htm">installation
+profiles</a> of the database software on UNIX. The program queries all
+
+necessary information during the installation process.</span></p>
+
+
+
+<p class="NoteIcon71"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph71"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you want to update an existing database software
+
+installation, the procedure depends on whether your source version is 7.5.00
+
+or higher, or is lower than 7.5.00.</span></p>
+
+
+
+<p class="NoteParagraph71"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If your source version is lower than 7.5.00, then
+
+you must stop the <A HREF="../../0c/4a5c1bd2420240b8a044100222d7a2/content.htm">X Server</a> and all
+
+database instances before the installation or update. Remember that this
+
+interrupts the communication between the clients and <b>all</b> local database
+
+instances. If your source version is 7.5.00 or higher, then the X Server
+
+software supports an update of the database software while the X Server is
+
+running. In this case, you no longer need to stop the X Server and all
+
+database instances. However, you do need to stop the database instances that
+
+are assigned to the installation directory that is being updated.</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Conventions</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../34/fce67819f97245a073d79c87daaa24/content.htm">Variables</a></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You are in a
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+root</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+shell.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have
+
+downloaded the installation package, and unpacked it in a local directory of
+
+your choice (<A HREF="../../57/193a3c9ca75402e10000000a114084/content.htm">Unpacking the Software
+on UNIX</a>).</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Preparations</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If the
+
+following conditions apply to your system, you must perform the specified
+
+steps <b>before</b> a new installation:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+installation program enters the services </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+sql6,</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sql30 and sapdbni72</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> in the file </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+/etc/services</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, if they do not already exist there. If these
+
+services are managed centrally for your system on your network (NIS), you must
+
+enter them there as follows:<br>
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sql6<span style='mso-tab-count: 1'> </span>7210/tcp<br>
+
+sql30<span style='mso-tab-count:1'>&nbsp; </span>7200/tcp<br>
+
+sapdbni72<span style='mso-tab-count:1'> </span>7269/tcp</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>During the
+
+installation, the database software must be assigned to a special operating
+
+system user, </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;sdb_user&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, as the owner of the software and to the group
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;sdba_group&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.<br>
+
+We recommend that you define the group and the owner in advance. Only users
+
+with the correct authorizations can generate the database instances later (see
+
+also <A HREF="../../f5/79cbc15e25954690932796279eaf03/content.htm">Authorization Concept
+for UNIX Operating Systems</a> for software versions from 7.5.00).<br>
+
+The special operating system user must not log on to the operating system. For
+
+this reason, take this authorization away from this user. For information on
+
+how to do this, see your operating system documentation (lock
+
+account).</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you manage user groups and owners locally on your
+
+host, we recommend that you register the names of the user groups and the
+
+owner in the operating system before you start the installation. However, you
+
+can also specify this information during the installation process.<br>
+
+If you manage user groups and owners for your system centrally in the network,
+
+you must create them here before you start the installation. For more
+
+information on creating operating system users and user groups, see your
+
+operating system documentation.</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The primary group of the owner of the database
+
+software is the administrator group.</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For SAP systems, you <b>must</b> use the names
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>sdb</span></b><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> and </span><b><span lang="EN-US"
+
+style='font-family:"Courier New";mso-ansi-language:EN-US'>sdba</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> for the owner </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;sdb_user&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> and the group </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;sdba_group&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteIcon71"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/recommen.gif"></span></p>
+
+
+
+<p class="NoteParagraph71"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For consistency, especially if you need to contact
+
+the support team, we recommend that you also use the names </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sdb</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> and
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sdba</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> for the
+
+owner and group in other systems.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If the path
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;independent_program_path&gt;/bin</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> is not yet entered in the environment variable
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+PATH</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>, enter
+
+it now. (For information on setting environment variables, see your operating
+
+system documentation.)</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Arial Unicode MS";mso-ansi-language: EN-US'><span
+
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you want
+
+to update an existing database software installation,</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-ansi-language:EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If necessary,
+
+stop each database instance assigned to the installation directory that you
+
+want to update with the command<br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>dbmcli &ndash;d
+
+&lt;database_name&gt; -u &lt;dbm_user&gt;,&lt;password&gt;
+
+db_offline</span></b></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-ansi-language:EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If necessary,
+
+stop the X Server program (</span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+vserver</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+process) with the command<br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>x_server
+
+stop</span></b></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For a new installation, start at step 2.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Switch to the
+
+directory<br>
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>maxdb-&lt;inst_profile&gt;-&lt;os&gt;-64bit-&lt;arch&gt;-&lt;version&gt;_&lt;build&gt;</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>,</span><span lang="EN-US"
+
+style='font-family:"Courier New";mso-ansi-language:EN-US'><br>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>which contains the
+
+installation software for your chosen <A HREF="../../a7/54393c3eb3036be10000000a11402f/content.htm">installation
+profile</a>.<br>
+
+Enter </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>./SDBINST</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> to start the installation/update
+
+program.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The system
+
+proposes your chosen installation profile. <br>
+
+If your chosen installation profile (<i>all</i>, for example) contains other
+
+installation profiles, you can also select one of these profiles. Specify the
+
+appropriate ID. Confirm your selection.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you are
+
+installing the software for the first time, or if you are updating the
+
+software to Version 7.5.00, then the system prompts you to enter the following
+
+details:</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-ansi-language:EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>the special
+
+operating system user </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;sdb_user&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> (the owner of the database software)</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-ansi-language:EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>the group
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;sdba_group&gt;</span></span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you are installing or updating older software
+
+versions, the system prompts you to enter the group </span><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;group&gt;</span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> and owner </span><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;owner&gt;</span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> of the database
+
+software.</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If the group and owner have already been created,
+
+enter and confirm the correct values. The system compares this information
+
+with the values stored locally or in the network. If your information does not
+
+match these values, then the installation terminates.</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If the group and owner have not yet been created,
+
+the system asks you whether you want to create them. Specify your chosen
+
+values, or confirm the defaults. When you specify these values, the group and
+
+owner are created locally on your host.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The system
+
+now checks your server for installations of the database software <b>that can
+
+be updated</b>.</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>It lists any relevant installations. </span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-ansi-language:EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you want
+
+to update an existing installation, specify its ID.<br>
+
+The system then updates the software in </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;independent_program_path&gt;</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>. Depending on your chosen
+
+profile, the software in </span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;dependent_path</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>&gt; is also updated, if the
+
+installation package contains newer versions of the files.</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-ansi-language:EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you want
+
+to perform a new installation of the database software in <b>parallel</b> with
+
+the existing installation, specify </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+none</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>. You
+
+then have the option of specifying a new installation path. Define an
+
+installation path in parallel with the existing installation path.</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If <b>no</b> installation of the database software
+
+exists yet on your server, the software components in the installation profile
+
+are now installed, one by one. Depending on your chosen installation profile,
+
+the system prompts you for the following paths:</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-ansi-language:EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Path for
+
+saving data, configurations, and run directories of database instances and
+
+database applications (system default is </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+/var/opt/sdb/data</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>)</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-ansi-language:EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Path for
+
+saving programs and libraries shared by database instances and database
+
+applications (system default is </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+/opt/sdb/programs</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>)</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-ansi-language:EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Path for
+
+saving the server software that is dependent on the database version.<br>
+
+The specified path must be unique. Multiple directories containing different
+
+versions can exist simultaneously (system default is </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+/opt/sdb/&lt;version&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>)</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specify paths, or confirm the defaults.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>6.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If there has
+
+not been an installation of the database software on your server up to now,
+
+add the entry </span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;independent_program_path&gt;/bin</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> to the environment variable
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>PATH</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> for each user that wants to use the
+
+database system.</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You see a message about the successful completion of
+
+the installation.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+chosen installation profile of the database software has been installed and
+
+registered in the new version on your server. You can check the result of your
+
+installation using the log (<A HREF="../../d7/08443ca607d75ce10000000a11402f/content.htm">Logging</a>).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can now create new database instances with the Database Manager</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>(See:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../6b/9cc7ac4b6311d4aa1100a0c9430730/content.htm">Creating a Database
+Instance</a> in <span class="Object">Database Manager CLI</span><span class=
+
+"Object"><span style='font-style:normal;mso-bidi-font-style:italic'>
+
+or</span></span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>the <A HREF="../../4e/c18271fd16f84aa1f44a2b374944dd/content.htm">Web DBM</a>
+
+documentation.)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

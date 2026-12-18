@@ -1,0 +1,164 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:16 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="559F503E30A9D549E10000000A114084">
+
+<meta name="LOIO_GUID" content="0784DDB3F7B1484CAC85F3C7F76D214F">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Scalar Subquery (scalar_subquery) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph13 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon13 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0784ddb3f7b1484cac85f3c7f76d214f";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Scalar Subquery (scalar_subquery)</span>&nbsp;<A HREF="../../07/84ddb3f7b1484cac85f3c7f76d214f/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>A scalar subquery
+
+(</span><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>scalar_subquery</span><span
+
+ style='mso-ansi-language:EN-US'>) is a special <A HREF="../../60/515f3eca2a11d2a97100a0c9449261/content.htm">subquery</a>.</span></p>
+
+
+
+<p class="MsoNormal"><b><span style=
+
+'font-size:14.0pt;color:navy;mso-ansi-language: EN-US'>Syntax</span></b></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>&lt;scalar_subquery&gt;
+
+::= &lt;subquery&gt;</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../60/515f3eca2a11d2a97100a0c9449261/content.htm">subquery</a></span></p>
+
+
+
+<p class="MsoNormal"><b><span style=
+
+'font-size:14.0pt;color:navy;mso-ansi-language: EN-US'>Explanation</span></b></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Scalar subqueries
+
+are produced through the restriction of the result set of a <A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">result table</a> to a
+
+maximum of one value.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Scalar subqueries
+
+can be used as expressions (see <A HREF="../../3b/ff459bc19011d2a97100a0c9449261/content.htm">factor</a>).
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Scalar subqueries
+
+are not allowed in a <A HREF="../../0f/486fb72f9611d3a98100a0c9449261/content.htm">GROUP clause</a> or an
+
+<A HREF="../../ac/738eeb3f4a11d3a98200a0c9449261/content.htm">ORDER
+clause</a>.</span></p>
+
+
+
+<p class="NoteIcon13"><span style='mso-ansi-language:EN-US'><img border="0"
+id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph13"><span style='mso-ansi-language:EN-US'>Scalar
+
+subquery in the list of the values to be inserted in an INSERT statement for
+
+the table <A HREF="../../27/d83c3bba7411d2a97100a0c9449261/content.htm">hotel</a>:</span></p>
+
+
+
+<p class="NoteParagraph13"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>INSERT hotel
+
+VALUES((SELECT MAX(hno)+10 FROM hotel), 'Three Seasons', 90014, 'Los Angeles',
+
+'247 Broad Street')</span></p>
+
+
+
+<p class="NoteParagraph13"><span style='mso-ansi-language:EN-US'>Scalar
+
+subquery in a <A HREF="../../a5/298aa13dae11d3a98200a0c9449261/content.htm">selected
+column</a>:</span></p>
+
+
+
+<p class="NoteParagraph13"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>SELECT hno, price,
+
+(SELECT MIN(price) FROM room) FROM room</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

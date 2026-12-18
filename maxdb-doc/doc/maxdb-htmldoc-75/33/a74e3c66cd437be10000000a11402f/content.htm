@@ -1,0 +1,213 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:57:37 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="BC9E6299DDA2D747ABF62F7C62C78CF4">
+
+<meta name="LOIO_GUID" content="33A74E3C66CD437BE10000000A11402F">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>General Differences (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "33a74e3c66cd437be10000000a11402f";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>General Differences</span>&nbsp;<A HREF="../../33/a74e3c66cd437be10000000a11402f/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="DE">Logical database structure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">There are basic differences between the
+
+logical database structures of the database systems Oracle Version 7 and MySQL
+
+MaxDB.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>From a
+
+logical point of view, an Oracle database consists of tablespaces, segments,
+
+extents, blocks, tables, and data records.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>From a
+
+logical point of view, MaxDB consists basically of the tables in the <A HREF="../../a2/2656c8c2e41c4386b9bf23c1412ddc/content.htm">database catalog</a>
+
+and the <A HREF="../../3f/6f72644fb1a242a99af321103c6bc8/content.htm">application data</a>
+
+in the form of data records.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+Oracle statements referring to the administration of tablespaces, segments,
+
+extents, or blocks are therefore meaningless in MaxDB.</span></p>
+
+
+
+<h3><span lang="DE">Consistent reading/locking</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">The consistent reading offered by Oracle
+
+can be achieved in MaxDB using <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">locks</a> in <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation level</a>
+
+&gt;= 2.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">Oracle allows an unlimited number of
+
+exclusive row locks. In MaxDB, an escalation takes effect from a certain
+
+number of row locks; that is, the whole table will be locked. The time of
+
+escalation depends on the defined lock list size.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Database
+
+procedures/triggers</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>In Oracle,
+
+database procedures, DB functions, and triggers are defined in PL/SQL, a
+
+language similar to ADA.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>In MaxDB, <A HREF="../../a7/41ee1a605911d3a98800a0c9449261/content.htm">database
+procedures</a> and <A HREF="../../a7/41ee1d605911d3a98800a0c9449261/content.htm">triggers</a> are
+
+defined in a language similar to C.</span></p>
+
+
+
+<h3><span lang="DE">Database objects and their schemas</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE"><A HREF="../../b7/deb93a4b15cb42a14afde79c88f2d9/content.htm">Database users</a> can
+
+only create or delete database objects in or from their own schemas, or create
+
+database objects that are not assigned to a particular user (index, for
+
+example). It is not possible to create database objects in the schema of
+
+another user. </span></p>
+
+
+
+<h3><span lang="DE">DBA users and privileges</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">In contrast to Oracle, <A HREF="../../48/0c160e85a546448bce36208d0256dc/content.htm">database
+administrators (DBA users)</a><span style="mso-spacerun: yes">&nbsp; </span>in
+
+MaxDB are also subject to the privileges concept and cannot execute DDL
+
+statements (such as CREATE INDEX) or DML statements (such as DELETE) for which
+
+they have not received the corresponding privileges. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

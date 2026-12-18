@@ -1,0 +1,310 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:52:42 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="32792640632CEC01E10000000A155106">
+
+<meta name="LOIO_GUID" content="14F54B815099374E85093527F7D8DF0D">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>JOIN_SEARCH_LEVEL (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "14f54b815099374e85093527f7d8df0d";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-GB" style='mso-ansi-language:EN-GB'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>JOIN_SEARCH_LEVEL</span>&nbsp;<A HREF="../../14/f54b815099374e85093527f7d8df0d/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">special database
+parameter</a> JOIN_SEARCH_LEVEL specifies the algorithm for the join sequence
+
+search, which itself determines how long the search takes and how many
+
+resources it uses.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can specify the algorithm directly or it can be calculated from the parameters
+
+JOIN_MAXTAB_LEVEL4 and JOIN_MAXTAB_LEVEL9, and the number of tables in the
+
+join.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>To
+
+specify the algorithm directly, enter one of the following values for
+
+JOIN_SEARCH_LEVEL:</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>9: All
+
+possible join sequences are calculated (permutation algorithm).</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>4: Various join sequences are calculated, depending on
+
+the query structure (transformer algorithm).</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>1: The simplest algorithm is used for the join sequence
+
+search (greedy algorithm).</p>
+
+
+
+<p class="MsoNormal">If you enter 0 as the JOIN_SEARCH_LEVEL, then the
+
+algorithm for the join sequence search is specified as follows:</p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.75pt  solid  windowtext;  mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Table
+
+Number n of the Join</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Algorithm for the Join Sequence Search</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>n&nbsp;</span><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>£</span></span><span
+
+lang="EN-US" style=
+
+'mso-ascii-font-family:SimSun;mso-bidi-font-family:SimSun; mso-ansi-language:EN-US'>&nbsp;</span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>JOIN_MAXTAB_LEVEL9</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5">9</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>JOIN_MAXTAB_LEVEL9&nbsp;&lt;n&nbsp;</span><span
+
+lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>£</span></span><span
+
+lang="EN-US" style=
+
+'mso-ascii-font-family:SimSun;mso-bidi-font-family:SimSun; mso-ansi-language:EN-US'>&nbsp;</span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>JOIN_MAXTAB_LEVEL4</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>4</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>JOIN_MAXTAB_LEVEL4&nbsp;&lt;&nbsp;n</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>1</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon5"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>JOIN_SEARCH_LEVEL is set to 0.</span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>JOIN_MAXTAB_LEVEL4 is set to 16.</span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>JOIN_MAXTAB_LEVEL9 is set to 4.</span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Five tables are used for a join.</span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Join sequence search level 4 (transformer algorithm)
+
+is used for this join because
+
+JOIN_MAXTAB_LEVEL9&nbsp;&lt;&nbsp;5&nbsp;=&nbsp;JOIN_MAXTAB_LEVEL4
+
+applies.</span></p>
+
+
+
+<p class="NoteIcon5"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For information on the way the Optimizer works, see
+
+the documentation <A HREF="../../fb/36fe3b34334a7be10000000a114084/content.htm">SQL
+Optimizer</a>.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

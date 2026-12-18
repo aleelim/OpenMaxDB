@@ -1,0 +1,253 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:24:48 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E4E60F42C64EC04993C23017975AABE2">
+
+<meta name="LOIO_GUID" content="F579CBC15E25954690932796279EAF03">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Authorization Concept for UNIX Operating Systems (MaxDB: Installation Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "f579cbc15e25954690932796279eaf03";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Authorization Concept for UNIX Operating
+
+Systems</span>&nbsp;<A HREF="../../f5/79cbc15e25954690932796279eaf03/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+the execution of MaxDB programs and access to database files, the database
+
+software package contains a preconfigured authorization concept as of
+
+<b>Version 7.5.00</b>. This concept applies to both installations within SAP
+
+systems, and to open source installations.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+concept includes the special operating system user </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;sdb_user&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> and the operating system user group </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;sdba_group&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you manage operating system users and user groups
+
+<b>locally</b> on your host, we recommend that you register the names of the
+
+special operating system user and the user groups in the operating system
+
+before you start the installation. However, you can also do this during the
+
+installation process.</span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you manage operating system users and user groups
+
+for your system <b>centrally in the network</b>, you must create them here
+
+before you start the installation.</span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For more information on creating operating system
+
+users and user groups, see your operating system documentation.</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Special Operating
+
+System User</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+special operating system user is the owner of all the database software and
+
+database processes, which also makes this user the owner of, for example, the
+
+<A HREF="../../e5/e44de96b306f429b55d11bfc7f7995/content.htm">volumes</a>,
+
+<A HREF="../../06/891e93c4690143b2faa966a9734e9d/content.htm">database
+trace</a>, and the database logs. This user is created once during the initial
+
+installation of a database software package with version 7.5.00 or higher. The
+
+system default for the user name is </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+sdb</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+special operating system user is a member of the administrator group, and does
+
+not log on to the operating system interactively. The administrator group is
+
+the primary group of the user </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sdb</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>This special operating system user cannot have the
+
+authorization to log on to the operating system interactively. For this
+
+reason, take this authorization away from this user. For information on how to
+
+do this, see your operating system documentation (lock account).</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Administrator
+
+Group</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+programs and libraries used by both the database instances and database
+
+applications are assigned to the administrator group once when the software is
+
+installed. The system default for the name of the administrator group is
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sdba</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Operating system users who belong to this group have
+
+access to the database logs. They can create new database instances and start,
+
+stop, and update the <A HREF="../../0c/4a5c1bd2420240b8a044100222d7a2/content.htm">X
+Server</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+users of the administrator group have access to the <A HREF="../../e5/e44de96b306f429b55d11bfc7f7995/content.htm">volumes</a> of the
+
+database instances through the file system. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

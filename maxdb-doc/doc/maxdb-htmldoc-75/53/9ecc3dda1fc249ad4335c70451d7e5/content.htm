@@ -1,0 +1,1187 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:01:12 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="3E792640632CEC01E10000000A155106">
+
+<meta name="LOIO_GUID" content="539ECC3DDA1FC249AD4335C70451D7E5">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>XCONS (Database Console) (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon8 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph8 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText8 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}span.Object8 { font-family:Arial; font-style:italic;}span.ScreenOutput8 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "539ecc3dda1fc249ad4335c70451d7e5";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 );
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-GB" style='mso-ansi-language:EN-GB'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>XCONS (Database Console)</span>&nbsp;<A HREF="../../53/9ecc3dda1fc249ad4335c70451d7e5/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>XCONS
+
+(database console) is a <A HREF="../../2c/724ecfbbd46f4c9fc66c887b2e6938/content.htm">database tool</a> that
+
+gives you a quick overview of the operating system resources being used by the
+
+database system, the distribution of the <A HREF="../../b4/856a7f8b6c9c44a3d68c917e514557/content.htm">database sessions</a>
+
+among the <A HREF="../../42/610c95ce8a644e9724155fbca502e1/content.htm">threads</a>, and the
+
+status of the active database sessions. </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>XCONS is called from the command line.</span></p>
+
+
+
+<p class="NoteIcon8"><img border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></p>
+
+
+
+<p class="NoteParagraph8"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>XCONS is a tool designed for troubleshooting and
+
+development tasks. Contact your support team before using XCONS in a
+
+production environment.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>x_cons
+
+&lt;database_name&gt; &lt;command&gt; [&lt;interval&gt;
+
+[&lt;repeat&gt;]]</span></b></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;mso-table-layout-alt:fixed;border:none; mso-border-alt:solid windowtext .75pt;mso-padding-alt:0in 5.4pt 0in 5.4pt; mso-border-insideh:.75pt solid windowtext;mso-border-insidev:.75pt solid windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>interval</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Time
+
+between repetition of the same command. If you do not specify an </span><span
+
+class="ScreenOutput8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>interval</span></span><span
+
+ lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-GB'>, the
+
+command is executed once.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>repeat</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Number of
+
+times the command is repeated. If you specify an </span><span class=
+
+"ScreenOutput8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>interval</span></span><span
+
+ lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-GB'> but no
+
+</span><span class="ScreenOutput8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>repeat</span></span><span
+
+ lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-GB'>, the
+
+command is repeated an unlimited number of times.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon8"><img border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></p>
+
+
+
+<p class="NoteParagraph8"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>Displaying all tasks of the database instance
+
+</span><span class="ScreenOutput8"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>HOTELDB</span></span><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'> and repeating this command 10 times at one second
+
+intervals:</span></p>
+
+
+
+<p class="NoteParagraph8"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>x_cons HOTELDB show
+
+active 1 10</span></b></p>
+
+
+
+<h3><span lang="EN-GB" style='mso-ansi-language:EN-GB'>Commands</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>An
+
+overview of all commands and their options:<br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>x_cons
+
+&lt;database_name&gt; help</span></b></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;mso-table-layout-alt:fixed;border:none; mso-border-alt:solid windowtext .75pt;mso-padding-alt:0in 5.4pt 0in 5.4pt; mso-border-insideh:.75pt solid windowtext;mso-border-insidev:.75pt solid windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>time
+
+&lt;enable | disable&gt;</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Enables
+
+internal time measurement.</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Note that
+
+this can have a negative effect on the performance of your system.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>cancel
+
+&lt;taskindex&gt;</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Cancels
+
+the command that has just been executed by the task with the index
+
+</span><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>taskindex</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>pagecache_release</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Releases
+
+the page cache</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>diagnose_pagecache</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Analyzes
+
+the page cache. The results are written to the </span><span style=
+
+'mso-fareast-font-family:"Times New Roman"'><A HREF="../../ca/47a634fcefb24e99d3b39f6d55b4b3/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>log file</span></a></span><span style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>
+
+</span><span class="ScreenOutput8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>knldiag</span></span><span
+
+ lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>kill
+
+&lt;taskindex&gt; </span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Ends the
+
+session of the task with the index </span><span class="ScreenOutput8"><span
+
+lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>taskindex</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>affinity
+
+&lt;uktindex&gt;</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Note that
+
+this command was designed for development tasks. </span><b><span lang="EN-US"
+
+style='mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Do
+
+not</span></b><span lang="EN-US" style=
+
+'mso-fareast-font-family: "Times New Roman";mso-ansi-language:EN-US'> use it
+
+in a production environment.</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use this
+
+command only when asked to by the support team.</span></p>
+
+
+
+<p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>This
+
+command enables the user kernel thread with the index </span><span class=
+
+"ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family: "Times New Roman";mso-ansi-language:EN-US'>uktindex</span></span><span
+
+ lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-US'> to be
+
+bound to a processor.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:6;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>procmask
+
+&lt;procmask&gt;</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Note that
+
+this command was designed for development tasks. </span><b><span lang="EN-US"
+
+style='mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Do
+
+not</span></b><span lang="EN-US" style=
+
+'mso-fareast-font-family: "Times New Roman";mso-ansi-language:EN-US'> use it
+
+in a production environment.</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use this
+
+command only when asked to by the support team.</span></p>
+
+
+
+<p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>For
+
+Microsoft Windows only:</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-US'>Binds
+
+user kernel threads to processors</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:7;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>trace_flush</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Flushes
+
+the trace file</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:8;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+io</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Displays
+
+statistics about access to the volumes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:9;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+aio</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>For
+
+backups only: displays statistics about access to the volumes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:10;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+storage</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Displays
+
+memory usage. On Microsoft Windows, the task stack is also
+
+displayed.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:11;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+tasks</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Displays
+
+statistics for all tasks</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:12;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>show
+
+active [dw | sv | us | gc]</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Displays
+
+statistics for the active tasks.</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You also
+
+have the option of only displaying the statistics of specific task groups: DW
+
+(Data Writer=Pager), SV (Server Task), US (User Task), GC (Garbage
+
+Collector).</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:13;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+runnable [dw | sv | us | gc]</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Displays
+
+information about runnable tasks; you also have the option of displaying this
+
+information for specific task groups.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:14;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+moveinfo</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>For <A HREF="../../8a/320c40ac368f5ce10000000a155106/content.htm">load
+balancing</a> only; history and current movement of tasks between user kernel
+
+threads</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:15;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show t_cnt
+
+[dw | sv | us | gc | &lt;taskindex&gt;]</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Displays
+
+detailed information about all tasks in a specific task group or about the
+
+task with the index </span><span class="ScreenOutput8"><span lang="EN-US"
+
+style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>taskindex</span></span><span
+
+ lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:16;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+t_queue</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span style=
+
+'mso-fareast-font-family:"Times New Roman"'>Displays the task
+
+queues</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:17;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+t_reg</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Displays
+
+the semaphores (usage of the critical sections by the tasks)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:18;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+t_stat</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Displays
+
+task statistics</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:19;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+t_move</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>For load
+
+balancing only; shows whether tasks are currently allowed to move from one
+
+user kernel thread to another</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:20;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+versions</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Displays
+
+the version of the database kernel and the runtime environment</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:21;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+regions</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Displays
+
+information about the critical section</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:22;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+state</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Displays
+
+the operational state of the database instance</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:23;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+rte</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Displays
+
+information about the runtime environment (such as threads)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:24;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+queues</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span style=
+
+'mso-fareast-font-family:"Times New Roman"'>Displays the queues</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:25;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+suspends </span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Displays
+
+the reasons why suspended tasks have been suspended</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:26;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+sleep</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Displays
+
+statistics about how long the individual user kernel threads have been
+
+suspended</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:27;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+thrd_times</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>For
+
+Microsoft Windows only:</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-US'>Displays
+
+how much processor time the threads have used</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:28;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span class="ScreenOutput8"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>show
+
+all</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText8"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Displays
+
+all available information and statistics</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'color:navy;mso-ansi-language: EN-US'>See also: </span></b></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i><span lang="EN-GB" style=
+
+'mso-ansi-language: EN-GB'>Database Manager CLI, </span></i><span lang="EN-GB"
+
+style='mso-ansi-language: EN-GB'>display of </span><A HREF="../../48/b751cc5c7f11d4aa1500a0c9430730/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>information about the database
+instance</span></a></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>Calling XCONS in the Database Assistant of an SAP
+
+system:<br>
+
+</span><span class="Object8"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>Database Administration in CCMS: MySQL
+
+MaxDB</span></span><span lang="EN-GB" style='mso-ansi-language:EN-GB'>,
+
+</span><A HREF="../../fb/3e963c98bdc358e10000000a11405a/frameset.htm" TARGET="_parent"><IMG SRC="../../images/book.gif" BORDER=0><span
+lang="EN-GB" style='mso-ansi-language:EN-GB'>Database Console</span></a><span
+
+lang="EN-GB" style='mso-ansi-language:EN-GB'><br>
+
+</span><span class="Object8"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>Database Administration in CCMS: SAP
+
+liveCache</span></span><span lang="EN-GB" style='mso-ansi-language:EN-GB'>,
+
+</span><A HREF="../../fb/3e963c98bdc358e10000000a11405a/frameset.htm" TARGET="_parent"><IMG SRC="../../images/book.gif" BORDER=0><span
+lang="EN-GB" style='mso-ansi-language:EN-GB'>Console</span></a></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

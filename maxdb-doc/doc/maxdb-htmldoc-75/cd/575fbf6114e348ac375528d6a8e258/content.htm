@@ -1,0 +1,224 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:16:50 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B4726A3E54A2E946E10000000A114084">
+
+<meta name="LOIO_GUID" content="CD575FBF6114E348AC375528D6A8E258">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>EXEC COMMAND Statement (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.UserInputLong { font-weight:bold;}p.TableHeading2 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; font-weight:bold;}div.Section1 {page:Section1;}/* List Definitions */@list l58:level1 { margin-left:28.1pt; text-indent:-16.6pt; font-family:Symbol; }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "cd575fbf6114e348ac375528d6a8e258";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>EXEC COMMAND Statement</span>&nbsp;<A HREF="../../cd/575fbf6114e348ac375528d6a8e258/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use the EXEC COMMAND statement to execute operating system commands, for
+
+example, to delete files or call the <A HREF="../../14/774939e5523668e10000000a114084/content.htm">Database Manager
+CLI</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+same <A HREF="../../42/13253c537b1448bfaecfa664496c7b/content.htm">general
+rules</a> apply to EXEC COMMAND statements as to SQL statements. Precede each
+
+system call with the key words </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>EXEC
+
+COMMAND</span></b><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>EXEC COMMAND SYNC
+
+&lt;command&gt; RESULT &lt;result_parameter&gt;<br>
+
+| EXEC COMMAND ASYNC &lt;command&gt;;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>&lt;command&gt; ::=
+
+&lt;string_constant&gt; | &lt;host_variable&gt;</span></span></p>
+
+
+
+<p class="TableHeading2"><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;result_parameter&gt;
+
+::=<span style="mso-spacerun: yes">&nbsp;
+
+</span>&lt;host_variable&gt;</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Declare</span><span class="UserInputLong"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US;font-weight:normal'>
+
+</span></span><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;result_parameter&gt;</span></span><span
+
+ class="UserInputLong"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US;font-weight:normal'>
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>as a <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host variable</a> with
+
+the type </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+int</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> (2
+
+bytes).</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>In
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>SYNC</span></b><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> mode, the application program stops
+
+until the operating system command has been completed.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l58 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>In
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>ASYNC</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> mode, the operating system
+
+command is executed in the background.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l58 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+information on the correct syntax of the operating system command, see your
+
+operating system documentation.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

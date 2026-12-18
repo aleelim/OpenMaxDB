@@ -1,0 +1,73 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 61_libunwind.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: No description.
+
+@DPATCH@
+diff -urNad --exclude=CVS --exclude=.svn ./MaxDB_ORG/sys/desc/eo.com /tmp/dpep-work.sqJ7NR/maxdb-7.5.00-7.5.00.30/MaxDB_ORG/sys/desc/eo.com
+--- ./MaxDB_ORG/sys/desc/eo.com	2005-08-01 21:04:08.000000000 +0200
++++ /tmp/dpep-work.sqJ7NR/maxdb-7.5.00-7.5.00.30/MaxDB_ORG/sys/desc/eo.com	2005-08-01 21:08:28.000000000 +0200
+@@ -429,25 +429,9 @@
+ # glibc now has a working backtrace() for x86_64 while libunwind sometimes produces a core dump for x86_64 ...
+ #&if $OSSPEC in [ LINUX ] && $MACH in [ X86_64, IA64 ] && $__HAS_NPTL == 1
+ #
+-# currently active: Only LINUX_IA64 !
+-&if $OSSPEC in [ LINUX ] && $MACH in [ IA64 ] && $__HAS_NPTL == 1
+-#
+-# 'Linux native' libunwind packet used
+-#
+-veo670*.c -DHAS_EXTERN_LIBUNWIND \
+-	dep=+:extern/libunwind/build_libunwind.pl \
+-	parentlinkoption=-append=$WRK/extern/lib/libunwind.a
+-
+-&if $MACH in [ X86_64 ]
+-veo670*.c   parentlinkoption=-append=$WRK/extern/lib/libunwind-x86_64.a
+-&elif $MACH in [ IA64 ]
+-veo670*.c   parentlinkoption=-append=$WRK/extern/lib/libunwind-ia64.a
+-&elif $MACH in [ I386 ]
+-veo670*.c   parentlinkoption=-append=$WRK/extern/lib/libunwind-x86.a
+-&endif
+-veo670*.c   parentlinkoption=-append=-lgcc_eh
++&if $OSSPEC == LINUX && $MACH == IA64
+ #
+-&elif $OSSPEC == LINUX && $MACH == IA64
++# debian ia64 has libunwind package we can use
+ #
+ # SLES8 for IA64 needs own stripped version of libunwind...
+ #
+@@ -470,16 +454,16 @@
+ #
+ v_libunwinddynamic_h				     ascii \
+ concom=no unpack=no noversion \
+-<-$TOOL/extern/libunwind_0.96/include/libunwind-dynamic.h ->$WRK/incl/libunwind-dynamic.h
++<-/usr/include/libunwind-dynamic.h ->$WRK/incl/libunwind-dynamic.h
+ v_libunwindcommon_h				     ascii \
+ concom=no unpack=no noversion dep=:eo/v_libunwinddynamic_h \
+-<-$TOOL/extern/libunwind_0.96/include/libunwind-common.h  ->$WRK/incl/libunwind-common.h
++<-/usr/include/libunwind-common.h  ->$WRK/incl/libunwind-common.h
+ v_libunwind_h                         ascii \
+ concom=no unpack=no noversion dep=:eo/v_libunwindcommon_h  \
+-<-$TOOL/extern/libunwind_0.96/include/libunwind.h         ->$WRK/incl/libunwind.h
+-v_libunwindia64.a                     binary \
+-<-$TOOL/extern/libunwind_0.96/lib/libunwind-ia64.a ->$INSTLIB/libunwind-ia64.a
+-veo670*.c dep=+:eo/v_libunwind_h,:eo/v_libunwindia64.a parentlinkoption=-append=$INSTLIB/libunwind-ia64.a
++<-/usr/include/libunwind.h         ->$WRK/incl/libunwind.h
++v_libunwind.a                     binary \
++<-/usr/lib/libunwind.a ->$INSTLIB/libunwind.a
++veo670*.c dep=+:eo/v_libunwind_h,:eo/v_libunwind.a parentlinkoption=-append=$INSTLIB/libunwind.a
+ &endif
+ #
+ # end of veo670 the 'stack back trace module....
+diff -urNad --exclude=CVS --exclude=.svn ./MaxDB_ORG/sys/src/extern/libunwind/build_libunwind.pl /tmp/dpep-work.sqJ7NR/maxdb-7.5.00-7.5.00.30/MaxDB_ORG/sys/src/extern/libunwind/build_libunwind.pl
+--- ./MaxDB_ORG/sys/src/extern/libunwind/build_libunwind.pl	2005-08-01 21:04:08.000000000 +0200
++++ /tmp/dpep-work.sqJ7NR/maxdb-7.5.00-7.5.00.30/MaxDB_ORG/sys/src/extern/libunwind/build_libunwind.pl	2005-08-01 21:04:23.000000000 +0200
+@@ -29,6 +29,8 @@
+ $EXTERNDIR=$ENV{WRK}."/extern";
+ $EXTERNINCLUDEDIR=$ENV{WRK}."/incl/extern";
+ $LIBUNWINDMAKEDIR=$EXTERNDIR."/".$LIBUNWINDVERSION;
++print "clearing CFLAGS\n";
++$ENV{CFLAGS}="";
+ print "build_libunwind called extracting sources\n";
+ system("cd $EXTERNDIR;        tar -xzf $LIBUNWINDTAR")          && die "Extracting $LIBUNWINDTAR failed";
+ print "configure --prefix=$EXTERNDIR called\n";

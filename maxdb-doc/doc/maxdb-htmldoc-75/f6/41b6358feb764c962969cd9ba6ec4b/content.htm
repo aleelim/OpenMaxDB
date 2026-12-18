@@ -1,0 +1,951 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:24:50 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="EE8D2640AB2C195DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="F641B6358FEB764C962969CD9BA6EC4B">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Type of Lock (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.TableText14 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "f641b6358feb764c962969cd9ba6ec4b";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Type of Lock</span>&nbsp;<A HREF="../../f6/41b6358feb764c962969cd9ba6ec4b/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database system differentiates between the following locks:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../a1/980ba1f5028c4aae4fbbf95bdb18c6/content.htm">Shared
+lock</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../bb/db5eadb832e642bffc9c8a07c4b193/content.htm">Exclusive
+lock</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../50/eff4bb41124f4783ac34ab5c6a3588/content.htm">Optimistic
+lock</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Special locks for the metadata of the <A HREF="../../a2/2656c8c2e41c4386b9bf23c1412ddc/content.htm">database catalog</a>.
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>These must, however, always
+
+be explicitly assigned.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+following table provides an overview of the possible parallel shared locks (S
+
+locks) and exclusive locks (E locks).</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.75pt  solid  windowtext;  mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="457" colspan="6" valign="top" style=
+
+'width:342.9pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+transaction has the following type of lock</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="152" colspan="2" valign="top" style=
+
+'width:114.3pt;border-top:none; border-left:none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>on a
+
+table</span></p>
+
+</td>
+
+<td width="152" colspan="2" valign="top" style=
+
+'width:114.3pt;border-top:none; border-left:none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>on a
+
+row</span></p>
+
+</td>
+
+<td width="152" colspan="2" valign="top" style=
+
+'width:114.3pt;border-top:none; border-left:none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>on the
+
+database catalog</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Can
+
+another transaction</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>E
+
+lock</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>S
+
+lock</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>E
+
+lock</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>S
+
+lock</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>E
+
+lock</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>S
+
+lock</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>request an E lock for the table?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>request an S lock for the table?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>request an E lock for any row in the
+
+table?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>request an E lock for the locked row?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>request an E lock for another row?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>request an S lock for any row in the
+
+table?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>request an S lock for the locked row?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>request an S lock for another row?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>change the definition of the table in the database
+
+catalog?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style='mso-ansi-language:EN-US'>read
+
+the definition of the table in the database catalog?</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>No</span></p>
+
+</td>
+
+<td width="76" valign="top" style=
+
+'width:57.15pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText14"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Yes</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A lock
+
+collision exists in the cases that are marked with <i>No</i>; that is, after
+
+having requested a lock within a transaction, the user must wait for the lock
+
+to be released until one of the above situations or one of the situations that
+
+are marked with <i>Yes</i> in the matrix occurs.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+following also applies:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If no
+
+lock has been assigned to a transaction for a data object, then a shared or
+
+exclusive lock can be requested within any transaction and the lock is
+
+immediately assigned to the transaction.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If a
+
+shared lock has been assigned to a transaction T1 for a data object, and if no
+
+lock has been assigned to any concurrent transaction for this data object,
+
+then the transaction T1 can request an exclusive lock for this data object and
+
+the lock is immediately assigned to this transaction.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If an
+
+exclusive lock has been assigned to a transaction for a data object, then a
+
+shared can, but need not, be requested for this transaction.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,103 @@
+#! /bin/sh -e
+## 10_makefile_cflags.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Compile all tools with -O2
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-buildtools-562049/sys/src/MakeTools/instdbmverifypw/Makefile /tmp/dpep.v3HFLF/maxdb-buildtools-562049/sys/src/MakeTools/instdbmverifypw/Makefile
+--- maxdb-buildtools-562049/sys/src/MakeTools/instdbmverifypw/Makefile	2005-06-18 19:45:14.000000000 +0200
++++ /tmp/dpep.v3HFLF/maxdb-buildtools-562049/sys/src/MakeTools/instdbmverifypw/Makefile	2005-06-18 19:45:16.000000000 +0200
+@@ -2,13 +2,13 @@
+ .SUFFIXES: .o .c
+ 
+ .c.o:
+-	cc -c $<
++	$(CC) -c $<
+ 
+ OBJS=instdbmverifypw.o
+ TARGET=instdbmverifypw
+ 
+ ${TARGET}: ${OBJS}
+-	cc -o ${TARGET} ${OBJS}
++	$(CC) -o ${TARGET} ${OBJS}
+ 
+ install:
+ 	cp ${TARGET} ${TOOL}/bin/${TARGET}
+diff -urNad maxdb-buildtools-562049/sys/src/base/Makedefs.in /tmp/dpep.v3HFLF/maxdb-buildtools-562049/sys/src/base/Makedefs.in
+--- maxdb-buildtools-562049/sys/src/base/Makedefs.in	2005-06-18 19:45:14.000000000 +0200
++++ /tmp/dpep.v3HFLF/maxdb-buildtools-562049/sys/src/base/Makedefs.in	2005-06-18 19:45:30.000000000 +0200
+@@ -22,13 +22,13 @@
+ 
+ TOOL=@tool@
+ 
+-CC        =cc
+-LD        =cc
++CC        =@CC@
++LD        =@CC@
+ AR        =ar
+ MV        =mv -f
+ RM        =rm -f
+ 
+-OPTFLAGS  =-O
++OPTFLAGS  =-O2
+ C_FLAGS   =-I../inc -I/usr/include/ncurses -DSVR4 -D@sapdb_osspec@ -Dunix
+ N_FLAGS   =-DDEBUG
+ A_FLAGS   =rc
+diff -urNad maxdb-buildtools-562049/sys/src/base/MakedefsUNIX/Makedefs.LINUX /tmp/dpep.v3HFLF/maxdb-buildtools-562049/sys/src/base/MakedefsUNIX/Makedefs.LINUX
+--- maxdb-buildtools-562049/sys/src/base/MakedefsUNIX/Makedefs.LINUX	2005-06-18 19:45:14.000000000 +0200
++++ /tmp/dpep.v3HFLF/maxdb-buildtools-562049/sys/src/base/MakedefsUNIX/Makedefs.LINUX	2005-06-18 19:45:16.000000000 +0200
+@@ -6,7 +6,7 @@
+ MV        =mv -f
+ RM        =rm -f
+ 
+-OPTFLAGS  =-O
++OPTFLAGS  =-O2
+ C_FLAGS   =-I../inc -I/usr/include/ncurses -DSVR4 -DLINUX -Dunix
+ N_FLAGS   =-DDEBUG
+ A_FLAGS   =rc
+diff -urNad maxdb-buildtools-562049/sys/src/base/ptoc/Makedefs.in /tmp/dpep.v3HFLF/maxdb-buildtools-562049/sys/src/base/ptoc/Makedefs.in
+--- maxdb-buildtools-562049/sys/src/base/ptoc/Makedefs.in	2005-06-18 19:45:14.000000000 +0200
++++ /tmp/dpep.v3HFLF/maxdb-buildtools-562049/sys/src/base/ptoc/Makedefs.in	2005-06-18 19:45:16.000000000 +0200
+@@ -1,12 +1,12 @@
+ 
+ 
+ TOOL=@tool@
+-CC = cc
++CC = @CC@
+ AS = as
+-LD = cc
++LD = @CC@
+ AR = ar
+ RANLIB = ranlib
+-OPTIMIZE = -O
++OPTIMIZE = -O2
+ CCOPTS =
+ SHL_CCOPTS =
+ 
+@@ -14,7 +14,6 @@
+ OSSPEC = @sapdb_osspec@
+ RANLIB = echo
+ CCOPTS = -g
+-CC = cc
+ 
+ PICOPTS=@sapdb_fpic@
+ 

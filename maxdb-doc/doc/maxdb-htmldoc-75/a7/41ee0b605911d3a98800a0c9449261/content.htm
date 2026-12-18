@@ -1,0 +1,437 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:40 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="3E17703E632C7937E10000000A114084">
+
+<meta name="LOIO_GUID" content="A741EE0B605911D3A98800A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>CREATE TRIGGER Statement (create_trigger_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph17 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon17 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a741ee0b605911d3a98800a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'>CREATE TRIGGER Statement
+
+(create_trigger_statement)</span>&nbsp;<A HREF="../../a7/41ee0b605911d3a98800a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The CREATE TRIGGER
+
+statement defines a <A HREF="../../a7/41ee1d605911d3a98800a0c9449261/content.htm">trigger</a> for a base
+
+table (see <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">Table</a>).</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;create_trigger_statement&gt; ::= CREATE TRIGGER &lt;trigger_name&gt; FOR
+
+&lt;table_name&gt;<br>
+
+AFTER &lt;trigger_event,..&gt;</span></span><span class="ScreenOutput"><span
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-AU'>
+
+ </span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+EXECUTE (&lt;routine&gt;) [WHENEVER &lt;search_condition&gt;
+
+]</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;trigger_event&gt; :: INSERT | UPDATE [(&lt;column_list&gt;)] | DELETE<br>
+
+&lt;column_list&gt; ::= &lt;column_name&gt; |
+
+&lt;column_list&gt;,&lt;column_name&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../a7/41ee23605911d3a98800a0c9449261/content.htm">trigger_name</a>, <A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm">table_name</a>,
+
+<A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search_condition</a>,
+
+<A HREF="../../a7/41ee29605911d3a98800a0c9449261/content.htm">routine</a>,
+
+<A HREF="../../fa/1e3161aa3211d2a97100a0c9449261/content.htm">column_name</a></span></p>
+
+
+
+<p class="NoteIcon17"><span lang="DE"><img border="0" id="_x0000_i1025" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph17"><span lang="DE">The trigger ensures that the hotel
+
+number in the </span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>room</span></span><span
+
+ lang="DE">table is also changed when a hotel number is changed in the
+
+</span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>hotel
+
+</span></span><span lang="DE">table.</span></p>
+
+
+
+<p class="NoteParagraph17"><span class="ScreenOutput"><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+CREATE TRIGGER hotel_update FOR hotel AFTER UPDATE EXECUTE (<br>
+
+TRY<br>
+
+&nbsp;&nbsp;IF NEW.hno &lt;&gt; OLD.hno<br>
+
+&nbsp;&nbsp;THEN UPDATE travel.room SET hno = :NEW.hno WHERE hno =
+
+:OLD.hno;<br>
+
+CATCH<br>
+
+&nbsp;&nbsp;IF $rc &lt;&gt; 100<br>
+
+&nbsp;&nbsp;THEN STOP ($rc, 'unexpected error');<br>
+
+)</span></span></p>
+
+
+
+<h3><span lang="DE">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">A trigger is a special type of <A HREF="../../a7/41ee1a605911d3a98800a0c9449261/content.htm">database procedure</a>
+
+that is assigned to a base table. This database procedure cannot be executed
+
+explicitly with the <A HREF="../../a7/41ee17605911d3a98800a0c9449261/content.htm">CALL statement</a>,
+
+but rather automatically by SAP DB when defined events (</span><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>trigger
+
+events</span></span><span lang="DE">) for the table occur.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">SAP DB provides a language (special SQL
+
+syntax that has been extended to include variables, control structures, and
+
+troubleshooting measures) that can be used to define database procedures and
+
+triggers.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The specified synonym name must identify
+
+an existing base table of the current user.</span></p>
+
+
+
+<h5><span style='mso-ansi-language:EN-US'>Trigger Event</span></h5>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The trigger event
+
+defines what triggers the trigger. The trigger is always invoked if the
+
+triggering event has been processed correctly.</span></p>
+
+
+
+<p class="MsoNormal"><b><span style=
+
+'mso-ansi-language:EN-US'>INSERT</span></b><span style=
+
+'mso-ansi-language:EN-US'>: the INSERT trigger event causes the trigger to be
+
+executed for each row inserted in the table. </span></p>
+
+
+
+<p class="MsoNormal"><b><span style=
+
+'mso-ansi-language:EN-US'>UPDATE</span></b><span style=
+
+'mso-ansi-language:EN-US'>: the UPDATE event causes the trigger to be executed
+
+for each modification made to a row in the table. If a column list is
+
+specified, the trigger is only called if one of the columns in the column list
+
+was modified.</span></p>
+
+
+
+<p class="MsoNormal"><b><span style=
+
+'mso-ansi-language:EN-US'>DELETE</span></b><span style=
+
+'mso-ansi-language:EN-US'>: the DELETE trigger event causes the trigger to be
+
+executed for every row deleted from the table.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>A maximum of one
+
+trigger can be defined for each trigger event in each table.</span></p>
+
+
+
+<h5><span style='mso-ansi-language:EN-US'>Trigger Routine</span></h5>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Each <b>INSERT
+
+trigger</b> implicitly has a corresponding variable </span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+NEW.&lt;column_name&gt;</span></span><span style='mso-ansi-language: EN-US'>
+
+for each column in the table. When the trigger is executed, this variable has
+
+the value of the corresponding column in the inserted row. It is only
+
+permissible to specify NEW for SQL statements specified in <A HREF="../../af/e9193c45f9fa13e10000000a114084/content.htm">routine_sql_statements</a>.
+
+Specifying NEW for the other statements leads to an error.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Each <b>UPDATE
+
+trigger</b> implicitly has a corresponding variable </span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+NEW.&lt;column name&gt;</span></span><span style='mso-ansi-language: EN-US'>
+
+and </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OLD.&lt;column name&gt;</span></span><span style='mso-ansi-language:EN-US'>
+
+for each column in the table. When the trigger is executed, the </span><span
+
+class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OLD.&lt;column_name&gt;</span></span><span style='mso-ansi-language:EN-US'>
+
+variable has the value of the corresponding column in front of and
+
+</span><span class="ScreenOutput"><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NEW.&lt;column_name&gt;</span></span><span style='mso-ansi-language:EN-US'>
+
+after the change in the row. Specifying NEW and OLD is optional.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Each <b>DELETE
+
+trigger</b> implicitly has a corresponding variable </span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+OLD.&lt;column_name&gt;</span></span><span style='mso-ansi-language: EN-US'>
+
+for each column in the table. When the trigger is executed, this variable has
+
+the value of the corresponding column in the deleted row. It is only
+
+permissible to specify OLD for SQL statements specified in
+
+routine_sql_statements. Specifying OLD for the other statements leads to an
+
+error.</span></p>
+
+
+
+<p class="NoteIcon17"><span lang="DE"><img border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph17"><span class="ScreenOutput"><b><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+:NEW</span></b></span><span style='mso-ansi-language:EN-US'> and </span><span
+
+class="ScreenOutput"><b><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+:OLD</span></b></span><span style='mso-ansi-language:EN-US'> must always be
+
+used with a colon in SQL statements that are used in triggers and that belong
+
+to the </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+routine_sql_</span></span><span style='mso-ansi-language:EN-US'><A HREF="../../a7/41ee2c605911d3a98800a0c9449261/content.htm">statements</a> <br>
+
+(For example: </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+UPDATE travel.room SET hno = :NEW.hno WHERE hno = :OLD.hno</span></span><span
+
+style='mso-ansi-language: EN-US'>).</span></p>
+
+
+
+<p class="NoteParagraph17"><span class="ScreenOutput"><b><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NEW</span></b></span><span style='mso-ansi-language:EN-US'> and </span><span
+
+class="ScreenOutput"><b><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+OLD</span></b></span><span style='mso-ansi-language:EN-US'> must always be
+
+used <b>without</b> a colon in SQL statements that are used in triggers and
+
+that do not belong to the </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+routine_sql_statements</span></span><span style='mso-ansi-language:EN-US'><br>
+
+(For example: </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+IF NEW.hno &lt;&gt; OLD.hno</span></span><span style=
+
+'mso-ansi-language:EN-US'>).</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="DE" style='color:navy'>See
+
+also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../a7/41ee29605911d3a98800a0c9449261/content.htm">routine</a></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the trigger is
+
+terminated by STOP with an error number not equal to zero, the entire SQL
+
+statement that triggered the trigger fails.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The <A HREF="../../5e/eba670440a11d3a98200a0c9449261/content.htm">SUBTRANS statement</a>
+
+is not allowed in a trigger.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If a
+
+<b>WHENEVER</b> statement is specified, the trigger is only executed if the <A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search
+condition</a> is fulfilled. The condition must not contain a <A HREF="../../60/515f3eca2a11d2a97100a0c9449261/content.htm">subquery</a> nor any
+
+<A HREF="../../48/b4e437c0ca11d2a97100a0c9449261/content.htm">set
+function</a>s.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

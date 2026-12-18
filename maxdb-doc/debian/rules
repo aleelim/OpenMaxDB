@@ -1,0 +1,53 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+# (c) 2004 by Martin Kittel
+# 
+# Based on the sample debian/rules that uses debhelper.
+# GNU copyright 1997 to 1999 by Joey Hess.
+#
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+htmldir=maxdb-htmldoc-75
+
+build: 
+
+clean:
+	dh_testdir
+	dh_testroot
+	dh_clean
+
+install:
+	dh_testdir
+	dh_testroot
+	dh_clean -k
+	dh_installdirs usr/share/doc/maxdb-doc
+	tar -C debian/maxdb-doc/usr/share/doc/maxdb-doc -x -z -f $(htmldir).tgz
+	mv debian/maxdb-doc/usr/share/doc/maxdb-doc/$(htmldir) \
+		debian/maxdb-doc/usr/share/doc/maxdb-doc/html
+	cp -a debian/README.txt \
+		debian/maxdb-doc/usr/share/doc/maxdb-doc
+	ln -sf default.htm \
+		debian/maxdb-doc/usr/share/doc/maxdb-doc/html/index.html
+
+
+# Build architecture-independent files here.
+binary-indep: build install
+	dh_testdir
+	dh_testroot
+	dh_installchangelogs 
+	dh_installdocs
+#	dh_compress -X.js
+	gzip -9 debian/maxdb-doc/usr/share/doc/maxdb-doc/changelog.Debian
+	dh_fixperms
+	dh_installdeb
+	dh_gencontrol
+	dh_md5sums
+	dh_builddeb
+
+# Build architecture-dependent files here.
+binary-arch: build install
+# We have nothing to do by default.
+
+binary: binary-indep binary-arch
+.PHONY: build clean binary-indep binary-arch binary install configure

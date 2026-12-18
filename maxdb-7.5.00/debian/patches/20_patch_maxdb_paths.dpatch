@@ -1,0 +1,146 @@
+#! /bin/sh -e
+## 20_patch_maxdb_paths.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Patch path lookup to look in /etc/maxdb for various programs.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/DBanalyzer/configuration.cpp maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/DBanalyzer/configuration.cpp
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/DBanalyzer/configuration.cpp	2006-03-04 09:56:38.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/DBanalyzer/configuration.cpp	2006-03-04 09:56:45.000000000 +0100
+@@ -49,6 +49,7 @@
+ 
+ #define DBA_CONFIG_FILE_NAME "dbanalyzer"
+ #define DBA_CONFIG_FILE_EXT  ".cfg"
++#define CONFDIR              "/etc/maxdb/"
+ 
+ const char * const DBA_config_Version::MaxVersion = "999.9.9.9";
+ const char * const DBA_config_Version::MinVersion = "0.0.0.0";
+@@ -182,6 +183,45 @@
+                              .Append(DBA_CONFIG_FILE_NAME)
+                              .Append(DBA_CONFIG_FILE_EXT);
+                   m_hFile = fopen(m_sFilename.CharPtr(), "r");
++                  if (m_hFile == NULL) {
++                      sDir = CONFDIR;
++
++                     // 9. <CONFDIR>dbanalyzer<major><minor><level><build>.cfg
++                    m_sFilename.Assign(sDir)
++                               .Append(DBA_CONFIG_FILE_NAME)
++                               .Append(sMajor)
++                               .Append(sMinor)
++                               .Append(sLevel)
++                               .Append(sBuild)
++                               .Append(DBA_CONFIG_FILE_EXT);
++                    m_hFile = fopen(m_sFilename.CharPtr(), "r");
++                    if (m_hFile == NULL) {
++                      // 10. <CONFDIR>dbanalyzer<major><minor><level>.cfg
++                      m_sFilename.Assign(sDir)
++                                 .Append(DBA_CONFIG_FILE_NAME)
++                                 .Append(sMajor)
++                                 .Append(sMinor)
++                                 .Append(sLevel)
++                                 .Append(DBA_CONFIG_FILE_EXT);
++                      m_hFile = fopen(m_sFilename.CharPtr(), "r");
++                      if (m_hFile == NULL) {
++                        // 11. <CONFDIRR>dbanalyzer<major><minor>.cfg
++                        m_sFilename.Assign(sDir)
++                                   .Append(DBA_CONFIG_FILE_NAME)
++                                   .Append(sMajor)
++                                   .Append(sMinor)
++                                   .Append(DBA_CONFIG_FILE_EXT);
++                        m_hFile = fopen(m_sFilename.CharPtr(), "r");
++                        if (m_hFile == NULL) {
++                          // 12. <CONFDIR>dbanalyzer.cfg
++                          m_sFilename.Assign(sDir)
++                                     .Append(DBA_CONFIG_FILE_NAME)
++                                     .Append(DBA_CONFIG_FILE_EXT);
++                          m_hFile = fopen(m_sFilename.CharPtr(), "r");
++                        } // end if
++                      } // end if
++                    } // end if
++                  } // end if
+                 } // end if
+               } // end if
+             } // end if
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_Names.h maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_Names.h
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_Names.h	2006-03-04 09:56:38.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_Names.h	2006-03-04 09:56:45.000000000 +0100
+@@ -49,10 +49,10 @@
+ #define SAPDB_OLD_GLOBAL_COMMON_CONFIG_FILE "SAP_DBTech.ini"
+ 
+ /*! the name of the directory containing the global config file on UNIX */
+-#define SAPDB_GLOBAL_CONFIG_DIRECTORY   "/etc/opt"
++#define SAPDB_GLOBAL_CONFIG_DIRECTORY   "/etc/maxdb"
+ 
+ /*! the name of the global configuration file on UNIX */
+-#define SAPDB_GLOBAL_CONFIG_FILE        SAPDB_GLOBAL_CONFIG_DIRECTORY "/sdb"
++#define SAPDB_GLOBAL_CONFIG_FILE        SAPDB_GLOBAL_CONFIG_DIRECTORY "/maxdb.conf"
+ 
+ /*! the name of the global database registration file on UNIX */
+ #define SAPDB_DATABASES_INI_FILE        "Databases.ini"
+@@ -155,7 +155,7 @@
+ #define SAPDB_CONFIG_SUBPATH            "config"
+ 
+ /*! the subdirectory name containing INI files etc. in $HOME */
+-#define SAPDB_HOME_SUBDIRECTORY        ".sdb"
++#define SAPDB_HOME_SUBDIRECTORY        ".maxdb"
+ 
+ /*---------- Environmentvariables---------------------------------*/
+ /*! the name of the environment variable to overrule $HOME/.sdb */
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/WebAgent/HTTP/WAHTTP_Control.c maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/WebAgent/HTTP/WAHTTP_Control.c
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/WebAgent/HTTP/WAHTTP_Control.c	2006-03-04 09:56:38.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/WebAgent/HTTP/WAHTTP_Control.c	2006-03-04 09:56:45.000000000 +0100
+@@ -69,7 +69,7 @@
+  ****************************************************************************/
+ 
+ /* http://pts:1080/webpts?wptsdetail=yes&ErrorType=1&ErrorID=1121656 */
+-#define PID_DIR_1   "/var/spool/sql/pid/serverpids"
++#define PID_DIR_1   "/var/run"
+ #define PID_DIR_2   "/usr/spool/sql/pid/serverpids"
+ 
+ /****************************************************************************
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/WebAgent/HTTP/WAHTTP_Main.cpp maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/WebAgent/HTTP/WAHTTP_Main.cpp
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/WebAgent/HTTP/WAHTTP_Main.cpp	2006-03-04 09:56:38.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/WebAgent/HTTP/WAHTTP_Main.cpp	2006-03-04 09:56:45.000000000 +0100
+@@ -40,6 +40,9 @@
+ #include "SAPDB/WebAgent/HTTP/WAHTTP_Log.h"
+ #include "SAPDB/WebAgent/HTTP/WAHTTP_IniPar.h"
+ 
++// alternate path to ini-file
++#define DEBIANCONFFILE "/etc/maxdb/WebAgent75.ini"
++
+ void PrintHelp();
+ 
+ /****************************************************************************
+@@ -216,6 +219,13 @@
+             SetDispatchTable();
+         }
+ #else
++        // use debian location for ini-file if no other location has
++        // been specified
++        if ( !strlen (alternateSettings.iniFile) ) {
++            strncpy( alternateSettings.iniFile, DEBIANCONFFILE,
++                     MAX_FILENAME_LEN );
++        }
++
+         if (!Start( execDir, debug, &alternateSettings, errorText )) {
+             printf("\n");
+             printf(errorText);

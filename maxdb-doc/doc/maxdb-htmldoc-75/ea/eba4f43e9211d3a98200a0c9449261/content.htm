@@ -1,0 +1,251 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:30 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5541C1E8C0B82946935C291BFC9C7907">
+
+<meta name="LOIO_GUID" content="EAEBA4F43E9211D3A98200A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Joined Table (joined_table) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eaeba4f43e9211d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE">Joined Table (joined_table)</span>&nbsp;<A HREF="../../ea/eba4f43e9211d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="DE">A joined table (</span><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>joined_table</span></span><span
+
+ lang="DE">) can be specified as part of a <A HREF="../../a5/298aa43dae11d3a98200a0c9449261/content.htm">FROM TABLE
+specification (from_table_spec)</a>.</span></p>
+
+
+
+<h3><span lang="DE">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;joined_table&gt;
+
+::= <br>
+
+&lt;from_table_spec&gt; CROSS JOIN &lt;from_table_spec&gt;<br>
+
+| &lt;from_table_spec&gt; [INNER] JOIN &lt;from_table_spec&gt;
+
+&lt;join_spec&gt;<br>
+
+| &lt;from_table_spec&gt; [&lt;LEFT|RIGHT|FULL&gt; [OUTER]] JOIN
+
+&lt;from_table_spec&gt; &lt;join_spec&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;join_spec&gt; ::=
+
+ON &lt;search_condition&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE"><A HREF="../../a5/298aa43dae11d3a98200a0c9449261/content.htm">from_table_spec</a>,
+
+<A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search_condition</a>
+
+</span></p>
+
+
+
+<h3><span lang="DE">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">If a FROM TABLE specification comprises a
+
+joined table, the result is generated as follows:</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">Let FT1 be the set of all rows in the
+
+table specified by the first <span style='text-transform:uppercase'>from table
+
+</span>specification. Let FT2 be the set of all rows in the table specified by
+
+the second <span style='text-transform:uppercase'>from table
+
+</span>specification.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="DE">If the joined table is specified as <b>CROSS
+
+JOIN</b>, a table is created that comprises all possible combinations of FT1
+
+and FT2. From a mathematical perspective, the Cartesian product of the two
+
+tables is calculated.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="DE">If the joined table is specified with the
+
+keyword JOIN without the optional keywords INNER, LEFT, RIGHT, FULL, or OUTER,
+
+the join type is assumed to be INNER.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">Let T be the set of result rows
+
+consisting of all possible combinations of FT1 and FT2. Each result row
+
+satisfies the <span style='text-transform:uppercase'>join </span>specification
+
+for this set.</span></p>
+
+
+
+<p class="MsoListBullet"><a name="tw4winFrom"></a><span lang="DE" style=
+
+'font-family:Symbol'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="DE">If the joined table is specified with the join
+
+type <b>INNER</b>, the result is the set T.</span></p>
+
+
+
+<p class="MsoListBullet"><a name="tw4winUpto"></a><span lang="DE" style=
+
+'font-family:Symbol'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="DE">If the joined table is specified with the join
+
+type <b>LEFT</b>, the result is the set T plus the rows from FT1 that are not
+
+in T. The result columns that are not formed from FT1 are assigned the NULL
+
+value.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="DE">If the joined table is specified with the join
+
+type <b>RIGHT</b>, the result is the set T plus the rows from FT2 that are not
+
+in T. The result columns that are not formed from FT2 are assigned the NULL
+
+value.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="DE">If the joined table is specified with the join
+
+type <b>FULL</b>, the result is the set T plus the rows from FT1 that are
+
+added by the join types LEFT and RIGHT.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The rules specified for the <A HREF="../../0f/486fb42f9611d3a98100a0c9449261/content.htm">WHERE condition</a>
+
+apply to the JOIN specification (</span><span class="ScreenOutput"><span lang=
+
+"DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>join_spec</span></span><span
+
+ lang="DE">) </span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>ON
+
+&lt;search_condition&gt; </span></span><span lang="DE">with the restriction
+
+that no links using the Boolean operator OR are permitted.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

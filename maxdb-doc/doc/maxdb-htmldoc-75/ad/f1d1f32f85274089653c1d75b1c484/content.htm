@@ -1,0 +1,261 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:13:30 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="CA3C953FF1353C17E10000000A114084">
+
+<meta name="LOIO_GUID" content="ADF1D1F32F85274089653C1D75B1C484">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Backup Function (MaxDB: Backint for MaxDB)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.noteparagraph0 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.noteicon0 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "adf1d1f32f85274089653c1d75b1c484";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Backup Function</span>&nbsp;<A HREF="../../ad/f1d1f32f85274089653c1d75b1c484/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>General Function
+
+Description</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+backup function defines a backup request for a list of files or pipes, and
+
+sends this request to Backint for MaxDB. Backint for MaxDB backs up these
+
+files or pipes, and generates a <A HREF="../../8d/57373fd34ed656e10000000a114084/content.htm">backup ID</a> for each
+
+backup object as a response. Here, the combination of user ID, backup ID and
+
+backup object name is guaranteed as being unique for each backup
+
+object.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Backint for MaxDB informs the user which files or
+
+pipes have been backed up successfully and which have not, which backup ID was
+
+assigned to each file and to each pipe, and how many bytes were saved for each
+
+pipe.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+order in which the files and/or pipes in the list are backed up is freely
+
+determined by the external backup tool.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Type of Backup
+
+Objects</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+input list for the backup function indicates whether an object is a file or a
+
+pipe. You can combine files and pipes in the input list.</span></p>
+
+
+
+<p class="noteicon0"><span lang="EN-US"><img border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="noteparagraph0"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"'>Backint for MaxDB and BACKINT (for
+
+Oracle) differ in the objects they allow to be backed up:</span></p>
+
+
+
+<p class="noteparagraph0"><span lang="EN-US">BACKINT (for Oracle) allows
+
+files, directories, and raw devices.</span></p>
+
+
+
+<p class="noteparagraph0"><span lang="EN-US">Backint for MaxDB allows only
+
+files and pipes.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Data
+
+Transfer</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If the
+
+input list contains files, then they are backed up by the external backup
+
+tool, however, the backup can be made in a random order and degree of
+
+parallelism.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+following rules apply when pipes are restored:</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+software (DBM server) or user that called Backint for MaxDB, ensures that
+
+every pipe in the list is opened and closed at least once. Backint for MaxDB
+
+returns an error for every pipe that has not been opened. To enable a data
+
+transfer, both sides of a pipe must be opened; one side by the database
+
+software or user, and the other side by Backint for MaxDB. If pipes listed in
+
+the input file do not exist, Backint for MaxDB either creates them or checks
+
+periodically to see whether they exist.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+pipes are opened for read access only. The data transfer through a pipe ends
+
+when one side of the pipe is closed.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If a
+
+database version lower than 7.4.03 is used and more than one pipe is specified
+
+in the input file, they must all be processed in parallel and in real time to
+
+avoid deadlocks. This means that Backint for MaxDB must process all pipes
+
+simultaneously, but independently of each other.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When
+
+one pipe is opened or read, this action must not block any other pipes listed
+
+in the input file from being opened, or any data from being transferred. This
+
+is why Backint for MaxDB checks every pipe periodically to make sure that it
+
+can be opened or that data can be read from the pipe. This can be achieved by
+
+starting one child process or thread for each pipe and by avoiding any
+
+synchronization between these processes and/or threads. In this way, the
+
+processes or threads can open and read the pipes with normal blocking
+
+operations, since the operating system switches periodically to the processes
+
+or threads of the other pipes.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If a
+
+database version from 7.4.03 is being used, and multiple pipes are specified
+
+in the input file, then Backint for MaxDB processes at least some of these
+
+pipes in parallel. Otherwise, there would be no advantage in being able to
+
+make parallel backups. Interdependencies between the pipes or the
+
+processes/threads that process these pipes do not need to be avoided during
+
+the backup, since the database itself processes the pipes independently of
+
+each other.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>MaxDB
+
+can support parallel backups with pipes, but this is not mandatory. You can
+
+also configure MaxDB for database version 7.4.03 only, or for all database
+
+versions covered by this documentation.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

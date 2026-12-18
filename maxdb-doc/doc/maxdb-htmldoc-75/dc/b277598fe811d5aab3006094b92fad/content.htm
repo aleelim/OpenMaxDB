@@ -1,0 +1,264 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:19:13 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E63C26405F2C1A5DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="DCB277598FE811D5AAB3006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Waiting for an Event (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon10 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph10 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.ScreenOutput10 { font-family:"Courier New"; }span.ScreenOutput17 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "dcb277598fe811d5aab3006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Waiting for an Event</span>&nbsp;<A HREF="../../dc/b277598fe811d5aab3006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+display the notification from the database manager about the occurrence of an
+
+activated event and the associated data.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Once
+
+you have received the notification, you evaluate it, enter the command again,
+
+and wait for the next notification from the database manager about the
+
+occurrence of the activated event.</span></p>
+
+
+
+<p class="NoteIcon10"><img id="_x0000_i1026" src=  "../../images/achtung.gif"></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You do not receive a reply to this DBM command until
+
+the activated event occurs.</span></p>
+
+
+
+<p class="NoteIcon10"><img id="_x0000_i1027" src=  "../../images/hinweis.gif"></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Use this DBM command via a database manager
+
+programming interface.</span></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you want to use the DBM command with the database
+
+manager CLI, work in <A HREF="../../1b/00b5e045ba11d4aa1100a0c9430730/content.htm">session
+mode</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>You have the server authorization <A HREF="../../4a/c7414645d011d4aa1100a0c9430730/content.htm">DBInfoRead</a>.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>You have activated an event (<A HREF="../../dc/b277538fe811d5aab3006094b92fad/content.htm">Activating an
+Event</a>).</span></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput10"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>event_wait</span></b></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Example</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>1.
+
+Generating the session mode:<br>
+
+Calling the database manager CLI, logging on to the database instance
+
+</span><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>HOTELDB</span></span><span class=
+
+"ScreenOutput17"><span lang="EN-US" style=
+
+'font-family:Arial;mso-ansi-language: EN-US'> </span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>as operator </span><span class=
+
+"ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>DBM</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> with password </span><span class=
+
+"ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>DBM</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>: </span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput10"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dbmcli -d HOTELDB -u DBM,DBM</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dbmcli on HOTELDB&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>2.
+
+Entering the DBM command for waiting for an event: </span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dbmcli on
+
+HOTELDB&gt;<b>event_wait</b></span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Result:</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+receive notification about the occurrence of the event </span><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>BACKUP_PAGES</span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>OK<br>
+
+NAME=BACKUP_PAGES<br>
+
+PRIORITY=LOW<br>
+
+DATE=20030712<br>
+
+TIME=00151725<br>
+
+VALUE1=99<br>
+
+COUNT=188<br>
+
+DESCRIPTION=Next &lt;n&gt; pages moved</span></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

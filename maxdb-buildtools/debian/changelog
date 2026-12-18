@@ -1,0 +1,102 @@
+maxdb-buildtools (562049-4) unstable; urgency=low
+
+  * conform to new python policy (Closes: #380882).
+  * update policy to 3.7.2 (no changes required)
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 12 Aug 2006 11:53:38 +0200
+
+maxdb-buildtools (562049-3) unstable; urgency=low
+
+  * 46_compilerflags.dpatch: only set -mtune=pentiumpro and not
+    -march=pentium during MaxDB make to comply with Debian policy
+  * fixed missing execute permissions on some directories; they were
+    accidentally removed during build due to a change in the output of
+    'file'
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 17 Sep 2005 12:16:39 +0200
+
+maxdb-buildtools (562049-2) unstable; urgency=low
+
+  * build-depend on vim instead of nvi to provide ex; nvi's ex does not
+    like buildd's terminal type of 'unknown', making the build fail; also
+    call vim explicitly instead of ex to make sure we are using vim and
+    not nex in case someone has changed the alternatives default
+
+ -- Martin Kittel <debian@martin-kittel.de>  Mon,  8 Aug 2005 21:18:21 +0200
+
+maxdb-buildtools (562049-1) unstable; urgency=low
+
+  * New upstream release
+  * removed some more make targets that should be irrelevant outside of SAP
+  * cleanup work to make code compile with gcc-4.0
+  * updated to latest policy (3.6.2, no changes necessary)
+  * build-depend on at least gcc 4:4.0 due to ABI changes
+  * build-depend on at least gcc 4:4.0.0-2 because of compiler problems
+    with earlier package versions
+  * added missing dependency on libxml-parser-perl
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sun, 24 Jul 2005 14:03:45 +0200
+
+maxdb-buildtools (554548-1) UNRELEASED; urgency=low
+
+  * New upstream release
+  * allow generation of special debian kernel version during MaxDB build
+
+ -- Martin Kittel <debian@martin-kittel.de>  Fri, 10 Jun 2005 19:03:25 +0200
+
+maxdb-buildtools (533920-1) unstable; urgency=low
+
+  * New upstream release
+  * added various patches to compile on 64bit platforms
+  * Many thanks to Tollef Hen and Grant Grundler for giving me access to
+    Opteron and ia64 machines to get the build process going. Thanks again
+    to Matthias Klose for organising those opportunities
+
+ -- Martin Kittel <debian@martin-kittel.de>  Wed, 26 Jan 2005 17:59:45 +0100
+
+maxdb-buildtools (244782-4) unstable; urgency=low
+
+  * do priority change to 'extra' right
+  * rules: replace use of -F flag in call to 'file' by -F flag in call to
+    'awk', thanks to Norbert Tretkowski (Closes: #258625).
+  * copy iprofile to devtools directory to allow use of unpatched
+    installtools.pl in maxdb package
+  * put all archives #twice on the command line during linking of
+    executables to avoid unresolved symbols due to bad link order; this
+    was necessary due to the changes to the build process of the MaxDB
+    packages to create proper shared lib packages
+  * Bug fix: "maxdb-buildtools: Not using -fPIC to create shared libs.",
+    thanks to Kurt Roeckx (Closes: #262736).
+  * fix non-standard file and directory permissions 
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 21 Aug 2004 11:45:35 +0200
+
+maxdb-buildtools (244782-3) unstable; urgency=low
+
+  * use dpatch for patches
+  * change Priority to 'extra' because of dependency on flex-old
+
+ -- Martin Kittel <debian@martin-kittel.de>  Sat, 17 Apr 2004 10:39:00 +0200
+
+maxdb-buildtools (244782-2.1) unstable; urgency=low
+ 
+  * NMU.
+  * Build-depend on ed, procps, depend on procps (closes: #242137).
+ 
+ -- Matthias Klose <doko@debian.org>  Tue,  6 Apr 2004 23:45:53 +0200
+
+maxdb-buildtools (244782-2) unstable; urgency=low
+
+  * fixed many lintian warnings (still some to go)
+  * vmake and tools are now compiled with at least -O2
+  * removed windows executables and prebuilt libraries from
+    maxdb-buildtools_244782.orig.tar.gz
+
+ -- Martin Kittel <debian@martin-kittel.de>  Thu, 11 Mar 2004 21:27:39 +0100
+
+maxdb-buildtools (244782-1) unstable; urgency=low
+
+  * Initial Release.
+
+ -- Martin Kittel <debian@martin-kittel.de>  Thu, 15 Jan 2004 21:13:01 +0100
+

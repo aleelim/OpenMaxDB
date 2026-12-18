@@ -1,0 +1,86 @@
+# pyredist.mac  redistribute python runtime
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+# Python library modules
+
+cmd.py.rpy               distrib
+exceptions.py.rpy        distrib
+fnmatch.py.rpy           distrib
+glob.py.rpy              distrib
+httplib.py.rpy           distrib
+linecache.py.rpy         distrib
+mimetools.py.rpy         distrib
+mimetypes.py.rpy         distrib
+ntpath.py.rpy            distrib
+nturl2path.py.rpy        distrib
+os.py.rpy                distrib
+posixpath.py.rpy         distrib
+re.py.rpy                distrib
+regsub.py.rpy            distrib
+rfc822.py.rpy            distrib
+shutil.py.rpy            distrib
+site.py.rpy              distrib
+socket.py.rpy            distrib
+string.py.rpy            distrib
+StringIO.py.rpy          distrib
+stat.py.rpy              distrib
+tempfile.py.rpy          distrib
+threading.py.rpy         distrib
+traceback.py.rpy         distrib
+types.py.rpy             distrib
+urllib.py.rpy            distrib 
+urlparse.py.rpy          distrib
+UserDict.py.rpy          distrib
+UserList.py.rpy          distrib
+:redist/python/lib-dynload/dummy.py distrib
+
+# xml library modules 
+::redist/python/xml/xml.mac distrib
+
+# sapdb library modules
+optlib.py.rpy            distrib
+
+# binaries
+&if $OS == WIN32
+&if $MACH == AMD64
+:redist/bin/AMD64_WIN64/pysapdb.exe   ->$DBROOT/pgm/ distrib
+:redist/bin/AMD64_WIN64/python23.dll  ->$DBROOT/pgm/ distrib
+&elif $MACH == I386 && defined BIT64
+:redist/bin/IA64_WIN64/pysapdb.exe   ->$DBROOT/pgm/ distrib
+:redist/bin/IA64_WIN64/python21.dll  ->$DBROOT/pgm/ distrib
+&else
+:redist/bin/I386_WIN32/pysapdb.exe   ->$DBROOT/pgm/ distrib
+:redist/bin/I386_WIN32/python15.dll  ->$DBROOT/pgm/ distrib
+&endif
+&else
+#########################
+&if defined BIT64
+#########################
+:redist/bin/${MACH}_${OSSPEC}_64/python ->$DBROOT/pgm/ distrib
+#########################
+&else
+#########################
+:redist/bin/${MACH}_${OSSPEC}_32/python ->$DBROOT/pgm/ distrib
+#########################
+&endif
+#########################
+&endif
+

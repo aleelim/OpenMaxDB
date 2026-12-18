@@ -1,0 +1,424 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:18:18 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="81A3702E0461FB49B19DCCC50C6AA73A">
+
+<meta name="LOIO_GUID" content="D90C9AAF603C4DAF8B697CBBDE1C500E">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Special Features in SQL Mode ORACLE (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph10 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon10 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l73:level1 { margin-left:28.1pt; text-indent:-16.6pt; font-family:Symbol; }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "d90c9aaf603c4daf8b697cbbde1c500e";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-GB'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Special Features in SQL Mode ORACLE</span>&nbsp;<A HREF="../../d9/0c9aaf603c4daf8b697cbbde1c500e/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation levels</a>
+
+0, 1, 2, 3 are permitted in the SQL mode ORACLE. The default isolation level
+
+is 1.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo8'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You need to
+
+define the appropriate </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+sqlda</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>
+
+structures for <A HREF="../../9d/05b8d660f77f4387d6d054d7655ecb/content.htm">dynamic SQL
+statements</a>. They are compatible with the ORACLE </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlda</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+structures, but contain additional internal MaxDB information. Use the
+
+appropriate INCLUDE files that are included automatically when the <A HREF="../../bf/25533d32dafb0fe10000000a114084/content.htm">precompiler
+runs</a>.</span></p>
+
+
+
+<p class="NoteIcon10"><span style='mso-ansi-language:EN-GB'><img border="0"
+id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph10"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+/*Declaration*/</span></span></p>
+
+
+
+<p class="NoteParagraph10"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+SQLDA orada;</span></span></p>
+
+
+
+<p class="NoteParagraph10"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+/*Initialization*/</span></span></p>
+
+
+
+<p class="NoteParagraph10"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+orada = sqlald (max_vars, max_name, max_ind_name);</span></span></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>where </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+max_vars</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+indicates the number of parameters, </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+max_name</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> the
+
+maximum number of characters in the parameter names, and </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+max_ind_name</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>
+
+the maximum number of characters in the indicator names.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo8'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>With a few
+
+exceptions, the <A HREF="../../5a/624f3db8fad824e10000000a114084/content.htm">return code</a>
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlcode</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> of
+
+the database system is copied from MaxDB (see <A HREF="../../bf/e3c635d0998e4be10000009b38f839/content.htm">Messages</a>).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">This table shows the exceptions and the
+
+corresponding MaxDB message codes:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="DE">ORACLE Message Code</span></b></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="DE">MaxDB Message Code</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>-1008</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Warnung3</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>-1007</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>-804</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>-1034</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>-813</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>0</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>-4000</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Warnung1</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>-743</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>100</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+1403 ROW NOT FOUND</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

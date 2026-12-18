@@ -1,0 +1,309 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:02:25 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="EECBABA6D1C14045B6CDBE5FAB2BE299">
+
+<meta name="LOIO_GUID" content="5EEBA673440A11D3A98200A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>LOCK Statement (lock_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "5eeba673440a11d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">LOCK Statement (lock_statement)</span>&nbsp;<A HREF="../../5e/eba673440a11d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The LOCK statement assigns a lock to
+
+the current <A HREF="../../4b/88dd266cdd8e4dae39b3a6c6045fd6/content.htm">transaction</a> (see
+
+<A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">lock</a>).</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;lock_statement&gt;
+
+::= <br>
+
+LOCK [(WAIT)|(NOWAIT)] &lt;lock_spec&gt; IN SHARE MODE<br>
+
+LOCK [(WAIT)|(NOWAIT)] &lt;lock_spec&gt; IN EXCLUSIVE MODE<br>
+
+LOCK [(WAIT)|(NOWAIT)] &lt;lock_spec&gt; IN SHARE MODE &lt;lock_spec&gt; IN
+
+EXCLUSIVE MODE<br>
+
+LOCK [(WAIT)|(NOWAIT)] &lt;row_spec&gt;... OPTIMISTIC</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;lock_spec&gt; ::=
+
+TABLE &lt;table_name&gt;,... | &lt;row_spec&gt;...<br>
+
+| TABLE &lt;table_name&gt;,... &lt;row_spec&gt;...</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../d2/cb9a7844d911d3a98200a0c9449261/content.htm">row_spec</a>, <A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm">table_name</a></span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><a name="TextAnfang"></a><a name="FeldAnfang"><span
+style='mso-bookmark:TextAnfang'><span lang="EN-US">The specified table cannot
+be a base table, a view table (see </span></span></a><A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm"><span style=
+'mso-bookmark:FeldAnfang'><span style='mso-bookmark:TextAnfang'><span lang=
+"EN-US">table</span></span></span></a><span style=
+
+'mso-bookmark: FeldAnfang'><span style='mso-bookmark:TextAnfang'><span lang=
+
+"EN-US">), nor a </span></span></span><A HREF="../../48/8af5a1a54f11d2a97100a0c9449261/content.htm"><span style=
+'mso-bookmark:FeldAnfang'><span style='mso-bookmark:TextAnfang'><span lang=
+"EN-US">synonym</span></span></span></a><span style=
+
+'mso-bookmark: FeldAnfang'><span style='mso-bookmark:TextAnfang'><span lang=
+
+"EN-US">. If the table name identifies a view table, locks are set on the base
+
+tables on which the view table is based. </span></span></span></p>
+
+
+
+ 
+
+
+
+<h5><span lang="EN-US">WAIT/NOWAIT</span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">If (NOWAIT) is specified, the database does
+
+not wait for a lock to be released by another transaction. Instead, it issues
+
+an error message if a lock collision occurs. If there is no collision, the
+
+requested lock is set.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">In the event of a lock collision, if either
+
+the <span style='text-transform:uppercase'>wait </span>option is omitted or
+
+(WAIT) is specified, the system waits for locks to be released, until the
+
+period specified by the database parameter <A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">REQUEST_TIMEOUT</a>
+
+has elapsed.</span></p>
+
+
+
+<h5><span lang="EN-US">&lt;row_spec&gt;...</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>A
+
+</span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:DE'>&lt;row_spec&gt;...</span></span><span
+
+ lang="DE" style='mso-ansi-language:DE'> creates a lock for the table row
+
+denoted by the key values or a position in a result table.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>Specifying a
+
+</span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-size:12.0pt;font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:DE'>
+
+row_spec</span></span><span lang="DE" style='mso-ansi-language:DE'> requires
+
+that the specified table has a key column; that is, if the table name
+
+identifies a view table, this must be modifiable.</span></p>
+
+
+
+<h5><span lang="EN-US">TABLE &lt;table_name&gt;,...</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>TABLE
+
+&lt;table_name&gt;,...</span></span><span lang="EN-US"> is specified, a lock
+
+is created for the table in question. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the view table identified by the
+
+table name is not changeable, only a <A HREF="../../a1/980ba1f5028c4aae4fbbf95bdb18c6/content.htm">share lock</a> can be
+
+set for this view table. As a result of this SQL statement, share locks are
+
+set for all base tables underlying the view table. </span></p>
+
+
+
+<h5><span lang="EN-US">SHARE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>SHARE
+
+defines a share lock for the listed objects. To set share locks, the current
+
+user must have the SELECT privilege.</span></p>
+
+
+
+<h5><span lang="EN-US">EXCLUSIVE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>EXCLUSIVE
+
+defines an <A HREF="../../bb/db5eadb832e642bffc9c8a07c4b193/content.htm">exclusive lock</a> for
+
+the listed objects. To set exclusive locks, the current user must have the
+
+UPDATE, DELETE, or INSERT privilege.</span></p>
+
+
+
+<h5><span lang="EN-US">OPTIMISTIC</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>OPTIMISTIC
+
+defines an <A HREF="../../50/eff4bb41124f4783ac34ab5c6a3588/content.htm">optimistic lock</a> on
+
+rows. This is only meaningful in connection with the <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation levels</a>
+
+0, 1, 10, and 15. </span></p>
+
+
+
+<h5><span lang="EN-US">Deadlock</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>If the
+
+database system recognizes a deadlock caused by locks, it ends the transaction
+
+with an implicit ROLLBACK WORK. </span></p>
+
+
+
+<h5><span lang="EN-US">Reproducibility</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>If
+
+reproducible results are needed to read rows using a <span style=
+
+'text-transform:uppercase'>select </span>statement, the read objects must be
+
+locked and the locks must be kept until reproduction. Reproducibility usually
+
+requires that the tables concerned are locked either explicitly using one or
+
+more <span style='text-transform: uppercase'>lock </span>statements or
+
+implicitly by using the isolation level 3. This ensures that other users
+
+cannot modify the table. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE" style=
+
+'mso-ansi-language:DE'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

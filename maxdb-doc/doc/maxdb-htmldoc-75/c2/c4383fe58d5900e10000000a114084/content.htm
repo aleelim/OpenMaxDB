@@ -1,0 +1,235 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:15:40 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="0DC1AFE16158EA4F83A4DA6D5DC5D5FD">
+
+<meta name="LOIO_GUID" content="C2C4383FE58D5900E10000000A114084">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Setting DBM_TTO_SUCCESS and DBM_TTO_FAILURE (MaxDB: Connecting External Backup Tools)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.tabletext { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }p.TableText2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }p.TableHeading { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "c2c4383fe58d5900e10000000a114084";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Setting DBM_TTO_SUCCESS and
+
+DBM_TTO_FAILURE</span>&nbsp;<A HREF="../../c2/c4383fe58d5900e10000000a114084/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="tabletext"><span lang="EN-US">You use the <A HREF="../../14/774939e5523668e10000000a114084/content.htm">Database Manager
+CLI</a> to define the values for the environment variables DBM_TTO_SUCCESS and
+
+DBM_TTO_FAILURE.</span></p>
+
+
+
+<p class="tabletext"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"'>You use the variable
+
+DBM_TTO_SUCCESS to define the period of time after which the Database Manager
+
+exits the external backup tool, if the database kernel has sent all the data
+
+to the pipes or files.</span><span lang="EN-US" style=
+
+'mso-fareast-font-family: "Times New Roman";mso-ansi-language:DE'>
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"'>The external backup tool is also
+
+terminated if not all the data has been backed up to pipes or files, to stop
+
+the backup if there are any errors in the backup tool.</span><span lang="DE"
+
+style='mso-fareast-font-family:"Times New Roman";mso-ansi-language: DE'>
+
+</span></p>
+
+
+
+<p class="tabletext"><span lang="EN-US">If you use Backint for MaxDB, you use
+
+this method to override the value of the parameter TIMEOUT_SUCCESS in the
+
+Backint for MaxDB configuration file.</span></p>
+
+
+
+<p class="tabletext"><span lang="DE" style=
+
+'font-family:"Arial Unicode MS"; mso-hansi-font-family:"Times New Roman";mso-ansi-language:DE'>
+
+&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+use the variable DBM_TTO_FAILURE to define the period of time after which the
+
+Database Manager exits the external backup tool, if the database kernel has
+
+stopped the backup due to an error.</span><span lang="EN-US"> </span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>The external backup tool is also
+
+exited if the database kernel has not yet copied all data to the pipes or
+
+files. This enables extra backups to be started, for example, when making
+
+automatic backups at night.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+use Backint for MaxDB, you use this method to override the value of the
+
+parameter TIMEOUT_FAILURE in the Backint for MaxDB configuration
+
+file.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="TableHeading"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA; mso-bidi-font-weight:bold'>
+
+dbmcli &ndash;d &lt;database_name&gt; -n &lt;database_server&gt; -u
+
+&lt;dbm_user&gt;, &lt;password&gt; dbm_configset &ndash;raw &lt;variable&gt;
+
+&lt;value&gt;</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; mso-table-layout-alt:fixed;border:none;mso-border-alt:solid windowtext .75pt; mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+
+<tr>
+
+<td width="187" valign="top" style=
+
+'width:1.95in;border:solid windowtext .75pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;variable&gt;</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext .75pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>Name
+
+of the environment variable<br>
+
+ DBM_TTO_SUCCESS | DBM_TTO_FAILURE</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="187" valign="top" style=
+
+'width:1.95in;border:solid windowtext .75pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;value&gt;</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid windowtext .75pt;border-right:solid windowtext .75pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>Value
+
+of the timeout in seconds</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

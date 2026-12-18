@@ -1,0 +1,101 @@
+#  @(#)cpcsdk.mac		7.4		2001-06-29
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+# C/C++ Precompiler Librarys
+&if $OS in [ OS2, WIN32 ]
+libpcrl.lib distrib
+libpcrl-m.lib distrib     # generate DynamicLoader for libpcrmt
+libsqlca-m.lib distrib    # global data lib -MT (default in toolvars)
+libsqlca-d.lib distrib    # global data lib -MD using the dynamic C-RTE (msvcrt.dll)
+&else
+libpcrl.lib distrib
+libpcrs.lib distrib
+libsqlca.lib distrib
+&endif
+
+# C/C++ Precompiler Includes
+:precom/abaphndl.h # extract  C include files for ABAP Stream IO
+:precom/lcstream.h # extract  C include files for ABAP Stream IO
+:precom/sqlinfo.h # extract  C include files for ABAP Info Function
+:precom/sqlcancel.h # extract  C include files for Cancel CallBack function
+vpi00c-sdk
+vpi00fc-sdk
+vpi00vc-sdk
+vpi00fcc-sdk
+&if $OS in [ WIN32 ]
+!cat %SAPDBSDK%\incl\vpi00c-sdk.h   >  %SAPDBSDK%\incl\cpc.h
+!cat %SAPDBSDK%\incl\vpi00fc-sdk.h  >> %SAPDBSDK%\incl\cpc.h
+!cat %SAPDBSDK%\incl\vpi00vc-sdk.h  >> %SAPDBSDK%\incl\cpc.h
+
+!echo #define sql_oracle 0          >  %SAPDBSDK%\incl\sqlca.h
+!cat %SAPDBSDK%\incl\vpi00c-sdk.h   >> %SAPDBSDK%\incl\sqlca.h
+!cat %SAPDBSDK%\incl\vpi00vc-sdk.h  >> %SAPDBSDK%\incl\sqlca.h
+
+!cp %SAPDBSDK%\incl\sqlca.h         %SAPDBSDK%\incl\sqlda.h
+
+!echo #define sql_sqldb 0           >  %SAPDBSDK%\incl\sqcl.h
+!cat %SAPDBSDK%\incl\vpi00c-sdk.h   >> %SAPDBSDK%\incl\sqcl.h
+!cat %SAPDBSDK%\incl\vpi00fcc-sdk.h >> %SAPDBSDK%\incl\sqcl.h
+
+!echo #define sql_sqldb 0           >  %SAPDBSDK%\incl\sqccty.h
+!cat %SAPDBSDK%\incl\vpi00c-sdk.h   >> %SAPDBSDK%\incl\sqccty.h
+
+!cp %SAPDBSDK%\incl\vpi00fcc-sdk.h %SAPDBSDK%\incl\sqccfu.h
+
+!cp %WRK%\incl\precom\abaphndl.h  %SAPDBSDK%\incl\abaphndl.h
+!cp %WRK%\incl\precom\lcstream.h  %SAPDBSDK%\incl\lcstream.h
+!cp %WRK%\incl\precom\sqlinfo.h   %SAPDBSDK%\incl\sqlinfo.h
+!cp %WRK%\incl\precom\sqlcancel.h %SAPDBSDK%\incl\sqlcancel.h
+&else
+!cat $SAPDBSDK/incl/vpi00c-sdk.h   >  $SAPDBSDK/incl/cpc.h
+!cat $SAPDBSDK/incl/vpi00fc-sdk.h  >> $SAPDBSDK/incl/cpc.h
+!cat $SAPDBSDK/incl/vpi00vc-sdk.h  >> $SAPDBSDK/incl/cpc.h
+
+!echo #define sql_oracle 0        >  $SAPDBSDK/incl/sqlca.h
+!cat $SAPDBSDK/incl/vpi00c-sdk.h  >> $SAPDBSDK/incl/sqlca.h
+!cat $SAPDBSDK/incl/vpi00vc-sdk.h >> $SAPDBSDK/incl/sqlca.h
+
+!cp $SAPDBSDK/incl/sqlca.h           $SAPDBSDK/incl/sqlda.h
+
+!echo #define sql_sqldb 0          >  $SAPDBSDK/incl/sqcl.h
+!cat $SAPDBSDK/incl/vpi00c-sdk.h   >> $SAPDBSDK/incl/sqcl.h
+!cat $SAPDBSDK/incl/vpi00fcc-sdk.h >> $SAPDBSDK/incl/sqcl.h
+
+!echo #define sql_sqldb 0          >  $SAPDBSDK/incl/sqccty.h
+!cat $SAPDBSDK/incl/vpi00c-sdk.h   >> $SAPDBSDK/incl/sqccty.h
+
+!cp $SAPDBSDK/incl/vpi00fcc-sdk.h     $SAPDBSDK/incl/sqccfu.h
+!cp $WRK/incl/precom/abaphndl.h       $SAPDBSDK/incl/abaphndl.h
+!cp $WRK/incl/precom/lcstream.h       $SAPDBSDK/incl/lcstream.h
+!cp $WRK/incl/precom/sqlinfo.h        $SAPDBSDK/incl/sqlinfo.h
+!cp $WRK/incl/precom/sqlcancel.h      $SAPDBSDK/incl/sqlcancel.h
+&endif
+
+? distribute : $SAPDBSDK/incl/cpc.h
+? distribute : $SAPDBSDK/incl/sqlca.h 
+? distribute : $SAPDBSDK/incl/sqlda.h 
+? distribute : $SAPDBSDK/incl/sqcl.h
+? distribute : $SAPDBSDK/incl/sqccty.h
+? distribute : $SAPDBSDK/incl/sqccfu.h
+? distribute : $SAPDBSDK/incl/abaphndl.h
+? distribute : $SAPDBSDK/incl/lcstream.h
+? distribute : $SAPDBSDK/incl/sqlinfo.h
+? distribute : $SAPDBSDK/incl/sqlcancel.h

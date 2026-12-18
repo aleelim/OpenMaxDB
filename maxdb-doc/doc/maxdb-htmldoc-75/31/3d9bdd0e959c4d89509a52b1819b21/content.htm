@@ -1,0 +1,1208 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:57:20 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="8F276B262680E84BB306690DEEF34BAD">
+
+<meta name="LOIO_GUID" content="313D9BDD0E959C4D89509A52B1819B21">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Case 2: Downgrade for Dependent Software (MaxDB: Installation Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoFooter {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; tab-stops:center 235.15pt right 470.3pt; font-size:10.0pt; font-family:Arial; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}span.ScreenOutput { }p.tabletext0 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }p.TableText1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}p.TableHeading3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }p.NoteParagraph11 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading11 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.NoteIcon11 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "313d9bdd0e959c4d89509a52b1819b21";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Case 2: Downgrade for Dependent Software</span>&nbsp;<A HREF="../../31/3d9bdd0e959c4d89509a52b1819b21/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Database instances exist that refer to a higher
+
+software version.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You want to downgrade the software that is used
+
+exclusively by the database instance (Dependent Software).</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Delete
+
+the existing database instances before a downgrade.</span><span lang="DE">
+
+</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you want
+
+to perform the downgrade <b>at build level</b> only, there will be no
+
+incompatibilities between the database instances of the higher version and the
+
+software of the lower version you want to install.</span><span lang="EN-US">
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>Proceed as follows
+
+for each database instance:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" width=100% style=
+
+'width:436.3pt; margin-left:28.1pt;border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading11">&nbsp;</p>
+
+</td>
+
+<td width="216" valign="top" style=
+
+'width:2.25in;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Procedure</span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Command</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="DE">...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="216" valign="top" style=
+
+'width:2.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Call
+
+the Database Manager CLI as the DBM operator and connect to the database
+
+instance.</span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading3"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>
+
+dbmcli &ndash;d &lt;database_name&gt; -u
+
+&lt;dbm_user&gt;,&lt;password&gt;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="216" valign="top" style=
+
+'width:2.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Delete the registration of the database
+
+instance.</span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>db_drop
+
+WITHOUTFILES</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="216" valign="top" style=
+
+'width:2.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="tabletext0"><span lang="EN-US">Exit the Database Manager
+
+CLI.</span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>exit | release | quit |
+
+bye</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="216" valign="top" style=
+
+'width:2.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Uninstall at least the database kernel and the
+
+chosen software component(s) with the higher version.</span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>sdbuninst &ndash;package
+
+"Database Kernel" [, &lt;package_name2&gt;&hellip;]</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="216" valign="top" style=
+
+'width:2.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Install your chosen installation profile with the
+
+lower version (for OLTP database instances at least <span class=
+
+"Object">Server</span>, for liveCache database instances at least <span class=
+
+"Object">APO liveCache</span>).</span></p>
+
+
+
+<p class="TableText1"><span lang="DE"><img id="_x0000_i1026" src=  "../../images/achtung.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you are installing the software in SAP systems,
+
+read the important note below.</span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>sdbinst &ndash;profile
+
+Server | "APO LiveCache" [, &lt;inst_profile2&gt;&hellip;]</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>6.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="216" valign="top" style=
+
+'width:2.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Register the database instance again.</span><span
+
+lang="EN-US"> </span><span lang="EN-US" style='mso-ansi-language:EN-US'>Enter
+
+the name and DBM user of the old database instance, and the path of the newly
+
+installed lower software version.</span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Unix/Linux:</span></p>
+
+
+
+<p class="TableHeading3"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>
+
+&lt;dependent_path&gt;\bin<br>
+
+ \dbmcli &ndash;s &ndash;R &lt;dependent_path&gt; db_create
+
+&lt;database_name&gt; &lt;dbm_user&gt;,&lt;password&gt;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Microsoft Windows:</span></p>
+
+
+
+<p class="TableHeading3"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>
+
+"&lt;dependent_path&gt;\pgm<br>
+
+ \dbmcli" &ndash;s &ndash;R "&lt;dependent_path&gt;" db_create
+
+&lt;database_name&gt; &lt;dbm_user&gt;,&lt;password&gt;</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If the
+
+downgrade is combined with a <b>change of version</b> (minor or major release,
+
+see also: <A HREF="../../05/f8601f123cfa4f83ed5968ad23b438/content.htm">Version Notation</a>)
+
+of the database software, proceed as follows:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" width=100% style=
+
+'width:436.3pt; margin-left:28.1pt;border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading11">&nbsp;</p>
+
+</td>
+
+<td width="222" valign="top" style=
+
+'width:166.5pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Procedure</span></p>
+
+</td>
+
+<td width="306" valign="top" style=
+
+'width:229.5pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Command</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+&nbsp;</p>
+
+</td>
+
+<td width="222" valign="top" style=
+
+'width:166.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Call
+
+the Database Manager CLI as the DBM operator and connect to the database
+
+instance.</span></p>
+
+</td>
+
+<td width="306" valign="top" style=
+
+'width:229.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading3"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>
+
+dbmcli &ndash;d &lt;database_name&gt; -u
+
+&lt;dbm_user&gt;,&lt;password&gt;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="222" valign="top" style=
+
+'width:166.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Delete the database instance</span></p>
+
+</td>
+
+<td width="306" valign="top" style=
+
+'width:229.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>db_drop</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="222" valign="top" style=
+
+'width:166.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Exit
+
+the Database Manager CLI.</span></p>
+
+</td>
+
+<td width="306" valign="top" style=
+
+'width:229.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>exit | release | quit |
+
+bye</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="222" valign="top" style=
+
+'width:166.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Uninstall at least the database kernel and the
+
+chosen software component(s) with the higher version.</span></p>
+
+</td>
+
+<td width="306" valign="top" style=
+
+'width:229.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>sdbuninst &ndash;package
+
+"Database Kernel" [, &lt;package_name2&gt;&hellip;]</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="222" valign="top" style=
+
+'width:166.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Install your chosen installation profile with the
+
+lower version (for OLTP database instances at least <span class=
+
+"Object">Server</span>, for liveCache database instances at least <span class=
+
+"Object">APO liveCache</span>).</span></p>
+
+
+
+<p class="TableText1"><span lang="DE"><img border="0" id="_x0000_i1027" src=  "../../images/achtung.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>If you are installing the software in SAP systems,
+
+read the important note below.</span></p>
+
+</td>
+
+<td width="306" valign="top" style=
+
+'width:229.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>sdbinst &ndash;profile
+
+Server | "APO LiveCache" [, &lt;inst_profile2&gt;&hellip;]</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="222" valign="top" style=
+
+'width:166.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Start
+
+the Database Manager GUI.</span><span lang="EN-US"> </span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>Use the Installation Wizard to create a new
+
+database instance by using the parameter file from a backup.</span></p>
+
+</td>
+
+<td width="306" valign="top" style=
+
+'width:229.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+<i>Instance</i> <span style="mso-spacerun: yes">&nbsp;</span></span><span
+
+lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:  Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> <i>Install.</i></span><i><span
+
+lang="DE"> <br>
+
+ </span></i><span lang="EN-US" style='mso-ansi-language:EN-US'>Follow the
+
+instructions for <A HREF="../../84/d8d192570411d4aa82006094b92fad/content.htm">creating or
+initializing a database instance</a>.</span><span lang="EN-US"> </span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>For the new database instance,
+
+specify the database administrator that is saved in the backup parameter
+
+file.</span><span lang="DE"> </span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="54" valign="top" style=
+
+'width:40.3pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>6.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span>&nbsp;</p>
+
+</td>
+
+<td width="222" valign="top" style=
+
+'width:166.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Exit
+
+the Database Manager GUI.</span></p>
+
+</td>
+
+<td width="306" valign="top" style=
+
+'width:229.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+<i>File</i> </span><span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> <i>Exit</i>.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon11"><span lang="DE"><img border="0" id="_x0000_i1028" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you want to use this procedure <b>in SAP
+
+systems</b>, <b>do</b> <b>not</b> accept the system defaults.</span><span
+
+lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specify the following settings instead:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" width=100% style=
+
+'width:399.95pt; margin-left:63.9pt;border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;group&gt;</span></span></p>
+
+</td>
+
+<td width="311" valign="top" style=
+
+'width:233.1pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+target version 7.5.00 or higher: </span><b><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>sdba</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+all previous database versions: </span><b><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>sapsys</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;owner&gt;</span></span></p>
+
+</td>
+
+<td width="311" valign="top" style=
+
+'width:233.1pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+target version 7.5.00 or higher always: </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>sdb</span></b></p>
+
+
+
+<p class="MsoFooter" style='tab-stops:.25in'><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-ansi-language:EN-US;mso-fareast-language:JA'>For
+
+all previous database versions</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>For OLTP
+
+database instances: </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>sqdsid</span></b></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>For liveCache
+
+database instances: </span><b><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>sidad</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>m</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;independent_data_path&gt;</span></span></p>
+
+</td>
+
+<td width="311" valign="top" style=
+
+'width:233.1pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>UNIX/Linux: </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+/sapdb/data</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Microsoft Windows: </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;drive&gt;:\sapdb\data</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;independent_program_path&gt;</span></span></p>
+
+</td>
+
+<td width="311" valign="top" style=
+
+'width:233.1pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>UNIX/Linux: </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+/sapdb/programs</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Microsoft Windows: </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;drive&gt;:\sapdb\programs</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;dependent_path&gt;</span></span></p>
+
+</td>
+
+<td width="311" valign="top" style=
+
+'width:233.1pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>UNIX/Linux: </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+/sapdb/&lt;SID&gt;/db</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Microsoft Windows: </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;drive&gt;:\sapdb\&lt;SID&gt;\db</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,221 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:23:47 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="95DB0B40C6C01961E10000000A155106">
+
+<meta name="LOIO_GUID" content="EDDFFC9BC4A811D6B2BB00508B6B8B11">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>General CASE Function (searched_case_function) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon4 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph4 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eddffc9bc4a811d6b2bb00508b6b8b11";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>General CASE Function
+
+(searched_case_function)</span>&nbsp;<A HREF="../../ed/dffc9bc4a811d6b2bb00508b6b8b11/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+general CASE function (</span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>searched_case_function</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>) is a <A HREF="../../cf/633168c03511d2a97100a0c9449261/content.htm">special function</a>
+
+that analyzes a quantity of search conditions to determine a result
+
+expression.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-size:14.0pt;color:navy; mso-ansi-language:EN-US'>Syntax</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;searched_case_function&gt;
+
+::= <br>
+
+CASE <br>
+
+&nbsp;&nbsp;WHEN &lt;search_condition&gt; THEN &lt;result_expression&gt;<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;[...]<br>
+
+&nbsp;&nbsp;[ELSE &lt;default_expression&gt;])<br>
+
+END</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;result_expression&gt;
+
+::= &lt;expression&gt;<br>
+
+&lt;default_expression&gt; ::= &lt;expression&gt;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search_condition</a>,
+
+<A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>CASE
+
+checks the search conditions (</span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>search_condition</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>) in succession. As soon as a
+
+search condition that is true is found, the result of the general CASE
+
+function is the value of the expression </span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>result_expression</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> that belongs to the search
+
+condition. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If no
+
+true search expression is found, then CASE gets the result of the expression
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>default_expression</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>. If </span><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>default_expression</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> is not specified, then the
+
+result of CASE is <A HREF="../../18/9f92c0830811d4bb3a00508b5d5211/content.htm">NULL</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+search conditions without <A HREF="../../8c/ccce30c71c11d2a97100a0c9449261/content.htm">ROWNO Predicate</a>
+
+are permissible. The data types of the expressions </span><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>result_expression</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> and </span><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>default_expression</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> must be comparable. </span></p>
+
+
+
+<p class="NoteIcon4"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1025" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph4"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>CASE<br>
+
+&nbsp;&nbsp;WHEN price IS NULL THEN 'Not yet priced'<br>
+
+&nbsp;&nbsp;WHEN price &lt; 10 THEN 'Very Reasonable Title'<br>
+
+&nbsp;&nbsp;WHEN price &gt;= 10 and price &lt; 20 THEN 'Coffee Table
+
+Title'<br>
+
+&nbsp;&nbsp;ELSE 'Expensive book!'<br>
+
+END</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'color:navy;mso-ansi-language: EN-US'>See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ed/dffc91c4a811d6b2bb00508b6b8b11/content.htm">Simple CASE
+function (simple_case_function)</a></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

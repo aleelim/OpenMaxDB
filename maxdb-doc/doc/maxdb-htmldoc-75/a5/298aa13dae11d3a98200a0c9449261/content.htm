@@ -1,0 +1,142 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:20 PM -->
+<HTML>
+
+<HEAD>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+
+<title>Selected Column (select_column) (MaxDB: Reference Manual)</title>
+
+<META NAME="MasterDocument" CONTENT="L:\Temp\BCDOCGET+2\dst001.doc">
+
+<META NAME="LOIO_GUID" CONTENT="A5298AA13DAE11D3A98200A0C9449261">
+
+<META NAME="PHIO_GUID" CONTENT="D2D36B479441FE4196BDD659AA200F4A">
+
+<META NAME="Template" CONTENT="C:\Users\My Documents\Current Work\SAP DB\Sept and Oct 02\REF73C4\sapkeeh.dot">
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a5298aa13dae11d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY LINK="#0000ff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+
+
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P>Selected Column (select_column)&nbsp;<A HREF="../../a5/298aa13dae11d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>Selected columns (</FONT><FONT FACE="Courier New" SIZE=2>select_column</FONT><FONT FACE="Arial" SIZE=2>) must be specified in a </FONT><A HREF="../../0f/486fa82f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>QUERY specification (query_spec)</FONT></A><FONT FACE="Arial" SIZE=2> or a </FONT><A HREF="../../0f/486fab2f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>QUERY specification (named_query_spec)</FONT></A><FONT FACE="Arial" SIZE=2> to specify a result table.</P>
+
+<P>The sequence of selected columns defines the columns in the result table. The columns in the result table are produced from the columns of the temporary result table and by the rowno columns or stamp columns, if these exist. The columns of the temporary result table are determined by the </FONT><A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>FROM clause</FONT></A><FONT FACE="Arial" SIZE=2> of the </FONT><A HREF="../../0f/486fae2f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>table expression</FONT></A><FONT FACE="Arial" SIZE=2>. The order of the column names in the temporary result table is determined by the order of the table names in the FROM clause.</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Syntax</P>
+
+</B></FONT><FONT FACE="Courier New" SIZE=2><P>&lt;select_column&gt; ::= &lt;table_columns&gt; | &lt;derived_column&gt; | &lt;rowno_column&gt; | &lt;stamp_column&gt;</P>
+
+<P>&lt;table_columns&gt; ::= * | &lt;table_name&gt;.* | &lt;reference_name&gt;.*</FONT><FONT FACE="Arial" SIZE=2> <BR>
+
+</FONT><FONT FACE="Courier New" SIZE=2>&lt;derived_column&gt; ::= &lt;expression&gt; [ [AS] &lt;result_column_name&gt;] | &lt;result_column_name&gt; = &lt;expression&gt;<BR>
+
+&lt;rowno_column&gt; ::= ROWNO [&lt;result_column_name&gt;] | &lt;result_column_name&gt; = ROWNO<BR>
+
+&lt;stamp_column&gt; ::= STAMP [&lt;result_column_name&gt;] | &lt;result_column_name&gt; = STAMP</P>
+
+<P>&lt;result_column_name&gt; ::= &lt;identifier&gt;<BR>
+
+</FONT><A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>table_name</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../8b/5fe534b04e11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>reference_name</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>expression</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../04/72c564a93a11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>identifier</FONT></A></P>
+
+<B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Explanation</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>Every column name that is specified as a selected column must uniquely denote a column in a </FONT><A HREF="../../0f/486fa82f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>QUERY specification (query&nbsp;spec)</FONT></A><FONT FACE="Arial" SIZE=2> of the underlying tables. If necessary, the column name must be qualified with the table name.</P>
+
+<P>The specification of a column with the data type </FONT><A HREF="../../03/5087f683c411d4bb3a00508b5d5211/content.htm"><FONT FACE="Arial" SIZE=2>LONG</FONT></A><FONT FACE="Arial" SIZE=2> in a selected column is only valid in the uppermost sequence of selected columns in a </FONT><A HREF="../../0f/486f992f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>QUERY statement</FONT></A><FONT FACE="Arial" SIZE=2> or </FONT><A HREF="../../40/1311fd2fa511d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>SINGLE SELECT statement</FONT></A><FONT FACE="Arial" SIZE=2> if the </FONT><A HREF="../../a5/298a9e3dae11d3a98200a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>DISTINCT specification</FONT></A><FONT FACE="Arial" SIZE=2> was not used there.</P>
+
+<P>The specification of a column with the data type LONG in a selected column is only valid in the uppermost sequence of select columns in a </FONT><A HREF="../../6d/117c44d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>CREATE VIEW statement</FONT></A><FONT FACE="Arial" SIZE=2> which is based on exactly one base table.</P>
+
+<P>If a selected column contains a </FONT><A HREF="../../48/b4e437c0ca11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>set function (set function spec)</FONT></A><FONT FACE="Arial" SIZE=2>, the sequence of selected columns to which the selected column belongs must not contain any table columns, and every column name occurring in an </FONT><A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>expression</FONT></A><FONT FACE="Arial" SIZE=2> must denote a grouping column, or the expression must consist of grouping columns.</P>
+
+<P>It is possible to specify </FONT><A HREF="../../07/84ddb3f7b1484cac85f3c7f76d214f/content.htm"><FONT FACE="Arial" SIZE=2>scalar subqueries</FONT></A><FONT FACE="Arial" SIZE=2>.</P>
+
+
+
+<UL>
+
+<LI>Specifying table columns in a selected column is a quick way of specifying the result table columns.</LI></UL>
+
+
+
+
+
+<UL>
+
+<UL>
+
+<LI>Specifying a selected column of the type * is a quick way of specifying all temporary result table columns.<BR>
+
+Columns for which the user has not the SELECT privilege and the implicitly generated column SYSKEY are not passed.</LI>
+
+<LI>Specifying </FONT><FONT FACE="Courier New" SIZE=2>&lt;table_name&gt;.*</FONT><FONT FACE="Arial" SIZE=2> or </FONT><FONT FACE="Courier New" SIZE=2>&lt;reference_name&gt;.*</FONT><FONT FACE="Arial" SIZE=2> is quick way of specifying all the columns in the underlying table. The first column name of the result table is taken from the first column name of the underlying table, the second column name of the result table corresponds to the second column name of the underlying table, etc. The order of column names in the underlying table corresponds to the order determined when the underlying table is defined.<BR>
+
+Columns for which the user has not the SELECT privilege and the implicitly generated column SYSKEY are not passed.</LI></UL>
+
+</UL>
+
+
+
+
+
+<UL>
+
+<LI>Specifying </FONT><B><FONT FACE="Courier New" SIZE=2>derived&nbsp;column</B></FONT><FONT FACE="Arial" SIZE=2> in a selected column defines a column in the result table. If a column of the result table has the form </FONT><FONT FACE="Courier New" SIZE=2>&lt;expression&gt; [AS] &lt;result_column_name&gt;</FONT><FONT FACE="Arial" SIZE=2> or the form </FONT><FONT FACE="Courier New" SIZE=2>&lt;result_column_name&gt; = &lt;expression&gt;</FONT><FONT FACE="Arial" SIZE=2>, this result column receives the name </FONT><FONT FACE="Courier New" SIZE=2>result_column_name</FONT><FONT FACE="Arial" SIZE=2>. <BR>
+
+If no </FONT><FONT FACE="Courier New" SIZE=2>&lt;result_column_name&gt;</FONT><FONT FACE="Arial" SIZE=2> is specified and the </FONT><A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>expression</FONT></A><FONT FACE="Arial" SIZE=2> is a column specification that denotes a column in the temporary result table, the column in the result table receives the column name of the temporary result table. <BR>
+
+If no </FONT><FONT FACE="Courier New" SIZE=2>&lt;result_column_name&gt;</FONT><FONT FACE="Arial" SIZE=2> is specified and the expression is not a column specification,  the column receives the name </FONT><FONT FACE="Courier New" SIZE=2>EXPRESSION_</FONT><FONT FACE="Arial" SIZE=2>, where "_" denotes a number with a maximum of three digits, starting with </FONT><FONT FACE="Courier New" SIZE=2>EXPRESSION1</FONT><FONT FACE="Arial" SIZE=2>, </FONT><FONT FACE="Courier New" SIZE=2>EXPRESSION2</FONT><FONT FACE="Arial" SIZE=2>, etc.</LI>
+
+<LI>A ROWNO column may only be used in a selected column that belongs to a QUERY statement.<BR>
+
+If a rowno column is specified, a column with the data type </FONT><A HREF="../../03/5087fc83c411d4bb3a00508b5d5211/content.htm"><FONT FACE="Arial" SIZE=2>FIXED</FONT></A><FONT FACE="Arial" SIZE=2>(10) is generated with the name ROWNO. It contains the values 1,&nbsp;2,&nbsp;3,... which the numbers of the result table rows. <BR>
+
+If the ROWNO column was specified in the form </FONT><FONT FACE="Courier New" SIZE=2>ROWNO &lt;result_column_name&gt;</FONT><FONT FACE="Arial" SIZE=2> or the form </FONT><FONT FACE="Courier New" SIZE=2>&lt;result_column_name&gt; = ROWNO</FONT><FONT FACE="Arial" SIZE=2>, this result column receives the name </FONT><FONT FACE="Courier New" SIZE=2>result_column_name</FONT><FONT FACE="Arial" SIZE=2>.<BR>
+
+A rowno column&gt;must not be ordered by using ORDER BY.</LI>
+
+<LI>A STAMP column may only be specified in a selected column that belongs to a </FONT><A HREF="../../0f/486fa22f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>QUERY- expression</FONT></A><FONT FACE="Arial" SIZE=2> of an </FONT><A HREF="../../34/ee7fb7293911d3a97d00a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>INSERT statement</FONT></A><FONT FACE="Arial" SIZE=2>.<BR>
+
+The database system is able to generate unique values. This is a serial number that starts with X'000000000001'. The values are assigned in ascending order. It cannot be ensured that a sequence of values is uninterrupted.<BR>
+
+If a stamp column is specified, the next value of the data type </FONT><A HREF="../../03/5087f083c411d4bb3a00508b5d5211/content.htm"><FONT FACE="Arial" SIZE=2>CHAR</FONT></A><FONT FACE="Arial" SIZE=2>(8) BYTE generated by the database system is produced for each row in the temporary result table.</LI></UL>
+
+
+
+<P>Each column of a result table has exactly the same data type, the same length, the same precision, and the same scale as the </FONT><FONT FACE="Courier New" SIZE=2>derived&nbsp;column</FONT><FONT FACE="Arial" SIZE=2> or the column underlying the table columns.</P>
+
+<P>This does not apply to the data types DATE and TIMESTAMP. To enable the representation of any date and time format, the length of the result table column is set to the maximum length required for the representation of a </FONT><A HREF="../../06/631428a4a211d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>date value</FONT></A><FONT FACE="Arial" SIZE=2> (length 10) or a </FONT><A HREF="../../60/b03f3ba54511d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>timestamp value</FONT></A><FONT FACE="Arial" SIZE=2> (length 26).</P>
+
+</FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY>
+
+</HTML>
+

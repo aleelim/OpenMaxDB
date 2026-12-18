@@ -1,0 +1,304 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:55:47 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B3F42640B32CE901E10000000A155106">
+
+<meta name="LOIO_GUID" content="305ADA35596211D4AA83006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Restoring After Initializing a Database Instance (MaxDB: Database Manager GUI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon12 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph12 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.Object12 { font-family:Arial; font-style:italic;}span.ScreenOutput12 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "305ada35596211d4aa83006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Restoring After Initializing a Database
+
+Instance</span>&nbsp;<A HREF="../../30/5ada35596211d4aa83006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When
+
+you <A HREF="../../30/5ada2c596211d4aa83006094b92fad/content.htm">restore
+data</a>, you may need to initialize the database instance to delete the log
+
+entries in the log area. You can then restore the required backups to recover
+
+the database instance to a specified state. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+need to use this type of recovery in the following situations:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+want to recover a deleted database instance from a backup.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-GB" style='mso-ansi-language:EN-GB'>You
+
+want to use backups from a point in time before you made a recovery with an
+
+UNTIL time. </span><span lang="EN-US" style='mso-ansi-language:EN-US'>(For
+
+example, you want to repeat a recovery with an UNTIL time so that you can
+
+specify a different time.)</span></p>
+
+
+
+<p class="NoteIcon12"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Any backups made before the interruption of the
+
+backup history can only be restored with the procedure described
+
+here.</span></p>
+
+
+
+<p class="NoteIcon12"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>This procedure involves the initialization of the
+
+database instance. This is a very lengthy process, which is why you should use
+
+this procedure only if absolutely necessary.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../83/6f57a7761f47479307a7c87c275852/content.htm">log files</a>
+
+</span><span class="ScreenOutput12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dbm.knl</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> and </span><span class="ScreenOutput12"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>dbm.mdf</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> exist and are not damaged.
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>This means
+
+that the <A HREF="../../5d/6a400bf928584687acf902548dccf4/content.htm">backup history</a> is
+
+complete.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database instance is in the OFFLINE operational state.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+general procedure for initializing a database instance is described under
+
+<i>Initializing a Database Instance</i> in <A HREF="../../84/d8d192570411d4aa82006094b92fad/content.htm">Creating or
+Initializing a Database Instance</a>. Note the following points:</span></p>
+
+
+
+<p class="MsoListBullet"><span class="Object12"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family: Symbol;mso-ansi-language:EN-US;font-style:normal'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Select the required database instance in the <A HREF="../../84/d8d174570411d4aa82006094b92fad/content.htm">list of database
+instances</a> in the Database Manager GUI.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="Object12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal'>Select </span></span><span class=
+
+"Object12"><span lang="EN-US" style='mso-ansi-language:EN-US'>Initialize the
+
+database instance &lt;database_name&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>. An empty database instance is created under the
+
+existing name </span><span class="Object12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal'>(the database instance is
+
+initialized). </span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Under
+
+<i>Use current parameters</i>, the Database Manager proposes the database
+
+parameters of the database instance as the parameters for the new database
+
+instance.</span><span class="Object12"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US;font-style:normal'> <b>All data from the old version
+
+is lost.</b></span></span></p>
+
+
+
+<p class="NoteIcon12"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1028" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Afterwards, choose <i>Create instance for
+
+recovery</i> (<b>not</b> <i>Create and start instance</i>), since this is the
+
+<b>only</b> option that lets you recover the data.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database instance is in the operational state ADMIN. The Database Manager
+
+opens the <A HREF="../../04/1ba143baade044ba25568fd439ede5/content.htm">Recovery Wizard</a>
+
+automatically.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+</span><span class="Object12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Recovery Wizard</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> always proposes the quickest procedure for
+
+recovering lost data. You may need to choose a procedure that is adapted to
+
+your situation. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+wizard guides you through the entire process of recovering the database
+
+instance. </span><span class="Object12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal'>The subsequent recovery steps are
+
+described under the relevant recovery procedure. </span></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

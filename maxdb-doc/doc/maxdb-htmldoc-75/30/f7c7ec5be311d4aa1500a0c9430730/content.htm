@@ -1,0 +1,1080 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:57:13 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="C8CC6C0B9EBCD54D913FCA20C8CAFED9">
+
+<meta name="LOIO_GUID" content="30F7C7EC5BE311D4AA1500A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Restoring or Checking a Backup with a Succeeding Medium (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.UserInputLong { font-weight:bold;}p.NoteParagraph9 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }p.NoteIcon9 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "30f7c7ec5be311d4aa1500a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Restoring or Checking a Backup with a
+
+Succeeding Medium</span>&nbsp;<A HREF="../../30/f7c7ec5be311d4aa1500a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You specify the
+
+next medium from which reading in the <A HREF="../../68/662ffac1ab5c4f96e491cbcd529494/content.htm">backup</a> is to
+
+continue. The reply to this command gives you information about the import of
+
+the backup. However, you see this information only if the backup has been
+
+imported completely, or if the backup was interrupted. This command may,
+
+therefore, take a long time to execute.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the DBM
+
+operator authorization <A HREF="../../23/41401c45d711d4aa1100a0c9430730/content.htm">Backup</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have executed
+
+the command for <A HREF="../../30/f7c7e95be311d4aa1500a0c9430730/content.htm">restoring a database
+instance</a>. The procedure was interrupted, because all backup data has been
+
+read from one <A HREF="../../41/e7b54b9f03974191698dc2b8a57388/content.htm">backup
+medium</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>recover_replace
+
+&lt;medium&gt; [ExternalBackupID &lt;ext_backup_ID&gt;] [&lt;loc&gt;
+
+[&lt;nnn&gt;]]</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>&lt;medium&gt;</span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText1"><span style='mso-ansi-language:EN-US'>Medium from which
+
+the backup is to be read.<br>
+
+ When restoring a backup made on several media at the same time, you must
+
+enter the name of the <A HREF="../../be/36599bfd870c46a216ebdce40c5242/content.htm">group of parallel
+backup media</a> here.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>Options</span></h4>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="UserInputLong"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-bidi-font-family:Arial;mso-ansi-language:  EN-US;font-weight:normal'>
+
+ExternalBackupID &lt;external_backup_ID&gt;</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>To restore a backup
+
+created with an <A HREF="../../9f/ead18c5567db49ab61c120520b4fa5/content.htm">external backup
+tool</a>, enter a backup ID name here that the external backup tool can
+
+recognize as the backup.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>&lt;loc&gt;</span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Name of the
+
+device/the file in which the backup to be restored is stored.<br>
+
+ Operating system functions must be able to address the device/file using
+
+&lt;loc&gt;.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>&lt;nnn&gt;</span></b></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Actual backup
+
+version on the backup medium that is to be read; relevant only for a backup
+
+medium of the type FILE.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon9"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1026" src="../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph9"><span style='mso-ansi-language:EN-US'>It is vital
+
+you follow the current media naming conventions (see <A HREF="../../d1/b3866c4dc211d4aa1100a0c9430730/content.htm">Defining or Changing a
+Backup Medium</a>) to avoid error messages.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK&lt;NL&gt;<br>
+
+Returncode<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>&lt;value&gt;&lt;NL&gt;<br>
+
+Date<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Time<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Server<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Database<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style=
+
+"mso-spacerun: yes">&nbsp;</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Kernel Version<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Pages Transferred<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Pages Left<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Volumes<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Medianame<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Location<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Errortext<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span><span
+
+style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+
+
+Label<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Is Consistent<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+First LOG Page<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Last LOG Page<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+DB Stamp 1 Date<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+DB Stamp 1 Time<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+DB Stamp 2 Date<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+DB Stamp 2 Time<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Page Count<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Devices Used<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Database ID<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;<br>
+
+Max Used Data Page<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;value&gt;]&lt;NL&gt;</span></span></p>
+
+
+
+<p class="NoteIcon9"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1027" src="../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph9"><span style='mso-ansi-language:EN-US'>In particular,
+
+analyze the </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Returncode</span></span><span style='mso-ansi-language:EN-US'> reply field,
+
+which contains a numeric value supplied by the kernel.</span></p>
+
+
+
+<p class="NoteParagraph9"><b><span style=
+
+'color:navy;mso-ansi-language:EN-US'>See also: </span></b><i><span style=
+
+'mso-ansi-language:EN-US'>Messages: SAP</span></i></p>
+
+
+
+<p class="NoteParagraph9"><span style='mso-ansi-language:EN-US'>If it is clear
+
+from the message number that the recovery was only interrupted, the session
+
+must be continued with the continuation command (</span><b><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>recover_replace</span></b><span
+
+ style='mso-ansi-language:EN-US'>) or terminated (<A HREF="../../30/f7c7e05be311d4aa1500a0c9430730/content.htm">recover_cancel</a>).</span></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>Values for the Individual Fields of
+
+the Reply</span></h4>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Date</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Date</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Time</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Time</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Server</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Name of the
+
+database server</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Database</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Name of the
+
+database</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Kernel Version</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Database kernel
+
+version</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Pages Transferred</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Number of pages
+
+transferred</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Pages Left</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Number of pages
+
+still to be transferred</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Volumes</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Number of backup
+
+media used</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Medianame</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Name of the backup
+
+medium</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Location</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>File or device
+
+name</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Errortext</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Error message
+
+text</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Label</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../f4/d8e058d4240c47b442d6aedb7268b7/content.htm">Backup
+ID</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Is Consistent</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>For data backup
+
+only: backup is internally consistent</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+First LOG Page</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>For data backup:
+
+first page of log backup to be read</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>For log backup:
+
+first page saved in log</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Last LOG Page</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>For log backup
+
+only: last page saved in log</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+DB Stamp 1 Date<br>
+
+ DB Stamp 1 Time</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Time stamp for
+
+first page of log backup</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+DB Stamp 2 Date<br>
+
+ DB Stamp 2 Time</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Time stamp for last
+
+page of log backup</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Page Count</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Total number of
+
+pages saved</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Devices Used</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Number of backup
+
+devices used</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Database ID</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Database ID used to
+
+identify data and log backups that belong together</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="145" valign="top" style=
+
+'width:108.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Max Used Data Page</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Maximum page number
+
+(indication of minimum database size when backup is imported)</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>In the event of
+
+errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

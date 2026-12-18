@@ -1,0 +1,148 @@
+# @(#)   %desc%/sapni.dld    7.2   02/08/99
+#
+#
+#------------------------
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+-BuildNrFunction=s100Nibuildnumber
+#------------------------
+# Current Restrictions on usable NI libraries: WIN32,OSF1,AIX+SUN only 32bit
+&if ($SAPDB_INTERNAL == YES) && (($OSSPEC in [WIN32, OSF1, AIX, HPUX, LINUX ]) || (($MACH == SUN) && $OSSPEC == SVR4))
+
+#------------------------
+&if $OSSPEC == WIN32
+#------------------------
+
+-base:0x76000000
+&if defined BIT64
+:sap/sapobj/${MACH}_${OSSPEC}_64/dptr2lib.lib 
+:sap/sapobj/${MACH}_${OSSPEC}_64/ntprtlib.lib 
+:sap/sapobj/${MACH}_${OSSPEC}_64/nilib.lib 
+&if $MACH == AMD64
+:sap/sapobj/${MACH}_${OSSPEC}_64/filib.lib 
+&endif
+&else
+:sap/sapobj/${MACH}_${OSSPEC}_32/dptr2lib.lib 
+:sap/sapobj/${MACH}_${OSSPEC}_32/ntprtlib.lib 
+:sap/sapobj/${MACH}_${OSSPEC}_32/nilib.lib 
+&endif
+
+-lib=msvcrt
+-lib=user32   # Windows NT TCP/IP socket library
+-lib=shell32  # Windows NT TCP/IP socket library
+-lib=wsock32  # Windows NT TCP/IP socket library
+-lib=WS2_32   # Windows sockets
+
+#------------------------
+&else
+#------------------------
+#########################
+&if defined BIT64
+#########################
+
+&if $OSSPEC == AIX
+:sap/sapobj/${MACH}_${OSSPEC}5_64/dptr2lib.o
+:sap/sapobj/${MACH}_${OSSPEC}5_64/uxprtlib.o 
+:sap/sapobj/${MACH}_${OSSPEC}5_64/nilib.o
+:sap/sapobj/${MACH}_${OSSPEC}5_64/filib.o
+&elif $OSSPEC in [ LINUX ] && $LNX_VER == SLES_9
+:sap/sapobj/${MACH}_${OSSPEC}_${LNX_VER}_64/dptr2lib.o
+:sap/sapobj/${MACH}_${OSSPEC}_${LNX_VER}_64/uxprtlib.o 
+:sap/sapobj/${MACH}_${OSSPEC}_${LNX_VER}_64/nilib.o
+:sap/sapobj/${MACH}_${OSSPEC}_${LNX_VER}_64/filib.o
+&else 
+:sap/sapobj/${MACH}_${OSSPEC}_64/dptr2lib.o
+:sap/sapobj/${MACH}_${OSSPEC}_64/uxprtlib.o 
+:sap/sapobj/${MACH}_${OSSPEC}_64/nilib.o
+:sap/sapobj/${MACH}_${OSSPEC}_64/filib.o
+# SAP unicode library (we use the same one as the dbmrfc)
+# For Windows we should put the library into $INSTROOT/pgm
+&endif
+
+unicode.lib nobind
+ 
+#########################
+&else 
+#########################
+
+# 32 Bit
+:sap/sapobj/${MACH}_${OSSPEC}_32/dptr2lib.o
+:sap/sapobj/${MACH}_${OSSPEC}_32/uxprtlib.o 
+:sap/sapobj/${MACH}_${OSSPEC}_32/nilib.o
+:sap/sapobj/${MACH}_${OSSPEC}_32/filib.o
+
+unicode.lib nobind
+
+#########################
+&endif 
+#########################
+
+#------------------------
+&endif WIN32
+#------------------------
+
+#------------------------
+&if $OSSPEC == WIN32 
+#------------------------
+veo46.c
+#------------------------
+&endif WIN32
+#------------------------
+
+veo47.c
+veo40.c
+veo401.c
+
+
+&if $OS == UNIX
+&if $OSSPEC == OSF1
+-realname=libsapni.so
+&endif
+
+->$INSTROOT/lib/libsapni*
+
+? parentlinkoption: -append=-L$INSTROOT/lib
+? parentlinkoption: -append=-lsapni
+&endif
+
+#------------------------
+&else 
+#------------------------
+# no NI available
+veo40-d.c
+
+&if $OS == UNIX
+->$INSTROOT/lib/libsapni*
+
+? parentlinkoption: -append=-L$INSTROOT/lib
+? parentlinkoption: -append=-lsapni
+&endif
+#------------------------
+&endif
+#------------------------
+
+#------------------------
+&if $OSSPEC == WIN32
+#------------------------
+:Resource/sapni.def  definition
+#------------------------
+&endif WIN32
+#------------------------

@@ -1,0 +1,66 @@
+#! /bin/sh -e
+## 15_linklnk.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Append all archives again at the end of the linker command to avoid
+## DP: unresolved symbols due to bad link order during linking of executables.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-buildtools-517048/sys/src/MakeTools/Perlscripts/linkscripts/linklnk.pl /tmp/dpep.D6avNL/maxdb-buildtools-517048/sys/src/MakeTools/Perlscripts/linkscripts/linklnk.pl
+--- maxdb-buildtools-517048/sys/src/MakeTools/Perlscripts/linkscripts/linklnk.pl	2004-09-27 10:43:34.000000000 +0200
++++ /tmp/dpep.D6avNL/maxdb-buildtools-517048/sys/src/MakeTools/Perlscripts/linkscripts/linklnk.pl	2004-11-14 20:05:03.000000000 +0100
+@@ -128,11 +128,15 @@
+ $ARCH_SEARCH_STRING=$ARCH_TYPE;
+ $ARCH_SEARCH_STRING =~ s/\.//;
+ @OBJECTS = ();
++@ARCHIVES = ();
+ foreach $F (@ARGV) {
+ &if $OSSPEC in [ WIN32 ]
+     if ($F =~ /(.*)\.dll(\..*)/) { 
+        $SUFF = $2;
++       push @OBJECTS, @KEEP_SYMBOLS_OPTION_BEFORE_LIB if ( $KEEP_SYMBOLS && @KEEP_SYMBOLS_OPTION_BEFORE_LIB );
+        push @OBJECTS, "$1.$ARCH_TYPE$SUFF" ; 
++       push @OBJECTS, @KEEP_SYMBOLS_OPTION_AFTER_LIB if ( $KEEP_SYMBOLS && @KEEP_SYMBOLS_OPTION_AFTER_LIB );
++       push @ARCHIVES, $F;
+        next;
+     }
+ &else
+@@ -157,6 +161,7 @@
+     	push @OBJECTS, @KEEP_SYMBOLS_OPTION_BEFORE_LIB if ( $KEEP_SYMBOLS && @KEEP_SYMBOLS_OPTION_BEFORE_LIB );
+     	push @OBJECTS, $F;
+     	push @OBJECTS, @KEEP_SYMBOLS_OPTION_AFTER_LIB if ( $KEEP_SYMBOLS && @KEEP_SYMBOLS_OPTION_AFTER_LIB );
++    	push @ARCHIVES, $F;
+     }
+     else
+     {
+@@ -256,6 +261,12 @@
+ push @LDCMD, @LIBAIO, @LIB_PTHREAD  unless ($NOTHREAD);
+ &endif
+ 
++&if $OSSPEC in [ LINUX ]
++# add archives again at the end of the linker command to avoid unresolved
++# symbols due to a bad link order
++push @LDCMD, @ARCHIVES;
++&endif
++
+ if ($QUANTIFY)
+ { unshift @LDCMD, ($ENV{'QUANTIFYCALL'} ? $ENV{'QUANTIFYCALL'} : "quantify"); }
+ push @LDCMD, @APPENDFLAGS;

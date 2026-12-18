@@ -1,0 +1,1274 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:11:23 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="168E2640AB2C195DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="9F283450149AA5418D52BBEDF7FD9C9B">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Example: Displaying Column Information (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput4 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "9f283450149aa5418d52bbedf7fd9c9b";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Example: Displaying Column
+
+Information</span>&nbsp;<A HREF="../../9f/283450149aa5418d52bbedf7fd9c9b/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In a
+
+Unicode database, you can specify a default code for CHAR/VARCHAR columns
+
+(ASCII or UNICODE). The Java class </span><span class="ScreenOutput4"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>TableDef</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> in the example can be used to display
+
+the results of various column definitions.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>TableDef
+
+Definition</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US;mso-no-proof:yes'>import
+
+java.sql.*;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>/**</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>*</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>*/</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US;mso-no-proof:yes'>public class
+
+TableDef</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>private Connection
+
+connection;</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>/**</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span><span style=
+
+'mso-no-proof: yes'>* creates a new TableDef</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*/</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>public</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>TableDef (</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>String url)</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>throws SQLException,
+
+ClassNotFoundException</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>// load class</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>Class.forName
+
+("com.sap.dbtech.jdbc.DriverSapDB");</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>// create connection</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>this.connection =
+
+DriverManager.getConnection(url,</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>new java.util.Properties
+
+());</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>this.connection.setAutoCommit
+
+(false);</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>/**</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*/</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>protected void</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>createTable (</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>String tableName,</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>String createCommand)</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>throws
+
+SQLException</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>String fullCommand = "CREATE TABLE " + tableName + "
+
+("</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>+ createCommand + "
+
+)";</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>Statement stmt = this.connection.createStatement
+
+();</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>stmt.execute (fullCommand);</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>/**</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*/</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>protected void</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>showTableDef (</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>String tableName)</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>throws
+
+SQLException</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>System.out.println ("Table: " + tableName);
+
+</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>DatabaseMetaData metaData =
+
+this.connection.getMetaData ();</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>ResultSet tableColumns =
+
+metaData.getColumns(null,</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>metaData.getUserName (), tableName,
+
+null);</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;</span><span style='mso-no-proof:yes'>while
+
+(tableColumns.next ()) {</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>String columnName =
+
+tableColumns.getString ("COLUMN_NAME");</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>String typeName = tableColumns.getString
+
+("TYPE_NAME");</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>int colSize = tableColumns.getInt
+
+("COLUMN_SIZE");</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>System.out.println ("<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>" +
+
+columnName</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>+ ": " + typeName + " (" + colSize +
+
+")");</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>/**</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*/</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>protected void</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>close ()</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>try {</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>this.connection.rollback
+
+();</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>this.connection.close
+
+();</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>catch (SQLException sqlExc)
+
+{</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>// ignore</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>/**</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*/</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>static protected
+
+String</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>join (</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>String [] args,</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>int startIndex)</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>if (startIndex &gt;= args.length)
+
+{</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp; </span><span
+
+style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span
+
+ style='mso-no-proof:yes'>return null;</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>StringBuffer result = new StringBuffer
+
+();</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>for (int i = startIndex; i &lt; args.length; ++i)
+
+{</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>result.append(args
+
+[i]);</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>result.append ('
+
+');</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>return result.toString();</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp; </span><span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>/**</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span><span style=
+
+'mso-no-proof: yes'>* used when called form the command
+
+line</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>*/</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>public static void main (String []
+
+args)</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>throws
+
+ClassNotFoundException</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>{</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>String url = args [0];</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>String tableName = args
+
+[1];</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>String createCommand = join (args,
+
+2);</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>TableDef tableDef = null;</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>try {</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof: yes'>tableDef = new TableDef
+
+(url);</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>if (createCommand != null)
+
+{</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>tableDef.createTable (tableName,
+
+createCommand);</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>tableDef.showTableDef
+
+(tableName);</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>catch (SQLException sqlExc)
+
+{</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>System.out.println
+
+(sqlExc);</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span
+
+style='mso-no-proof: yes'>finally {</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>if (tableDef != null)
+
+{</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-no-proof:yes'>tableDef.close
+
+();</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;
+
+</span>}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>}</span></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Displaying the Column
+
+Definition of a Table</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US;mso-no-proof:yes'>java TableDef &lt;jdbcurl&gt;
+
+&lt;table_name&gt;</span></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Creating a Temporary
+
+Table Using the Determined Column Definitions, and Displaying these Column
+
+Definitions </span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US;mso-no-proof:yes'>&lt;command&gt; ::= java TableDef
+
+&lt;jdbcurl&gt; &lt;table_name&gt; &lt;column_definition&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US;mso-no-proof:yes'>&lt;jdbcurl&gt; ::=
+
+jdbc:sapdb:&lt;database_name&gt;?user=&lt;user_name&gt;&amp;password=&lt;password&gt;</span></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

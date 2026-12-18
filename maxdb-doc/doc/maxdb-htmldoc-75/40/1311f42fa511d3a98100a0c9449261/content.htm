@@ -1,0 +1,80 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:58:38 PM -->
+<HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252"><META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97"><title>OPEN CURSOR statement (MaxDB: Reference Manual)</title>
+
+<META NAME="LOIO_GUID" CONTENT="401311F42FA511D3A98100A0C9449261">
+
+<META NAME="PHIO_GUID" CONTENT="797C6F3AF5FCB156E10000000A114084">
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "401311f42fa511d3a98100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P>OPEN CURSOR statement&nbsp;<A HREF="../../40/1311f42fa511d3a98100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>An OPEN CURSOR statement generates the result table defined under the specified name with a  </FONT>
+
+<A HREF="../../40/13120f2fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>DECLARE CURSOR statement</FONT></A><FONT FACE="Arial" SIZE=2>.</P></FONT>
+
+<B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Syntax</P></B></FONT>
+
+<FONT FACE="Courier New" SIZE=2>
+
+<P>&lt;open_cursor_statement&gt; ::= OPEN &lt;result_table_name&gt;</P></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P></FONT>
+
+<A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>result_table_name</FONT></A></P><B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Explanation</P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Existing result tables are implicitly deleted when a result table is generated with the same name.</P><P>All result tables generated within the current transaction are implicitly deleted at the end of the transaction using the </FONT>
+
+<A HREF="../../5e/eba66d440a11d3a98200a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>ROLLBACK statement</FONT></A><FONT FACE="Arial" SIZE=2>.</P><P>All result tables are implicitly deleted at the end of the session using the </FONT>
+
+<A HREF="../../5e/eba679440a11d3a98200a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>RELEASE statement</FONT></A><FONT FACE="Arial" SIZE=2>. A </FONT>
+
+<A HREF="../../40/1311fa2fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>CLOSE statement</FONT></A><FONT FACE="Arial" SIZE=2> can be used to delete them explicitly beforehand.</P><P>If the name of a result table is identical with that of a base table, view table (see </FONT>
+
+<A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>Table</FONT></A><FONT FACE="Arial" SIZE=2>), or a </FONT>
+
+<A HREF="../../48/8af5a1a54f11d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>synonym</FONT></A><FONT FACE="Arial" SIZE=2>, these tables cannot be accessed as long as the result table exists.</P><P>At any given time when a result table is processed, there is a position which may be before the first row, on a row, after the last row or between two rows. After generating the result table, this position is before the first row of the result table.</P><P>Depending on the search strategy, either all the rows in the result table are searched when the OPEN CURSOR statement is executed and the result table is physically generated, or each next result table row is searched when a </FONT>
+
+<A HREF="../../40/1311f72fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>FETCH statement</FONT></A><FONT FACE="Arial" SIZE=2> is executed, without being physically stored. This must be considered for the time behavior of open cursor statements and fetch statements.</P><P>If the result table is empty, the return code </FONT>
+
+<FONT FACE="Courier New" SIZE=2>100 – row not found -</FONT>
+
+<FONT FACE="Arial" SIZE=2> is set.</P><P>The number of rows in the result table is returned in the SQLCA in the third entry of SQLERRD. If this counter has the value -1, there is at least one result row.</P></FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY></HTML>
+

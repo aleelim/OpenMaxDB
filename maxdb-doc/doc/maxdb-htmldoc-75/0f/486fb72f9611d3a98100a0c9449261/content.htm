@@ -1,0 +1,166 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:52:02 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="1CC794E6AEFE5742A945F24BBB2D006D">
+
+<meta name="LOIO_GUID" content="0F486FB72F9611D3A98100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>GROUP Clause (group_clause) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0f486fb72f9611d3a98100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">GROUP Clause (group_clause)</span>&nbsp;<A HREF="../../0f/486fb72f9611d3a98100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The GROUP clause specifies grouping
+
+criteria for a result table (see <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">result table
+name</a>).</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;group_clause&gt;
+
+::= GROUP BY &lt;expression&gt;,...</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression</a></span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Each column name specified in the
+
+GROUP clause must identify a </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-size:12.0pt;font-family:"Courier New";mso-bidi-font-family:Arial'>result_column_name</span></span><span
+
+ lang="EN-US"> in the <A HREF="../../a5/298aa13dae11d3a98200a0c9449261/content.htm">selected columns</a>
+
+of the <A HREF="../../0f/486fa82f9611d3a98100a0c9449261/content.htm">QUERY
+specification</a> or uniquely identify a column in the tables on which the
+
+QUERY specification is based. If necessary, the column name must be qualified
+
+with the table identifier.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The GROUP clause allows the functions
+
+<A HREF="../../48/b4e449c0ca11d2a97100a0c9449261/content.htm">SUM</a>, <A HREF="../../48/b4e44cc0ca11d2a97100a0c9449261/content.htm">AVG</a>, <A HREF="../../48/b4e446c0ca11d2a97100a0c9449261/content.htm">MAX/MIN</a>, <A HREF="../../48/b4e443c0ca11d2a97100a0c9449261/content.htm">COUNT</a>, <A HREF="../../48/b4e44fc0ca11d2a97100a0c9449261/content.htm">STDDEV</a>, and <A HREF="../../48/b4e452c0ca11d2a97100a0c9449261/content.htm">VARIANCE</a> to
+
+be applied not only to entire result tables but also to groups of rows within
+
+a result table. A group is defined by the grouping columns specified in GROUP
+
+BY. All rows of a group have the same values in the grouping columns. Rows
+
+containing the <A HREF="../../18/9f92c0830811d4bb3a00508b5d5211/content.htm">NULL value</a> in a
+
+grouping column are combined to form a group. The same is true for the <A HREF="../../5b/ebcc98b43f11d2a97100a0c9449261/content.htm">special NULL
+value</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">GROUP BY generates one row for each
+
+group in the result table. The selected columns in the QUERY specification,
+
+therefore, may only contain those grouping columns and operations on grouping
+
+columns, as well as those <A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expressions</a> that
+
+use the functions SUM, AVG, MAX/MIN, COUNT, STDDEV, and VARIANCE.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If no rows satisfy the conditions
+
+indicated in the <A HREF="../../0f/486fb42f9611d3a98100a0c9449261/content.htm">WHERE clause</a> and a
+
+<span style='text-transform:uppercase'>group </span>clause was specified, the
+
+result table is empty.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Specifying <A HREF="../../07/84ddb3f7b1484cac85f3c7f76d214f/content.htm">scalable
+subqueries</a> is not permissible in a GROUP clause.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../41/bf33c977c7f240832dcd166653ec29/content.htm">Technical
+Specifications</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

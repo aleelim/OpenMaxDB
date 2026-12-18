@@ -1,0 +1,138 @@
+
+#  @(#)libomssimul.dld     7.4   2002-05-14
+#
+#
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+# link
+
+&slow
+&if $OSSPEC == WIN32
+-lib=Eafxisd
+-lib=mfc42d
+-lib=mfcs42d
+&endif
+&endslow
+
+&if $OSSPEC == WIN32
+& if $MACH == I386 && not defined BIT64
+&  if not ($_MSC_VER == 13 && $_MSC_VER_MINOR == 10)
+-lib=libcimt
+&  endif
+& endif
+
+-lib=libcpmt
+-lib=uuid
+# resources and so...
+LVCSim_Def.def	definition
+? distribute: symbols/libomssimul.pdb, Support/Mapfiles/libomssimul.map
+&endif
+
+#-BuildNrFunction=OMSSimul_DummyBuildNumber
+
+LVCSim_GlobFnc.cpp
+LVCSim_Compat.cpp
+LVCSim_KernelInterface.cpp
+LVCSim_Main.cpp
+LVCSim_OIDAllocator.cpp
+LVCSim_ObjectHandle.cpp
+LVCSim_ObjectTree.cpp
+LVCSim_ObjectVerHandle.cpp
+LVCSim_liveCacheSink.cpp
+LVCSim_CheckpointIO.cpp
+LVCSim_DebugAllocator.cpp
+
+LVC_Dispatcher.cpp
+LVC_DispatcherCOMClassHash.cpp
+LVC_DispatcherHashEntry.cpp
+LVC_LoadComponentLibrary.cpp
+LVC_LoadComponentLibraryCache.cpp
+LVC_LoadLibrary.cpp
+SAPDBAlgo_MD5File.c
+vgg11.cpp
+
+LVCMem_DefaultAllocator.cpp
+LVCMem_UserAllocator-sim.cpp
+LVCMem_UserAllocatorBase-sim.cpp
+LVCMem_CheckedUserAllocator-sim.cpp
+LVCMem_GlobalUserAllocatorRegister-sim.cpp
+SAPDBMem_DefaultRawAllocator.cpp
+
+veo02.c
+
+RTESync_SpinlockRegister.cpp
+RTEMem_AllocatorRegister.cpp
+RTEMem_UnregisteredAllocator.cpp
+SAPDBErr_MessageList.cpp
+RTEMem_RteAllocator.cpp
+RTEMem_SystemPageCache.cpp
+RTESys_MicroTime.c
+
+RTE_CommonInterfaceInstance.cpp
+RTE_KernelInterfaceInstance-simul.cpp
+LVC_LibOmsInterface.cpp
+LVC_RWLockManager.cpp
+
+liboms.dld nodistrib
+
+
+&if $OSSPEC == WIN32
+
+vos38a
+RTESys_NTHighResTimer.cpp
+
+MultiThreadRTE.rel nodistrib
+sqlusr.lib     nodistrib
+eoxlib  f      nodistrib
+libpcrs.lib	nodistrib
+veo670.c
+-lib=dbghelp
+RTE_SystemNT.cpp
+
+&else
+
+&if ( $OSSPEC in [ LINUX ] and $MACH in [ S390X ] )
+ven38NMP.cpp
+&else
+ven38a
+&endif
+
+libsqlthread.rel
+libsqlptc.rel
+
+RTESys_SharedLib.cpp
+RTESys_SharedLibCode.c
+RTE_Message.cpp
+SAPDB_ToString.cpp
+SAPDB_OStream.cpp
+RTEMem_Allocator.cpp
+RTEMem_BlockAllocator.cpp
+veo670.c
+RTE_SystemUNIX.cpp
+libsqlrte.rel
+
+&if $OSSPEC in [ OSF1 ]
+-lpthread
+&endif
+
+&endif
+
+RTESys_IO.c

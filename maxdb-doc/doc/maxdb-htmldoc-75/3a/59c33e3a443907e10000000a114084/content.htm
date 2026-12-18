@@ -1,0 +1,345 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:58:14 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="1BD4174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="3A59C33E3A443907E10000000A114084">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Redo Log Management (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "3a59c33e3a443907e10000000a114084";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1026" src=  "../../images/backgrou.gif"></span><span lang="EN-GB"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span>Redo Log Management</span>&nbsp;<A HREF="../../3a/59c33e3a443907e10000000a114084/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../54/58c33e3a443907e10000000a114084/content.htm"><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>Redo log
+entries</span></a></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'> for
+
+transactions are written and managed in redo log management.</span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><img border=
+"0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>In very
+
+special situations, you can </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../09/f3b43feddd330ee10000000a114084/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>deactivate redo log management
+temporarily</span></a></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Redo log
+
+entries are always written when a user task carries out a modifying
+
+transaction.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>The
+
+</span></span><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../2e/54bc490fe509489d73d7b97c7bf9cd/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>user task</span></a></span><span lang="EN-GB"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'> that
+
+carries out a transaction reserves main memory space in the log queue and
+
+writes the redo log entry for its transaction to a log page in this reserved
+
+area.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>The user
+
+task releases the reserved area of the log queue for processing by the
+
+</span></span><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../42/76bb3ee5bf7173e10000000a114084/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>log writer</span></a></span><span lang="EN-GB"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'>. It
+
+tells the log writer if it wants to wait for the corresponding log page from
+
+the log queue to be written to the </span><span style=
+
+'mso-bidi-font-family: "Times New Roman"'><A HREF="../../eb/b33412a8dd7d47b4eaa815fedee9f2/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>log area</span></a></span><span lang="EN-GB"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'>. This
+
+is always a requirement for </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../6f/6f8d67012d384c8209463838de595b/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>COMMIT</span></a></span><span lang="EN-GB"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'> and
+
+</span><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../23/5f5fd653b6f64d9bb0b468a8689838/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>ROLLBACK</span></a></span><span lang="EN-GB"
+
+style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'>processes.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>The log
+
+writer reads the redo log entries from the log queue.</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>The log
+
+writer writes the redo log entries to the log area as a log
+
+page.</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>If the user
+
+task is waiting for the redo log entry to be written, the log writer alerts
+
+the user task as soon as the redo log entry has been written and tells it the
+
+log sequence number.</span></span></p>
+
+
+
+<p class="MsoListContinue"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><img border="0" src=  "TEMPLATE_image002.gif"></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>In the log
+
+area, redo log management also stores and regularly updates the database
+
+parameters and other internal information that controls the
+
+logging.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Redo log
+
+management also plays a part in the following situations:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>During a log
+
+backup, redo log management ascertains if any entries from the log area have
+
+to be saved, and if so how many.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>Redo log
+
+management also displays information on waiting times and the type of access
+
+used to access the entries in the log queue.</span></span></p>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-GB"
+
+style=
+
+'mso-bidi-font-family:"Times New Roman";color:navy;mso-ansi-language: EN-GB'>See
+
+also: </span></b></p>
+
+
+
+<p class="MsoNormal"><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../50/fc887aead1b941b8a2b5efd6ef3ead/content.htm"><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>Log Settings</span></a></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../b1/78bb3ee5bf7173e10000000a114084/content.htm"><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>Using Log Entries at Restart or
+Recovery</span></a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

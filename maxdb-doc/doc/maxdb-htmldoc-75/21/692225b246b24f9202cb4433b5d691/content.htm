@@ -1,0 +1,478 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:54:00 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5BD4174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="21692225B246B24F9202CB4433B5D691">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating a Homogeneous System Copy (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }span.screenoutput0 { font-family:"Times New Roman"; }p.NoteIcon9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "21692225b246b24f9202cb4433b5d691";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1025" src=  "../../images/procedur.gif"></span><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US; mso-bidi-font-weight:bold'>Creating a Homogeneous System Copy</span>&nbsp;<A HREF="../../21/692225b246b24f9202cb4433b5d691/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US;mso-bidi-font-weight:bold'>Use</span></h3>
+
+
+
+<p class="MsoNormal" style=
+
+'margin-top:5.0pt;margin-right:0in;margin-bottom:5.0pt; margin-left:0in'><span
+
+lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>You want to
+
+create a copy of your database instance, for example, for test or development
+
+purposes, or to set up a</span><span lang="EN-GB" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../71/2ed8bf46434f49ae82a3b9ada912b4/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>standby database</span></a></span><span lang=
+
+"EN-GB" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US;mso-bidi-font-weight:bold'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The
+
+prerequisites that apply depend on the type of database instance that you want
+
+to copy:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>OLTP or
+
+archive <A HREF="../../40/241d99f6a06340aa7456fd0be5e3de/content.htm">type
+of database instance</a>: The processor architecture of the source computer is
+
+<A HREF="../../ed/f5bcf7c57d5040b7a8d98761c78b5a/content.htm">compatible</a>
+
+with that of the target computer.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>liveCache
+
+type of database instance: Both the processor architectures and the operating
+
+systems of the source and target <span style=
+
+'mso-spacerun:yes'>&nbsp;</span>computers are identical, and you are using the
+
+same DB procedures on both computers.</span></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US;mso-bidi-font-weight:bold'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Use
+
+the</span><span lang="EN-GB" style=
+
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'> </span><span style=
+
+'mso-bidi-font-family: "Times New Roman"'><A HREF="../../87/c9a70eff9c1c49aca4323e69e983a8/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>Database Manage</span><span lang="EN-GB"
+style=
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'>r</span></a></span><span
+
+ style='font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span
+
+lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>to carry out
+
+the following steps:</span></p>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span dir="LTR"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>...</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Make a
+
+complete <A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">data
+backup</a> of the original instance.</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Initialize
+
+an existing target instance, or install a new target instance <i style=
+
+'mso-bidi-font-style:normal'>for recovery</i>.</span></span><span lang="EN-GB"
+
+style='mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'><br>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The target
+
+instance must have the same database instance type as the original instance,
+
+and the same software version 7.x.</span></p>
+
+
+
+<p class="MsoListContinue"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><img border="0" id="_x0000_i1026"
+src="../../images/achtung.gif"></span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The target
+
+instance must not switch to the <A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm">operational state</a>
+
+</span><span class="screenoutput0"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>ONLINE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> before you
+
+import the data backup from the original instance (step 5).</span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If the
+
+target instance has already been <span class="screenoutput0"><span style=
+
+'font-family:Arial;mso-bidi-font-family:"Times New Roman"'>ONLINE</span></span>,
+
+reinitialize it.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Configure
+
+the <A HREF="../../18/d2f3ab57e0194ebd0ccae55301db9d/content.htm">data
+volumes</a> of the target instance so that they have enough space for the
+
+import of the complete data backup of the original instance (10% larger than
+
+the complete data backup of the original instance, for
+
+example).</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>In the
+
+target instance, create a <A HREF="../../41/e7b54b9f03974191698dc2b8a57388/content.htm">backup medium</a> for
+
+importing data backups.</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>The medium
+
+you use must be compatible with the medium that you used to create the
+
+complete data backup of the original instance.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Import the
+
+complete data backup of the original instance into the target
+
+instance.</span></span></p>
+
+
+
+<p class="NoteIcon9"><span style='mso-bidi-font-family:"Times New Roman"'><img
+border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you are
+
+using the Database Manager GUI, proceed as described under <A HREF="../../30/5ada3b596211d4aa83006094b92fad/content.htm">Restoring Without a
+Backup History</a>.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span style=
+
+'mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>6.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Start the
+
+target instance.</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>7.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Update the
+
+system tables in the target instance.</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>8.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>In the
+
+target instance, restore any indexes that are no longer up-to-date
+
+(</span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>BAD
+
+INDEXES</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>).</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US;mso-bidi-font-weight:bold'>Example</span></h3>
+
+
+
+<p class="MsoNormal" style=
+
+'margin-top:5.0pt;margin-right:0in;margin-bottom:5.0pt; margin-left:0in'><span
+
+style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../52/6942db89e5914496483a576b0b9749/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>Homogeneous System Copy with the Database
+Manager</span><span lang="EN-GB" style=
+'font-family:"Times New Roman";mso-ansi-language: EN-GB'> </span><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>CLI</span></a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

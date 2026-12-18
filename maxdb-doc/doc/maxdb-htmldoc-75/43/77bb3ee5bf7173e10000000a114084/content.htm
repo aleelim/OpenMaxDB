@@ -1,0 +1,189 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:59:02 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="2FD4174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="4377BB3EE5BF7173E10000000A114084">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Undo Log File (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon19 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph19 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "4377bb3ee5bf7173e10000000a114084";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"></span><span lang="EN-GB"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span>Undo Log File</span>&nbsp;<A HREF="../../43/77bb3ee5bf7173e10000000a114084/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Undo log
+
+files contain the </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../8e/58c33e3a443907e10000000a114084/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>undo log entries</span></a></span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'> that are
+
+created by the user tasks for modifying SQL statements. Each undo log entry in
+
+an undo log file is given an undo log sequence number, starting with
+
+0.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Undo log
+
+files are stored in the </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../18/d2f3ab57e0194ebd0ccae55301db9d/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>data area</span></a></span><span lang="EN-GB"
+
+style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'>.</span></p>
+
+
+
+<p class="NoteIcon19"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><img border=
+"0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph19"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>In
+
+exceptional circumstances, storing the undo log files in the data area can
+
+cause the data area to become full. If this happens, you need to increase the
+
+size of the data area.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Undo log
+
+files are deleted as follows:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>MySQL MaxDB:
+
+At the end of a transaction, the undo log files are deleted by the user task
+
+of the transaction.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>SAP
+
+liveCache: At the end of a transaction, the undo log files are transferred to
+
+</span></span><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../b0/77bb3ee5bf7173e10000000a114084/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>history management</span></a></span><span
+
+lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>, because
+
+they are needed to enable data to be </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../10/03e23fac009915e10000000a155106/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>read consistently without any locks being
+applied</span></a></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>. They are
+
+deleted later by the </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../37/78bb3ee5bf7173e10000000a114084/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>garbage collector</span></a></span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,179 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:25:00 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="568926406F2C185DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="F6F856D8469C11D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Accessing the Database Instance (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "f6f856d8469c11d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Accessing the Database Instance</span>&nbsp;<A HREF="../../f6/f856d8469c11d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>UseThis
+
+group of <A HREF="../../1b/00b5d645ba11d4aa1100a0c9430730/content.htm">DBM
+commands</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>allows you
+
+to communicate with the database instance. If you do not specify a <A HREF="../../b7/deb93a4b15cb42a14afde79c88f2d9/content.htm">database user</a> for
+
+a command for accessing the database instance, the <b style=
+
+'mso-bidi-font-weight:normal'>first</b> <A HREF="../../3c/9ca404bc174b43a47aaa2046ad0275/content.htm">DBM operator</a> will
+
+become the default user. PrerequisitesTake account of the <A HREF="../../4a/c7414345d011d4aa1100a0c9430730/content.htm">server
+authorizations</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>required for
+
+the respective DBM commands.To use these DBM commands you must open and work
+
+in a <A HREF="../../91/1a74d95cad11d4aa1500a0c9430730/content.htm">utility
+session</a>, an <A HREF="../../19/f832b85d4611d4aa1500a0c9430730/content.htm">SQL session</a>, a <A HREF="../../19/f832bf5d4611d4aa1500a0c9430730/content.htm">service
+session</a> or a <A HREF="../../6f/9465a8bf5a0746a2ba0d8044a74592/content.htm">database session</a>.
+
+For more information see the documentation for the particular DBM
+
+commands.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../48/b751f45c7f11d4aa1500a0c9430730/content.htm">Overview of Commands
+for Accessing the Database Instance<span style=
+'font-family:"Times New Roman"'>:</span></a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><A HREF="../../a1/4866a30a1a7b46848155cd168ed783/content.htm">Access Using a
+Database Session</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><A HREF="../../48/b751f75c7f11d4aa1500a0c9430730/content.htm">Access Using a Utility
+Session</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><A HREF="../../48/b751fa5c7f11d4aa1500a0c9430730/content.htm">Access Using an SQL
+Session</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><A HREF="../../48/b751fd5c7f11d4aa1500a0c9430730/content.htm">Access Usng a Service
+Session</a></span></span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

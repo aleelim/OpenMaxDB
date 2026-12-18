@@ -1,0 +1,223 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:57:17 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="CE3C26405F2C1A5DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="30F7C7F25BE311D4AA1500A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Recreating a Damaged Index (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon26 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph26 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.ScreenOutput26 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "30f7c7f25be311d4aa1500a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Recreating a Damaged Index&nbsp;<A HREF="../../30/f7c7f25be311d4aa1500a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3>Use</h3>
+
+
+
+<p class="MsoNormal">You use this command to recover the specified
+
+indexes.</p>
+
+
+
+<p class="MsoNormal">Indexes can become damaged for various reasons. To save
+
+time, indexes are not maintained when a <A HREF="../../30/f7c7e95be311d4aa1500a0c9430730/content.htm">database instance is
+restored</a> and are given the attribute <span class=
+
+"ScreenOutput26">bad</span>. They must be recovered explicitly.</p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Indexes can be damaged by hardware or software
+
+problems. If the database kernel identifies a defect index, the index is
+
+marked as </span><span class="ScreenOutput26"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>bad</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>. It is then no longer available to the optimizer
+
+during the strategy determination process. </span></p>
+
+
+
+<p class="NoteIcon26"><img border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></p>
+
+
+
+<p class="NoteParagraph26">The database software ignores damaged indexes. For
+
+this reason, they cannot cause errors, but do impair the performance of the
+
+database instance.</p>
+
+
+
+<h3>Prerequisites</h3>
+
+
+
+<p class="MsoNormal">You have the DBM operator authorization <A HREF="../../05/36ca1445f111d4aa1100a0c9430730/content.htm">AccessSQL</a>.</p>
+
+
+
+<p class="MsoNormal">You have opened an <A HREF="../../19/f832b85d4611d4aa1500a0c9430730/content.htm">SQL session</a>.</p>
+
+
+
+<h3>Syntax</h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sql_recreateindex
+
+&lt;scheme&gt;.&lt;table&gt;.&lt;index&gt;</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.5pt  solid  windowtext;  mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="115" valign="top" style=
+
+'width:1.2in;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal">&lt;scheme&gt;</p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal">Scheme</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="115" valign="top" style=
+
+'width:1.2in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;table&gt;</span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Table
+
+name</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2;mso-yfti-lastrow:yes'>
+
+<td width="115" valign="top" style=
+
+'width:1.2in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;index&gt;</span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Index
+
+name or field name</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3>Reply</h3>
+
+
+
+<p class="MsoNormal">The system displays an OK message.</p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+event of errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

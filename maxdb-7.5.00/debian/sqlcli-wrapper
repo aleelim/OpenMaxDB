@@ -1,0 +1,17 @@
+#! /bin/sh
+#
+# convenience wrapper for sqlcli
+#
+# calls sqlcli through rlwrap to enable command history if rlwrap is
+# installed
+#
+# (c) 2004 Martin Kittel <debian@martin-kittel.de>
+#
+
+SQLCLICMD=sqlcli
+
+if [ -x /usr/bin/rlwrap ]; then
+    exec rlwrap $SQLCLICMD $@
+else
+    exec $SQLCLICMD $@
+fi

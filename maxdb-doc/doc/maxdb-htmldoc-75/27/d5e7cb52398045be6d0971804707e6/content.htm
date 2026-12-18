@@ -1,0 +1,306 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:54:36 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="6D65ABE17D133440B5D76ACDFFC1723D">
+
+<meta name="LOIO_GUID" content="27D5E7CB52398045BE6D0971804707E6">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Uninstallations with SDBUNINST on UNIX, Linux and Microsoft Wind (MaxDB: Installation Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListBullet2 {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; text-indent:-17.3pt; tab-stops:list 59.05pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "27d5e7cb52398045be6d0971804707e6";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Uninstallations with SDBUNINST on UNIX, Linux
+
+and Microsoft Windows</span>&nbsp;<A HREF="../../27/d5e7cb52398045be6d0971804707e6/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Implementation
+
+Considerations</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+use the uninstall program SDBUNINST to uninstall some or all of the <A HREF="../../80/5b3c3cf0344e4de10000000a11402f/content.htm">software
+components</a>, while taking into account the dependencies between them. This
+
+program is included in the database software from Version 7.3.00 Build
+
+033.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use it to uninstall the software of the database system from Version
+
+7.2.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../de/e4853c26d47611e10000000a11405d/content.htm">Overview of
+Options for the Program SDBUNINST</a></span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For a short description of the <b>standard</b>
+
+uninstallation of the <b>entire</b> database software package with SDBUNINST,
+
+see the documentation <A HREF="../../7d/e0e17e60420b4ea28123288530d77b/content.htm">Database Software
+Installation Guide</a>.</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Conventions</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../34/fce67819f97245a073d79c87daaa24/content.htm">Variables</a>, <A HREF="../../00/67bcbbc3eea34cb5d4f11b1f9102a5/content.htm">Supported
+Operating Systems and Platforms</a></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>One or more
+
+versions of the database software are installed on your server. These include
+
+at least one installation of Version 7.3.00, Build 033 or higher, which
+
+includes SDBUNINST.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have
+
+administrator rights for your server.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>On
+
+UNIX/Linux: Switch to the </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+root</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>shell.</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>On Microsoft Windows: Open the command prompt on
+
+your server.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Stop the
+
+database instances on your server one by one with the command:<br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>dbmcli &ndash;d
+
+&lt;database_name&gt; -u &lt;dbm_user&gt;,&lt;password&gt;
+
+db_offline</span></b></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Delete the
+
+database instances on your server one by one with the command:<br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>dbmcli &ndash;d
+
+&lt;database_name&gt; -u &lt;dbm_user&gt;,&lt;password&gt;
+
+db_drop</span></b></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Call the
+
+uninstall program with your chosen option:</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-US" style=
+
+'font-size: 7.0pt;font-family:Wingdings;mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>
+
+¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you want
+
+to uninstall all software components, specify the option </span><b><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&ndash;all</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>; otherwise, specify your chosen
+
+component with the option </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&ndash;package</span></b><span
+
+ lang="EN-US" style='mso-ansi-language: EN-US'>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>&nbsp;</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

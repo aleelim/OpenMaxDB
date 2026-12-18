@@ -1,0 +1,427 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:45 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B61E1A403233DD5FE10000000A155106">
+
+<meta name="LOIO_GUID" content="ECD93FB6400D11D3AA27006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>FASTLOAD Command (MaxDB: Loader)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon8 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph8 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ecd93fb6400d11d3aa27006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"'><img id=
+"_x0000_i1025" src="../../images/syntaxic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>FASTLOAD Command</span>&nbsp;<A HREF="../../ec/d93fb6400d11d3aa27006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>With this Loader <A HREF="../../a6/888a344e3b11d3aa33006094b92fad/content.htm">command</a>, you
+
+can control the loading of <A HREF="../../fb/936b3de666930fe10000000a114084/content.htm">application data</a>
+
+into the specified tables.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><a name="_Hlt459018282"><b style=
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;fastload_statement&gt; ::= <br>
+FASTLOAD [&lt;</span></b></a><A HREF="../../ec/d94004400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt459018282'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>usage_spec</span></span></a><span
+
+ style='mso-bookmark:_Hlt459018282'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt;] TABLE &lt;</span></b></span><A HREF="../../ec/d94010400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt459018282'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>table_spec</span></span></a><span
+
+ style='mso-bookmark:_Hlt459018282'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt; [&lt;</span></b></span><A HREF="../../ec/d9404c400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt459018282'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>load_column_spec_mlt</span></span></a><span
+
+ style='mso-bookmark:_Hlt459018282'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt;] &lt;</span></b></span><A HREF="../../4e/f2e347fedadd4581dd012dcc5e1545/content.htm"><span style=
+'mso-bookmark:_Hlt459018282'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>instream_spec</span></span></a><span
+
+ style='mso-bookmark:_Hlt459018282'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt;</span></b></span></p>
+
+
+
+ 
+
+
+
+<p class="NoteIcon8"><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman"'><img
+border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph8"><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>FASTLOAD with 100 % USAGE <br>
+
+TABLE sqltravel00.customer<br>
+
+&nbsp;&nbsp;cno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
+
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
+
+&nbsp;&nbsp;zip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
+
+&nbsp;&nbsp;address&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4<br>
+
+INSTREAM 'customer.data'</span></b></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>FASTLOAD
+
+commands are processed while the database is running.</span></p>
+
+
+
+<p class="NoteIcon8"><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman"'><img
+border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph8"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>When application data is loaded with FASTLOAD, it is entered directly in the
+
+<A HREF="../../0c/ef03d77728b443bec72fa80d1b7961/content.htm">pages</a> on
+
+the database instance.</span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman"'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>This command loads data more quickly than the <A HREF="../../ec/d93fb9400d11d3aa27006094b92fad/content.htm">DATALOAD
+command</a>.</span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>However, because it does not write any log entries, you must back up the new
+
+data after you have loaded it.</span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>You can either back up the corresponding pages<span style=
+
+'mso-spacerun:yes'>&nbsp; </span>(<A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">incremental data
+backup</a>) or all data (<A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">complete data
+backup</a>).</span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman"'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The table is write-protected until you have backed up the new application
+
+data.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>The target
+
+table exists on the database instance.</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman"'> </span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Otherwise,
+
+the table can be created using a corresponding <A HREF="../../e7/67f6fedd3611d2a97500a0c9449261/content.htm">SQL statement</a>
+
+before the FAST</span><span lang="EN-US" style='mso-ansi-language: EN-US'>LOAD
+
+commands is executed.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>You have
+
+logged on to the Loader with the user who is the owner of the target
+
+table.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>The data in
+
+the <A HREF="../../cd/e68254e9482740af7f451bb2db1ed4/content.htm">data
+stream</a> to be imported is sorted in ascending order in the
+
+se</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>quence of
+
+the primary key.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>The target
+
+table does not have an index.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>If the
+
+target table already contains application data, only those data records whose
+
+key values are greater than the largest key value in the target table can be
+
+inserted.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>The data
+
+that you want to load does not contain <A HREF="../../06/631422a4a211d2a97100a0c9449261/content.htm">LONG
+columns</a></span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Process Flow</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>When a
+
+FASTLOAD command is started, the target table of the load operation in the
+
+database instance is locked so other users cannot write to it.</span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The target
+
+table can, however, still be read.</span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'> </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Unrestricted
+
+reading and writing is possible in all other tables.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Once a
+
+FASTLOAD command has been processed, other write operations triggered with
+
+FASTLOAD from the same user can be performed on this table.</span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Once the
+
+load operation with FASTLOAD has been completed, all users only have read
+
+access for the table.</span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'> </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>A backup of
+
+the database instance must be created before this table is released again for
+
+write operations from other users.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The data
+
+from the source table has been loaded to the target table.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Errors</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>If the load operation
+
+cannot be ended successfully, the Loader logs the last row that was inserted
+
+successfully in the table, the number of rows inserted, and the number of rows
+
+rejected in the <A HREF="../../6e/acc8a474ab11d3aa41006094b92fad/content.htm">log
+file</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

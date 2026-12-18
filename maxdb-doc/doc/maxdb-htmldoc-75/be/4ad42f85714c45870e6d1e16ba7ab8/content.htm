@@ -1,0 +1,128 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:15:09 PM -->
+<HTML>
+
+<HEAD>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+
+<title>Simple CASE Statement (simple_case_statement) (MaxDB: Reference Manual)</title>
+
+<META NAME="LOIO_GUID" CONTENT="BE4AD42F85714C45870E6D1E16BA7AB8">
+
+<META NAME="PHIO_GUID" CONTENT="83B12545E2E97D4286448C893A206AE9">
+
+<META NAME="Template" CONTENT="C:\Users\My Documents\Current Work\SAP DB\Sept and Oct 02\REF73N4\sapkeeh.dot">
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "be4ad42f85714c45870e6d1e16ba7ab8";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY LINK="#0000ff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+
+
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P>Simple CASE Statement (simple_case_statement)&nbsp;<A HREF="../../be/4ad42f85714c45870e6d1e16ba7ab8/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>The simple CASE statement (</FONT><FONT FACE="Courier New" SIZE=2>simple_case_statement</FONT><FONT FACE="Arial" SIZE=2>) is a syntax element that is used in a </FONT><A HREF="../../a7/41ee2c605911d3a98800a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>statement</FONT></A><FONT FACE="Arial" SIZE=2>. You can use the simple CASE statement to define a database procedure (see </FONT><A HREF="../../a7/41ee11605911d3a98800a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>CREATE DBPROC statement</FONT></A><FONT FACE="Arial" SIZE=2>) or a trigger (see </FONT><A HREF="../../a7/41ee0b605911d3a98800a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>CREATE TRIGGER statement</FONT></A><FONT FACE="Arial" SIZE=2>).</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Syntax</P>
+
+</B></FONT><FONT FACE="Courier New" SIZE=2><P>&lt;simple_case_statement&gt; ::= CASE &lt;expression&gt;<BR>
+
+&lt;simple_case_when_clause&gt;... <BR>
+
+[&lt;case_else_clause&gt;]<BR>
+
+END [CASE]</P>
+
+<P>&lt;simple_case_when_clause&gt; ::= WHEN &lt;literal&gt;[ ...] THEN &lt;statement&gt;<BR>
+
+&lt;case_else_clause&gt; ::= ELSE &lt;statement&gt;</P>
+
+</FONT><FONT FACE="Arial" SIZE=2><P></FONT><A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>expression</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../64/e90daaa60f11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>literal</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT><A HREF="../../a7/41ee2c605911d3a98800a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>statement</FONT></A></P>
+
+<B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Explanation</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>Variables specified in a </FONT><A HREF="../../a7/41ee29605911d3a98800a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>routine</FONT></A><FONT FACE="Arial" SIZE=2> can be assigned a value with a </FONT><FONT FACE="Courier New" SIZE=2>statement</FONT><FONT FACE="Arial" SIZE=2>.</P>
+
+</FONT><B><FONT FACE="Arial" COLOR="#000080"><P>Control Structures</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>A <B>CASE statement </B>(</FONT><FONT FACE="Courier New" SIZE=2>case_statement</FONT><FONT FACE="Arial" SIZE=2>) allows the conditional execution of a statement, dependent on search conditions or the equality of operators. </P>
+
+<P>In the case of a simple CASE statement (</FONT><FONT FACE="Courier New" SIZE=2>simple_case_statement</FONT><FONT FACE="Arial" SIZE=2>), the expression is compared with the literals. If the expression matches a literal, the associated statement is executed and the CASE statement ends.</P><DIR>
+
+<DIR>
+
+<DIR>
+
+
+
+<P><IMG SRC="../../images/beispiel.gif"></P>
+
+</FONT><FONT FACE="Courier New" SIZE=2><P>CASE digit<BR>
+
+WHEN 0 THEN toCHAR = 'zero';<BR>
+
+WHEN 1 THEN toCHAR = 'one';<BR>
+
+WHEN 2 THEN toCHAR = 'two';<BR>
+
+WHEN 3 THEN toCHAR = 'three';<BR>
+
+WHEN 4 THEN toCHAR = 'four';<BR>
+
+WHEN 5 THEN toCHAR = 'five';<BR>
+
+WHEN 6 THEN toCHAR = 'six';<BR>
+
+WHEN 7 THEN toCHAR = 'seven';<BR>
+
+WHEN 8 THEN toCHAR = 'eight';<BR>
+
+WHEN 9 THEN toCHAR = 'nine';<BR>
+
+ELSE STOP(-29000, 'no digit');<BR>
+
+END CASE</P></DIR>
+
+</DIR>
+
+</DIR>
+
+
+
+</FONT><FONT FACE="Arial" SIZE=2><P>In a CASE statement, if no matching literal or fulfilled search condition exists, the statement in the ELSE branch is executed. </P>
+
+<P>If there is no ELSE branch, runtime error -28901 is returned.</P>
+
+</FONT><B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>See also:</P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P></FONT><A HREF="../../0a/191ca01377384dbf872d5391adf3cf/content.htm"><FONT FACE="Arial" SIZE=2>General CASE Statement (searched_case_statement)</FONT></A></P>
+
+<FONT FACE="Arial" SIZE=2></FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY>
+
+</HTML>
+

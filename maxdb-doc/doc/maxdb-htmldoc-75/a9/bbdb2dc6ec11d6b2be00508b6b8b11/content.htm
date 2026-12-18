@@ -1,0 +1,200 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:58 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="8ECF1AFC3FDDDD48AC196EE6E6995EE3">
+
+<meta name="LOIO_GUID" content="A9BBDB2DC6EC11D6B2BE00508B6B8B11">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Using the Web Tools with the Apache Web Server (MaxDB: Web Tools Installation Guide)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}span.ScreenOutput { }span.UserInput { font-weight:bold;}div.Section1 {page:Section1;}/* List Definitions */@list l23:level1 { margin-left:.25in; text-indent:-.25in;}-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a9bbdb2dc6ec11d6b2be00508b6b8b11";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Using the Web Tools with the Apache Web
+
+Server</span>&nbsp;<A HREF="../../a9/bbdb2dc6ec11d6b2be00508b6b8b11/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can also use the Web Tools in combination with the Apache Web Server as a
+
+proxy, for example if you do not want to change your existing Apache
+
+environment.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal" style=
+
+'margin-left:.25in;text-indent:-.25in;mso-list:l23 level1  lfo1;  tab-stops:list  .25in'>
+
+<span lang="EN-US" style='mso-ansi-language: EN-US'>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US;font-style:normal;mso-bidi-font-style:italic'>Make
+
+the following entries in the file </span></span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+httpd.conf</span></span><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal;mso-bidi-font-style:italic'>of the
+
+Apache Web Server :<br>
+
+</span></span><span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+LoadModule proxy_module modules/mod_proxy.so<br>
+
+AddModule mod_proxy.c</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'margin-left:.25in;text-indent:-.25in;mso-list:l23 level1  lfo1;  tab-stops:list  .25in'>
+
+<span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal;mso-bidi-font-style:italic'>2.<span
+
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal; mso-bidi-font-style:italic'>Remove
+
+the commenting </span></span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+#</span></span><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal; mso-bidi-font-style:italic'> for
+
+the </span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+proxy server directives</span></span><span class="Object"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US;font-style:normal; mso-bidi-font-style:italic'>
+
+and add the following statements to the </span></span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+directives</span></span><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal; mso-bidi-font-style:italic'>:<br>
+
+</span></span><span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ProxyPass /webdbm http://&lt;web_server:port&gt;/webdbm<br>
+
+ProxyPassReverse /webdbm http://&lt;web_server:port&gt;/webdbm<br>
+
+<br>
+
+ProxyPass /sapdb http://&lt;web_server:port&gt;<br>
+
+ProxyPassReverse /sapdb http://&lt;web_server:port&gt;<br>
+
+<br>
+
+ProxyPass /WARoot http://&lt;web_server:port&gt;/WARoot<br>
+
+ProxyPassReverse /WARoot http://&lt;web_server:port&gt;/WARoot<br>
+
+<br>
+
+ProxyPass /websql http://&lt;web_server:port&gt;/websql<br>
+
+ProxyPassReverse /websql http://&lt;web_server:port&gt;/websql<br style=
+
+'mso-special-character:line-break'>
+
+<br style='mso-special-character:line-break'>
+
+</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

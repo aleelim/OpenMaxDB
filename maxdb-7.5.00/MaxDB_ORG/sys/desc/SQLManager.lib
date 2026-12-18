@@ -1,0 +1,103 @@
+# @(#)   desc/SQLManager.lib   7.4.0   17/10/2000
+#
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+&slow
+? defaultversion : s
+&endslow
+
+SQLMan_Test.cpp
+
+Catalog_DBProcObject.cpp
+Catalog_DBProcFileObject.cpp
+Catalog_DBProcInfoObject.cpp
+Catalog_MessBlockObject.cpp
+Catalog_Object.cpp
+Catalog_SessionCache.cpp
+Catalog_SharedSqlObject.cpp
+&ifvar v80
+Catalog_TableObject-80.cpp
+&else
+Catalog_TableObject.cpp
+&endif
+Catalog_ISharedSQLInterface.cpp
+Catalog_Instance.cpp
+
+SQLMan_ActiveStatementDirectory.cpp
+SQLMan_Context.cpp
+SQLMan_ContextSessionMembers.cpp
+SQLMan_MessBlock.cpp
+&ifvar v80
+SQLMan_PascalWrapper-80.cpp
+&else
+SQLMan_PascalWrapper.cpp
+&endif
+SQLMan_ErrPascalWrapper.cpp
+SQLMan_SQLStatementContext.cpp
+
+SQLManErr_Instance.cpp
+SQLMan_SessionInfo.cpp
+SQLMan_SessionIterator.cpp
+SQLMan_SessionList.cpp
+
+&ifvar v80
+KSQL_Connection.cpp
+KSQL_ResultSet.cpp
+KSQL_Runtime.cpp
+KSQL_Statement.cpp
+KSQL_PreparedStatement.cpp
+&endif
+
+# Proc server
+DBProc_Debugger.cpp
+&ifvar v80
+DBProc_Handler-80.cpp
+&else
+DBProc_Handler.cpp
+&endif
+DBProc_PascalWrapper.cpp
+DBProc_DBProcDescriptor.cpp
+
+&ifvar v80
+Proc_ServerSessionFactory.cpp
+Proc_ServerSession.cpp
+Proc_ServerControl.cpp
+Proc_ParameterCopy.cpp
+Proc_FactoryDirectory.cpp
+Proc_SystemProcs-80.cpp
+ProcRTE_Runtime-k.cpp
+ProcRTE_ServerControl.cpp
+ProcRTE_ServerSession.cpp
+ProcRTE_Socket.cpp
+SAPDBMem_DefaultRawAllocator.cpp
+SAPDBErr_Contracts.cpp
+
+PIn_Part.cpp
+PIn_Segment.cpp
+PIn_Packet.cpp
+PIn_ReplyParser.cpp
+PIn_RequestWriter.cpp
+# PIn_XUserConnect.cpp
+PIn_SimpleTraceStream.cpp
+PIn_SpecialParts.cpp
+# end Proc Server
+&endif
+

@@ -1,0 +1,142 @@
+# @(#)   desc/SAPDBRTE.lib   7.4.0   02/04/2001
+#
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+# This collects all modules common from SAPDB/RunTime including Allocator, Assertion and Messages support
+#
+# It does not include 'RTE_IGlobal' interface and 'RTE_Crash' interface which are specific
+#
+SAPDB_OStream.cpp
+SAPDB_ToString.cpp
+SAPDB_UTF8Basis.cpp
+SAPDB_MemCopyMove.cpp
+SAPDBErr_MessageList.cpp
+SAPDBErr_MessageOutput.c
+SAPDBErr_MessageEventConverter.cpp
+RTE_Message.cpp
+RTE_CallDebugger.cpp
+RTESys_MemProtect.c
+#
+&if $OS in [ WIN32 ]
+# WIN32 system functions
+RTE_SystemNT.cpp
+&else
+# UNIX system functions
+RTE_SystemUNIX.cpp
+# Signal save variants of UNIX system calls
+RTE_saveUNIXcalls.c
+&ifvar crypt
+RTE_UNIXAuthenticate.cpp
+&else
+RTE_UNIXAuthenticate-nocrypt.cpp
+&endif
+veo28.cpp
+veo570.cpp
+&endif
+
+RTESys_Spinlock.c
+RTESys_AtomicOperation.c
+RTESys_SystemInfo.c
+##########################################
+# needed by RTESys_SystemInfo
+##########################################
+RTESys_CommandPipe.c
+&if $OS in [ WIN32 ]
+RTE_WindowsReleaseDependend.c
+&endif
+&if $MACH in [ _IBMR2 ]
+? parentlinkoption: -lperfstat
+&endif 
+&if $MACH in [ SUN ] 
+? parentlinkoption: -append=-lkstat
+&endif 
+
+RTESys_IO.c
+RTEConf_ParameterAccess.cpp
+RTEConf_ParameterAccessSimple.cpp
+RTEConf_BuildParamFileName.c
+
+#
+# Memory Management and Allocator Interfaces
+#
+
+&ifvar kernel
+SAPDBMem_RawAllocator-k.cpp
+SAPDBMem_CallDirectory.cpp
+RTEConf_ParameterAccessKernelInterface.cpp
+&else
+SAPDBMem_RawAllocator.cpp
+&endif
+SAPDBMem_IncrementalBufferAllocator.cpp
+SAPDBMem_IncrementalRawAllocator.cpp
+RTEMem_RteAllocator.cpp
+RTEMem_Allocator.cpp
+RTEMem_AllocatorRegister.cpp
+RTEMem_AllocatorInfoReader.cpp
+RTESync_SpinlockRegister.cpp
+RTEMem_RawAllocator.cpp
+RTEMem_BlockAllocator.cpp
+RTEMem_SystemPageCache.cpp
+#RTEMem_ProtectingAllocator.cpp
+RTEMem_UnregisteredAllocator.cpp
+RTE_CommonInterfaceInstance.cpp
+RTE_ClientInterfaceInstance.cpp
+
+# new style (8.0) Tracing
+&slow
+SAPDBTrace_Topic.cpp
+SAPDBTrace_Stream.cpp
+SAPDBTrace_MethodBrace.cpp
+SAPDBTrace_Streaming.cpp
+&endslow
+
+# new Shared Library Access Module
+RTESys_SharedLib.cpp
+RTESys_SharedLibCode.c
+
+# (* PTS 1115043 U.J. New iterator class for Spinlocks*)
+RTESync_SpinlockReader.cpp
+
+&if not variant(nothread)
+# Console Common Modules
+RTE_ConsoleCommon.cpp
+RTE_ConsoleDataCommunication.cpp
+RTE_ConsoleRequestCommunication.cpp
+&endif
+&slow
+&if not variant(nothread)
+RTE_ConsoleTraceTopic.cpp
+&endif
+&endslow
+&if not variant(nothread)
+&if $OSSPEC == LINUX
+RTE_ConsoleSemaphoreTimeoutList.cpp
+&endif
+&endif
+
+# Communication
+RTEComm_PacketHeader.cpp  
+RTEComm_Swapping.cpp 
+
+#
+&slow
+RTE_ClientTraceTopics.cpp
+&endslow

@@ -1,0 +1,137 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:59:35 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="4C57658433B0F745925FEBCBFA5A0F81">
+
+<meta name="LOIO_GUID" content="48763986D7C64871ADA062FCA7B3968B">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>OMS heap collisions (MaxDB: Database Analyzer)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "48763986d7c64871ada062fca7b3968b";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 );
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>OMS heap collisions</span>&nbsp;<A HREF="../../48/763986d7c64871ada062fca7b3968b/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span class="ScreenOutput"><span style=
+
+'font-size:10.0pt;font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:normal;  mso-bidi-font-weight:bold'>
+
+OMS heap collision rate &lt;percentage&gt;%, &lt;number of&gt; collisions
+
+during &lt;number of&gt; heap allocations/deallocations</span></span></h3>
+
+
+
+<h3><span lang="DE">Explanation</span></h3>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="DE">This
+
+message can occur only for <A HREF="../../be/35455a0962f24a87e12d8d3031015c/content.htm">liveCache
+instances</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Tasks that run in
+
+different <A HREF="../../42/610c95ce8a644e9724155fbca502e1/content.htm">threads</a> attempt to
+
+request or release memory from the <A HREF="../../fb/3e963c98bdc358e10000000a11405a/frameset.htm" TARGET="_parent"><IMG SRC="../../images/book.gif" BORDER=0>OMS heap</a> in
+
+parallel. This causes an increase in the number of collisions.</span></p>
+
+
+
+<h3><span lang="DE">User Response</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">Check whether the parameter <A HREF="../../fb/3e963c98bdc358e10000000a11405a/frameset.htm" TARGET="_parent"><IMG SRC="../../images/book.gif" BORDER=0>OMS_HEAP_COUNT</a>,
+
+which determines the number of OMS heap segments, has an optimum
+
+value.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">Generally, the risk of collisions rises
+
+with the number of processors used (<A HREF="../../e2/26e7ec6183744eaabf88a7a3f2951e/content.htm">general database
+parameter</a> MAXCPU). Check whether the liveCache instance can fulfill the
+
+requirements of the applications with fewer processors. If not, check whether
+
+the CPU on the computer is overloaded, and whether the liveCache threads are
+
+blocked by other applications running on the computer. In this case, the
+
+liveCache threads that contain <A HREF="../../2e/54bc490fe509489d73d7b97c7bf9cd/content.htm">user tasks</a> should
+
+receive </span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>REAL TIME
+
+PRIORITY</span></span><span lang="DE"> from the operating system. However, at
+
+the same time, the value of MAXCPU must be at least one lower than the number
+
+of real CPUs, to avoid operating system blocks.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

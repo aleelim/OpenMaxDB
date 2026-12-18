@@ -1,0 +1,20 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 64_default_unicode.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Create unicode database instances by default
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/cn/cserv.pcf maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/cn/cserv.pcf
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/cn/cserv.pcf	2006-03-04 09:55:14.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/cn/cserv.pcf	2006-03-04 09:55:24.000000000 +0100
+@@ -602,8 +602,7 @@
+ &endif
+ ID _UNICODE
+   TYPE string
+-  DEFAULT "NO"
+-  DEFAULT_FOR "LVC" "YES"
++  DEFAULT "YES"
+   MANDATORY YES
+   MODIFY NO
+   GROUP EXTENDED

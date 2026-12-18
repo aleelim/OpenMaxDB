@@ -1,0 +1,29 @@
+misc/loader.py
+misc/repman.py
+misc/sapdb/__init__.py
+misc/sapdb/dbapi.py
+misc/sapdb/dbm.py
+misc/sapdb/loader.py
+misc/sapdb/sql.py
+misc/sapdbapi.py
+&if $OS == WIN32 && $MACH == AMD64
+misc/sapdb/python-py23/__init__.py
+misc/sapdb/python-py23/dbm.pyd
+misc/sapdb/python-py23/loader.pyd
+misc/sapdb/python-py23/sql.pyd
+&elif $OS == WIN32 && $MACH == I386 && defined BIT64
+misc/sapdb/python-py21/__init__.py
+misc/sapdb/python-py21/dbm.pyd
+misc/sapdb/python-py21/loader.pyd
+misc/sapdb/python-py21/sql.pyd
+&elif $OS == WIN32
+misc/sapdb/python-py15/__init__.py
+misc/sapdb/python-py15/dbm.pyd
+misc/sapdb/python-py15/loader.pyd
+misc/sapdb/python-py15/sql.pyd
+&else
+misc/sapdb/python-py15/__init__.py
+misc/sapdb/python-py15/dbmmodule.$SOEXT
+misc/sapdb/python-py15/loadermodule.$SOEXT
+misc/sapdb/python-py15/sqlmodule.$SOEXT
+&endif

@@ -1,0 +1,364 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:01:05 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E6FD7B7D0D893A4FBE0362AB86873447">
+
+<meta name="LOIO_GUID" content="526942DB89E5914496483A576B0B9749">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Homogeneous System Copy with the Database Manager CLI (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.UserInputLong { font-weight:bold;}span.screenoutput0 { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "526942db89e5914496483a576b0b9749";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/examplic.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Homogeneous System Copy with the Database
+
+Manager CLI</span>&nbsp;<A HREF="../../52/6942db89e5914496483a576b0b9749/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You can generate a <A HREF="../../1b/00b5d645ba11d4aa1100a0c9430730/content.htm">homogeneous system
+copy</a> of your database instance by using the following <A HREF="../../21/692225b246b24f9202cb4433b5d691/content.htm">DBM
+commands</a>:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Creating a <A HREF="../../41/e7b54b9f03974191698dc2b8a57388/content.htm">backup medium</a> for
+
+<A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">complete data
+backups</a> in the original instance:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span class=
+
+"UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli -d
+
+TST -u dbm,dbm medium_put databasecopy /usr/sapdb/dbcopy FILE DATA 0 0
+
+NO</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Creating a complete data
+
+backup of the original instance:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span class=
+
+"UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli -d
+
+TST -u dbm,dbm -uUTL -c backup_start databasecopy </span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Installing the target
+
+instance:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span class=
+
+"UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli -s
+
+&ndash;R &lt;dependent_path&gt; db_create TST1 dbm,dbm</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Copying and modifying <A HREF="../../bd/5a028564adcb43b4259580bca22a7e/content.htm">database
+parameters</a> from the original instance:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span class=
+
+"UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli -d
+
+TST1 -u dbm,dbm -uSRV -c recover_config databasecopy<br>
+
+dbmcli -d TST1 -u dbm,dbm<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>&gt; param_startsession<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>&gt; param_put RUNDIRECTORY
+
+&lt;newrundirectory&gt;<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>&gt; param_put DIAG_HISTORY_PATH
+
+&lt;newdiaghistorypath&gt;<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>&gt; param_checkall<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>&gt;
+
+param_commitsession</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Configuring <A HREF="../../18/d2f3ab57e0194ebd0ccae55301db9d/content.htm">data volumes</a> of
+
+the target instance:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New";mso-ansi-language:EN-US'>dbmcli -d
+
+TST1 -u dbm,dbm param_addvolume DATA &lt;newdatavolume&gt; &lt;datatype&gt;
+
+&lt;datasize&gt;<br>
+
+dbmcli -d TST1 -u dbm,dbm param_addvolume LOG &lt;newlogvolume&gt;
+
+&lt;logtype&gt; &lt;logsize&gt;</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Creating the backup medium
+
+in the target instance:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span class=
+
+"UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli -d
+
+TST1 -u dbm,dbm medium_put databasecopy /usr/sapdb/dbcopy FILE DATA 0 0
+
+NO</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Switching the target
+
+instance to the <A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm">operational state</a>
+
+<span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family: Arial'>ADMIN</span></span>:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New";mso-ansi-language:EN-US'>dbmcli -d
+
+TST1 -u dbm,dbm db_admin</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Initializing the target
+
+instance:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New";mso-ansi-language:EN-US'>dbmcli -d
+
+TST1 -u dbm,dbm util_execute INIT CONFIG</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Importing the data backup
+
+of the original instance into the target instance:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New";mso-ansi-language:EN-US'>dbmcli -d
+
+TST1 -u dbm,dbm -uUTL -c recover_start databasecopy</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Switching the target
+
+instance to the operational state <span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial'>ONLINE</span></span><span
+
+ class="screenoutput0">:</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New";mso-ansi-language:EN-US'>dbmcli -d
+
+TST1 -u dbm,dbm db_online</span></span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>Loading the system tables,
+
+assigning passwords for <A HREF="../../df/ce87b70c35b441af249146c65f5776/content.htm">SYSDBA</a> and <A HREF="../../31/12342a5891df4f8fe13d63566dc59c/content.htm">DOMAIN</a>
+
+users:</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto; mso-layout-grid-align:none'>
+
+<span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size:9.0pt;font-family:"Courier New";mso-ansi-language:EN-US'>dbmcli
+
+&ndash;d TST1 &ndash;u dbm,dbm load_systab &ndash;u
+
+&lt;sysdba&gt;,&lt;password&gt; -ud &lt;password2&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

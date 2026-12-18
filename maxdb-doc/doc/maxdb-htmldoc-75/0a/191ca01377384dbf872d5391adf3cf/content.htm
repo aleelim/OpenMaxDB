@@ -1,0 +1,215 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:27 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="D63A418343F0C34A859D13E67B75E5CB">
+
+<meta name="LOIO_GUID" content="0A191CA01377384DBF872D5391ADF3CF">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>General CASE Statement (searched_case_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph25 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon25 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0a191ca01377384dbf872d5391adf3cf";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE">General CASE Statement
+
+(searched_case_statement)</span>&nbsp;<A HREF="../../0a/191ca01377384dbf872d5391adf3cf/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="DE">The general CASE statement (</span><span
+
+lang="DE" style=
+
+'font-family:"Courier New"'>searched_case_statement</span><span lang="DE">) is
+
+a syntax element that is used in a <A HREF="../../a7/41ee2c605911d3a98800a0c9449261/content.htm">statement</a>. You can
+
+use the general CASE statement to define a database procedure (see <A HREF="../../a7/41ee11605911d3a98800a0c9449261/content.htm">CREATE DBPROC
+statement</a>) or a trigger (see <A HREF="../../a7/41ee0b605911d3a98800a0c9449261/content.htm">CREATE TRIGGER
+statement</a>).</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="DE" style=
+
+'font-size:14.0pt;color:navy'>Syntax</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="DE" style=
+
+'font-family:"Courier New"'>&lt;searched_case_statement&gt; ::= CASE<br>
+
+&lt;searched_case_when_clause&gt;... <br>
+
+[&lt;case_else_clause&gt;]<br>
+
+END [CASE]</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE" style=
+
+'font-family:"Courier New"'>&lt;searched_case_when_clause&gt; ::= WHEN
+
+&lt;search_condition&gt; THEN &lt;statement&gt;<br>
+
+&lt;case_else_clause&gt; ::= ELSE &lt;statement&gt;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE"><A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search_condition</a>,
+
+<A HREF="../../a7/41ee2c605911d3a98800a0c9449261/content.htm">statement</a></span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="DE" style=
+
+'font-size:14.0pt;color:navy'>Explanation</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">Variables specified in a <A HREF="../../a7/41ee29605911d3a98800a0c9449261/content.htm">routine</a> can be
+
+assigned a value with a </span><span class="ScreenOutput"><span lang="DE"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>statement</span></span><span
+
+ lang="DE">.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="DE">Control Structures</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">A <b>CASE statement</b> (</span><span
+
+lang="DE" style='font-family:"Courier New"'>case_statement</span><span lang=
+
+"DE">) allows the conditional execution of a statement, dependent on search
+
+conditions or the equality of operators. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">In the case of a general CASE statement
+
+(</span><span lang="DE" style=
+
+'font-family:"Courier New"'>searched_case_statement</span><span lang="DE">),
+
+the first fulfilled search condition is determined, the associated statement
+
+executed, and the CASE statement ends.</span></p>
+
+
+
+<p class="NoteIcon25"><span lang="DE"><img border="0" id="_x0000_i1025" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph25"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>CASE <br>
+
+WHEN digit = 0 THEN toCHAR = 'zero';<br>
+
+WHEN digit = 1 THEN toCHAR = 'one';<br>
+
+WHEN digit = 2 THEN toCHAR = 'two';<br>
+
+WHEN digit = 3 THEN toCHAR = 'three';<br>
+
+WHEN digit = 4 THEN toCHAR = 'four';<br>
+
+WHEN digit = 5 THEN toCHAR = 'five';<br>
+
+WHEN digit = 6 THEN toCHAR = 'six';<br>
+
+WHEN digit = 7 THEN toCHAR = 'seven';<br>
+
+WHEN digit = 8 THEN toCHAR = 'eight';<br>
+
+WHEN digit = 9 THEN toCHAR = 'nine';<br>
+
+ELSE STOP(-29000, 'no digit');<br>
+
+END CASE</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">In a CASE statement, if no matching
+
+literal or fulfilled search condition exists, the statement in the ELSE branch
+
+is executed. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">If there is no ELSE branch, runtime error
+
+-28901 is returned.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="DE">See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="DE"><A HREF="../../be/4ad42f85714c45870e6d1e16ba7ab8/content.htm">Simple CASE statement
+(simple_case_statement)</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

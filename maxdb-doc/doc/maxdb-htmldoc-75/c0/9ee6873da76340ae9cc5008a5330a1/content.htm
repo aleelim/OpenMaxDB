@@ -1,0 +1,157 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:15:32 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="736B72AE210F3B47A55FA5CD36BE3AEF">
+
+<meta name="LOIO_GUID" content="C09EE6873DA76340AE9CC5008A5330A1">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Avg user wait time for task (MaxDB: Database Analyzer)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal, li.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */@list l56:level1 { text-indent:-18.0pt; font-family:Symbol; }ul {margin-bottom:0cm;}-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "c09ee6873da76340ae9cc5008a5330a1";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Avg user wait time for task</span>&nbsp;<A HREF="../../c0/9ee6873da76340ae9cc5008a5330a1/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Avg user wait time for task &lt;task_ID&gt;: &lt;duration&gt; ms,
+
+&lt;number_of&gt; waits, application pid &lt;pid&gt;</span></span></p>
+
+
+
+<h3><span lang="DE">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">In a lock collision, the wait for a <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">lock</a> to be
+
+released is very long.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">This can be caused by a transaction<span
+
+style="mso-spacerun: yes">&nbsp; </span>that is too long. Long wait times (<A HREF="../../45/b54f9f2229734a9052e7441413fc4e/content.htm">task state</a>
+
+</span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>vwait</span></span><span
+
+ lang="DE">) can also occur when many applications want to lock the same
+
+object.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The database system attempts to execute
+
+locking tasks with higher priority within the database kernel if the locks are
+
+requested by other sessions.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">For information on the current locks, see
+
+the system tables <A HREF="../../31/f1fd3d4aefd95ee10000000a114084/content.htm">TRANSACTIONS</a> and
+
+<A HREF="../../21/7dd6076d8df04db859d77f61a171c7/content.htm">LOCKS</a> of
+
+the database instance.</span></p>
+
+
+
+<h3><span lang="DE">User Response</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">Check the following aspects of the
+
+application:</span></p>
+
+
+
+<ul style='margin-top:0cm' type="disc">
+
+<li class="MsoNormal" style='mso-list:l56 level1  lfo1;tab-stops:list  36.0pt'>
+
+<span style='mso-ansi-language:EN-US'>Is it suitable for <A HREF="../../a2/048b3e603a634e9ed58f992b377761/content.htm">isolation level 0</a>
+
+(uncommitted)?</span></li>
+
+
+
+<li class="MsoNormal" style='mso-list:l56 level1  lfo1;tab-stops:list  36.0pt'>
+
+<span lang="DE">Can the time between the lock request and the COMMIT statement
+
+be reduced?</span></li>
+
+
+
+<li class="MsoNormal" style='mso-list:l56 level1  lfo1;tab-stops:list  36.0pt'>
+
+<span lang="DE">Can you avoid simultaneous locks on the same row by splitting
+
+tables?</span></li>
+
+</ul>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,347 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:58:21 PM -->
+<HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252"><META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97"><title>Expression (MaxDB: Reference Manual)</title>
+
+<META NAME="LOIO_GUID" CONTENT="3BFF4598C19011D2A97100A0C9449261">
+
+<META NAME="PHIO_GUID" CONTENT="87F65E3AE8C5074EE10000000A114084">
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "3bff4598c19011d2a97100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P>Expression&nbsp;<A HREF="../../3b/ff4598c19011d2a97100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>An expression specifies a value that is generated, if required, by applying arithmetic operators to values. </P><P>A distinction is made between the following arithmetic operators:</P><UL><LI>Additive operators<BR>+ Addition<BR>- Subtraction</LI>
+
+<LI>Multiplicative operators<BR>* Multiplication<BR>/ Division<BR>DIV integer division<BR>MOD remainder after integer division</LI></UL></FONT>
+
+<B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Syntax</P></B></FONT>
+
+<FONT FACE="Courier New" SIZE=2>
+
+<P>&lt;expression&gt; ::= &lt;term&gt; | &lt;expression&gt; + &lt;term&gt; | &lt;expression&gt; - &lt;term&gt;<BR>&lt;expression_list&gt; ::= (&lt;expression&gt;,...)</P><P>&lt;term&gt; ::= &lt;factor&gt; <BR>| &lt;term&gt; * &lt;factor&gt; | &lt;term&gt; / &lt;factor&gt;<BR>| &lt;term&gt; DIV &lt;factor&gt;| &lt;term&gt; MOD &lt;factor&gt;</P><P></FONT>
+
+<A HREF="../../3b/ff459bc19011d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>factor</FONT></A></P><B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Explanation</P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>The arithmetic operators can only be applied to numeric data types.</P></FONT>
+
+<TABLE BORDER  CELLSPACING=1 CELLPADDING=7 WIDTH=100%>
+
+<TR><TD WIDTH="50%" VALIGN="TOP">&nbsp;</TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<B><FONT FACE="Arial" SIZE=2><P>Result of an expression</B></FONT></TD></TR>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><FONT FACE="Courier New" SIZE=2><P>expression</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Value of any </FONT>
+
+<A HREF="../../06/63141ca4a211d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>data type</FONT></A></TD></TR>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><FONT FACE="Courier New" SIZE=2><P>factor</FONT>
+
+<FONT FACE="Arial" SIZE=2> supplies a NULL value</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P></FONT>
+
+<A HREF="../../18/9f92c0830811d4bb3a00508b5d5211/content.htm">
+<FONT FACE="Arial" SIZE=2>NULL value</FONT></A></TD></TR>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><FONT FACE="Courier New" SIZE=2><P>factor</FONT>
+
+<FONT FACE="Arial" SIZE=2> supplies a special NULL value</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P></FONT>
+
+<A HREF="../../5b/ebcc98b43f11d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>Special NULL value</FONT></A></TD></TR>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><FONT FACE="Courier New" SIZE=2><P>expression</FONT>
+
+<FONT FACE="Arial" SIZE=2> leads to a division by 0</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Special NULL value</FONT></TD></TR>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><FONT FACE="Courier New" SIZE=2><P>expression</FONT>
+
+<FONT FACE="Arial" SIZE=2> leads to an overflow of the internal temporary result</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Special NULL value</FONT></TD></TR></TABLE>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>If no parentheses are used, the operators have the following precedence:</P><OL><LI>The </FONT>
+
+<A HREF="../../d7/fa518da62b11d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>sign</FONT></A><FONT FACE="Arial" SIZE=2> has a higher precedence than the additive and multiplicative operators.</LI>
+
+<LI>The multiplicative operators have a higher precedence than the additive operators.</LI>
+
+<LI>The multiplicative operators have different priorities.</LI>
+
+<LI>The additive operators have different priorities.</LI>
+
+<LI>Operators with the same precedence are evaluated from left to right.</LI></OL>
+
+<P>&nbsp;</P></FONT>
+
+<B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>Operands are fixed point numbers</P></B></FONT>
+
+<TABLE BORDER  CELLSPACING=1 CELLPADDING=7 WIDTH=100%>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><B><FONT FACE="Arial" SIZE=2><P>Operand1 (a)</B></FONT></TD>
+
+<TD WIDTH="33%" VALIGN="TOP">
+
+<B><FONT FACE="Arial" SIZE=2><P>Operand2 (b)</B></FONT></TD>
+
+<TD WIDTH="33%" VALIGN="TOP">
+
+<B><FONT FACE="Arial" SIZE=2><P>Result</B></FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>Fixed point </FONT>
+
+<A HREF="../../06/631425a4a211d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>number</FONT></A><FONT FACE="Arial" SIZE=2><BR>(p precision<BR>s number of decimal places</FONT></TD>
+
+<TD WIDTH="33%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Fixed point number<BR>(p' precision<BR>s' number of decimal places)</FONT></TD>
+
+<TD WIDTH="33%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Fixed point number<BR>(p" precision<BR>s" number of decimal places)<BR>or floating point number</FONT></TD></TR></TABLE>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>The data type of the result depends on the operation as well as on the precision and number of decimal places of the operands.</P><P>Note that the data type of a column determines its name, and not the precision and number of decimal places in the current value.</P><P>&nbsp;</P></FONT>
+
+<B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>Operands are fixed point numbers, operands are +, - , * or /</P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>The result of addition, subtraction, and multiplication is generated from a temporary result which can have more than 38 valid digits. If the temporary result has no more than 38 valid digits, the final result is equal to the temporary result. Otherwise, a result is generated as a floating point number with 38 places. Decimal places are truncated if necessary.</P></FONT>
+
+<TABLE BORDER  CELLSPACING=1 CELLPADDING=7 WIDTH=100%>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><B><FONT FACE="Arial" SIZE=2><P>Condition</B></FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<B><FONT FACE="Arial" SIZE=2><P>Operator</B></FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<B><FONT FACE="Arial" SIZE=2><P>Result</B></FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>max(p-s,p'-s')</FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>+, -</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Fixed point number<BR>p''=max(p-s,p'-s')+max(s,s')+1<BR>s''=max(s,s')</FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>(p+p')&lt;=38</FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>*</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Fixed point number<BR>p''=p+p'<BR>s''=s+s'</FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>(p-s+s')&lt;=38</FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>/</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Fixed point number<BR>p''=38<BR>s''=38-(p-s+s')<BR>Special NULL value, if b=0</FONT></TD></TR></TABLE>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>&nbsp;</P></FONT>
+
+<B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>Operands are integers, operators are DIV, MOD</P></B></FONT>
+
+<TABLE BORDER  CELLSPACING=1 CELLPADDING=7 WIDTH=100%>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><B><FONT FACE="Arial" SIZE=2><P>Condition</B></FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<B><FONT FACE="Arial" SIZE=2><P>Operator</B></FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<B><FONT FACE="Arial" SIZE=2><P>Result</B></FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P></FONT>
+
+<A HREF="../../02/12af1db51411d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>ABS</FONT></A><FONT FACE="Arial" SIZE=2>(a)&lt;1E38 and<BR>ABS(b)&lt;1E38 and<BR>b&lt;&gt;0</FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>DIV</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P></FONT>
+
+<A HREF="../../02/12af0bb51411d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>TRUNC</FONT></A><FONT FACE="Arial" SIZE=2>(a/b)</FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>b=0</FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>DIV</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Special NULL value</FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>ABS(a)&gt;=1E38 and<BR>b&lt;&gt;0 or<BR>ABS(b)&gt;=1E38</FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>DIV</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Error message</FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>ABS(a)&lt;1E38 and<BR>ABS(b)&lt;1E38 and<BR>b&lt;&gt;0</FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>MOD</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>a-b*(a DIV b)</FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>b=0</FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>MOD</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>a</FONT></TD></TR>
+
+<TR><TD WIDTH="33%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>ABS(a)&gt;=1E38 and<BR>b&lt;&gt;0 or<BR>ABS(b)&gt;=1E38</FONT></TD>
+
+<TD WIDTH="17%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>MOD</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Error message</FONT></TD></TR></TABLE>
+
+<B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>An operand is a floating point number</P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>If an operand is a floating point </FONT>
+
+<A HREF="../../06/631425a4a211d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>number</FONT></A><FONT FACE="Arial" SIZE=2>, the result of the arithmetic operation is a floating point number.</P></FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY></HTML>
+

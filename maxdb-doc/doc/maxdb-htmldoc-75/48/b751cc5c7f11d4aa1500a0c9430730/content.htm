@@ -1,0 +1,628 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:59:49 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="D985D4AB2E3A7344ADC72D4559F16878">
+
+<meta name="LOIO_GUID" content="48B751CC5C7F11D4AA1500A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Displaying Information About the Database Instance (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}span.ScreenOutput { }p.TableText2 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "48b751cc5c7f11d4aa1500a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Displaying Information About the Database
+
+Instance</span>&nbsp;<A HREF="../../48/b751cc5c7f11d4aa1500a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You display
+
+information about the database instance; about statistics, the <A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm">operational state</a>,
+
+tasks, and so on. To do this, the</span><b><span style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'> show</span></b><span
+
+style='mso-ansi-language:EN-US'>command obtains and outputs information from
+
+program x_cons.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the DBM
+
+operator authorization <A HREF="../../4a/c7414645d011d4aa1100a0c9430730/content.htm">DBInfoRead</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>show
+
+&lt;command&gt;</span></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>Possible values for
+
+&lt;command&gt;</span></h4>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:5.4pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>IO</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Input/output
+
+activities in regular database operation</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>AIO</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Input/output
+
+activities for <A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">data
+backups</a></span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>STORAGE</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Configuration
+
+and current status of the various storage areas</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>TASKS</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>List
+
+of available tasks</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>ACTIVE
+
+[DW|SV|US]</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Active
+
+tasks for [Datawriter-Task|Server-Task|User-Task]</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>RUNNABLE
+
+[DW|SV|US]</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Runnable
+
+tasks (waiting for CPU)</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span lang="DE">T_C [DW|SV|US|Tx]</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Task-specific
+
+information on [Datawriter_Task | Server Task | User Task | Task
+
+No.x}</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>VERSIONS</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Current
+
+variant of the database kernel and the runtime environment</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>REGIONS</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Information
+
+about the critical regions used in the kernel</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>STATE</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Operational
+
+state of the database instance</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>RTE</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Runtime
+
+environment</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>QUEUES</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Queues
+
+of runnable tasks (waiting for CPU)</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>SUSPENDS</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>Information
+
+about suspend states anywhere in the overall system</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>SLEEP</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>The
+
+CPU load from user kernel threads measured by the database
+
+kernel.</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>THRD_TIMES</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Information from
+
+the system about the CPU load from user kernel threads (Microsoft Windows NT
+
+operating system only)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="192" valign="top" style=
+
+'width:144.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>ALL</span></p>
+
+</td>
+
+<td width="372" valign="top" style=
+
+'width:279.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>All of
+
+the information provided by the database console</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK&lt;NL&gt;<br>
+
+[CONTINUE]&lt;NL&gt;<br>
+
+&lt;info_record&gt;&lt;NL&gt;<br>
+
+&lt;info_record&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="139" valign="top" style=
+
+'width:104.4pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;text-transform:uppercase;mso-ansi-language:EN-US'>
+
+Continue</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span style='mso-ansi-language:EN-US'>More result data
+
+ready</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="139" valign="top" style=
+
+'width:104.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;info_record&gt;</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span style=
+
+'mso-ansi-language:EN-US'>Information</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,181 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:02:58 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="072296789997E643BF757B3EDEA2E277">
+
+<meta name="LOIO_GUID" content="62ABA9B2444311D5992400508B6B8B11">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Functions of the MaxDB Adapter Program (MaxDB: Connecting External Backup Tools)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "62aba9b2444311d5992400508b6b8b11";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>How the MaxDB Adapter Program
+
+Works</span>&nbsp;<A HREF="../../62/aba9b2444311d5992400508b6b8b11/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>To
+
+enable you to connect Backint for Oracle to MaxDB, an adapter program is
+
+delivered with the MaxDB software. This program meets the Backint for MaxDB
+
+specification if it is used with a Backint for Oracle program.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>How Backups
+
+Work</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+backup data of the database system is received by one or more pipes and saved
+
+in temporary files. You can define the number and size of these files in the
+
+parameter file of the MaxDB adapter program. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+MaxDB adapter program calls the <A HREF="../../9f/ead18c5567db49ab61c120520b4fa5/content.htm">external backup
+tool</a>, and saves the temporary files by using the
+
+Backint&nbsp;for&nbsp;Oracle program. The temporary files are then deleted.
+
+This step is repeated until all data has been saved.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>To
+
+speed up the backup process, you need to configure the adapter program to
+
+enable parallel backups. To do this, you define a <A HREF="../../be/36599bfd870c46a216ebdce40c5242/content.htm">group of parallel
+backup media</a> and a separate staging area for each pipe. In this way, new
+
+temporary files are created, and existing temporary files are saved by using
+
+Backint for Oracle.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Administrative information is saved in a <A HREF="../../5d/6a400bf928584687acf902548dccf4/content.htm">backup history</a>, a
+
+backup of which is created by Backint&nbsp;for&nbsp;Oracle after each
+
+backup.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>How Recoveries
+
+Work</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+information about the backup history is evaluated by the adapter
+
+program.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+adapter program uses the backup history and Backint&nbsp;for&nbsp;Oracle to
+
+restore the required temporary files in the correct sequence. The temporary
+
+files are transferred by the adapter program to the database system by using
+
+one or more pipes.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If an
+
+error occurs and the backup history is no longer available, you have to
+
+manually restore the last version of the backup history by using Backint for
+
+Oracle. Make sure that you are familiar with Backint for Oracle and the
+
+handling of your backup tool in case this is necessary.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

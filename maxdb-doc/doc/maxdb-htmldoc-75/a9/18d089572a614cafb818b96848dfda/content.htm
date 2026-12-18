@@ -1,0 +1,243 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:57 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="426E2F40B2702C22E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="A918D089572A614CAFB818B96848DFDA">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Changes in the B* Tree Structure (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.ScreenOutput7 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a918d089572a614cafb818b96848dfda";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1026" src=  "../../images/backgrou.gif"></span><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span>Changes in the B* Tree
+
+Structure</span>&nbsp;<A HREF="../../a9/18d089572a614cafb818b96848dfda/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>The B* tree
+
+structure is changed by INSERT, UPDATE, and DELETE statements only when there
+
+is not enough space for the new information in the target page, or when the
+
+fill level of a page falls below the predefined fill level.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><img src=  "TEMPLATE_image002.gif"></span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'></span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The
+
+</span><span class="ScreenOutput7"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>address</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> table is
+
+defined by the column with the </span><span class="ScreenOutput7"><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>city</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'> <A HREF="../../10/b26909277fcb48b69ce8e4031a48e5/content.htm">primary key</a>. In
+
+the table, an entry with the value </span><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Albas</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> has to be
+
+inserted for the </span><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>city</span><i style='mso-bidi-font-style:normal'><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>
+
+</span></i><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>primary key
+
+field. If the new table entry is too large for the corresponding <A HREF="../../40/9011cd8dfe054e8b7dcd5854f71ce6/content.htm">leaf page</a> in the
+
+<A HREF="../../ff/66858a24d36f4f9a7ecb668adeece9/content.htm">B* tree</a>,
+
+the database system carries out the following actions:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>A new leaf
+
+page is created. The new row of the table is incorporated into this leaf page.
+
+In other words, the beginning of the sort area of the new leaf page is
+
+specified by this row of the table. The sort sequence of the individual leaf
+
+pages must be restored. To do this, it may be necessary to copy the table rows
+
+that belong in the new sort area from the leaf page with the next smallest
+
+sort area to the new leaf page, and then delete them from the previous leaf
+
+page. This procedure is called a page split.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Pointers to
+
+consecutive pages are updated whenever required.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Address and
+
+separator information on the new page is also inserted in the corresponding
+
+<u><span style='color:green'><A HREF="../../df/9f12ed6975ff4791900888f4fc53f8/content.htm">root or index
+page</a></span></u> one level higher. If the index page is too small to
+
+accommodate this information, a new index page is inserted at this index level
+
+as well. If the root page at the uppermost level </span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>is too small to accommodate a new
+
+entry, a new index level is created.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>A chain of
+
+page splits can cause the database system to balance the B* tree (storage
+
+balancing.)</span></p>
+
+
+
+<p class="NoteIcon7"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><img border=
+"0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>See also: <A HREF="../../25/27d9181f3b604882720cb6e19759e4/content.htm">Non-Uniform
+Distribution of Data Pages</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

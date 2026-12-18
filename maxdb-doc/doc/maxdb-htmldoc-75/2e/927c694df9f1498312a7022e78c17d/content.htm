@@ -1,0 +1,148 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:55:28 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A93BB0466FA0BD4290246E434DFEBA1D">
+
+<meta name="LOIO_GUID" content="2E927C694DF9F1498312A7022E78C17D">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Parse activities (MaxDB: Database Analyzer)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph24 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon24 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "2e927c694df9f1498312a7022e78c17d";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Parse activities</span>&nbsp;<A HREF="../../2e/927c694df9f1498312a7022e78c17d/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Parse activities &lt;percentage&gt;%, &lt;number of&gt; prepares, &lt;number
+
+of&gt; commands</span></span></p>
+
+
+
+<h3><span lang="DE">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">The number of parse activities in the
+
+total number of statements executed is very high.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">Before an SQL statement is executed for
+
+the first time, it has to be analyzed (parsed) first. </span><span style=
+
+'mso-ansi-language:EN-US'>When doing this, the database system determines the
+
+possible access strategies, and saves the statement to the database instance
+
+in a compact form. When the statement is executed again, only this internal
+
+information is accessed, and the statement executed directly.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>For static SQL
+
+statements, the <A HREF="../../12/32b64b4a1929429c2aaab432b75a73/content.htm">C/C++ precompiler</a>
+
+makes sure that the parse activity is performed only once. In applications
+
+that are based on ODBC or the C/C++ precompiler, and that use the PREPARE
+
+statement, the developer is responsible for the number or parse or EXECUTE
+
+requests.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the JDBC
+
+interface is used, and the parse info cache is active, the JDBC interface is
+
+responsible for the optimization of the parse requests. However, you must keep
+
+the number of PREPARE statements as small as possible here as well.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>A high level of
+
+parse activity when the database is running can indicate a missing statement
+
+cache implementation in your application, or a deactivated parse info cache in
+
+the JDBC interface.</span></p>
+
+
+
+<p class="NoteIcon24"><span style='mso-ansi-language:EN-US'><img border="0"
+id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph24"><span style='mso-ansi-language:EN-US'>A high level
+
+of parse activity is normal when programs or program parts are started for the
+
+first time.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

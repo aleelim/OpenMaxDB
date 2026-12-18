@@ -1,0 +1,218 @@
+Source: maxdb-7.5.00
+Section: misc
+Priority: optional
+Maintainer: Martin Kittel <debian@martin-kittel.de>
+Uploaders: Matthias Klose <doko@debian.org>
+Build-Depends: debhelper (>= 5.0.37.2), maxdb-buildtools (>= 562049), dpatch (>=2.0.6), libncurses5-dev | libncurses-dev, python, python-all-dev (>= 2.3.5-11), doxygen, gcc (>= 4:4.0.0-2), libunwind7 (>= 0.98) [ia64], libc6.1-dev (>= 2.3.4) [ia64], python-central (>= 0.4.17)
+XS-Python-Version: 2.3, 2.4
+Standards-Version: 3.7.2
+
+Package: maxdb-server
+Architecture: i386 amd64 ia64
+Recommends: maxdb-server-7.5.00
+Depends: ${shlibs:Depends}, ${misc:Depends}, dpkg (>= 1.10.11), adduser
+Description: Communication server for the MaxDB database system
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains the x_server as well as all release-independent
+ files for the latest MaxDB version. The x_server relays all incoming
+ network requests for MaxDB database instances.
+ .
+ The binaries provided in this package will also be able to work with
+ earlier versions of MaxDB.
+ .
+ You will also have to install an actual database server package like
+ maxdb-server-7.5.00.
+
+Package: maxdb-server-7.5.00
+Architecture: i386 amd64 ia64
+Suggests: maxdb-doc, maxdb-webtools, maxdb-loadercli, maxdb-sqlcli, maxdb-dbanalyzer, libsqlod75, libsapdbc-java, libdbd-maxdb-perl, php4-maxdb
+Depends: maxdb-server (>= 7.5.00.34), maxdb-dbmcli (>= 7.5.00.34), ${python:Depends}, python-maxdb (>= 7.5.00.34), python-maxdb-loader (>= 7.5.00.34), ${shlibs:Depends}, ${misc:Depends}
+XB-Python-Version: ${python:Versions}
+Description: A transactional, industrial-strength SQL database system
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains the actual database server for the 7.5.00
+ release series.
+
+Package: maxdb-loadercli
+Architecture: i386 amd64 ia64
+Suggests: rlwrap
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: A load/unload tool for MaxDB databases
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains loadercli, the client part of the MaxDB loader,
+ which is used to load and retrieve data from a database. It can be
+ used to transport tables and their content from one database instance
+ to another.
+        
+Package: maxdb-dbmcli
+Architecture: i386 amd64 ia64
+Suggests: maxdb-server-7.5.00, maxdb-dbanalyzer, rlwrap
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: The MaxDB database manager command line interface
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains the database manager command line interface
+ (dbmcli) which should be used for most interactive and scripted
+ administrative tasks (e.g. creation or backup of databases).
+
+Package: maxdb-server-dbg-7.5.00
+Architecture: i386 amd64 ia64
+Priority: extra
+Depends: maxdb-server-7.5.00 (= ${Source-Version}), ${shlibs:Depends}
+Description: Debug versions of the database server kernel
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains a special debug version of the database server
+ kernel for the 7.5.00 release series.
+
+Package: python-maxdb
+Section: python
+Architecture: i386 amd64 ia64
+Depends: ${python:Depends}
+Provides: ${python:Provides}
+XB-Python-Version: ${python:Versions}
+Conflicts: python2.3-maxdb  (<< 7.5.00.34-3), python2.4-maxdb (<< 7.5.00.34-3)
+Replaces: python2.3-maxdb  (<< 7.5.00.34-3), python2.4-maxdb (<< 7.5.00.34-3)
+Description: Python bindings for MaxDB (default version)
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+
+Package: python-maxdb-loader
+Section: python
+Architecture: i386 amd64 ia64
+Depends: ${python:Depends}
+Provides: ${python:Provides}
+XB-Python-Version: ${python:Versions}
+Conflicts: python2.3-maxdb-loader (<< 7.5.00.34-3), python2.4-maxdb-loader (<< 7.5.00.34-3)
+Replaces: python2.3-maxdb-loader (<< 7.5.00.34-3), python2.4-maxdb-loader (<< 7.5.00.34-3)
+Description: Python bindings for MaxDB loader server (default version)
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+
+Package: maxdb-webtools
+Architecture: i386 amd64 ia64
+Depends: mime-support, ${shlibs:Depends}, ${misc:Depends}
+Description: MaxDB webserver with WebDBM and WebSQL applications
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions.
+ .
+ This package contains the MaxDB webserver along with the WebDBM
+ and WebSQL applications.
+ .
+ WebDBM is a graphical, interactive frontend for administrative tasks
+ (e.g. creation, monitoring and backup of databases).
+ .
+ WebSQL is a graphical, interactive query tool for MaxDB databases.
+ .
+ This version of the web tools can also be used with databases of the
+ 7.6 release series.
+
+Package: maxdb-dbanalyzer
+Architecture: i386 amd64 ia64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: A performance monitoring tool for MaxDB databases
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ The MaxDB dbanalyzer is a tool to monitor and log the performance of
+ your MaxDB databases.
+
+Package: maxdb-sqlcli
+Architecture: i386 amd64 ia64
+Suggests: rlwrap
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: A command line query interface to MaxDB databases
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains the SQL command line interface (sqlcli) which
+ allows interactive queries of MaxDB databases via a simple terminal
+ interface.
+
+Package: libsqlod75
+Section: libs
+Conflicts: libsqlod7.5.00
+Architecture: i386 amd64 ia64
+Suggests: libsqlod75-dev
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Replaces: maxdb-odbc
+Description: ODBC interface libraries for the MaxDB database system
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains the ODBC interface for MaxDB as a shared
+ library.
+
+
+Package: libsqlod75-dev
+Section: libdevel
+Architecture: i386 amd64 ia64
+Depends: libsqlod75 (= ${Source-Version}), ${shlibs:Depends}, ${misc:Depends}
+Replaces: maxdb-odbc-dev
+Description: Development package for the ODBC interface to the MaxDB database system
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains the header files necessary to develop
+ applications that interface via ODBC with MaxDB.
+
+
+Package: maxdb-lserver
+Architecture: i386 amd64 ia64
+Recommends: python-maxdb-loader
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Loader server client of the MaxDB database package
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains the client part of the loader server which is
+ needed by scripting interfaces to provide the loader functionality.
+
+
+Package: libsqldbc75
+Section: libs
+Conflicts: libsqldbc7.5.00
+Architecture: i386 amd64 ia64
+Suggests: libsqldbc75-dev
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: SQLDB interface libraries for the MaxDB database system
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains the SQLDBC interface for MaxDB as a shared
+ library. The SQLDBC interface provides convenient access to MaxDB
+ databases via a C++ interface. It also provides a wrapper to access
+ the C++ functionality from C.
+
+Package: libsqldbc75-dev
+Section: libdevel
+Architecture: i386 amd64 ia64
+Depends: libsqldbc75 (= ${Source-Version}), ${shlibs:Depends}, ${misc:Depends}
+Description: Development package for the SQLDBC interface to the MaxDB database system
+ MaxDB is a transactional, industrial-strength multi-user SQL database
+ system featuring views, db-procedures and db-functions. The MaxDB
+ homepage is at http://www.mysql.com/products/maxdb
+ .
+ This package contains the C++ and C header files necessary to develop
+ applications that interface via SQLDBC with MaxDB.

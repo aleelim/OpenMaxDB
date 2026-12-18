@@ -1,0 +1,309 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:05:29 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E3FEB03F93FD6D3FE10000000A114084">
+
+<meta name="LOIO_GUID" content="74CF0A9DC47FC342BCA9BE13EED7FFA3">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Class Loader (MaxDB: Perl Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}p.NoteIcon9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "74cf0a9dc47fc342bca9be13eed7ffa3";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Class Loader</span>&nbsp;<A HREF="../../74/cf0a9dc47fc342bca9be13eed7ffa3/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Loader</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> is a
+
+class of the <A HREF="../../17/6298cdd31e5241943693843f752355/content.htm">module
+SAP::DBTech::loader</a>. All file names in the Loader commands must be
+
+specified for the server on which the Loader Server was started.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+single instance of the class </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Loader </span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>corresponds to one connection to a <A HREF="../../7d/517a0f0369b5438b5955ea425e1a6c/content.htm">Loader
+Server</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>However, this does not connect the Loader Server to
+
+the database.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>To
+
+connect the Loader Server to the database, execute the Loader commands <A HREF="../../0f/ebf2d1ddd211d2a97500a0c9449261/content.htm">USE SERVERDB</a>
+
+and <A HREF="../../0f/ebf2d7ddd211d2a97500a0c9449261/content.htm">USE
+USER</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Class
+
+Content</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+class </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Loader </span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>contains the following methods:</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../99/a13f1fcf2a364bb5a386275e1f29d2/content.htm">cmd
+(cmd_string)</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../af/12a192b4b6fd4b935ab4537cdcd7ee/content.htm">rawCmd
+(cmd_string)</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../4f/e17c2ffa33274693660aa6b6d0cd72/content.htm">sql
+(cmd_string)</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../3a/b6c1ac749aef488ba943fbb10d11b1/content.htm">release
+()</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Using the
+
+Constructor</span></h3>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>$session = new Loader
+
+($database_server);</span></b></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid windowtext .75pt;mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+
+<tr>
+
+<td width="157" valign="top" style=
+
+'width:117.9pt;border:solid windowtext .75pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Parameter</span></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border:solid windowtext .75pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Description</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="157" valign="top" style=
+
+'width:117.9pt;border:solid windowtext .75pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+database_server</span></span></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border-top:none;border-left: none;border-bottom:solid windowtext .75pt;border-right:solid windowtext .75pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="TableText3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Network name of the server to which you want to
+
+connect</span></p>
+
+
+
+<p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+you do not specify a </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+database_server</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>, a connection is made to the local
+
+server.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon9"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Generating a connection </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+session</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> to
+
+the program Loader Server on the current server:</span></p>
+
+
+
+<p class="NoteParagraph9"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>$session = new Loader
+
+();</span></b></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Generating a connection </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+session</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> to
+
+the program Loader Server on the server </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+remoteserver</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>:</span></p>
+
+
+
+<p class="MsoNormal" style='margin-left:59.05pt'><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>$session =new Loader
+
+('remoteserver');</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

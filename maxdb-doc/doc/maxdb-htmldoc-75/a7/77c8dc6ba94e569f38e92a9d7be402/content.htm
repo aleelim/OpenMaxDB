@@ -1,0 +1,187 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:51 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A66F72122E215F4889EEBF2897EE4D58">
+
+<meta name="LOIO_GUID" content="A777C8DC6BA94E569F38E92A9D7BE402">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>USING Clause (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.TableHeading { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; font-weight:bold; }div.Section1 {page:Section1;}/* List Definitions */@list l73:level1 { margin-left:28.1pt; text-indent:-16.6pt; font-family:Symbol; }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a777c8dc6ba94e569f38e92a9d7be402";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>USING Clause</span>&nbsp;<A HREF="../../a7/77c8dc6ba94e569f38e92a9d7be402/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+the USING clause for <A HREF="../../d2/b685c05725bc4db947d0856daae9b1/content.htm">dynamic SQL statements
+with parameters</a> to assign values to the parameters in <A HREF="../../e0/efd46c44cb504988d55cd366e92f13/content.htm">EXECUTE</a> or <A HREF="../../7b/0bdea252d746429420007a69bd06c7/content.htm">OPEN CURSOR
+statements</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have used
+
+the <A HREF="../../8d/c3b24d2590744c95cec6bc3e3dba8c/content.htm">PREPARE
+statement</a> to prepare the SQL statement for execution.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you are <A HREF="../../5e/31162d83aaeb4ab907013817fbe308/content.htm">using a
+descriptor</a>, you have initialized it with the <A HREF="../../f6/c3e002e200884292a3e629b6c41b96/content.htm">DESCRIBE
+statement</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="TableHeading"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;using_clause&gt;
+
+::=<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>USING &lt;parameter_list&gt;<br>
+
+| USING DESCRIPTOR [&lt;descriptor_name&gt;]<br>
+
+| INTO &lt;parameter_list&gt;<br>
+
+| INTO DESCRIPTOR [&lt;descriptor_name&gt;]</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you do not
+
+specify </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;descriptor_name&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>, the standard structure
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+sqlda</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> is
+
+used.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Here,
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>INTO</span></b><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> has the same meaning as specifying
+
+</span><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+USING</span></b></span><span lang="EN-US" style='mso-ansi-language:EN-US'>. It
+
+guarantees compatibility with other database systems.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

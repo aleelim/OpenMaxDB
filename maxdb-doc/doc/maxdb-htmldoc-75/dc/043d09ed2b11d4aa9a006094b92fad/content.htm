@@ -1,0 +1,236 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:18:36 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="2DF7A23FA34FFB47E10000000A114084">
+
+<meta name="LOIO_GUID" content="DC043D09ED2B11D4AA9A006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>MAKE Operation (MaxDB: Development Environment)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph29 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon29 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "dc043d09ed2b11d4aa9a006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/backgrou.gif"></span><span lang="DE" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'color:windowtext;mso-ansi-language:EN-US'>MAKE Operation</span>&nbsp;<A HREF="../../dc/043d09ed2b11d4aa9a006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+MAKE operation is divided into a collection phase and a make phase.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+individual steps carried out by VMAKE during the MAKE operation are described
+
+in the section entitled <A HREF="../../dc/043ceeed2b11d4aa9a006094b92fad/content.htm">Process Flow of the
+MAKE Operation</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'color:windowtext;mso-ansi-language:EN-US'>Collection Phase</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+collection phase, the <A HREF="../../96/2fe604e2f511d4aa9a006094b92fad/content.htm">description files</a>
+
+of a <A HREF="../../2a/b19a77e6f611d4aa9a006094b92fad/content.htm">target</a> are
+
+collected and analyzed. The interdependencies between all of the files are
+
+collected at the same time. The system does not yet search for the <A HREF="../../96/2fe5fee2f511d4aa9a006094b92fad/content.htm">module files</a> in
+
+the hierarchy.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+errors occur during this phase, VMAKE terminates without starting the MAKE
+
+phase.</span></p>
+
+
+
+<h3><span lang="EN-US" style='color:windowtext;mso-ansi-language:EN-US'>MAKE
+
+Phase</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+MAKE phase marks the actual beginning of the creation process for the MaxDB
+
+software. During this phase, the module files are created in the order of
+
+their interdependency.</span></p>
+
+
+
+<p class="NoteIcon29"><span lang="DE"><img border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If a module file </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+vak10 </span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>is
+
+dependent on </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+vak00</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+(</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+vak10 inc=vak00</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>), vak00 is handled first. </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+vak10</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> cannot
+
+be created until this file has been successfully generated.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If an
+
+error occurs while a module file is being created, all the targets that are
+
+dependent on this module file will not be created either. This applies across
+
+all dependency levels.</span></p>
+
+
+
+<p class="NoteIcon29"><span lang="DE"><img border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph29"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If an error occurs while </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+vak00</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> is
+
+being created, </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+vak10</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>will not
+
+be processed, as well as other dependent files:<br>
+
+since </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+vak10 </span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>is
+
+contained in </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ak1lib.lib</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>,
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+ak1lib.lib</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> is
+
+not linked. Since </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ak1lib.lib</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> is
+
+contained in the </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+kernel.shm</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+kernel, the kernel is also not linked in the result.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

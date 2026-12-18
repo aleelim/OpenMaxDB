@@ -1,0 +1,289 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:52:07 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="F0D3174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="1003E23FAC009915E10000000A155106">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Example: Reading Data Consistently Without Locking (Live Cache) (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon6 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph6 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "1003e23fac009915e10000000a155106";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1026" src=  "../../images/examplic.gif"></span><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US; mso-bidi-font-weight:bold'>Example: Reading Data Consistently Without Locking (Live Cache)</span>&nbsp;<A HREF="../../10/03e23fac009915e10000000a155106/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../8e/58c33e3a443907e10000000a114084/content.htm">Undo log entries</a>
+
+are used by <A HREF="../../be/35455a0962f24a87e12d8d3031015c/content.htm">liveCache database
+instances</a> so that several <A HREF="../../4b/88dd266cdd8e4dae39b3a6c6045fd6/content.htm">transactions</a> are
+
+able to access the same data record at the same time and read it consistently,
+
+without it having to be <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">locked</a> against one
+
+of the transactions.</span></p>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span dir="LTR"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>...</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span style=
+
+'mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Transaction
+
+T1 reads data record 4711 in a table for the first time.</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Transaction
+
+T1 does not lock the data record.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Transaction
+
+T2 modifies data record 4711 and end</span></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>s</span><span
+
+ lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'> with a
+
+COMMIT.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Transaction
+
+T1 reads data record 4711 again.</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'margin-left:.25in;text-indent:0in;mso-list:none; tab-stops:.25in'><img
+border="0" src="TEMPLATE_image002.gif"></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Transaction
+
+T1 checks the <A HREF="../../dd/77bb3ee5bf7173e10000000a114084/content.htm">history file</a> to
+
+see whether another transaction has modified data record 4711 since it was
+
+first read by transaction T1.</span></span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If this is
+
+the case, transaction T1 accesses the undo-log entries of transaction T2 so it
+
+can get the same result in the second reading as it did in the
+
+first.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Without the
+
+undo-log entries, transaction T1 would get a different result each time it
+
+read data record 4711.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>The <A HREF="../../37/78bb3ee5bf7173e10000000a114084/content.htm">garbage collectors</a>
+
+delete the undo-log entries from transaction T2 only after transaction T1 has
+
+been ended with a COMMIT.</span></span></p>
+
+
+
+<p class="NoteIcon6"><span style='mso-bidi-font-family:"Times New Roman"'><img
+border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Only
+
+liveCache database instances can read consistently in this way, without being
+
+locked.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>With <A HREF="../../22/eef6258cee8f4c890e8f2e1c7913cb/content.htm">OLTP
+instances</a> data record 4711 has to be locked until transaction T1 has
+
+ended.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>This is made
+
+possible by an appropriate selection of the <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation
+level</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

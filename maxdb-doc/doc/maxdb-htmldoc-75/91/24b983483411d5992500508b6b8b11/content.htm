@@ -1,0 +1,572 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:09:32 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="44D1479C35AA3C4494E3C5463BBC1C82">
+
+<meta name="LOIO_GUID" content="9124B983483411D5992500508B6B8B11">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Example of a Parameter File for the MaxDB Adapter Program (MaxDB: Connecting External Backup Tools)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }p.TableHeading2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "9124b983483411d5992500508b6b8b11";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/examplic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Example of a Parameter File for the MaxDB
+
+Adapter Program</span>&nbsp;<A HREF="../../91/24b983483411d5992500508b6b8b11/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can simplify the <A HREF="../../91/24b97d483411d5992500508b6b8b11/content.htm">way you create the
+parameter file for the MaxDB adapter program</a> if you use the following
+
+example and adjust it to suit your needs. If you do not want a certain
+
+parameter to be set by the parameter file, you have to invalidate or delete
+
+the relevant keyword.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>File
+
+Content</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>STAGING AREA:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>D:\TEMP\STAGE1 1 GB<br>
+
+STAGING AREA:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>E:\TEMP\STAGE2 1024 MB<br>
+
+STAGING AREA:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>F:\TEMP\STAGE3 1048576 KB<br>
+
+STAGING AREA:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>G:\TEMP\STAGE4 1073741824</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>FILES PER BACKINT CALL:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>BACKINT:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>C:\BackupTool\BIN\backint.exe<br>
+
+PARAMETERFILE OF BACKINT:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>C:\BackupTool\CONF\backintoraconfig.utl</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>HISTORY FILE:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>C:\SAPDB\BackintHistory</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>INPUTFILE FOR BACKINT:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>C:\TEMP\backint4Oracle.in<br>
+
+OUTPUTFILE FOR BACKINT:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>C:\TEMP\backint4Oracle.out<br>
+
+ERRORFILE FOR BACKINT:<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>C:\TEMP\backint4Oracle.err</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>MAXIMAL DELAY OF BACKINT CALL: 30</span></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+width="679" style=
+
+'width:509.4pt;border-collapse:collapse;border:none;mso-border-alt:solid windowtext .75pt; mso-padding-alt:0in 5.4pt 0in 5.4pt;mso-border-insideh:.75pt solid windowtext; mso-border-insidev:.75pt solid windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableHeading2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Keyword</span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableHeading2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Value(s)</span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableHeading2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Explanation</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;page-break-inside:avoid'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>STAGING
+
+AREA:</span></span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>D:\TEMP\STAGE1 1 GB<br>
+
+ E:\TEMP\STAGE2 1024 MB<br>
+
+ F:\TEMP\STAGE3 1048576 KB<br>
+
+ G:\TEMP\STAGE4 1073741824</span></span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+adapter program (if configured in this way) can backup or restore a maximum of
+
+four pipes at the same time. The temporary files created in doing this can
+
+reach a size of one gigabyte, as long as the end of the pipe is not
+
+reached.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2;page-break-inside:avoid'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>FILES PER BACKINT
+
+CALL:</span></span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>2</span></span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>As
+
+soon as two of the four temporary files have been completely created, they are
+
+saved by calling the Backint for Oracle program.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3;page-break-inside:avoid'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>BACKINT:</span></span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>C:\Backuptool\BIN\backint.exe</span></span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+absolute path of the Backint for Oracle program is: </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>C:\Backuptool\BIN\backint.exe.</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4;page-break-inside:avoid'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>PARAMETERFILE OF
+
+BACKINT:</span></span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>C:\BackupTool\CONF\backint<br>
+
+ oraconfig.utl</span></span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+absolute path of the configuration file of the Backint for Oracle program is:
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>C:\Backuptool\CONF\backintoraconfig.utl.</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5;page-break-inside:avoid'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>HISTORY
+
+FILE:</span></span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>C:\SAPDB\BackintHistory</span></span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+adapter program stores the backup history at the end of each backup under the
+
+path </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>C:\SAPDB\BackintHistory</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> and saves the history by
+
+calling the Backint&nbsp;for&nbsp;Oracle program again.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:6;page-break-inside:avoid;height:29.9pt'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt;height:29.9pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>INPUTFILE FOR
+
+BACKINT:</span></span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt;height: 29.9pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>C:\TEMP\backint4Oracle.in</span></span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt;height: 29.9pt'><p class="TableText2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Standard input for Backint&nbsp;for&nbsp;Oracle:
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>C:\TEMP\backint4Oracle.in</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:7;page-break-inside:avoid;height:29.85pt'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt;height:29.85pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>OUTPUTFILE FOR
+
+BACKINT:</span></span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt;height: 29.85pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>C:\TEMP\backint4Oracle.out</span></span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt;height: 29.85pt'><p class="TableText2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Standard output for Backint&nbsp;for&nbsp;Oracle:
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>C:\TEMP\backint4Oracle.out</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:8;page-break-inside:avoid;height:29.85pt'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt;height:29.85pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>ERRORFILE FOR
+
+BACKINT:</span></span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt;height: 29.85pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>C:\TEMP\backint4Oracle.err</span></span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt;height: 29.85pt'><p class="TableText2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Standard error output for
+
+Backint&nbsp;for&nbsp;Oracle: </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>C:\TEMP\backint4Oracle.err</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:9;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="118" valign="top" style=
+
+'width:88.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>MAXIMAL DELAY OF BACKINT
+
+CALL:</span></span></p>
+
+</td>
+
+<td width="249" valign="top" style=
+
+'width:186.55pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>30</span></span></p>
+
+</td>
+
+<td width="312" valign="top" style=
+
+'width:3.25in;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+the temporary files are created at different speeds and one temporary file is
+
+already complete, the adapter program waits a maximum of 30 seconds for
+
+another of the temporary files to be completely created. If none of the other
+
+files is created within 30 seconds, the temporary file that already exists is
+
+backed up using Backint for Oracle.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

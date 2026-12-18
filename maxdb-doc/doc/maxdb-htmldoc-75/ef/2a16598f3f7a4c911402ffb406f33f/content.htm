@@ -1,0 +1,1051 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:24:08 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="328E0B404B2B1E07E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="EF2A16598F3F7A4C911402FFB406F33F">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>COMMANDSTATISTICS (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoFooter {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; tab-stops:center 235.15pt right 470.3pt; font-size:10.0pt; font-family:Arial; }p.MsoCaption { margin-top:6.0pt; margin-right:0in; margin-bottom:6.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput3 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ef2a16598f3f7a4c911402ffb406f33f";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/object.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>COMMANDSTATISTICS</span>&nbsp;<A HREF="../../ef/2a16598f3f7a4c911402ffb406f33f/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+system table COMMANDSTATISTICS describes <A HREF="../../6d/117c0ed14811d2a97400a0c9449261/content.htm">SQL statements</a>
+
+that are stored in the command cache, and also contains statistical
+
+information on the activities of these SQL statements collected since the last
+
+time the database instance was started. The command cache contains the SQL
+
+statements and their execution plans shared by different database sessions
+
+</span></p>
+
+
+
+<p class="MsoCaption"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>COMMANDSTATISTICS</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.5pt  solid  windowtext;  mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoFooter" style='tab-stops:.25in center  235.15pt  right  470.3pt'>
+
+<span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>COMMANDID</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CHAR(8) BYTE</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>ID of
+
+the SQL statement</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoFooter" style='tab-stops:.25in center  235.15pt  right  470.3pt'>
+
+<span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>INTERNAL</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CHAR(3)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>SQL
+
+statement generated implicitly by the database instance (YES|NO)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>HASHVALUE</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(10)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Hash
+
+value</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>HASHTABLESLOT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(5)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Slot
+
+in the hash table</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>STATUS</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CHAR(10)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Status
+
+(PREPARING | PREPARED | INVALID)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>USERNAME</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CHAR(32)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Name
+
+of the database user</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SCHEMANAME</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CHAR(32)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Current schema when execution plan
+
+created</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLMODE</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CHAR(10)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../d5/1440769b9e9448b401ad6d57bb419a/content.htm">SQL
+mode</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>ISOLATIONLEVEL</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CHAR(3)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">Isolation
+level</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>DATEFORMAT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US; mso-no-proof:yes'>CHAR(50)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../48/0d8018b4f211d2a97100a0c9449261/content.htm">Date and time
+format</a> </span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>MASSCOMMAND</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CHAR(3)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Command can be used as an array command
+
+(YES|NO)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>STATEMENTSIZE</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(10)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Length
+
+of the SQL statement (bytes)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>STATEMENT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>LONG</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>SQL
+
+statement</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>PLANSIZE</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(10)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Memory
+
+requirements of the execution plan (bytes)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>PREPARECOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(10)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of execution preparations</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>REFERENCECOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(5)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of database sessions for which the SQL statement has been prepared for
+
+execution</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CURRENTEXECUTECOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(5)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Current number of executions</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>EXECUTECOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(10)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of executions</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>PREPARETIME</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Parse
+
+time (</span><span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>m</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>s)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>EXECUTETIME</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Total
+
+duration of executions (</span><span lang="EN-US" style=
+
+'font-family:Symbol; mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language:  EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>m</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>s)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>AVGEXECUTETIME</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Average execution time (</span><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>m</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>s)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>MINEXECUTETIME</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Minimum execution time (</span><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>m</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>s)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>MAXEXECUTETIME</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Maximum execution time (</span><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>m</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>s)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>READROWCOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of rows read</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>QUALIFIEDROWCOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of qualified rows</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>VIRTUALREADCOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of reads in the <A HREF="../../1f/347a1b07a1454593cf70b034adb38a/content.htm">data cache</a>
+
+</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>PHYSICALREADCOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of reads in the data cache that triggered reads on the disk</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FETCHROWCOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of rows (in the result tables generated by the SQL statement) sent to the
+
+application</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SUSPENDCOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of suspends</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes'>
+
+<td width="193" valign="top" style=
+
+'width:144.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>WAITCOUNT</span></span></p>
+
+</td>
+
+<td width="135" valign="top" style=
+
+'width:100.95pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FIXED(20)</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Number
+
+of waits caused by lock collisions</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

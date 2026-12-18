@@ -1,0 +1,1017 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:56:39 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="328926406F2C185DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="30F7C7BC5BE311D4AA1500A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Displaying the Backup History (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }p.TableText17 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }span.ScreenOutput17 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "30f7c7bc5be311d4aa1500a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Displaying the Backup History</span>&nbsp;<A HREF="../../30/f7c7bc5be311d4aa1500a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The system
+
+displays the content of the <A HREF="../../5d/6a400bf928584687acf902548dccf4/content.htm">backup
+history</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> You can
+
+restrict or extend what is displayed using options. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>To save
+
+time, we recommend that you execute the DBM command for <A HREF="../../30/f7c7bf5be311d4aa1500a0c9430730/content.htm">fetching the backup
+history</a></span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>first. If you
+
+do not do so, it will be executed implicitly with the DBM command for
+
+displaying the backup history.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><a name="_Hlt523038691"><span lang="EN-US" style=
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>You have the
+server authorization </span></a><A HREF="../../23/41401c45d711d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt523038691'><span lang="EN-US" style=
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Backup</span></span></a><span
+
+ style='mso-bookmark:_Hlt523038691'><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'> </span></span><span
+
+style='mso-bookmark:_Hlt523038691'><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>or
+
+</span></span><A HREF="../../4a/c7414645d011d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt523038691'><span lang="EN-US" style=
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>DBInfoRead</span></span></a><span
+
+ style='mso-bookmark:_Hlt523038691'><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></span></p>
+
+
+
+ 
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>backup_history_list [-c &lt;columns&gt;] [-k &lt;key&gt;] [-l &lt;label&gt;]
+
+[-a &lt;action&gt;] [-r &lt;restore_flag&gt;] &ndash;u &lt;yyyymmddHHMMSS&gt;]
+
+&ndash;m] [-e] [-Inverted]</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+width="654" style=
+
+'width:490.5pt;margin-left:5.4pt;border-collapse:collapse;border:none; mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0in  5.4pt  0in  5.4pt;  mso-border-insideh:.75pt  solid  windowtext;mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-c &lt;columns&gt;</span></span></p>
+
+</td>
+
+<td width="498" valign="top" style=
+
+'width:373.5pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>You determine
+
+which columns should be displayed. If several columns are specified, you
+
+separate them by commas. The keywords for the individual columns are: <b
+
+style='mso-bidi-font-weight:normal'></b></span><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:SimSun; mso-fareast-font-family:"Times New Roman";mso-hansi-font-family:Arial;  mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><br>
+
+ </span></b><span class="ScreenOutput17"><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>KEY</span></b></span><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Key value of the backup</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>LABEL</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Label of the backup</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>ACTION<span class="ScreenOutput17"><span style='mso-tab-count:1'>&nbsp;&nbsp;
+
+</span></span></span></b><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span style=
+
+'mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Action of the
+
+backup</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>STAMP1</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style=
+
+'mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>First time stamp of the backup </span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>STAMP2</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style=
+
+'mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Second time stamp of the backup </span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>START</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Start of the backup</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>STOP</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>End of the backup</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>FIRSTLOG</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>First log IO sequence number of backup</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>LASTLOG</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Last log IO sequence number of backup</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>LOG</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Specifies whether log backups must additionally be imported after the
+
+data backup import.</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>MEDIA</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Name of the backup medium used</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>PAGES</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Size of the backup in pages</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>VOLUMES</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span
+
+style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Number of parts comprising the backup </span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>RC</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><span style=
+
+'mso-tab-count:4'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Return value of the database instance for the backup </span></b></p>
+
+
+
+<p class="TableText17" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput17"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>ERROR</span></b></span><span
+
+ lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><span style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><b style='mso-bidi-font-weight:normal'>Error text of the
+
+backup</b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-k &lt;key&gt;</span></span></p>
+
+</td>
+
+<td width="498" valign="top" style=
+
+'width:373.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Only the line
+
+of the backup history that contains the keyword specified under </span><b
+
+style='mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&lt;key&gt; </span></b><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>is
+
+displayed. <b style='mso-bidi-font-weight:normal'></b></span></p>
+
+
+
+<p class="TableText17" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>This option cannot be used with the <span class="ScreenOutput17"><span style=
+
+'font-family:Arial;mso-bidi-font-family: "Times New Roman"'>-r</span></span>
+
+option.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-l &lt;label&gt;</span></span></p>
+
+</td>
+
+<td width="498" valign="top" style=
+
+'width:373.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Only the
+
+lines of the backup history that contain the specified <b style=
+
+'mso-bidi-font-weight:normal'><A HREF="../../f4/d8e058d4240c47b442d6aedb7268b7/content.htm">backup ID</a></b> are
+
+displayed.</span></p>
+
+
+
+<p class="TableText17" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>This option cannot be used with the <span class="ScreenOutput17"><span style=
+
+'font-family:Arial;mso-bidi-font-family: "Times New Roman"'>-r</span></span>
+
+option.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-a &lt;action&gt;</span></span></p>
+
+</td>
+
+<td width="498" valign="top" style=
+
+'width:373.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Only the
+
+lines of the backup history that correspond to the specified backup type are
+
+displayed.</span></p>
+
+
+
+<p class="TableText17" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>This option cannot be used with the <span class="ScreenOutput17"><span style=
+
+'font-family:Arial;mso-bidi-font-family: "Times New Roman"'>-r</span></span>
+
+option.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4'>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-r &lt;restore_flag&gt;</span></span></p>
+
+</td>
+
+<td width="498" valign="top" style=
+
+'width:373.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Only backups
+
+that are required to restore the database instance are displayed. <b style=
+
+'mso-bidi-font-weight:normal'></b>The following values for </span><span class=
+
+"ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;restore_flag&gt;</span></span><span lang="EN-US"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> are
+
+possible:</span></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>* | LAST | &lt;key&gt;</span></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>If you
+
+specify *, all data backups required to restore the database instance are
+
+displayed. If the <A HREF="../../eb/b33412a8dd7d47b4eaa815fedee9f2/content.htm">log volume</a> is
+
+intact, only the data backups that match the available log are
+
+displayed.</span></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>If you
+
+specify </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>LAST</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>, starting
+
+with the last complete backup all backups required to restore the database
+
+instance are displayed. </span></p>
+
+
+
+<p class="TableText17" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you specify </span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New";mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>&lt;key&gt;</span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> for the complete data backup, all backups that are required to restore the
+
+database instance are displayed. The key value for the data backup is found in
+
+the first column of the entry for this backup in the backup
+
+history.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5'>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-u &lt;yyyymmddHHMMSS&gt;</span></span></p>
+
+</td>
+
+<td width="498" valign="top" style=
+
+'width:373.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Only those
+
+lines in the backup history that contain data that was saved in the database
+
+instance before the specified time are displayed.</span></p>
+
+
+
+<p class="TableText17" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>This option cannot be used with the <span class="ScreenOutput17"><span style=
+
+'font-family:Arial;mso-bidi-font-family: "Times New Roman"'>-r</span></span>
+
+option.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:6'>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-m</span></span></p>
+
+</td>
+
+<td width="498" valign="top" style=
+
+'width:373.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText17" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>For each line that relates to a backup, information is supplied on the <A HREF="../../41/e7b54b9f03974191698dc2b8a57388/content.htm">backup medium</a>
+
+used.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:7'>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-e</span></span></p>
+
+</td>
+
+<td width="498" valign="top" style=
+
+'width:373.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText17" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>For each line that relates to a backup, information is supplied on the
+
+relevant <A HREF="../../3b/28d4d42cbad94cbeb1881f7383e8e5/content.htm">external backup
+ID</a>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:8;mso-yfti-lastrow:yes'>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>-Inverted</span></span></p>
+
+</td>
+
+<td width="498" valign="top" style=
+
+'width:373.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText17" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The backup history is displayed in reverse sequence (most recent backup
+
+first).</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>OK&lt;NL&gt;<br>
+
+(END|CONTINUE)&lt;NL&gt;<br>
+
+&lt;history_line&gt;&lt;NL&gt;<br>
+
+[&lt;media_line&gt;&lt;NL&gt;]<br>
+
+[&lt;external_backup_id-line&gt;&lt;NL&gt;]<br>
+
+&lt;history_line&gt;&lt;NL&gt;<br>
+
+[&lt;media_line&gt;&lt;NL&gt;]<br>
+
+[&lt;external_backup_id-line&gt;&lt;NL&gt;]<br>
+
+....</span></span></p>
+
+
+
+<h4><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Values for the Individual Fields of the Reply</span></h4>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.5pt  solid  windowtext;  mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>END</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The contents
+
+of the backup history have been transferred in full. The file is closed
+
+automatically.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CONTINUE</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The backup
+
+history contains further entries that were not transferred due to the limited
+
+storage available for replies. You can display this data by entering the above
+
+command or <A HREF="../../30/f7c7c25be311d4aa1500a0c9430730/content.htm">close the backup
+history</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;history_line&gt;</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Information
+
+on the completed backups. The individual columns are separated by |. A
+
+separate line is displayed for each backup.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;media_line&gt;</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Information
+
+on the medium used for the backup<br>
+
+ The line is prefixed with an </span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>M:</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> and is
+
+followed by columns separated by |.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput17"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;external_backup_id_line&gt;</span></span></p>
+
+</td>
+
+<td width="444" valign="top" style=
+
+'width:333.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If the
+
+backup was created using an external backup tool, information on the external
+
+backup ID is provided here. You have to specify this information when <A HREF="../../30/f7c7e95be311d4aa1500a0c9430730/content.htm">restoring a database
+instance</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>from an
+
+external backup tool.</span><span lang="EN-US" style=
+
+'font-family:SimSun;mso-fareast-font-family:"Times New Roman"; mso-hansi-font-family:Arial;mso-bidi-font-family:"Times New Roman";  mso-ansi-language:EN-US'><br>
+
+ </span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The line is
+
+prefixed with </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>E:</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'> which, in
+
+turn, is followed by columns separated with </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>|</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>In the event
+
+of errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

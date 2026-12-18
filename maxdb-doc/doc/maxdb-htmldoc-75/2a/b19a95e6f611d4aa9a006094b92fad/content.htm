@@ -1,0 +1,135 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:55:10 PM -->
+<HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252"><META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97"><title>General Grammar for Description Files (MaxDB: Development Environment)</title>
+
+<META NAME="LOIO_GUID" CONTENT="2AB19A95E6F611D4AA9A006094B92FAD">
+
+<META NAME="PHIO_GUID" CONTENT="6A5A683AA055B95BE10000000A11402F">
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "2ab19a95e6f611d4aa9a006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P><IMG SRC="../../images/backgrou.gif">&nbsp;General Grammar for Description Files&nbsp;<A HREF="../../2a/b19a95e6f611d4aa9a006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P></B></FONT>
+
+<FONT FACE="Courier New" SIZE=2>
+
+<P>&lt;debug_opt&gt; = debug | d</P><P>&lt;digit&gt; = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9</P><P>&lt;letter&gt; = A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z | a | b | c | d | e | f | g | h | i | j | k | l | m | n | o | p | q | r | s | r | u | v | w | x | y | z</P><P>&lt;new_line&gt; = </FONT>
+
+<FONT FACE="Arial" SIZE=2>explicit line break</P></FONT>
+
+<FONT FACE="Courier New" SIZE=2>
+
+<P>&lt;profile_opt&gt; = profile | p</P><P>&lt;sign&gt; = + | -</P><P>&lt;tabulator&gt; =</FONT>
+
+<FONT FACE="Arial" SIZE=2> tab</P></FONT>
+
+<FONT FACE="Courier New" SIZE=2>
+
+<P>&lt;vmake_default&gt; = f | q | s</P><P>&lt;vmake_version&gt; = f | q | s</P><P>&lt;extended_letter&gt; =</FONT>
+
+<FONT FACE="Arial" SIZE=2> all other printable characters</P></FONT>
+
+<FONT FACE="Courier New" SIZE=2>
+
+<P>&lt;character&gt; = &lt;digit&gt; | &lt;letter&gt; | &lt;extended_ letter&gt;</P><P>&lt;identifier&gt; = &lt;token&gt;</P><P>&lt;space&gt; = [&lt;space&gt;] | [&lt;space&gt;]&lt;tabulator&gt;</P><P>&lt;token_sep&gt; = {&lt;token_sep&gt;}&lt;space&gt;</P><P>&lt;token&gt; = &lt;character&gt;{&lt;character&gt;}</P><P>&lt;list&gt; = [&lt;list&gt;,],{&lt;character&gt;}&lt;token_sep&gt;</P><P>&lt;ext_list&gt; = [&lt;ext_list&gt;,],[&lt;sign&gt;]{&lt;character&gt;}&lt;token_sep&gt;</P><P>&lt;comment&gt; = [&lt;comment&gt;&lt;token_sep&gt;]&lt;token&gt;</P><P>&lt;compile_option&gt; = &lt;extended_letter&gt;&lt;token&gt;</P><P>&lt;demand_spec&gt; = demand[{&lt;layer&gt;{&lt;layer&gt;}}]</P><P>&lt;dep_list&gt; = (obj | inc | dep | &lt;demand spec&gt;)=(&lt;list&gt; | &lt;ext_list&gt; | EMPTY)</P><P>&lt;expr&gt; = &lt;character&gt;{&lt;character&gt;} | (&lt;expr&gt;) | not&lt;space&gt;&lt;expr&gt; | ![&lt;space&gt;]&lt;expr&gt; | &lt;expr&gt;&lt;space&gt;[(not | !)&lt;space&gt; ]in&lt;space&gt;[[&lt;space&gt;]&lt;expr&gt;{[&lt;space&gt;] ,[&lt;space&gt;]&lt;expr&gt;}[&lt;space&gt;]] | &lt;expr&gt;=[=]&lt;expr&gt; | &lt;expr&gt;!=&lt;expr&gt; | &lt;expr&gt;&amp;&amp;&lt;expr&gt; | &lt;expr&gt;||&lt;expr&gt;</P><P>&lt;layer&gt; = &lt;letter&gt;&lt;letter&gt;{&lt;letter&gt;}</P><P>&lt;mf_option&gt; = &lt;token&gt;[=&lt;value&gt;]</P><P>&lt;option&gt; = [&lt;option&gt;&lt;token_sep&gt;](&lt;dep_list&gt; | &lt;mf_option&gt; | &lt;compile_option&gt; | &lt;target_option&gt;)</P><P>&lt;option_block&gt; = ([f | [q | [s) &lt;option&gt; {&lt;option&gt;} (f] | q] | s])</P><P>&lt;ext_option&gt; = &lt;option_block&gt; | &lt;option&gt; | EMPTY</P><P>&lt;target_option&gt; = uncond | remake | &lt;debug opt&gt; | binary | ascii | exec | definition | interface | &lt;profile opt&gt; | shrglob | noshrglob | noobjcopy | (&lt;vmake_version&gt;[&lt;vmake_default&gt;]) | -&gt;&lt;token&gt; | &lt;ext_target_option&gt; | &lt;ext_target_option_list&gt;</P><P>&lt;ext_target_option&gt; = ?&lt;token_sep&gt;(default_layer | default_version | require | -&gt;&lt;token&gt; | propagate)&lt;token_sep&gt;(: | ([&lt;character&gt;]))&lt;token_sep&gt;&lt;token&gt;</P><P>&lt;ext_target_option_list&gt; = ?&lt;token_sep&gt;(output | link_with | link_option | tool_option)&lt;token_sep&gt;(: | ([&lt;character&gt;]))&lt;token_sep&gt;&lt;token&gt;{&lt;token_sep&gt;,&lt;token_sep&gt;&lt;token&gt;}</P><P>&lt;ext_target_option_line&gt; = (&lt;ext_target_option&gt; | &lt;ext_target_option_list&gt;) &lt;new_line&gt;</P><P>&lt;value&gt; = &lt;character&gt;{&lt;character&gt;}</P><P>&lt;def line&gt; = &amp;define | &amp;undef &lt;identifier&gt; [&lt;value&gt;]&lt;new_line&gt;</P><P>&lt;comment_line&gt; = #&lt;comment&gt;&lt;new_line&gt;</P><P>&lt;block&gt; = &lt;instance_block&gt; | &lt;sub_block&gt;</P><P>&lt;instance_block&gt; = (&lt;instance_block_start&gt;{&lt;sub_block&gt;}&lt;instance_block_end&gt;) | EMPTY</P><P>&lt;instance_block_start&gt; = (&amp;fast | &amp;quick | &amp;slow) &lt;comment&gt;&lt;new_line&gt;</P><P>&lt;instance_block_end&gt; = (&amp;endfast | &amp;endquick | &amp;endslow) &lt;comment&gt;&lt;new_line&gt;</P><P>&lt;sub_block&gt; = {&lt;line&gt;} | &lt;sub_block_start&gt;{&lt;line&gt;}&lt;sub_block_end&gt;</P><P>&lt;sub_block_start&gt; = &amp;if &lt;expr&gt;{&lt;space&gt;}&lt;new_line&gt; | &amp;ifdef | &amp;ifndef | &amp;ifvar | &amp;ifnvar) &lt;identifier&gt;{&lt;space&gt;}&lt;new_line&gt;</P><P>&lt;sub_block_end&gt; = &amp;endif &lt;comment&gt;&lt;new_line&gt; | &amp;else &lt;comment&gt;&lt;new_line&gt; | &amp;elif &lt;comment&gt;&lt;new_line&gt;</P><P>&lt;line&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2> Line</P><DIR><DIR><P><IMG SRC="../../images/hinweis.gif"></P><P>For more details, see </FONT>
+
+<A HREF="../../2a/b19a98e6f611d4aa9a006094b92fad/content.htm">
+<FONT FACE="Arial" SIZE=2>Grammar for Link Descriptions</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT>
+
+<A HREF="../../2a/b19a9be6f611d4aa9a006094b92fad/content.htm">
+<FONT FACE="Arial" SIZE=2>Grammar for Compilation Descriptions</FONT></A><FONT FACE="Arial" SIZE=2>, or </FONT>
+
+<A HREF="../../9e/732c74e87d11d4aa9a006094b92fad/content.htm">
+<FONT FACE="Arial" SIZE=2>Grammar for Processing Lists</FONT></A><FONT FACE="Arial" SIZE=2>.</P></DIR></DIR></FONT>
+
+<B><FONT FACE="Arial" COLOR="#000080"><P>General Rules</P><OL></B></FONT>
+
+<FONT FACE="Courier New" SIZE=2>
+
+<LI>&lt;token&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2> can contain a maximum of 512 characters</LI></FONT>
+
+<FONT FACE="Courier New" SIZE=2>
+
+<LI>&lt;token&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2> must not contain a </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&lt;space&gt;</LI></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<LI>If </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&lt;instance_block_start&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2> contains the string </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&amp;xxx</FONT>
+
+<FONT FACE="Arial" SIZE=2>, </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&lt;instance_block_stop&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2> must contain the character string </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&amp;endxxx</FONT>
+
+<FONT FACE="Arial" SIZE=2>.</LI>
+
+<LI>If the </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&lt;option_block&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2> expression starts with </FONT>
+
+<FONT FACE="Courier New" SIZE=2>[x </FONT>
+
+<FONT FACE="Arial" SIZE=2>, it must end with </FONT>
+
+<FONT FACE="Courier New" SIZE=2>x]</FONT>
+
+<FONT FACE="Arial" SIZE=2>.</LI>
+
+<LI>In </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&lt;mf_option&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2>, </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&lt;token&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2> must start with </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&lt;letter&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2> or </FONT>
+
+<FONT FACE="Courier New" SIZE=2>&lt;character&gt;</FONT>
+
+<FONT FACE="Arial" SIZE=2>.</LI></OL></FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY></HTML>
+

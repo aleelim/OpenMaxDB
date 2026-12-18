@@ -1,0 +1,262 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:09:40 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="4A530E408230C442E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="915B533D6DD60610E10000000A114084">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>How the C/C++ Precompiler Works (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }p.NoteIcon5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.ScreenOutput5 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "915b533d6dd60610e10000000a114084";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-GB" style='mso-ansi-language:EN-GB'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>How the C/C<sup>++</sup> Precompiler
+
+Works</span>&nbsp;<A HREF="../../91/5b533d6dd60610e10000000a114084/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When
+
+you <A HREF="../../bf/25533d32dafb0fe10000000a114084/content.htm">run the
+precompiler</a>, the C/C++ precompiler translates the <A HREF="../../b8/ca38971c204a0eb21106120fa1cfcf/content.htm">SQL statements
+embedded</a> in the application program into calls of procedures of the <A HREF="../../f9/e1c718091670458cdee1c0b95dc9e6/content.htm">precompiler
+runtime environment</a>, and prepares the source code for the C/C++
+
+compiler</span></p>
+
+
+
+<p class="MsoNormal">The precompiler performs the following tasks:</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Generates the <A HREF="../../74/7f54ba70963c49a077a2c3e8885769/content.htm">descriptor
+structure</a> <span class="ScreenOutput5">sqlda</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Generates the structure <span class=
+
+"ScreenOutput5">sqlca</span> for <A HREF="../../5a/624f3db8fad824e10000000a114084/content.htm">database system
+messages</a></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Includes the standard header file </span><span
+
+class="ScreenOutput5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>cpc.h</span></span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Checks the syntax of the embedded SQL statements</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>Generates the <A HREF="../../1a/8e56e94229ed49807b2c3698a9e000/content.htm">precompiler log</a>
+
+with any error messages and warnings</p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Precompiler Option
+
+check</span></h3>
+
+
+
+<p class="MsoNormal">If you choose the <A HREF="../../f7/25533d32dafb0fe10000000a114084/content.htm">precompiler option</a>
+
+<span class="ScreenOutput5">check</span> , the precompiler checks the
+
+existence of the called database tables and columns, as well as the
+
+compatibility of the data types and the access privileges of the users. <span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>It does this by sending the
+
+embedded SQL statements to the parser or database kernel.</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>A <A HREF="../../23/5f5fd653b6f64d9bb0b468a8689838/content.htm">ROLLBACK</a> resets
+
+the effects of all SQL statements executed in this way after the precompiler
+
+has completed its run.</span></p>
+
+
+
+<p class="NoteIcon5"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Only the syntax can be checked for statements with
+
+components unknown to the precompiler. These can be, for example, <A HREF="../../9d/05b8d660f77f4387d6d054d7655ecb/content.htm">dynamic SQL
+statements</a> or CONNECT statements with <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host
+variables</a>.</span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The SQL statements are executed in the order in
+
+which they appear in the source code, and not in the logical order of the
+
+program statements.</span></p>
+
+
+
+<h3>Connecting to a Database</h3>
+
+
+
+<p class="MsoNormal">Before it can check the embedded SQL statements (with the
+
+<span class="ScreenOutput5">check</span> option), the precompiler must connect
+
+to the database instance. The following rules apply:</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>If the first static SQL statement of a database session
+
+is not a <A HREF="../../28/eb166f8725c549b425870a262027ed/content.htm">CONNECT statement</a>,
+
+then all user data of the <A HREF="../../e2/6b2e99f14b1e478f666b794b38df52/content.htm">XUSER</a> user key
+
+<span class="ScreenOutput"><span style=
+
+'mso-bidi-font-family:Arial'>DEFAULT</span></span> applies.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>If the first static SQL statement of a database session
+
+is a CONNECT statement, then all data is taken from this statement, and any
+
+missing data from the XUSER user key <span class=
+
+"ScreenOutput5">DEFAULT</span>.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span>In the first database session, you can use appropriate
+
+precompiler options to override all user data.</p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

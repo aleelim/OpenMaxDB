@@ -1,0 +1,87 @@
+maxdb for Debian
+----------------
+
+This is a debianized version of the MaxDB database system. MaxDB is an
+improved and rebranded version of the SAPDB database system.
+
+
+Compliance with Debian policy results in incompatibilities with 
+official MaxDB installations via SDBINST.
+
+At the time of writing of this document, the following
+incompatibilities are known to exist and should be kept in mind if
+installations from the MaxDB Debian packages and SDBINST are to be mixed:
+
+- location of general config files:
+
+  All config files for maxdb packages are located in /etc/maxdb;
+  SDBINST places config files in /etc/opt/ and the database
+  installation directories. Also, user-local ini files are named
+  '.maxdb' in the Debian packages versus '.sdb' when installed via
+  SDBINST.
+
+  As a workaround symbolic links can be placed to point to the correct
+  config files.
+
+- location of database instance configuration/volume information:
+
+  All files relevant for a specific database instance are located
+  below /var/lib/maxdb. SDBINST places these below /var/opt/sdb.
+
+  Again, symlinks can be used for compatibility.
+
+- naming of shared libraries:
+
+  MaxDB shared libraries have a Debian policy compliant naming and
+  location, i.e. every shared library file that is installed in
+  /usr/lib has a version number appended to its name (e.g.
+  libSQLDBC.so.7.5.00). Official distributions do not have this
+  versioning. Therefore you might get into trouble trying to run
+  applications compiled with Debian shared libs on a machine having an
+  SDBINST installation and vice versa because those shared libraries
+  cannot be found.
+
+  Creating appropriate symlinks to the shared libraries should solve
+  the problem (although you have to make sure yourself that you are
+  using the correct library versions).
+
+  Currently, only the libsqlod package installs shared libraries in
+  /usr/lib.
+
+
+Both, the MaxDB Debian packages as well as SDBINST create a user sdb
+and a group sdba to which (almost) all MaxDB related files belong to.
+
+
+Documentation
+-------------
+
+Apart from the official MaxDB documentation in the maxdb-doc package
+there are various sources of information:
+
+- the MaxDB homepage at http://www.mysql.com/products/maxdb
+
+- the MaxDB mailing list at http://lists.mysql.com/maxdb. Usually
+  MaxDB developers give you a helping hand there. Be sure however to
+  mention that you are using the Debian packages of MaxDB so people
+  can take into account the differences in packaging and installation
+  paths.
+
+- there is a wiki for MaxDB/SAPDB at
+  http://sapdb.2scale.net/moin.cgi/FrontPage
+
+
+Linux Kernel 2.6
+----------------
+
+If you are using the Linux 2.6 kernel then you have to set
+LD_ASSUME_KERNEL=2.4.1 on i386 machines before starting any databases
+otherwise the MaxDB kernel will not be able to start. On other
+architectures you _must not_ do this.
+
+
+
+Last not least a big thank you to Matthias Klose for helping me with
+the packaging and for doing the uploads.
+
+ -- Martin Kittel <debian@martin-kittel.de>, Sat Jan 29 17:44:06 2005

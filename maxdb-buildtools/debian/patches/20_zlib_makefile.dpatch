@@ -1,0 +1,37 @@
+#! /bin/sh -e
+## 20_zlib_makefile.dpatch by <debian@martin-kittel.de>, thanks to Kurt Roeckx
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Use -fPIC on all Linux platforms.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-buildtools-517048/sys/src/tt/cpan/SAPDB/Install/zlib/Makefile.PL /tmp/dpep.053nyb/maxdb-buildtools-517048/sys/src/tt/cpan/SAPDB/Install/zlib/Makefile.PL
+--- maxdb-buildtools-517048/sys/src/tt/cpan/SAPDB/Install/zlib/Makefile.PL	2004-10-24 19:04:24.000000000 +0200
++++ /tmp/dpep.053nyb/maxdb-buildtools-517048/sys/src/tt/cpan/SAPDB/Install/zlib/Makefile.PL	2004-10-24 19:04:29.000000000 +0200
+@@ -61,7 +61,7 @@
+ 		$CFLAGS = "-O +Z +DD64";
+ 	} elsif ($^O =~ /^hpux/i) {
+ 		$CFLAGS = "-O +Z +DA1.1 +DS2.0";
+-	} elsif ($^O =~ /^linux/i && $Config{'archname'} =~ /.86/) {
++	} elsif ($^O =~ /^linux/i) {
+ 		$CFLAGS = "-O -fPIC";
+ 	} elsif ($^O =~ /^solaris/i) {
+ 		$CFLAGS = "-O -KPIC";

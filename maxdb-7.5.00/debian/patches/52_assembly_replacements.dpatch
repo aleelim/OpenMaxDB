@@ -1,0 +1,683 @@
+#! /bin/sh -e
+## 52_assmbly_replacements.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Use C inline assembly instead of assembler files for some source files.
+## DP: This allows for proper -fPIC compilation.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/KernelRunTime.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/KernelRunTime.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/KernelRunTime.lib	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/KernelRunTime.lib	2006-03-04 09:57:32.000000000 +0100
+@@ -64,9 +64,13 @@
+ :SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
+ &else
+ &if $COMPILER != ICC
++&if $OSSPEC in [ LINUX ]
++RTESys_MemoryBarrier.c
++&else
+ RTESys_MemoryBarrier.s
+ &endif
+ &endif
++&endif
+ RTESys_Time.c
+ RTESys_AtomicOperation.c
+ RTESys_MemoryInfo.cpp
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/SAPDB/RunTime/System.com maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/SAPDB/RunTime/System.com
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/SAPDB/RunTime/System.com	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/SAPDB/RunTime/System.com	2006-03-04 09:57:32.000000000 +0100
+@@ -124,3 +124,4 @@
+ 
+ RTESys_MemoryBarrier.s   inc=
+ RTESys_MemoryBarrier.h   inc=RTE_CompilerFeatures.h
++RTESys_MemoryBarrier.c   inc=RTESys_Spinlock.h
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/enalib.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/enalib.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/enalib.lib	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/enalib.lib	2006-03-04 09:57:32.000000000 +0100
+@@ -58,9 +58,13 @@
+ :SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
+ &else
+ &if $COMPILER != ICC
++&if $OSSPEC in [ LINUX ] and $MACH in [ I386 ]
++RTESys_MemoryBarrier.c
++&else
+ RTESys_MemoryBarrier.s
+ &endif
+ &endif
++&endif
+ 
+ ven34.c
+ ven37.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte2.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte2.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte2.lib	2006-03-04 09:57:27.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte2.lib	2006-03-04 09:57:32.000000000 +0100
+@@ -68,10 +68,6 @@
+     vsp31c  f
+     vsp32   f
+     vsp32c  f
+-&if $MACH in [ I386 ] and $OSSPEC in [ LINUX ]
+-# only for sp30lenl which is coded directly in assembler for Linux/i386
+-    vsp32a  f
+-&endif
+ &endif
+ 
+ vsp102.c    f
+@@ -88,8 +84,8 @@
+ # RTE_UniqueId generation
+ #
+     RTESys_Spinlock.c
+-&if $OS not in [ WIN32 ] && $MACH not in [ _IBMR2 ]
+-    RTESys_AsmSpinlock.c
++&if $OS not in [ WIN32 ] && $MACH not in [ I386, _IBMR2 ]
++    RTESys_AsmSpinlock.s
+ &endif
+     RTESys_AtomicOperation.c
+     RTESys_SystemInfo.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/serv.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/serv.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/serv.lnk	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/serv.lnk	2006-03-04 09:57:32.000000000 +0100
+@@ -103,9 +103,13 @@
+ :SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
+ &else
+ &if $COMPILER != ICC
++&if $OSSPEC in [ LINUX ]
++RTESys_MemoryBarrier.c
++&else
+ RTESys_MemoryBarrier.s
+ &endif
+ &endif
++&endif
+ 
+ vos41-s.c
+ vos42-s.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/splib.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/splib.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/splib.lib	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/splib.lib	2006-03-04 09:57:32.000000000 +0100
+@@ -105,10 +105,6 @@
+     vsp31c	f
+     vsp32	f
+     vsp32c	f
+-&if $MACH in [ I386 ] and $OSSPEC in [ LINUX ]
+-# only for sp30lenl which is coded directly in assembler for Linux/i386
+-    vsp32a  f
+-&endif
+ &endif
+ 
+ #vsp102.c   -> contained in common part
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlusr.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlusr.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlusr.lib	2006-03-04 09:57:27.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlusr.lib	2006-03-04 09:57:32.000000000 +0100
+@@ -48,9 +48,13 @@
+ :SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
+ &else
+ &if $COMPILER != ICC
++&if $OSSPEC in [ LINUX ]
++RTESys_MemoryBarrier.c
++&else
+ RTESys_MemoryBarrier.s
+ &endif
+ &endif
++&endif
+ 
+ vos42-u.c
+ vos43-u.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_AsmSpinlock.s maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_AsmSpinlock.s
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_AsmSpinlock.s	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_AsmSpinlock.s	2006-03-04 09:57:32.000000000 +0100
+@@ -72,121 +72,6 @@
+ ;
+ &endif
+ 
+-&if $OSSPEC = LINUX AND $MACH = I386
+-        .file  "RTESys_AsmSpinlock.s"
+-        .data
+-	    .globl  RTESys_i386CPUType
+-		.globl  RTESys_i386VendorID
+-		.globl  RTESys_i386CPUSignature
+-	    .globl  RTESys_i386FeaturesEDX
+-	    .align  4
+-RTESys_i386VendorID:     .byte '-','-','-','-','-','-','-','-','-','-','-','-',0
+-RTESys_i386CPUType:      .byte 0
+-		.align  4
+-RTESys_i386CPUSignature: .int 0
+-RTESys_i386FeaturesEDX:  .int 0
+-
+-	    .text
+-		.globl  _GetCPUType
+-	    .align  4
+-_GetCPUType:
+-# Execute CPUID instruction to determine vendor, family,
+-# model, stepping and features. For the purpose of this
+-# code, only the initial set of CPUID information is saved.
+-
+-	     push   %ebx    ################ save registers
+-
+-		 mov    $0,%eax         # set up for CPUID instruction
+-	     cpuid                  # get and save vendor ID
+-		 mov    %ebx,RTESys_i386VendorID
+-	     mov    %edx,RTESys_i386VendorID+4
+-		 mov    %ecx,RTESys_i386VendorID+8
+-	     cmpl   $1,%eax         # make sure 1 is valid input for CPUID
+-		 jl     _end_cpuid_type # if not, jump to end
+-
+-	     mov    $1,%eax
+-		 cpuid                  # get family/model/stepping/features
+-		 mov    %eax,RTESys_i386CPUSignature
+-		 mov    %edx,RTESys_i386FeaturesEDX
+-		 shrl   $8,%eax         # isolate family
+-		 and    $0x0f,%eax
+-		 mov    %al,RTESys_i386CPUType # set RTESys_CPUType with family
+-
+-_end_cpuid_type:
+-
+-	     pop    %ebx  ################### restore registers
+-		 ret
+-
+-        .globl  RTESys_AsmTestAndLock
+-        .align  4
+-		.type   RTESys_AsmTestAndLock,@function
+-RTESys_AsmTestAndLock:
+-        movl    4(%esp),%edx            # get (* addr)
+-        movl    (%edx), %eax            # get the current lock value
+-        movl    $1, %ecx                # set the intended lock value
+-
+-_lock_again:
+-        lock
+-        cmpxchg %ecx,(%edx)
+-		jne     _lock_again
+-
+-		ret
+-
+-#-------------------------------------------
+-#
+-# Old implementation not using memory barrier
+-# 
+-#        .globl  RTESys_AsmUnlock
+-#        .align  4
+-#		.type   RTESys_AsmUnlock,@function
+-#RTESys_AsmUnlock:
+-#        movl    4(%esp),%edx            # get (* addr)
+-#        movl    (%edx), %eax            # get the current lock value
+-#        xorl    %ecx,%ecx               # set the intended unlock value
+-#
+-#_unlock_again:
+-#        lock
+-#        cmpxchg %ecx,(%edx)
+-#		jne     _unlock_again			# loop until no collision detected
+-#
+-#		ret
+-#-------------------------------------------
+-#
+-# Alternative implementation using memory barrier
+-# 
+-        .globl  RTESys_AsmUnlock
+-        .align  4
+-		.type   RTESys_AsmUnlock,@function
+-RTESys_AsmUnlock:
+-        testb   $0xff,RTESys_i386CPUType   # get RTESys_i386CPUType with family
+-        jne     _got_cpu_type_unlock # GetCPUType already called?
+-        call    _GetCPUType
+-_got_cpu_type_unlock:
+-
+-        mov     RTESys_i386FeaturesEDX,%edx
+-        bt      $25,%edx                # Feature Flags Bit 25 is SSE support
+-        jc      _memory_barrier_supported_unlock  # jump if SSE is supported
+-#
+-# Cannot use memory barrier, fallback to lock cmpxchg
+-#
+-        movl    4(%esp),%edx            # get (* addr)
+-        movl    (%edx), %eax            # get the current lock value
+-        xorl    %ecx,%ecx               # set the intended unlock value
+-_unlock_again:
+-        lock
+-        cmpxchg %ecx,(%edx)
+-		jne     _unlock_again			# loop until no collision detected
+-		ret
+-#
+-# Using write memory barrier
+-#
+-_memory_barrier_supported_unlock:
+-        movl    4(%esp),%edx            # get (* addr)
+-		sfence							# write memory barrier
+-        movl    $0, (%edx)              # set the intended lock value
+-        ret
+-&endif
+-
+ &if $OSSPEC = LINUX AND $MACH = X86_64
+         .file  "RTESys_AsmSpinlock.s"
+         .text
+@@ -209,6 +94,7 @@
+          sfence							# write memory barrier
+          mov    %eax, (%rdi)            # at (* addr)
+          ret
++.section        .note.GNU-stack,"",@progbits 
+ &endif
+ 
+ &if $OSSPEC = LINUX AND $MACH = IA64
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_MemoryBarrier.c maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_MemoryBarrier.c
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_MemoryBarrier.c	1970-01-01 01:00:00.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_MemoryBarrier.c	2006-03-04 09:57:32.000000000 +0100
+@@ -0,0 +1,116 @@
++/*!---------------------------------------------------------------------
++  @file           RTESys_MemoryBarrier.c
++  @author         JoergM
++  @brief          RunTime: Memory Barrier C Routines
++  @see            
++
++\if EMIT_LICENCE
++
++    ========== licence begin  GPL
++    Copyright (c) 2001-2004 SAP AG
++
++    This program is free software; you can redistribute it and/or
++    modify it under the terms of the GNU General Public License
++    as published by the Free Software Foundation; either version 2
++    of the License, or (at your option) any later version.
++
++    This program is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++    GNU General Public License for more details.
++
++    You should have received a copy of the GNU General Public License
++    along with this program; if not, write to the Free Software
++    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++    ========== licence end
++
++
++\endif
++---------------------------------------------------------------------*/
++
++
++
++
++/*===========================================================================*
++ *  INCLUDES                                                                 *
++ *===========================================================================*/
++
++#include "RunTime/System/RTESys_Spinlock.h"
++
++/*===========================================================================*
++ *  DEFINES                                                                  *
++ *===========================================================================*/
++
++/*===========================================================================*
++ *  MACROS                                                                   *
++ *===========================================================================*/
++
++/*===========================================================================*
++ *  STRUCTURES, TYPES, UNIONS ...                                            *
++ *===========================================================================*/
++
++/*===========================================================================*
++ *  STATIC/INLINE FUNCTION PROTOTYPES                                        *
++ *===========================================================================*/
++
++/*===========================================================================*
++ *  METHODS                                                                  *
++ *===========================================================================*/
++
++#if defined(LINUX) && defined(I386)
++
++/*LINUX && I386*/ void RTESys_WriteMemoryBarrier (void)
++/*LINUX && I386*/ {
++/*LINUX && I386*/     if (RTESys_i386CPUType == 0)
++/*LINUX && I386*/         _GetCPUType();
++/*LINUX && I386*/ 
++/*LINUX && I386*/     asm volatile (
++/*LINUX && I386*/         "bt      $25,%0       # Feature Flags Bit 25 is SSE support\n\t"
++/*LINUX && I386*/         "jc      0f           # jump if SSE is supported\n\t"
++/*LINUX && I386*/         "lock\n\t"
++/*LINUX && I386*/         "addl    $0,(%%esp)\n\t"
++/*LINUX && I386*/         "jmp     1f\n\t"
++/*LINUX && I386*/         "0:      sfence\n\t"
++/*LINUX && I386*/         "1:"
++/*LINUX && I386*/         :
++/*LINUX && I386*/         : "r" (RTESys_i386FeaturesEDX)
++/*LINUX && I386*/         : "memory");
++/*LINUX && I386*/ }
++
++/*LINUX && I386*/ void RTESys_ReadMemoryBarrier (void)
++/*LINUX && I386*/ {
++/*LINUX && I386*/     if (RTESys_i386CPUType == 0)
++/*LINUX && I386*/         _GetCPUType();
++/*LINUX && I386*/ 
++/*LINUX && I386*/     asm volatile (
++/*LINUX && I386*/         "bt      $26,%0       # Feature Flags Bit 25 is SSE support\n\t"
++/*LINUX && I386*/         "jc      0f           # jump if SSE is supported\n\t"
++/*LINUX && I386*/         "lock\n\t"
++/*LINUX && I386*/         "addl    $0,(%%esp)\n\t"
++/*LINUX && I386*/         "jmp     1f\n\t"
++/*LINUX && I386*/         "0:      lfence\n\t"
++/*LINUX && I386*/         "1:"
++/*LINUX && I386*/         :
++/*LINUX && I386*/         : "r" (RTESys_i386FeaturesEDX)
++/*LINUX && I386*/         : "memory");
++/*LINUX && I386*/ }
++
++/*LINUX && I386*/ void RTESys_MemoryBarrier (void)
++/*LINUX && I386*/ {
++/*LINUX && I386*/     if (RTESys_i386CPUType == 0)
++/*LINUX && I386*/         _GetCPUType();
++/*LINUX && I386*/ 
++/*LINUX && I386*/     asm volatile (
++/*LINUX && I386*/         "bt      $26,%0       # Feature Flags Bit 25 is SSE support\n\t"
++/*LINUX && I386*/         "jc      0f           # jump if SSE is supported\n\t"
++/*LINUX && I386*/         "lock\n\t"
++/*LINUX && I386*/         "addl    $0,(%%esp)\n\t"
++/*LINUX && I386*/         "jmp     1f\n"
++/*LINUX && I386*/         "0:      mfence\n"
++/*LINUX && I386*/         "1:"
++/*LINUX && I386*/         :
++/*LINUX && I386*/         : "r" (RTESys_i386FeaturesEDX)
++/*LINUX && I386*/         : "memory");
++/*LINUX && I386*/ }
++
++#endif
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_MemoryBarrier.s maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_MemoryBarrier.s
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_MemoryBarrier.s	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_MemoryBarrier.s	2006-03-04 09:57:32.000000000 +0100
+@@ -363,80 +363,6 @@
+ ;-------------------------------------------------------------------------
+ &endif
+ 
+-&if  $MACH = I386 and $OSSPEC = LINUX
+-
+-#==========================================================================
+-# LINUX Intel coding could be derived from Windows code above...
+-#==========================================================================
+-	.file	"RTESys_MemoryBarrier.s"
+-    .text
+-
+-    .globl  RTESys_WriteMemoryBarrier
+-    .align  4
+-RTESys_WriteMemoryBarrier:
+-    testb   $0xff,RTESys_i386CPUType   # get RTESys_i386CPUType with family
+-    jne     _dont_get_cpu_type_wmb  # GetCPUType already called?
+-    call    _GetCPUType
+-_dont_get_cpu_type_wmb:
+-
+-    mov     RTESys_i386FeaturesEDX,%edx
+-    bt      $25,%edx                # Feature Flags Bit 25 is SSE support
+-    jc      _sse_or_sse2_supported  # jump if SSE is supported
+-
+-    lock
+-    addl    $0,(%esp)
+-    ret
+-
+-_sse_or_sse2_supported:
+-    sfence
+-    ret
+-
+-    .globl  RTESys_ReadMemoryBarrier
+-    .align  4
+-RTESys_ReadMemoryBarrier:
+-    testb   $0xff,RTESys_i386CPUType    # get RTESys_i386CPUType with family
+-    jne     _dont_get_cpu_type_rmb  # GetCPUType already called?
+-    call    _GetCPUType
+-_dont_get_cpu_type_rmb:
+-
+-    mov     RTESys_i386FeaturesEDX,%edx
+-    bt      $26,%edx                # Feature Flags Bit 26 is SSE2 support
+-    jc      _sse2_supported         # jump if SSE2 is supported
+-
+-    lock
+-    addl    $0,(%esp)
+-    ret
+-
+-_sse2_supported:
+-    lfence
+-    ret
+-
+-    .globl  RTESys_MemoryBarrier
+-    .align  4
+-RTESys_MemoryBarrier:
+-    testb   $0xff,RTESys_i386CPUType    # get RTESys_i386CPUType with family
+-    jne     _dont_get_cpu_type_mb   # GetCPUType already called?
+-    call    _GetCPUType
+-_dont_get_cpu_type_mb:
+-
+-    mov     RTESys_i386FeaturesEDX,%edx
+-    bt      $26,%edx                # Feature Flags Bit 26 is SSE2 support
+-    jc      _sse2_supported2        # jump if SSE2 is supported
+-
+-    lock
+-    addl    $0,(%esp)
+-    ret
+-
+-_sse2_supported2:
+-    mfence
+-    ret
+-
+-&endif
+-
+-&if  $ASCOMMENT
+-;-------------------------------------------------------------------------
+-&endif
+-
+ &if  $MACH = IA64 and $OSSPEC = LINUX
+ #--------------------------------------------------------------------------------------------------------------
+ #   changed to using inline assembler in RTESys_MemoryBarrier.h ... 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_Spinlock.c maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_Spinlock.c
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_Spinlock.c	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_Spinlock.c	2006-03-04 09:57:32.000000000 +0100
+@@ -149,6 +149,128 @@
+ /*LINUX && SDBonPPC64*/ }
+ #endif /* LINUX && SDBonPPC64*/
+ 
++
++#if defined(LINUX) && defined(I386)
++/*LINUX && I386*/ unsigned char RTESys_i386CPUType     = 0;
++/*LINUX && I386*/ int           RTESys_i386FeaturesEDX = 0;
++/*LINUX && I386*/ 
++/*LINUX && I386*/ static char RTESys_i386VendorID[]    = "------------";
++/*LINUX && I386*/ static int  RTESys_i386CPUSignature  = 0;
++/*LINUX && I386*/ 
++/*LINUX && I386*/ /*LINUX && I386*/ void _GetCPUType (void)
++/*LINUX && I386*/ {
++/*LINUX && I386*/ /* Execute CPUID instruction to determine vendor, family,  */
++/*LINUX && I386*/ /* model, stepping and features. For the purpose of this   */
++/*LINUX && I386*/ /* code, only the initial set of CPUID information is      */
++/*LINUX && I386*/ /* saved.                                                  */
++/*LINUX && I386*/     int _eax, _ebx, _ecx, _edx, cputype;
++/*LINUX && I386*/     int *p;
++/*LINUX && I386*/ 
++/*LINUX && I386*/     asm volatile (
++/*LINUX && I386*/         "push   %%ebx\n\t"
++/*LINUX && I386*/         "push   %%ecx\n\t"
++/*LINUX && I386*/         "push   %%edx\n\t"
++/*LINUX && I386*/         "cpuid\n\t"
++/*LINUX && I386*/         "mov %%ebx,%1\n\t"
++/*LINUX && I386*/         "mov %%ecx,%2\n\t"
++/*LINUX && I386*/         "mov %%edx,%3\n\t"
++/*LINUX && I386*/         "pop    %%edx\n\t"
++/*LINUX && I386*/         "pop    %%ecx\n\t"
++/*LINUX && I386*/         "pop    %%ebx\n\t"
++/*LINUX && I386*/          :
++/*LINUX && I386*/         "=a" (_eax),
++/*LINUX && I386*/          "=m" (_ebx),
++/*LINUX && I386*/          "=m" (_ecx),
++/*LINUX && I386*/          "=m" (_edx)
++/*LINUX && I386*/         :
++/*LINUX && I386*/         "0" (0)
++/*LINUX && I386*/         );
++/*LINUX && I386*/ 
++/*LINUX && I386*/     p = (int*) RTESys_i386VendorID;
++/*LINUX && I386*/     *p++ = _ebx;
++/*LINUX && I386*/     *p++ = _edx;
++/*LINUX && I386*/     *p++ = _ecx;
++/*LINUX && I386*/ 
++/*LINUX && I386*/     if (_eax == 1)
++/*LINUX && I386*/     {
++/*LINUX && I386*/         asm (
++/*LINUX && I386*/         "push   %%ebx\n\t"
++/*LINUX && I386*/         "push   %%ecx\n\t"
++/*LINUX && I386*/         "push   %%edx\n\t"
++/*LINUX && I386*/         "cpuid\n\t"
++/*LINUX && I386*/         "mov    %%eax,%0\n\t"
++/*LINUX && I386*/         "mov    %%edx,%1\n\t"
++/*LINUX && I386*/         "shrl   $8,%%eax         # isolate family\n\t"
++/*LINUX && I386*/         "and    $0x0f,%%eax\n\t"
++/*LINUX && I386*/         "mov    %%al,%2 # set RTESys_CPUType with family\n\t"
++/*LINUX && I386*/         "pop    %%edx\n\t"
++/*LINUX && I386*/         "pop    %%ecx\n\t"
++/*LINUX && I386*/         "pop    %%ebx\n\t"
++/*LINUX && I386*/         :
++/*LINUX && I386*/         "=m" (_eax),
++/*LINUX && I386*/         "=m" (_edx),
++/*LINUX && I386*/         "=m" (cputype)
++/*LINUX && I386*/         :
++/*LINUX && I386*/         "a" (1)
++/*LINUX && I386*/         );
++/*LINUX && I386*/ 
++/*LINUX && I386*/         RTESys_i386CPUType      = cputype;
++/*LINUX && I386*/         RTESys_i386CPUSignature = _eax;
++/*LINUX && I386*/         RTESys_i386FeaturesEDX  = _edx;
++/*LINUX && I386*/     }
++/*LINUX && I386*/ }
++/*LINUX && I386*/ 
++/*LINUX && I386*/ SAPDB_Bool RTESys_CTestAndLock( RTE_Lock * lock )
++/*LINUX && I386*/ {
++/*LINUX && I386*/     int oldval;
++/*LINUX && I386*/ 
++/*LINUX && I386*/     asm volatile (
++/*LINUX && I386*/         "movl    (%1), %%eax\n\t"
++/*LINUX && I386*/         "movl    $1, %%ecx\n\t"
++/*LINUX && I386*/         "1:\n\t"
++/*LINUX && I386*/         "lock\n\t"
++/*LINUX && I386*/         "cmpxchg %%ecx,(%%edx)\n\t"
++/*LINUX && I386*/         "jne     1b\n\t"
++/*LINUX && I386*/         : "=&a" (oldval)
++/*LINUX && I386*/         : "d" (lock)
++/*LINUX && I386*/         : "%ecx", "memory");
++/*LINUX && I386*/     return oldval == 1;
++/*LINUX && I386*/ }
++/*LINUX && I386*/ 
++/*LINUX && I386*/ void RTESys_CUnlock( RTE_Lock *lock )
++/*LINUX && I386*/ {
++/*LINUX && I386*/     if (RTESys_i386CPUType == 0)
++/*LINUX && I386*/         _GetCPUType();
++/*LINUX && I386*/ 
++/*LINUX && I386*/     int cpuFeatures;
++/*LINUX && I386*/     cpuFeatures = RTESys_i386FeaturesEDX;
++/*LINUX && I386*/ 
++/*LINUX && I386*/     asm volatile (
++/*LINUX && I386*/         "mov     %1,%%eax\n\t"
++/*LINUX && I386*/         "bt      $25,%%eax    # Feature Flags Bit 25 is SSE support\n\t"
++/*LINUX && I386*/         "jc      3f           # jump if SSE is supported\n\t"
++/*LINUX && I386*/         "#\n\t"
++/*LINUX && I386*/         "# Cannot use memory barrier, fallback to lock cmpxchg\n\t"
++/*LINUX && I386*/         "#\n\t"
++/*LINUX && I386*/         "movl    %0, %%edx            # get the current lock value\n\t"
++/*LINUX && I386*/         "xorl    %%ecx,%%ecx               # set the intended unlock value\n\t"
++/*LINUX && I386*/         "2:\n\t"
++/*LINUX && I386*/         "lock\n\t"
++/*LINUX && I386*/         "cmpxchg %%ecx,(%%edx)\n\t"
++/*LINUX && I386*/         "jne     2b                   # loop until no collision detected\n\t"
++/*LINUX && I386*/         "jmp 4f\n\t"
++/*LINUX && I386*/         "#\n\t"
++/*LINUX && I386*/         "# Using write memory barrier \n\t"
++/*LINUX && I386*/         "#\n\t"
++/*LINUX && I386*/         "3:      sfence               # write memory barrier\n\t"
++/*LINUX && I386*/         "movl    $0, (%0)              # set the intended lock value\n\t"
++/*LINUX && I386*/         "4:\n\t"
++/*LINUX && I386*/         :
++/*LINUX && I386*/         : "r" (lock), "r" (cpuFeatures)
++/*LINUX && I386*/         : "%eax", "%ecx", "%edx", "memory");
++/*LINUX && I386*/ }
++#endif
++
+ /*!--------------------------------------------------------------------
+    @description    Lock a given spinlock
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_Spinlock.h maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_Spinlock.h
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_Spinlock.h	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_Spinlock.h	2006-03-04 09:57:32.000000000 +0100
+@@ -188,6 +188,13 @@
+ externC bool RTESys_CTestAndLock( RTE_Lock * lock );
+ #define RTESys_TestAndLock(lock_) RTESys_CTestAndLock((RTE_Lock *)lock_)
+ 
++#elif defined(LINUX) && defined(I386)
++extern unsigned char RTESys_i386CPUType;
++extern int           RTESys_i386FeaturesEDX;
++externC void _GetCPUType (void);
++externC SAPDB_Bool RTESys_CTestAndLock (RTE_Lock * lock);
++#define RTESys_TestAndLock(lock_) RTESys_CTestAndLock((RTE_Lock *)lock_)
++
+ #elif defined(WIN32)
+ #define RTESys_TestAndLock(lock_) (InterlockedExchange(lock_, 1)!=0)
+ 
+@@ -268,6 +275,10 @@
+ externC void RTESys_CUnlock(RTE_Lock *lock);
+ #define RTESys_Unlock(lock_) RTESys_CUnlock((RTE_Lock *)lock_)
+ 
++#elif defined(LINUX) && defined(I386)
++externC void RTESys_CUnlock(RTE_Lock *lock);
++#define RTESys_Unlock(lock_) RTESys_CUnlock((RTE_Lock *)lock_)
++
+ #elif defined(WIN32)
+ #define RTESys_Unlock(lock_) InterlockedExchange(lock_, 0)
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/en/ven76a maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/en/ven76a
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/en/ven76a	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/en/ven76a	2006-03-04 09:57:32.000000000 +0100
+@@ -122,6 +122,7 @@
+     lock
+     movl (%esp),%eax
+ 	ret	
++.section        .note.GNU-stack,"",@progbits 
+ & endif
+ 
+ &if  $MACH = ALPHA and $OSSPEC = OSF1
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/sp/vsp32 maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/sp/vsp32
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/sp/vsp32	2006-03-04 09:57:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/sp/vsp32	2006-03-04 09:57:32.000000000 +0100
+@@ -153,14 +153,12 @@
+                     skip_val  : tsp00_C2;
+                     start_pos : tsp00_Int4;
+                     length    : tsp00_Int4) : tsp00_Int4;
+-&       if $MACH not in [ I386 ]
+  
+         FUNCTION
+               s30lenl (VAR str : tsp00_MoveObj;
+                     val : char;
+                     start : tsp00_Int4;
+                     cnt : tsp00_Int4) : tsp00_Int4;
+-&       endif
+  
+         PROCEDURE
+               s30gpnt (pstart : tsp00_Int4;
+@@ -942,7 +940,6 @@
+ (*ENDIF*) 
+ END;
+  
+-&if $MACH not in [ I386 ] or $OS in [ OS2, WIN32 ]
+ (*------------------------------*) 
+  
+ FUNCTION
+@@ -975,7 +972,6 @@
+ (*ENDIF*) 
+ END;
+  
+-&endif not in [ I386 ]
+ (*------------------------------*) 
+  
+ PROCEDURE

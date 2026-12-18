@@ -1,0 +1,241 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:54:50 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="BD726A3E54A2E946E10000000A114084">
+
+<meta name="LOIO_GUID" content="28A84E3D3E760645E10000000A114084">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Generating Structure Definitions (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph9 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon9 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "28a84e3d3e760645e10000000a114084";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Generating Structure Definitions</span>&nbsp;<A HREF="../../28/a84e3d3e760645e10000000a114084/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use the <A HREF="../../f2/b1219d1b9646b0ae248a7a5a95a33e/content.htm">INCLUDE DECLARE
+statement</a> to generate a file </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+&lt;file_name&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> from a database table or database procedure. This
+
+file derives a corresponding structure definition from the structure of the
+
+database table. You can use this structure definition to declare <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host variables</a> and
+
+the corresponding <A HREF="../../c2/5a4f3db8fad824e10000000a114084/content.htm">indicator
+variables</a>.</span></p>
+
+
+
+<p class="NoteIcon9"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+table has been defined as follows:</span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+CREATE TABLE example (<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>A FIXED (5),<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>B FIXED (8),<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>C FIXED (5, 2),<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>D FLOAT (5),<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>E CHAR (80))</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The application program can then contain the
+
+following statements:</span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL BEGIN DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL INCLUDE "example.h" TABLE example AS STRUCT IND;</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+struct example s, sa[10], *sp;</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+struct iexample indi;</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL END DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL SELECT * FROM example;</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL FETCH INTO :s :indi;</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL FETCH INTO :sa[4] :indi;</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sp = &amp;sa[9];</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL FETCH INTO :sp :indi;</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The include statement generates the following
+
+declarations:</span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+struct example {short A;long B;float C,D;char E [81];};</span></span></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>and</span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+struct iexample {short IA, IB, IC, ID, IE;};</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

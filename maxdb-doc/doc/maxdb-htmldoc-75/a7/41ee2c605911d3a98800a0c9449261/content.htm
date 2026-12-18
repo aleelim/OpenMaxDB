@@ -1,0 +1,430 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:47 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="71DB0B40C6C01961E10000000A155106">
+
+<meta name="LOIO_GUID" content="A741EE2C605911D3A98800A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>statement (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }span.ScreenOutput13 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a741ee2c605911d3a98800a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>statement</span>&nbsp;<A HREF="../../a7/41ee2c605911d3a98800a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>statement</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> is a syntax element that is used in a <A HREF="../../a7/41ee29605911d3a98800a0c9449261/content.htm">routine</a>. The
+
+statements specified in the </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>statement</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> syntax description can be used
+
+to define a database procedure (see <A HREF="../../a7/41ee11605911d3a98800a0c9449261/content.htm">CREATE DBPROC
+statement</a>), ar trigger (see <A HREF="../../a7/41ee0b605911d3a98800a0c9449261/content.htm">CREATE TRIGGER
+statement</a>), or a database function (siehe <A HREF="../../5a/962f81d1cbbb408c11829eb08051f3/content.htm">CREATE FUNCTION
+statement</a>).</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;statement&gt; ::= BEGIN &lt;statement_list&gt;
+
+END | BREAK | CONTINUE | CONTINUE EXECUTE <br>
+
+| &lt;if_statement&gt; | &lt;while_statement&gt; |
+
+&lt;assignment_statement&gt; | &lt;case_statement&gt;<br>
+
+| RETURN [&lt;expression&gt;]<br>
+
+| STOP (&lt;expression&gt; [,&lt;expression&gt;] )<br>
+
+| TRY &lt;statement_list&gt;; CATCH &lt;statement&gt;<br>
+
+| &lt;routine_sql_statement&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;statement_list&gt; ::= &lt;statement&gt; |
+
+&lt;statement_list&gt; ; &lt;statement&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;if_statement&gt; ::= IF &lt;search_condition&gt;
+
+THEN &lt;statement&gt; [ELSE &lt;statement&gt;]<br>
+
+&lt;while_statement&gt; ::= WHILE &lt;search_condition&gt; DO
+
+&lt;statement&gt;<br>
+
+&lt;assignment_statement&gt; ::= [SET] &lt;variable_name&gt; =
+
+&lt;expression&gt;<br>
+
+&lt;case_statement&gt; ::= &lt;simple_case_statement&gt; |
+
+&lt;searched_case_statement&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;routine_sql_statement&gt; ::= <br>
+
+&nbsp;&nbsp;&lt;call_statement&gt; | &lt;close_statement&gt; |
+
+&lt;create_table_temp&gt; | &lt;drop_table_temp&gt;<br>
+
+| &lt;declare_cursor_statement&gt; | &lt;delete_statement&gt; |
+
+&lt;fetch_statement&gt;<br>
+
+| &lt;insert_statement&gt; | &lt;lock_statement&gt;<br>
+
+| &lt;select_statement&gt; | &lt;named_select_statement&gt; |
+
+&lt;single_select_statement&gt;<br>
+
+| &lt;subtrans_statement&gt; | &lt;update_statement&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;variable_name&gt; ::=
+
+&lt;identifier&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;create_table_temp&gt; :: =
+
+&lt;create_table_statement&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> for creating temporary tables, that is, the <A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm">table_name</a> in
+
+the CREATE TABLE statement must have the format </span><span class=
+
+"ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>TEMP.&lt;identifier&gt;</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;drop_table_temp&gt;
+
+::= DROP TABLE TEMP.&lt;identifier&gt;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression</a>,
+
+<A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search_condition</a>,
+
+</span><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><A HREF="../../be/4ad42f85714c45870e6d1e16ba7ab8/content.htm">simple_case_statement</a></span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>, <A HREF="../../0a/191ca01377384dbf872d5391adf3cf/content.htm">searched_case_statement</a>,
+
+<A HREF="../../a7/41ee17605911d3a98800a0c9449261/content.htm">call_statement</a>, <A HREF="../../40/1311fa2fa511d3a98100a0c9449261/content.htm">close_statement</a>,
+
+<A HREF="../../6d/117c14d14811d2a97400a0c9449261/content.htm">create_table_statement</a>,
+
+<A HREF="../../40/13120f2fa511d3a98100a0c9449261/content.htm">declare_cursor_statement</a>;
+
+<A HREF="../../34/ee7fbd293911d3a97d00a0c9449261/content.htm">delete_statement</a>,
+
+<A HREF="../../40/1311f72fa511d3a98100a0c9449261/content.htm">fetch_statement</a>,
+
+<A HREF="../../34/ee7fb7293911d3a97d00a0c9449261/content.htm">insert_statement</a>,
+
+<A HREF="../../5e/eba673440a11d3a98200a0c9449261/content.htm">lock_statement</a>, <A HREF="../../40/1312152fa511d3a98100a0c9449261/content.htm">select_statement</a>,
+
+<A HREF="../../40/1312122fa511d3a98100a0c9449261/content.htm">named_select_statement</a>,
+
+<A HREF="../../40/1311fd2fa511d3a98100a0c9449261/content.htm">single_select_statement</a>,
+
+<A HREF="../../5e/eba670440a11d3a98200a0c9449261/content.htm">subtrans_statement</a>,
+
+<A HREF="../../34/ee7fba293911d3a97d00a0c9449261/content.htm">update_statement</a>,
+
+<A HREF="../../04/72c564a93a11d2a97100a0c9449261/content.htm">identifier</a>
+
+</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Variables specified in a <A HREF="../../a7/41ee29605911d3a98800a0c9449261/content.htm">routine</a> can be
+
+assigned a value with the </span><span class="ScreenOutput13"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>assignment
+
+statement</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Control
+
+Structures</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+<b>IF statement</b> (</span><span class="ScreenOutput13"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>if_statement</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>) first evaluates the <A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search condition</a>.
+
+If this is fulfilled, the statement specified in the THEN branch is executed.
+
+Otherwise, the statement in the ELSE branch (if defined) is
+
+executed.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+<b>WHILE statement</b> (</span><span class="ScreenOutput13"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>while_statement</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>) enables statements to be repeated in
+
+response to certain conditions. The statement is executed as long as the
+
+specified search condition is true. The condition is checked, in particular,
+
+before the statement is executed for the first time. This means that the
+
+statement may not be executed at all. By specifying <b>BREAK</b>, you can exit
+
+the loop straight away, without checking the condition. If <b>CONTINUE</b> is
+
+specified in the loop, the condition is re-evaluated immediately and the loop
+
+is processed again or exited, depending on the result.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+<b>CASE statement</b> (</span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>case_statement</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>) allows the conditional
+
+execution of a statement, dependent on search conditions or the equality of
+
+operators. There are simple and general CASE statements.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>RETURN</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>CREATE
+
+DBPROC and CREATE TRIGGER statement: Specifying <b>RETURN</b> enables you to
+
+exit the surrounding database procedure immediately without causing errors.
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>CREATE
+
+FUNCTION statement: Specifying <b>RETURN &lt;expression&gt;</b> enables you to
+
+exit the database function while specifying the function value </span><span
+
+class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;expression&gt;</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> at the same time.</span></p>
+
+
+
+<h4><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Troubleshooting</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If an
+
+SQL error occurs in the statement list between <b>TRY</b> and <b>CATCH</b>,
+
+the system branches directly to the statement that follows CATCH. The actual
+
+troubleshooting routine can be programmed in this statement. If <b>CONTINUE
+
+EXECUTE</b> is executed here, the system jumps directly to the point after the
+
+statement that triggered the error.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database procedure is interrupted immediately when the <b>STOP</b> function is
+
+invoked. The value of the first parameter of the STOP function is the return
+
+or error message that the application receives as the result of the database
+
+procedure call. An error text can also be returned.</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>SQL Statements
+
+(routine_sql_statement)</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+tables in the SQL statements (</span><span class="ScreenOutput13"><span lang=
+
+"EN-US" style=
+
+'mso-ansi-language:EN-US'>routine_sql_statement</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>) of the database procedure must
+
+always be complete, that is, with the owner specified. In the case of SELECT
+
+statements, a full statement of the table name in the <A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm">FROM clause</a> is
+
+sufficient. </span></p>
+
+
+
+<h4><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Restrictions</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+statement list (</span><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>statement_list</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>) must not contain more than 255 SQL
+
+statements. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+length of an SQL statement (</span><span class="ScreenOutput13"><span lang=
+
+"EN-US" style=
+
+'mso-ansi-language:EN-US'>routine_sql_statement</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>) must not exceed approximately 8 KB.
+
+</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

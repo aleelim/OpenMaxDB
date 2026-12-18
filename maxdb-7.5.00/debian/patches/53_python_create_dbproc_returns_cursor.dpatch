@@ -1,0 +1,39 @@
+#! /bin/sh -e
+## 53_python_create_dbproc_returns_cursor.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Fixes signal 11 on CREATE DBPROC returning a cursor for python interface
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Script_sqlPython.c maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Script_sqlPython.c
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Script_sqlPython.c	2006-03-04 09:58:04.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Script_sqlPython.c	2006-03-04 09:58:14.000000000 +0100
+@@ -4807,7 +4807,9 @@
+     if (i28findpart (session, sp1pk_serial)) {
+         setSerialEntries (session, result);
+     }
+-    if (i28findpart (session, sp1pk_resulttablename)) {
++    if (i28findpart (session, sp1pk_resulttablename)
++        && (session->segment->variant.C_4.sp1r_function_code_F != csp1_create_procedure_fc))
++    {
+         createResultSetFromReply (session, result);
+     }
+     if (i28findpart (session, sp1pk_data)) {

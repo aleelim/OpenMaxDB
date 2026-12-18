@@ -1,0 +1,923 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:53:02 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="368926406F2C185DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="19F832A95D4611D4AA1500A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Displaying Status Information for the Database Instance (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.TableText16 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }span.ScreenOutput16 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "19f832a95d4611d4aa1500a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'font-size:16.0pt; mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:  EN-US'>Displaying Status Information for the Database Instance</span>&nbsp;<A HREF="../../19/f832a95d4611d4aa1500a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h3>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You display
+
+the information given under</span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&lt;info_id&gt;</span></b><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You have the
+
+DBM operator authorization <A HREF="../../4a/c7414645d011d4aa1100a0c9430730/content.htm">DBInfoRea<span style=
+'font-family:"Times New Roman"'>d</span></a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You have
+
+started an <A HREF="../../19/f832b85d4611d4aa1500a0c9430730/content.htm">SQL
+session</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>info &lt;info_id&gt;</span></b></p>
+
+
+
+<h4><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Option </span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New";mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>&lt;info_id&gt;</span></h4>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'margin-left:.9pt;border-collapse:collapse;border:none;mso-border-alt: solid  windowtext  .75pt;mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:  .75pt  solid  windowtext;mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>BADVOLUMES</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Damaged <A HREF="../../e5/e44de96b306f429b55d11bfc7f7995/content.htm">volumes</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>BADIDX</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Damaged indexes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>CACHES</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Accesses to the <A HREF="../../67/b9f10024a7734bb62bceaea54b7e90/content.htm">caches</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>CLSCON</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>SAP liveCache class container (only for <A HREF="../../be/35455a0962f24a87e12d8d3031015c/content.htm">database instance type
+liveCache</a>)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>COLUMNS</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Columns of database instance tables</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>DATA</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../18/d2f3ab57e0194ebd0ccae55301db9d/content.htm">Data
+volumes</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>VOLUMES</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Volumes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>DISABLEDIDX</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Deactivated indexes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>EVENTS</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Active events</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>INDEXES</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Database instance indexes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>INFOS</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Available information</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>IO</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Read and write operations</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>LOCKS</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">Locks</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>LOG</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Log status (see also <A HREF="../../e3/e693df6e23b94fb953b780cf8e28e5/content.htm">Logging</a>)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>OMSCACHES</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>liveCache caches (only for liveCache instance type)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>OMSMON</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>liveCache monitors (only for liveCache instance type)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>PARAMS</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../bd/5a028564adcb43b4259580bca22a7e/content.htm">Database
+Parameters</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>STATE</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Short description of the status of the database instance</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>SYSDDCONFIG</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Internal configuration</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>SYSDDMONITOR</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Internal monitors</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>SYSDDSRVDB</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Internal database status</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>TABLES</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Database instance tables</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>UNUSEDIDX</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Unused indexes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>UPDSTAT</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Update of
+
+the statistics for the Optimizer is possible (<b style=
+
+'mso-bidi-font-weight:normal'><span style='color:navy'>see also: </span></b><i
+
+style='mso-bidi-font-style:normal'><span style=
+
+'color:black'>Optimizer</span></i>)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>UPDSTATW</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Statistics must be updated for the Optimizer</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>USERS</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Logged on <A HREF="../../b7/deb93a4b15cb42a14afde79c88f2d9/content.htm">database
+users</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes'>
+
+<td width="123" valign="top" style=
+
+'width:92.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>VERSIONS</span></p>
+
+</td>
+
+<td width="384" valign="top" style=
+
+'width:4.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Version of the database software</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput16"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>OK&lt;NL&gt;<br>
+
+(END|CONTINUE)&lt;NL&gt;<br>
+
+&lt;description_record&gt;&lt;NL&gt;<br>
+
+&lt;info_record&gt;&lt;NL&gt;<br>
+
+&lt;info_record&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.75pt  solid  windowtext;  mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput16"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>END</span></span></p>
+
+</td>
+
+<td width="330" valign="top" style=
+
+'width:247.5pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Result set output complete</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput16"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; text-transform:uppercase;mso-ansi-language:EN-US'>Continue</span></span></p>
+
+</td>
+
+<td width="330" valign="top" style=
+
+'width:247.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText16" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>More result data ready</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The
+
+description line</span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><span class=
+
+"ScreenOutput16"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;description_record&gt;</span></span><span lang=
+
+"EN-US" style='font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>contains the
+
+names of the fields of the following information</span><span lang="EN-US"
+
+style='font-family:"Times New Roman";mso-ansi-language:EN-US'> lines
+
+</span><span class="ScreenOutput16"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&lt;info_record&gt;</span></span><span lang="EN-US"
+
+style='font-family: "Times New Roman";mso-ansi-language:EN-US'>.</span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> </span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

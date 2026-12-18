@@ -1,0 +1,401 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:19:32 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="FE8D2640AB2C195DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="DFCF469457B4D941A1D2E8C4F04199C5">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>UNICODE (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-family:Arial; font-style:italic; }span.ScreenOutput { font-family:"Courier New"; }p.NoteIcon10 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph10 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText10 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}span.Object10 { font-family:Arial; font-style:italic;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "dfcf469457b4d941a1d2e8c4f04199c5";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>UNICODE</span>&nbsp;<A HREF="../../df/cf469457b4d941a1d2e8c4f04199c5/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Data
+
+types such as CHAR ASCII are mainly suited to English and central European
+
+languages. With other character sets, a code attribute is usually used for
+
+these data types. This code attribute uses a different presentation code from
+
+ASCII, even for internal storage in the database system. This causes problems
+
+if you want to access these database systems using a different character set,
+
+or if you want to exchange data between database systems with different
+
+character sets.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can avoid these problems by using character coding in accordance with UNICODE.
+
+UNICODE is an international standard and is able to express any characters
+
+used in an alphabet in a single character set.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+metadata and application data, a UNICODE database implements UNICODE in
+
+accordance with ISO 10646. Internally, the data is stored in UTF-16/UCS-2.
+
+</span></p>
+
+
+
+<p class="NoteIcon10"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The storage of data in the UTF-16/UCS-2 format
+
+requires twice as much memory as storage in ASCII. This is because the data is
+
+encoded as 16 bit instead of 8 bit.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>UNICODE in Database
+
+Interfaces</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>SQL
+
+statements can contain both UNICODE literals and UNICODE identifiers. The
+
+prerequisite for implementing these SQL statements in a <A HREF="../../13/7e05c2acfead44ade8183219051298/content.htm">UNICODE-compliant
+database instance</a> is a UNICODE-compliant client (C/C++ Precompiler, JDBC,
+
+ODBC, or the <A HREF="../../37/b7ed8dbd82cf45958de4a0f329dfa4/content.htm">query tools</a> SQL
+
+Studio and Web SQL Studio).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../c8/18f0dac93f3b4ab8d3f3753519537f/content.htm">database
+interfaces</a> JDBC, ODBC, the C/C++ Precompiler, and Python support
+
+UNICODE.</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;mso-table-layout-alt:fixed;border:none; mso-border-alt:solid windowtext .75pt;mso-padding-alt:0in 5.4pt 0in 5.4pt; mso-border-insideh:.75pt solid windowtext;mso-border-insidev:.75pt solid windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="168" valign="top" style=
+
+'width:125.85pt;border:solid windowtext 1.0pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>Database Interface</span></b></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>Special UNICODE Features</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;page-break-inside:avoid'>
+
+<td width="168" valign="top" style=
+
+'width:125.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>JDBC</span></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Since
+
+Java works with UNICODE strings, it can read and write UNICODE columns. If you
+
+also want to use UNICODE in SQL statements, set the UNICODE CONNECT property
+
+to </span><span class="ScreenOutput"><i><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>true</span></i></span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>. SQL
+
+statements are then sent to the database instance in UTF-16/UCS-2
+
+format.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>See
+
+also <A HREF="../../9f/283450149aa5418d52bbedf7fd9c9b/content.htm">Example</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2;page-break-inside:avoid'>
+
+<td width="168" valign="top" style=
+
+'width:125.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>ODBC</span></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText10"><b><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Microsoft
+
+Windows:</span></b></p>
+
+
+
+<p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>From
+
+Version 7.4.03.26, the database software includes both a UNICODE-compliant
+
+ODBC driver and a driver without UNICODE.</span></p>
+
+
+
+<p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The
+
+driver <span class="Object10">MaxDB (Unicode)</span> (or <span class=
+
+"Object10">SAP DB (Unicode)</span><span class="Object"><span style=
+
+'font-style:normal;mso-bidi-font-style:italic'>)</span></span> corresponds to
+
+the previous driver <i>SAP&nbsp;DB 7.4</i>. It implements the UNICODE
+
+interface from ODBC (such as SQLConnectW) and communicates with a
+
+UNICODE-compliant database kernel using UNICODE only. It uses ASCII to
+
+communicate with a non-UNICODE-compliant kernel.</span></p>
+
+
+
+<p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The
+
+driver <span class="Object10">MaxDB</span> (or <span class="Object10">SAP
+
+DB</span>) implements the ASCII interface from ODBC (without Wide functions
+
+such as SQLConnectW) and uses only ASCII to communicate with the database
+
+kernel. This communication is more efficient (produces a smaller network load)
+
+and has fewer restrictions, for example, on the maximum length of SQL
+
+statements.</span></p>
+
+
+
+<p class="TableText10"><b><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>UNIX/Linux:</span></b></p>
+
+
+
+<p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The use
+
+of the ODBC driver is currently not possible on platforms for which the
+
+standard UNICODE type WCHAR_T with four bytes is defined. The database and
+
+ODBC driver process UNICODE internally as values that are two bytes
+
+long.</span></p>
+
+
+
+<p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Both the
+
+ANSI and UNICODE variants of the ODBC-API are defined in the
+
+driver.</span></p>
+
+
+
+<p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Applications
+
+that do not require the functions of a driver manager can be linked statically
+
+with the ODBC driver.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3;page-break-inside:avoid'>
+
+<td width="168" valign="top" style=
+
+'width:125.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>C/C++
+
+Precompiler</span></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You can
+
+work with <A HREF="../../25/93761b262849699db03ad99023aeec/content.htm">UNICODE data</a>. When
+
+a <A HREF="../../b4/856a7f8b6c9c44a3d68c917e514557/content.htm">database
+session</a> is opened, the C/C++ Precompiler checks whether the database is
+
+UNICODE-compliant.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="168" valign="top" style=
+
+'width:125.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Python</span></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Python
+
+2.x: UNICODE columns can be read and written. UNICODE character strings cannot
+
+be used as SQL statements.</span></p>
+
+
+
+<p class="TableText10"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Python
+
+1.5.2: UNICODE output values are converted to ASCII. If this conversion fails,
+
+an error is reported.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

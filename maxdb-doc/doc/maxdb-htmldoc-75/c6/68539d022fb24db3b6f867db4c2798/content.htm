@@ -1,0 +1,317 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:15:57 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B8422640B32CE901E10000000A155106">
+
+<meta name="LOIO_GUID" content="C668539D022FB24DB3B6F867DB4C2798">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Special Threads (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput1 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "c668539d022fb24db3b6f867db4c2798";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Special Threads&nbsp;<A HREF="../../c6/68539d022fb24db3b6f867db4c2798/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal">Special threads are operating system <A HREF="../../42/610c95ce8a644e9724155fbca502e1/content.htm">threads</a>. <span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Among other things, they are
+
+responsible for accessing external resources.</span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>A <A HREF="../../c6/68539d022fb24db3b6f867db4c2798/content.htm">database instance</a>
+
+has the following special threads:</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+width="597" style=
+
+'width:447.45pt;border-collapse:collapse;border:none;mso-border-alt: solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:  .5pt  solid  windowtext;mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="163" valign="top" style=
+
+'width:122.55pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Coordinator</span></p>
+
+</td>
+
+<td width="433" valign="top" style=
+
+'width:324.9pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+coordinator monitors all <A HREF="../../42/610c95ce8a644e9724155fbca502e1/content.htm">threads</a> of the
+
+database instance.</span><span lang="EN-US" style='mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>It is the first
+
+thread to be created when the database instance is started.</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>It coordinates the start processes of the other
+
+threads.</span><span lang="EN-US" style='mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>If operating errors
+
+occur, the coordinator can stop other threads.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="163" valign="top" style=
+
+'width:122.55pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Requester</span></p>
+
+</td>
+
+<td width="433" valign="top" style=
+
+'width:324.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal">The requester accepts user logons to the database
+
+instance and assigns them to a user task in a <A HREF="../../0f/e187a9cf2f2343afbd68e6c2357bbc/content.htm">user kernel
+thread</a>.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="163" valign="top" style=
+
+'width:122.55pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Console thread</span></p>
+
+</td>
+
+<td width="433" valign="top" style=
+
+'width:324.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+console thread processes requests from the <A HREF="../../53/9ecc3dda1fc249ad4335c70451d7e5/content.htm">XCONS</a> tool
+
+(database console).</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="163" valign="top" style=
+
+'width:122.55pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Clock
+
+thread</span></p>
+
+</td>
+
+<td width="433" valign="top" style=
+
+'width:324.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal">The clock thread determines internal times, for example,
+
+the time it takes to execute an SQL statement. It is only used on Microsoft
+
+Windows.</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="163" valign="top" style=
+
+'width:122.55pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Dev
+
+threads</span></p>
+
+</td>
+
+<td width="433" valign="top" style=
+
+'width:324.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Dev
+
+threads are responsible for processing write and read requests to and from the
+
+<A HREF="../../e5/e44de96b306f429b55d11bfc7f7995/content.htm">volumes</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+number of dev threads is primarily dependent on the number of volumes in the
+
+database instance.</span><span lang="EN-US" style='mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>Under normal
+
+circumstances, two dev threads are activated for every data volume and every
+
+log volume. Only one dev thread is activated for writing the <A HREF="../../06/891e93c4690143b2faa966a9734e9d/content.htm">database trace</a>, if
+
+it is enabled.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+dev threads are numbered sequentially (</span><span class=
+
+"ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dev&lt;n&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>).</span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>The dev thread </span><span class=
+
+"ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dev0</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> has the special responsibility of coordinating and
+
+monitoring the other dev threads.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="163" valign="top" style=
+
+'width:122.55pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Temporary dev threads</span></p>
+
+</td>
+
+<td width="433" valign="top" style=
+
+'width:324.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>To
+
+make <A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">data
+backups</a>, temporary dev threads (</span><span class="ScreenOutput1"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>asdev&lt;i&gt;</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>) are activated for reading and
+
+writing data.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes'>
+
+<td width="163" valign="top" style=
+
+'width:122.55pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Timer</span></p>
+
+</td>
+
+<td width="433" valign="top" style=
+
+'width:324.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal">Timers monitor timeouts and are also responsible for
+
+other internal time-dependent controls.</p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,45 @@
+sdk/§PACKVERS/env/precopt.hlf
+sdk/§PACKVERS/incl/abaphndl.h
+sdk/§PACKVERS/incl/cpc.h
+sdk/§PACKVERS/incl/lcstream.h
+sdk/§PACKVERS/incl/livecachetypes.h
+sdk/§PACKVERS/incl/sqlinfo.h
+sdk/§PACKVERS/incl/sqlca.h
+sdk/§PACKVERS/incl/sqlcancel.h
+sdk/§PACKVERS/incl/sqlda.h
+&if $OS in [ WIN32 ]
+sdk/§PACKVERS/bin/sqllist.bat 
+&if not defined BIT64
+runtime/§PACKVERS/pgm/libpcr.lib
+sdk/§PACKVERS/lib/libpcrl.lib
+sdk/§PACKVERS/lib/libsqlca.lib
+sdk/§PACKVERS/lib/libpcrm.lib
+sdk/§PACKVERS/lib/libpcrs.lib
+sdk/§PACKVERS/pgm/pc3.exe
+&else
+runtime/§PACKVERS/pgm/pgm64/libpcr.lib
+sdk/§PACKVERS/lib/lib64/libpcrl.lib
+sdk/§PACKVERS/lib/lib64/libsqlca.lib
+sdk/§PACKVERS/lib/lib64/libpcrm.lib
+sdk/§PACKVERS/lib/lib64/libpcrs.lib
+sdk/§PACKVERS/pgm/pgm64/pc3.exe
+&endif
+&else
+sdk/§PACKVERS/bin/sqllist
+&if $OSSPEC == HPUX && $MACH == PA20W || $OSSPEC in [SVR4, AIX] && defined BIT64 || $OSSPEC == LINUX && $MACH == X86_64
+sdk/§PACKVERS/pgm/pgm64/pc3
+&else
+sdk/§PACKVERS/pgm/pc3
+&endif
+&if $OSSPEC == LINUX && $MACH == X86_64
+runtime/§PACKVERS/lib/lib64/libpcr.a
+sdk/§PACKVERS/lib/lib64/libpcrl.a
+sdk/§PACKVERS/lib/lib64/libsqlca.a
+sdk/§PACKVERS/lib/lib64/libpcrs.a
+&else
+runtime/§PACKVERS/$LIB/libpcr.a
+sdk/§PACKVERS/$LIB/libpcrl.a
+sdk/§PACKVERS/$LIB/libsqlca.a
+sdk/§PACKVERS/$LIB/libpcrs.a
+&endif
+&endif

@@ -1,0 +1,656 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:59:27 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="F8F4E0E6938D2641A7BF92D70FD97231">
+
+<meta name="LOIO_GUID" content="477D03826ACC4269AD019DBEE013D5F1">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Basic Data Types (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "477d03826acc4269ad019dbee013d5f1";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Basic Data Types</span>&nbsp;<A HREF="../../47/7d03826acc4269ad019dbee013d5f1/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+<A HREF="../../99/52ddc950d2a741a6255d0cea171117/content.htm">declare
+section</a>, you can use the C/C++ basic data types to declare <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host variables</a>. A
+
+corresponding MaxDB <A HREF="../../06/63141ca4a211d2a97100a0c9449261/content.htm">data type</a> exists
+
+for each basic data type.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+precompiler performs the following tasks:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>When the <A HREF="../../bf/25533d32dafb0fe10000000a114084/content.htm">precompiler
+runs</a>, it checks whether the memory of the host variables and the
+
+corresponding table column is large enough for the maximum possible value to
+
+be sent between the database instance and the application program. If this is
+
+not the case, the precompiler writes a warning in the <A HREF="../../1a/8e56e94229ed49807b2c3698a9e000/content.htm">precompiler
+log</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If necessary,
+
+the precompiler <A HREF="../../e8/1a3c80b771444c90a63158d9451801/content.htm">converts the data
+types</a> at runtime.</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The following table shows the corresponding MaxDB
+
+data types for the basic data types:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><b><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>Description</span></b></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><b><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>C/C++ Data Type</span></b></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><b><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>MaxDB Data Type</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Alphanumeric character</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char</span></b></span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+CHAR (1)</span></b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Character string with closing NULL byte</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char*<br>
+
+ char [n+1], n </span></b></span><span class="ScreenOutput"><b><span lang=
+
+"EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:"Courier New";mso-hansi-font-family: "Courier New";mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:  Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>£</span></span></b></span><span
+
+ class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ 8000<br>
+
+ char [n+1], n &gt; 8000</span></b></span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+CHAR (n)<br>
+
+ VARCHAR (n)<br>
+
+ LONG</span></b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Integer</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+[unsigned]&nbsp;int, short&nbsp;int, long&nbsp;int</span></b></span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+SMALLINT, INTEGER (2 or 4 bytes), FIXED&nbsp;(5),
+
+FIXED&nbsp;(10)</span></b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Fixed point number</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+float,&nbsp;double</span></b></span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+FIXED&nbsp;(n,m)</span></b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Floating point number</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+float<br>
+
+ double</span></b></span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+FLOAT&nbsp;(6)<br>
+
+ FLOAT&nbsp;(15)</span></b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Date</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char&nbsp;[9]</span></b></span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+DATE</span></b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Time</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char&nbsp;[9]</span></b></span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+TIME</span></b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Timestamp with closing NULL byte</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char&nbsp;[21]</span></b></span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+TIMESTAMP</span></b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Boolean</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+numeric data types (null or not null)</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+BOOLEAN</span></b></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Byte</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char&nbsp;[n], n&nbsp;</span></b></span><span class="ScreenOutput"><b><span
+
+lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:"Courier New"; mso-hansi-font-family:"Courier New";mso-ansi-language:EN-US;mso-char-type:  symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol; mso-symbol-font-family:Symbol'>£</span></span></b></span><span
+
+ class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&nbsp;8000<br>
+
+ char&nbsp;[n], n&nbsp;&gt;&nbsp;8000</span></b></span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+[VAR]CHAR&nbsp;(n)&nbsp;BYTE<br>
+
+ LONG BYTE</span></b></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon2"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>When you specify dates, times, and timestamps, stick
+
+to the correct <A HREF="../../48/0d8018b4f211d2a97100a0c9449261/content.htm">date and time
+format</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

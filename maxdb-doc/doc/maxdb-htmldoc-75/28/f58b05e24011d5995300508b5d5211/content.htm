@@ -1,0 +1,227 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:54:52 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="FD2C1640B35EC442E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="28F58B05E24011D5995300508B5D5211">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Postponement of the Search to the FETCH Time (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListBullet2 {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; text-indent:-17.3pt; tab-stops:list 59.05pt; font-size:10.0pt; font-family:Arial; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "28f58b05e24011d5995300508b5d5211";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Postponement of the Search to the FETCH
+
+Time</span>&nbsp;<A HREF="../../28/f58b05e24011d5995300508b5d5211/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>As far
+
+as possible, the Optimizer creates results tables only when it is absolutely
+
+necessary.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>If no
+
+results table needs to be created, the search can be postponed to the FETCH
+
+time (see </span><A HREF="../../40/1311f72fa511d3a98100a0c9449261/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>FETCH Statement</span></a><span lang="EN-GB"
+
+style='mso-ansi-language:EN-GB'>). In this way, no memory is used for results,
+
+and the first results can be accessed quickly.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>However, you cannot always postpone the search to
+
+the FETCH time, since some situations always require a results table to be
+
+created.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>SELECT</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> for multiple tables (<A HREF="../../45/f31c38e95511d5995d00508b5d5211/content.htm">Join</a>)</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>SELECT
+
+...</span></b><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-GB'> </span></b><b><span lang=
+
+"EN-US" style='font-family:"Courier New";mso-ansi-language:EN-US'>FOR
+
+REUSE</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+results table usually needs to be created in the following cases:</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>SELECT DISTINCT
+
+...</span></b></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>SELECT
+
+...</span></b><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-GB'> </span></b><b><span lang=
+
+"EN-US" style='font-family:"Courier New";mso-ansi-language:EN-US'>ORDER BY
+
+...</span></b></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If all of the following conditions apply, no results
+
+table needs to be created:</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-GB" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-fareast-font-family: Wingdings;mso-bidi-font-family:Wingdings;mso-ansi-language:EN-GB'><span style='mso-list:Ignore'>¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Neither a DISTINCT specification (&lt;<A HREF="../../a5/298a9e3dae11d3a98200a0c9449261/content.htm">distinct&nbsp;spec</a>&gt;)
+
+(with a few exceptions), nor the syntax element FOR REUSE, are
+
+specified.</span></p>
+
+
+
+<p class="MsoListBullet2"><span lang="EN-GB" style=
+
+'font-size: 7.0pt;mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-fareast-font-family: Wingdings;mso-bidi-font-family:Wingdings;mso-ansi-language:EN-GB'><span style='mso-list:Ignore'>¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+columns that you are sorting by constitute an index in the specified order and
+
+with the specified sort order (ascending or descending).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use the <A HREF="../../6e/b4fe79e7d311d5995b00508b5d5211/content.htm">EXPLAIN statement</a>
+
+to find out whether a results table is created (RESULT IS COPIED) or not
+
+(RESULT IS NOT COPIED).</span><span lang="EN-GB" style=
+
+'mso-ansi-language: EN-GB'> </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

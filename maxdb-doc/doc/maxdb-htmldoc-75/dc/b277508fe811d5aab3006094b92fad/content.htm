@@ -1,0 +1,509 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:19:09 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="023D26405F2C1A5DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="DCB277508FE811D5AAB3006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating a List of Events and Statuses (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }span.ScreenOutput9 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "dcb277508fe811d5aab3006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Creating a List of Events and
+
+Statuses</span>&nbsp;<A HREF="../../dc/b277508fe811d5aab3006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+display a list of all the events. The state status indicates whether the event
+
+is active (</span><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>ON</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>) or inactive (</span><span class=
+
+"ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>OFF</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>).</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have the server authorization <A HREF="../../4a/c7414645d011d4aa1100a0c9430730/content.htm">DBInfoRead</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput9"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>event_list</span></b></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>OK&lt;NL&gt;<br>
+
+Name<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>State<span style='mso-spacerun:yes'>&nbsp;&nbsp; </span>Prio<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>1st<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>2nd<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Description&lt;NL&gt;</span></span></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;name&gt;<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>&lt;state&gt;
+
+&lt;prio&gt;<span style='mso-spacerun:yes'>&nbsp; </span>&lt;value&gt;
+
+&lt;value&gt; &lt;description&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;name&gt;<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>&lt;state&gt;
+
+&lt;prio&gt;<span style='mso-spacerun:yes'>&nbsp; </span>&lt;value&gt;
+
+&lt;value&gt; &lt;description&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput9"><span lang="EN-AU" style=
+
+'mso-ansi-language:EN-AU'>...</span></span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Values in the
+
+Individual Fields of the Reply</span></h4>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.5pt  solid  windowtext;  mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>name</span></span></p>
+
+</td>
+
+<td width="390" valign="top" style=
+
+'width:292.5pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Event
+
+description</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>state</span></span></p>
+
+</td>
+
+<td width="390" valign="top" style=
+
+'width:292.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Status
+
+of the event<br>
+
+ </span><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>ON</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>: Event is active<br>
+
+ </span><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>OFF</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>: Event is inactive</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When
+
+the system is waiting for an event, a signal is output as soon as the event
+
+occurs.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>prio</span></span></p>
+
+</td>
+
+<td width="390" valign="top" style=
+
+'width:292.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Priority of the event</span><span lang="EN-US"
+
+style='font-family:"Times New Roman"; mso-ansi-language:EN-US'><br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>NIL</span></span><span
+
+lang="EN-US" style='font-family:"Times New Roman";mso-ansi-language:EN-US'>:
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>No priority
+
+defined</span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'><br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>MEDIUM</span></span><span
+
+ lang="EN-US" style='font-family:"Times New Roman";mso-ansi-language:EN-US'>:
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>Medium
+
+priority</span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'><br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>HIGH</span></span><span
+
+lang="EN-US" style='font-family:"Times New Roman";mso-ansi-language:EN-US'>:
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>High
+
+priority</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>value</span></span></p>
+
+</td>
+
+<td width="390" valign="top" style=
+
+'width:292.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Additional value whose meaning depends on the
+
+event</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4;mso-yfti-lastrow:yes'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>description</span></span></p>
+
+</td>
+
+<td width="390" valign="top" style=
+
+'width:292.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Description of the event</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+event of errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Example</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Calling the database manager CLI, logging on to the
+
+database instance </span><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>HOTELDB</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> as operator </span><span class=
+
+"ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>DBM</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> with password </span><span class=
+
+"ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>DBM</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, displaying a list of all the events and their
+
+statuses:</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput9"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dbmcli -d HOTELDB -u DBM,DBM
+
+event_list</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput9"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>OK<br>
+
+Name<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>State<span style='mso-spacerun:yes'>&nbsp;&nbsp; </span>Prio<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>1st<span style=
+
+'mso-spacerun:yes'>&nbsp; </span>2nd<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp; </span>Description<br>
+
+BACKUP_PAGES<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>OFF<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>NIL<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Next &lt;n&gt; pages moved<br>
+
+DB_ABOVE_LIMIT<span style='mso-spacerun:yes'>&nbsp; </span>ON<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>MEDIUM<span style=
+
+'mso-spacerun:yes'>&nbsp; </span>90<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Database above limit<br>
+
+DB_ABOVE_LIMIT<span style='mso-spacerun:yes'>&nbsp; </span>ON<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp; </span><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;</span>HIGH<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>95<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Database above limit<br>
+
+DB_ABOVE_LIMIT<span style='mso-spacerun:yes'>&nbsp; </span>ON<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>HIGH<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>96<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Database above limit<br>
+
+DB_ABOVE_LIMIT<span style='mso-spacerun:yes'>&nbsp; </span>ON<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>HIGH<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>97<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Database above limit<br>
+
+DB_ABOVE_LIMIT<span style='mso-spacerun:yes'>&nbsp; </span>ON<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>HIGH<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>98<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Database above limit<br>
+
+DB_ABOVE_LIMIT<span style='mso-spacerun:yes'>&nbsp; </span>ON<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp; </span><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;</span>HIGH<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>99<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Database above limit<br>
+
+DB_BELOW_LIMIT<span style='mso-spacerun:yes'>&nbsp; </span>OFF<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>NIL<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Database below limit</span></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

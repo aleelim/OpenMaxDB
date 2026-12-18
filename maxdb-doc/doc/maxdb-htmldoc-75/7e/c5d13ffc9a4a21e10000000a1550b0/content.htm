@@ -1,0 +1,183 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:06:10 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E4D3174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="7EC5D13FFC9A4A21E10000000A1550B0">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>How a Hot Standby System Behaves when an Error Occurs (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph21 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.Object21 { font-family:Arial; font-style:italic;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "7ec5d13ffc9a4a21e10000000a1550b0";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"></span><span lang="EN-GB"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span>How a Hot Standby System Behaves
+
+when an Error Occurs</span>&nbsp;<A HREF="../../7e/c5d13ffc9a4a21e10000000a1550b0/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>The cluster
+
+software constantly monitors the master component of the hot standby system.
+
+If the master component fails, the cluster software notifies one of the
+
+standby components that it must take over from the master
+
+component.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>The new
+
+standby component adopts the official name </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>(that is used to address the system externally) from
+
+the master component</span><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>The standby
+
+component is given authorization to write to the log volume and redoes the
+
+most recent log entries that have not yet been read, in particular, it redoes
+
+all of the transactions that end with a COMMIT. The standby component then
+
+switches automatically to ONLINE </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>operational</span></a></span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'>
+
+mode.</span></p>
+
+
+
+<p class="NoteParagraph21"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><img border="0" id="_x0000_i1026"
+src="../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph21"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>The hot
+
+standby system configuration does not protect the system against errors caused
+
+by users or an application. You therefore must make regular data and log
+
+backups in your hot standby system to protect it against these types of
+
+error.</span></p>
+
+
+
+<p class="NoteParagraph21"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>If an error
+
+does occur, you need to import the data backups and log backups from a
+
+specific point in time in the past. For more information refer to the <span
+
+class="Object21"><span style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-style:normal'>Database Manager
+
+GUI</span></span>: </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../30/5ada2c596211d4aa83006094b92fad/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>Restoring Data</span></a></span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+documentation and the <span class="Object21"><span style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-style:normal'>Database Manager
+
+CLI</span></span>: </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../f6/f856d2469c11d4aa1100a0c9430730/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>Saving and Recovering Database
+Instances</span></a></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+documentation.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

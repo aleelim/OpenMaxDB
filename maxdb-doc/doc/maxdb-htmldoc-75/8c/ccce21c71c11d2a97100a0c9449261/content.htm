@@ -1,0 +1,1144 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:08:52 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="BA9E503E30A9D549E10000000A114084">
+
+<meta name="LOIO_GUID" content="8CCCCE21C71C11D2A97100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>IN Predicate (in_predicate) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteList9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}p.NoteParagraph9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading4 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}p.NoteIcon9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "8cccce21c71c11d2a97100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'>IN Predicate
+
+(in_predicate)</span>&nbsp;<A HREF="../../8c/ccce21c71c11d2a97100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The IN <A HREF="../../85/166658c71b11d2a97100a0c9449261/content.htm">predicate</a> checks
+
+whether a value or a value list is contained in a specified set of values or
+
+value lists.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;in_predicate&gt; ::= <br>
+
+&nbsp;&nbsp;&lt;expression&gt; [NOT] IN &lt;subquery&gt;<br>
+
+|&nbsp;&lt;expression&gt; [NOT] IN &lt;expression_list&gt;<br>
+
+|&nbsp;&lt;expression_list&gt; [NOT] IN &lt;subquery&gt;<br>
+
+|&nbsp;&lt;expression_list&gt; [NOT] IN
+
+(&lt;expression_list&gt;,...)</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression</a>, <A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression_list</a>,
+
+<A HREF="../../60/515f3eca2a11d2a97100a0c9449261/content.htm">subquery</a></span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The subquery must
+
+supply a result table (see <A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">result table name</a>)
+
+that contains the same number of columns as the number of values specified by
+
+the expression on the left-hand side of the IN operator.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Each value list
+
+specified on the right-hand side of the IN operator must contain the same
+
+number of values as specified in the value list on the left-hand side of the
+
+IN operator.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x [NOT] IN S</span></span><span style='mso-ansi-language:EN-US'>, whereby x
+
+</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;expression&gt;</span></span><span style='mso-ansi-language:EN-US'>and S
+
+</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;subquery&gt;</span></span><span style='mso-ansi-language:EN-US'> or
+
+</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;expression_list&gt;</span></span><span style=
+
+'mso-ansi-language: EN-US'><br>
+
+The value x and the values in S must be comparable.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x [NOT] IN S</span></span><span style='mso-ansi-language:EN-US'>, whereby x
+
+</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;expression_list&gt;</span></span><span style='mso-ansi-language: EN-US'>
+
+with the values x1, x2, ..., xn and S </span><span class="ScreenOutput"><span
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;subquery&gt;</span></span><span style='mso-ansi-language:EN-US'>(set of
+
+value lists s) or </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+(&lt;expression_list&gt;,...)</span></span><span style=
+
+'mso-ansi-language: EN-US'> (Range of values lists s) with the value lists s:
+
+s1, s2, ..., sn<br>
+
+A value xm must be comparable with all values sm.<br>
+
+x=s is true if xm=sm, m=1,...,n<br>
+
+x=s is false if there is at least one m for which xm=sm is false<br>
+
+x=s is undefined if there is no m for which xm=sm is false and there is at
+
+least one m for which xm=sm is undefined.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The entry '------'
+
+in the list below means that no statement can be made if only the result of
+
+the comparison with one s is known.</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="367" valign="top" style=
+
+'width:275.4pt;border:solid windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading4">&nbsp;</p>
+
+</td>
+
+<td width="223" valign="top" style=
+
+'width:167.4pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading4"><span style='mso-ansi-language:EN-US'>Result of the
+
+function x IN S</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="367" valign="top" style=
+
+'width:275.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>x=s is true for at
+
+least one s</span></p>
+
+</td>
+
+<td width="223" valign="top" style=
+
+'width:167.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>true</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="367" valign="top" style=
+
+'width:275.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>x=s is true for
+
+all s</span></p>
+
+</td>
+
+<td width="223" valign="top" style=
+
+'width:167.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>true</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="367" valign="top" style=
+
+'width:275.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>S contains NULL
+
+values and x=s is true for the remaining s</span></p>
+
+</td>
+
+<td width="223" valign="top" style=
+
+'width:167.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>true</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="367" valign="top" style=
+
+'width:275.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>S is
+
+empty</span></p>
+
+</td>
+
+<td width="223" valign="top" style=
+
+'width:167.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>false</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="367" valign="top" style=
+
+'width:275.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>x=s is false for
+
+at least one s</span></p>
+
+</td>
+
+<td width="223" valign="top" style=
+
+'width:167.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>------</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="367" valign="top" style=
+
+'width:275.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>x=s is false for
+
+all s</span></p>
+
+</td>
+
+<td width="223" valign="top" style=
+
+'width:167.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>false</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="367" valign="top" style=
+
+'width:275.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>S contains NULL
+
+values and x=s is false for the remaining s</span></p>
+
+</td>
+
+<td width="223" valign="top" style=
+
+'width:167.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style=
+
+'mso-ansi-language:EN-US'>undefined</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="367" valign="top" style=
+
+'width:275.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style='mso-ansi-language:EN-US'>x=s is not true
+
+for any s and is undefined for at least one value s</span></p>
+
+</td>
+
+<td width="223" valign="top" style=
+
+'width:167.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText5"><span style=
+
+'mso-ansi-language:EN-US'>undefined</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x NOT IN S</span></span><span style='mso-ansi-language:EN-US'> has the same
+
+result as </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+NOT(x IN S)</span></span></p>
+
+
+
+<p class="NoteIcon9"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1025" src="../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph9"><span style='mso-ansi-language:EN-US'>Example table:
+
+<A HREF="../../27/d83c38ba7411d2a97100a0c9449261/content.htm">customer</a></span></p>
+
+
+
+<p class="NoteParagraph9"><span style='mso-ansi-language:EN-US'>Choosing all
+
+customers who are natural persons (not companies):</span></p>
+
+
+
+<p class="NoteParagraph9"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+SELECT title, firstname, name, city FROM customer<br>
+
+WHERE title IN ('Mr','Mrs')</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:59.4pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>TITLE</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>FIRSTNAME</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteList9"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>NAME</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteList9"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>CITY</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mrs</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Jenny</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Porter</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>New York</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mr</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Martin</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Porter</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Los Angeles</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mrs</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Sally</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Peters</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Los Angeles</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mr</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Peter</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Brown</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Hollywood</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mr</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Michael</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Porter</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>New York</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mr</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>George</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Howe</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>New York</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mr</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Frank</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Randolph</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Los Angeles</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mr</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Joseph</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Peters</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Los Angeles</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mrs</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Susan</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Brown</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Los Angeles</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mr</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Anthony</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Jackson</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Los Angeles</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mr</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Thomas</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Adams</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Los Angeles</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mr</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mark</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Griffith</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>New York</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="84" valign="top" style=
+
+'width:63.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Mrs</span></p>
+
+</td>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Rose</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Brown</span></p>
+
+</td>
+
+<td width="148" valign="top" style=
+
+'width:110.7pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Hollywood</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

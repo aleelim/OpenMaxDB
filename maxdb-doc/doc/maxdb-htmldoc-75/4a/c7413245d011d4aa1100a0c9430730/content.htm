@@ -1,0 +1,288 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:00:25 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="FA8826406F2C185DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="4AC7413245D011D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Database Trace Functions (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }span.ScreenOutput5 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "4ac7413245d011d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Database Trace Functions</span>&nbsp;<A HREF="../../4a/c7413245d011d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="NoteIcon5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1026" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Use this function only when told to do so by <A HREF="../../9b/8dd96e46df024092e9e58aeb55d065/content.htm">Support</a>. The
+
+database trace is not required for normal database operation.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Using the <A HREF="../../06/891e93c4690143b2faa966a9734e9d/content.htm">database
+trace</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>, </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>you log
+
+selected activities of the database instance in detail. You<span style=
+
+'mso-spacerun:yes'>&nbsp; </span>can use the DBM commands for database trace
+
+functions to activate, deactivate and evaluate the database trace. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The
+
+following commands are available:</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+width="553" style=
+
+'width:414.9pt;border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.75pt  solid  windowtext;  mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="403" valign="top" style=
+
+'width:4.2in;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><A HREF="../../24/a967194c2d11d4aa1100a0c9430730/content.htm">Displaying
+Options for the Text Version of the Database Trace</a></span></p>
+
+</td>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span class="ScreenOutput5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>trace_protopt</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;page-break-inside:avoid'>
+
+<td width="403" valign="top" style=
+
+'width:4.2in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><A HREF="../../ea/77751b4d0111d4aa1100a0c9430730/content.htm">Displaying the
+Logged Activities of the Database Trace</a></span></p>
+
+</td>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span class="ScreenOutput5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>trace_show</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2;page-break-inside:avoid'>
+
+<td width="403" valign="top" style=
+
+'width:4.2in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><A HREF="../../ea/77751e4d0111d4aa1100a0c9430730/content.htm">Deactivating
+the Database Trace</a></span></p>
+
+</td>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span class="ScreenOutput5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>trace_off</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3;page-break-inside:avoid'>
+
+<td width="403" valign="top" style=
+
+'width:4.2in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><A HREF="../../ea/7775094d0111d4aa1100a0c9430730/content.htm">Activating the
+Database Trace</a></span></p>
+
+</td>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span class="ScreenOutput5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>trace_on</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4;page-break-inside:avoid'>
+
+<td width="403" valign="top" style=
+
+'width:4.2in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><A HREF="../../24/a967164c2d11d4aa1100a0c9430730/content.htm">Creating the
+Text Version of the Database Trace</a></span></p>
+
+</td>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span class="ScreenOutput5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>trace_prot</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="403" valign="top" style=
+
+'width:4.2in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><A HREF="../../ea/7775214d0111d4aa1100a0c9430730/content.htm">Deleting the
+Contents of the Database Trace</a></span></p>
+
+</td>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span class="ScreenOutput5"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>trace_clear</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Note the <A HREF="../../4a/c7414345d011d4aa1100a0c9430730/content.htm">server
+authorizations</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>required for
+
+the particular <A HREF="../../1b/00b5d645ba11d4aa1100a0c9430730/content.htm">DBM
+commands</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

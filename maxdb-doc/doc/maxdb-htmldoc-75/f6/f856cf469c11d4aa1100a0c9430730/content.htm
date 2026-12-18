@@ -1,0 +1,346 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:24:57 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5E8926406F2C185DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="F6F856CF469C11D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Accessing Database Files (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.TableText6 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }span.ScreenOutput6 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "f6f856cf469c11d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Accessing Database Files</span>&nbsp;<A HREF="../../f6/f856cf469c11d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You can
+
+access the <A HREF="../../4c/c957572e21934dbde464c6c4112aef/content.htm">database files</a> of
+
+the current database instance. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You can use
+
+the following <A HREF="../../1b/00b5d645ba11d4aa1100a0c9430730/content.htm">DBM commands</a> to do
+
+this.</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+width="583" style=
+
+'width:437.4pt;border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.75pt  solid  windowtext;  mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../ea/be141d481611d4aa1100a0c9430730/content.htm">Displaying the
+Diagnosis History</a></span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput6"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>diag_histlist</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../24/a967104c2d11d4aa1100a0c9430730/content.htm">Editing Log
+Files of the Database Instance</a></span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput6"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>file_operation</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../24/a9671c4c2d11d4aa1100a0c9430730/content.htm">Scrolling
+Through a Database File</a></span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput6"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>file_getnext</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../ea/7775054d0111d4aa1100a0c9430730/content.htm">Creating a
+List of the Database Files</a></span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput6"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>file_getlist</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../ea/7775154d0111d4aa1100a0c9430730/content.htm">Opening a
+Database File</a></span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput6"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>file_getfirst</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../ea/7775024d0111d4aa1100a0c9430730/content.htm">Packing
+Database Files</a></span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput6"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>diag_pack</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../ea/7775244d0111d4aa1100a0c9430730/content.htm">Backing Up a
+Database File</a></span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput6"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>file_backup</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../ea/7775274d0111d4aa1100a0c9430730/content.htm">Restoring a
+Database File</a></span></p>
+
+</td>
+
+<td width="210" valign="top" style=
+
+'width:157.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText6" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput6"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>file_restore</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Take account
+
+of the <A HREF="../../4a/c7414345d011d4aa1100a0c9430730/content.htm">server
+authorizations</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>required for
+
+the respective DBM commands</span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,66 @@
+#
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2003-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+HelloWorld.cpp ascii distrib
+HelloWorld_C.c ascii distrib
+Makefile ascii concom=yes distrib
+Makefile-nmake ascii concom=yes distrib
+&ifvar example
+!!imf -F ::SAPDB/Interfaces/SQLDBC/demo/HelloWorld/HelloWorld.mac
+&if $OS = WIN32
+!!(cd %INSTROOT% && tar -cvozf HelloWorld.tgz -T etc/HelloWorld.lst )
+&else
+&if $OSSPEC == LINUX
+!!(cd $INSTROOT && tar -cvozf HelloWorld.tgz -T etc/HelloWorld.lst )
+&else
+!!(cd $INSTROOT && gtar -cvozf HelloWorld.tgz -T etc/HelloWorld.lst )
+&endif
+&endif
+&else
+&if $OS = WIN32
+!!(cd %OWN%\usr\sdk\sqldbc\doc\examples\HelloWorld && \
+  nmake /A SQLDBCSDK=%OWN%\usr -f makefile.nmake && \
+  nmake clean -f makefile.nmake )
+&else
+!!(cd $OWN/usr/sdk/sqldbc/doc/examples/HelloWorld && \
+  make clean && \
+&if $MACH in [SUN]
+  make SQLDBCSDK=$OWN/usr sun && \
+&elif $OSSPEC = AIX
+  make SQLDBCSDK=$OWN/usr aix && \
+&elif $OSSPEC = HPUX
+&if $MACH = HP_IA64
+  make SQLDBCSDK=$OWN/usr hpIa64 && \
+&else
+  make SQLDBCSDK=$OWN/usr hpux && \
+&endif
+&elif $OSSPEC = OSF1
+  make SQLDBCSDK=$OWN/usr dec && \
+&elif $OSSPEC = LINUX
+&if $MACH = SDBonPPC64
+  make SQLDBCSDK=$OWN/usr linuxppc && \
+&else
+  make SQLDBCSDK=$OWN/usr linux && \
+&endif
+&endif
+  make clean )
+&endif
+&endif

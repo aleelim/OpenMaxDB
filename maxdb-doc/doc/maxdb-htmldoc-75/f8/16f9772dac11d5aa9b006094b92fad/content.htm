@@ -1,0 +1,854 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:25:06 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5885986331EB674B89182ABA5BC5AA82">
+
+<meta name="LOIO_GUID" content="F816F9772DAC11D5AA9B006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Components of SQL Studio (MaxDB: Source Code for Tools)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}p.NoteParagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}p.NoteIcon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "f816f9772dac11d5aa9b006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Components of SQL Studio</span>&nbsp;<A HREF="../../f8/16f9772dac11d5aa9b006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+SQL Studio <A HREF="../../37/b7ed8dbd82cf45958de4a0f329dfa4/content.htm">query tool</a> was
+
+developed using Microsoft Visual Basic 6.0, Microsoft Visual C++ 6.0 and the
+
+MaxDB development environment. </span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/recommen.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you want to gain an overview of the dependencies
+
+between the individual components of SQL Studio, we recommend that you use the
+
+<A HREF="../../ee/db9c4e2d9911d5aa9b006094b92fad/content.htm">VBMAKE</a>
+
+tool.</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Name of<span style="mso-spacerun: yes">&nbsp;
+
+</span>Component</span></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Function</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Description</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Development Environment</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLStudioUtil</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Various help functions</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>ActiveX library, contains functions encapsulated in
+
+classes, such as access to registration database of Microsoft
+
+Windows</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Sets
+
+SQL Studio position pointer</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Manages history of SQL statements</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VB
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLStudioDBLayer</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Encapsulation of database access</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>ActiveX library in which the SQL Studio accesses the
+
+database using ODBC and VB classes (classes creating a database connection,
+
+execution of SQL statements, scrolling in a result set)</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VB
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLStudioMan</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>SQL
+
+Studio Objects</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>ActiveX library that contains classes with which
+
+specific SQL Studio information is stored (such as user profile, program
+
+settings, stored SQL Studio objects, predicates for the den <span class=
+
+"Object"><span style='font-style:normal; mso-bidi-font-style:italic'><A HREF="../../ad/990078eaf111d4aa2800a0c9430730/content.htm">form
+dialog</a></span></span>)</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VB
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLStudioCt</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>User
+
+password</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Encryption and decryption of the user password
+
+stored in the registry for a database instance (not available as source
+
+code).</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VB
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLStudioCCon</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>General control elements</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>ActiveX component that contains various control
+
+elements:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Table window
+
+for the <A HREF="../../ad/99007beaf111d4aa2800a0c9430730/content.htm">Visual
+Query dialog</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Navigation
+
+bar for the form dialog</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Navigation
+
+bar for the result window</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Proposal list
+
+for the <A HREF="../../ad/990075eaf111d4aa2800a0c9430730/content.htm">SQL
+dialog</a></span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VB
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLStudioQCon</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Control elements for creating a database
+
+query</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>ActiveX component for dialogs for executing SQL
+
+statements and their results:</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:none;tab-stops:list .25in'><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>SQL dialog</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:none;tab-stops:list .25in'><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Form dialog</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:none;tab-stops:list .25in'><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Visual Query dialog</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:none;tab-stops:list .25in'><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Result dialog</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:none;tab-stops:list .25in'><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Zoom window for the
+
+result</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VB
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLStudioCDCon</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Control elements for creating database
+
+objects</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>TableDefinition, ViewDefinition, IndexDefinition,
+
+SynonymDefinition, SequenceDefinition</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VB
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>CatalogView</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Representation of the database catalog</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Among
+
+other things, provides navigation through the database catalog, calls dialogs
+
+for creating database objects and SQL Studio objects (such as specified SQL
+
+statements)</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VB
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLStudio</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Main
+
+program</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Main
+
+SQL Studio program</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VB
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>DSQLControl</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Input
+
+window of the SQL dialog</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Allows, among other things, the setting of different
+
+fonts and colors for SQL statements and SQL keywords</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>VC
+
+6.0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>StudioUtil</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Utility functions implemented in C</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Conversion from UTF8 to UCS2</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Representation of ASCII characters as Hex
+
+values</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>MaxDB
+
+development environment</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>TableDefC</span></i></p>
+
+</td>
+
+<td width="120" valign="top" style=
+
+'width:1.25in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Utility functions implemented in C</span></p>
+
+</td>
+
+<td width="234" valign="top" style=
+
+'width:175.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Functions for SQLStudioCDCon</span></p>
+
+</td>
+
+<td width="109" valign="top" style=
+
+'width:81.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>MaxDB
+
+development environment</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

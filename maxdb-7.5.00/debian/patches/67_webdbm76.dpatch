@@ -1,0 +1,189 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 67_webdbm76.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Simple downport of the WebDBM taken from release 7.6
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Cli/DBMCli_Parameter.cpp /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Cli/DBMCli_Parameter.cpp
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Cli/DBMCli_Parameter.cpp	2005-04-14 14:36:20.000000000 +0200
++++ /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Cli/DBMCli_Parameter.cpp	2005-06-04 14:32:41.000000000 +0200
+@@ -290,7 +290,7 @@
+                                       const DBMCli_String & sVal )
+ {
+   if( sProp == PROP_CHANGE ) {
+-    AssignBool( sVal, &m_bChange );
++    m_bChange = (sVal != DBMCLI_VAL_NO);
+   } else if( sProp == PROP_INTERN ) {
+     AssignBool( sVal, &m_bIntern);
+   } else if( sProp == PROP_MANDATORY ) {
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_DBMWebTuning.cpp /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_DBMWebTuning.cpp
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_DBMWebTuning.cpp	2005-06-04 14:31:02.000000000 +0200
++++ /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_DBMWebTuning.cpp	2005-06-04 14:31:26.000000000 +0200
+@@ -141,7 +141,11 @@
+ 
+     if( !sOwner.IsEmpty( ) ) {
+       if( sOwner != "*" ) {
+-        sWhere += " \"Owner\" LIKE '";
++        if( m_Database->NodeInfo().Version().GetNumber() < 0x7060000 ) {
++          sWhere += " \"Owner\" LIKE '";
++        } else {
++          sWhere += " \"Schema Name\" LIKE '";
++        }
+         sWhere += sOwner;
+         sWhere += "'";
+       }
+@@ -299,7 +303,11 @@
+ 
+     if( !sOwner.IsEmpty( ) ) {
+       if( sOwner != "*" ) {
+-        sWhere += " \"Owner\" LIKE '";
++        if( m_Database->NodeInfo().Version().GetNumber() < 0x7060000 ) {
++          sWhere += " \"Owner\" LIKE '";
++        } else {
++          sWhere += " \"Schema Name\" LIKE '";
++        }
+         sWhere += sOwner;
+         sWhere += "'";
+       }
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_TemplateIndexes.cpp /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_TemplateIndexes.cpp
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_TemplateIndexes.cpp	2005-06-04 14:31:02.000000000 +0200
++++ /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_TemplateIndexes.cpp	2005-06-04 14:31:26.000000000 +0200
+@@ -171,8 +171,12 @@
+           sDate.Trim( );
+           sTime.Trim( );
+ 
+-          oDateTime.Set( sDate, DBMCLI_DT_NUM_DATE_FMT, sTime, DBMCLI_DT_NUM_TIME_FMT );
+-          m_sDate = oDateTime.Get( DBMCLI_DT_INT_DATETIME_FMT );
++		  if( sDate != "(null)" && sTime != "(null)") {
++	        oDateTime.Set( sDate, DBMCLI_DT_NUM_DATE_FMT, sTime, DBMCLI_DT_NUM_TIME_FMT );
++		    m_sDate = oDateTime.Get( DBMCLI_DT_INT_DATETIME_FMT );
++		  } else {
++			m_sDate = " ";
++		  }
+ 
+           m_oRow.GetField( m_sUsed, "|\n" );
+           m_sUsed.Trim( );
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_TemplateUpdStat.cpp /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_TemplateUpdStat.cpp
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_TemplateUpdStat.cpp	2005-06-04 14:31:02.000000000 +0200
++++ /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/DBM/Web/DBMWeb_TemplateUpdStat.cpp	2005-06-04 14:31:26.000000000 +0200
+@@ -145,11 +145,15 @@
+           m_oRow.GetField( sDate, "|\n" );
+           m_oRow.GetField( sTime, "|\n" );
+ 
+-          sDate.Trim( );
+-          sTime.Trim( );
++		  sDate.Trim( );
++		  sTime.Trim( );
+ 
+-          oDateTime.Set( sDate, DBMCLI_DT_NUM_DATE_FMT, sTime, DBMCLI_DT_NUM_TIME_FMT );
+-          m_sDate = oDateTime.Get( DBMCLI_DT_INT_DATETIME_FMT );
++		  if( sDate != "(null)" && sTime != "(null)") {
++			oDateTime.Set( sDate, DBMCLI_DT_NUM_DATE_FMT, sTime, DBMCLI_DT_NUM_TIME_FMT );
++			m_sDate = oDateTime.Get( DBMCLI_DT_INT_DATETIME_FMT );
++		  } else {
++            m_sDate = " ";
++		  }
+         } else {
+           m_oRow.GetField( m_sColumn, "|\n" );
+           m_sColumn.Trim( );
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMIndexes.htm.6w /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMIndexes.htm.6w
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMIndexes.htm.6w	2005-06-04 14:31:02.000000000 +0200
++++ /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMIndexes.htm.6w	2005-06-04 14:31:26.000000000 +0200
+@@ -74,8 +74,8 @@
+                   <table border="0" cellpadding="0" cellspacing="0">
+                     <!-- Owner -->
+                     <tr>
+-                      <td><label class="dbmLblStd" for="Owner" accesskey="O">
+-                          <nobr><u>O</u>wner</nobr></label></td>
++                      <td><label class="dbmLblStd" for="Owner" accesskey="S">
++                          <nobr><u>S</u>chema Name</nobr></label></td>
+                       <td><input type="Text" class="dbmEdfTxtEnbl" size="30" name="Owner" value="*" id="Owner"></td>
+                     </tr>
+                     <!-- Table Name -->
+@@ -142,7 +142,7 @@
+                   <table cellSpacing="0" cellPadding="0" width="100%">
+                     <tr>
+                       <td class="dbmSTbvColHdrLvl1First">&nbsp;</td>
+-                      <td class="dbmSTbvColHdrLvl1Std">Owner</td>
++                      <td class="dbmSTbvColHdrLvl1Std">Schema Name</td>
+                       <td class="dbmSTbvColHdrLvl1Std">Table Name</td>
+                       <td class="dbmSTbvColHdrLvl1Std">Index Name</td>
+                     </tr>
+@@ -178,7 +178,7 @@
+                   <table cellSpacing="0" cellPadding="0" width="100%">
+                     <tr>
+                       <td class="dbmSTbvColHdrLvl1First">&nbsp;</td>
+-                      <td class="dbmSTbvColHdrLvl1Std">Owner</td>
++                      <td class="dbmSTbvColHdrLvl1Std">Schema Name</td>
+                       <td class="dbmSTbvColHdrLvl1Std">Table Name</td>
+                       <td class="dbmSTbvColHdrLvl1Std">Index Name</td>
+                       <td class="dbmSTbvColHdrLvl1Std">Type</td>
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMMenu.htm.6w /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMMenu.htm.6w
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMMenu.htm.6w	2005-06-04 14:31:02.000000000 +0200
++++ /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMMenu.htm.6w	2005-06-04 14:31:26.000000000 +0200
+@@ -101,7 +101,7 @@
+       <script>MenuItem('Parameters','Event=CONFIG_PARAMS&Action=REFRESH',7)</script>
+       <script>MenuItem('Volumes','Event=CONFIG_DEVSPACES&Action=REFRESH',7)</script>
+       <script>MenuItem('Log Mode','Event=CONFIG_LOGMODE&Action=REFRESH',7)</script>
+-      <script>MenuItem('Users','Event=CONFIG_USERS&Action=REFRESH',7)</script>
++      <script>MenuItem('DBM Operator','Event=CONFIG_USERS&Action=REFRESH',7)</script>
+       <script>MenuItem('Upgrade System Tables','Event=CONFIG_SYSTABS&Action=REFRESH',4)</script>
+     </table>
+   </body>
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUpdStat.htm.6w /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUpdStat.htm.6w
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUpdStat.htm.6w	2005-06-04 14:31:02.000000000 +0200
++++ /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUpdStat.htm.6w	2005-06-04 14:31:26.000000000 +0200
+@@ -79,8 +79,8 @@
+                   <table border="0" cellpadding="0" cellspacing="0">
+                     <!-- Owner -->
+                     <tr>
+-                      <td><label class="dbmLblStd" for="Owner" accesskey="O">
+-                          <nobr><u>O</u>wner</nobr></label></td>
++                      <td><label class="dbmLblStd" for="Owner" accesskey="S">
++                          <nobr><u>S</u>chema Name</nobr></label></td>
+                       <td><input type="text" class="dbmEdfTxtEnbl" size="30" name="Owner" value="*" id="Owner"></td>
+                     </tr>
+                     <!-- Table Name -->
+@@ -150,7 +150,7 @@
+                   <table cellSpacing="0" cellPadding="0" width="100%">
+                     <tr>
+                       <td class="dbmSTbvColHdrLvl1First">&nbsp;</td>
+-                      <td class="dbmSTbvColHdrLvl1Std">Owner</td>
++                      <td class="dbmSTbvColHdrLvl1Std">Schema Name</td>
+                       <td class="dbmSTbvColHdrLvl1Std">Table Name</td>
+                       <td class="dbmSTbvColHdrLvl1Std">Last Update</td>
+                     </tr>
+@@ -197,7 +197,7 @@
+                   <table cellSpacing="0" cellPadding="0" width="100%" ID="Table2">
+                     <tr>
+                       <td class="dbmSTbvColHdrLvl1First">&nbsp;</td>
+-                      <td class="dbmSTbvColHdrLvl1Std">Owner</td>
++                      <td class="dbmSTbvColHdrLvl1Std">Schema Name</td>
+                       <td class="dbmSTbvColHdrLvl1Std">Table Name</td>
+                       <td class="dbmSTbvColHdrLvl1Std">Column Name</td>
+                     </tr>
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUser.htm.6w /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUser.htm.6w
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUser.htm.6w	2005-06-04 14:31:02.000000000 +0200
++++ /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUser.htm.6w	2005-06-04 14:31:26.000000000 +0200
+@@ -129,7 +129,7 @@
+         <!-- GroupboxTitle -->
+         <tr>
+           <!-- TemplateKey GroupBoxTitle -->
+-          <td class="dbmGrpTtlBox" width="100%"><nobr>Configuration&nbsp;-&nbsp;Users&nbsp;-&nbsp;%GroupBoxTitle%</nobr></td>
++          <td class="dbmGrpTtlBox" width="100%"><nobr>Configuration&nbsp;-&nbsp;DBM Operator&nbsp;-&nbsp;%GroupBoxTitle%</nobr></td>
+           <!-- EndTemplateKey GroupBoxTitle -->
+         </tr>
+         <!-- Content -->
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUsers.htm.6w /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUsers.htm.6w
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUsers.htm.6w	2005-06-04 14:31:02.000000000 +0200
++++ /tmp/dpep.pgJTtq/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/wd/DBMUsers.htm.6w	2005-06-04 14:31:26.000000000 +0200
+@@ -34,7 +34,7 @@
+     <table border="0" cellpadding="0" cellspacing="0" class="dbmGrpWhlBox">
+       <!-- GroupboxTitle -->
+       <tr>
+-        <td class="dbmGrpTtlBox" width="100%"><nobr>Configuration&nbsp;-&nbsp;Users</nobr></td>
++        <td class="dbmGrpTtlBox" width="100%"><nobr>Configuration&nbsp;-&nbsp;DBM Operator</nobr></td>
+         <td class="dbmGrpTtlImg"><a href="javascript:Refresh()"><img class="dbmGrpTtlImgRefresh" src="/WARoot/Images/1x1.gif"></a></td>
+       </tr>
+       <!-- Content -->

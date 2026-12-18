@@ -1,0 +1,28 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 40_createLinks.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Do not overwrite existing files when trying to link
+
+@DPATCH@
+diff -urNad maxdb-buildtools-533920/sys/src/base/createLinks /tmp/dpep.Bn0Pp1/maxdb-buildtools-533920/sys/src/base/createLinks
+--- maxdb-buildtools-533920/sys/src/base/createLinks	2004-11-02 20:00:20.000000000 +0100
++++ /tmp/dpep.Bn0Pp1/maxdb-buildtools-533920/sys/src/base/createLinks	2005-01-22 11:09:22.000000000 +0100
+@@ -9,7 +9,7 @@
+ for f in bison flex
+ do
+     inpath=`which $f`
+-    if [ ! -z "$inpath" ]
++    if [ ! -z "$inpath" -a ! -e $targetDir/$f ]
+     then
+         ln -s -f $inpath $targetDir
+     fi
+@@ -22,7 +22,7 @@
+ 	mv ps rm rmdir sed sh sort tar touch uniq wc
+ do
+     inpath=`which $f`
+-    if [ ! -z "$inpath" ]
++    if [ ! -z "$inpath" -a ! -e $targetDir/$f ]
+     then
+         ln -s -f $inpath $targetDir
+     fi

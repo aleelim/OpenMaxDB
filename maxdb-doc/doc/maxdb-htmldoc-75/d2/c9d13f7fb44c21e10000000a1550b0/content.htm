@@ -1,0 +1,168 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:17:36 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E1D3174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="D2C9D13F7FB44C21E10000000A1550B0">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Synchronizing Master Components and Standby Components (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "d2c9d13f7fb44c21e10000000a1550b0";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"></span><span lang="EN-GB"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span>Synchronizing Master Components
+
+and Standby Components</span>&nbsp;<A HREF="../../d2/c9d13f7fb44c21e10000000a1550b0/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Standby
+
+components in a hot standby system are constantly being synchronized with the
+
+master component. The log entries that the master component writes to the log
+
+area are redone in the standby component automatically.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>The dataset
+
+of a standby component always corresponds, albeit with a slight time delay, to
+
+the dataset of the master component. You use the </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>special database
+parameter</span></a></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+HS_DELAY_TIME to configure this time delay.</span></p>
+
+
+
+<p class="NoteParagraph9"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><img border="0" id="_x0000_i1026"
+src="../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Unlike
+
+standby components, with </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../71/2ed8bf46434f49ae82a3b9ada912b4/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>standby instances</span></a></span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'> log backups
+
+are only imported periodically.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>The
+
+synchronization of standby components with the master component is triggered
+
+by the system at specific times. The master component regularly informs the
+
+standby components (special database parameter HY_SYNC_INTERVAL) of the
+
+position up to which new log entries have been written. This enables
+
+modifications that have been made since the last synchronization to be redone.
+
+The standby components report back to the master component, telling it the
+
+point up to which they have finished reading the log. The standby components
+
+then redo the log entries up to a certain point in time
+
+(HS_DELAY_TIME.)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>The master
+
+component and the standby components use the same database parameter. When a
+
+new standby component is set up, it is given an exact copy of the parameter
+
+used by the master component. Any modifications to the parameter are always
+
+made to the master component and passed on to all the standby components
+
+automatically.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

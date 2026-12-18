@@ -1,0 +1,347 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:10:32 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="D3897C3E8A5CD064E10000000A114084">
+
+<meta name="LOIO_GUID" content="9952DDC950D2A741A6255D0CEA171117">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Rules for the Declare Section (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l45:level1 { margin-left:28.1pt; text-indent:-16.6pt; font-family:Symbol; }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "9952ddc950d2a741a6255d0cea171117";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Rules for the Declare Section</span>&nbsp;<A HREF="../../99/52ddc950d2a741a6255d0cea171117/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+declare section, you declare all <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host variables</a> and
+
+<A HREF="../../c2/5a4f3db8fad824e10000000a114084/content.htm">indicator
+variables</a> that are exchanged between the database instance and the
+
+application program in <A HREF="../../b8/ca38971c204a0eb21106120fa1cfcf/content.htm">embedded SQL
+statements</a>.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You can use multiple declaration sections within an
+
+application program.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Observe the following rules:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Start the
+
+declare section with </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>EXEC&nbsp;SQL&nbsp;BEGIN&nbsp;DECLARE&nbsp;SECTION;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>End the
+
+declare section with </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>EXEC&nbsp;SQL&nbsp;BEGIN&nbsp;DECLARE&nbsp;SECTION;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Follow the
+
+permitted <A HREF="../../bd/f4ca5a0822a943bcd5a717703c94c4/content.htm">syntax for the
+declaration section</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Observe the
+
+<A HREF="../../5d/e53a897e9487468391de78cae8571a/content.htm">conventions
+for host variables</a> and the <A HREF="../../4c/6111951a9048abaa0276b6b08c13c7/content.htm">rules for indicator
+variables</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Use the <A HREF="../../f4/6ea1b3f3f243f2bc1f5b79c8bcded0/content.htm">data types</a>
+
+permitted for the precompiler.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You can use
+
+the memory classes </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>typedef</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>, </span><b><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>static</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>, </span><b><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>extern</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> or </span><b><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>auto</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You can
+
+specify declarations both outside of and within functions.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>As well as
+
+variable declarations, you can specify type definitions and parameter-free
+
+constant definitions (</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>#define</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>) for positive whole numbers in
+
+the declare section.</span></p>
+
+
+
+<p class="NoteIcon1"><span style='mso-ansi-language:EN-GB'><img border="0" id=
+"_x0000_i1026" src="../../images/example.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>#define n(a)
+
+(a+10)</span></b><span lang="EN-US" style='mso-ansi-language:EN-US'> is not
+
+permitted.</span><span lang="DE"><br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>#define n
+
+7</span></b><span lang="EN-US" style='mso-ansi-language:EN-US'>is
+
+permitted.</span><span lang="DE"><br>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>You can, for
+
+example, use </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>n</span></b><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> as the length of an array
+
+variable:</span><span lang="DE"><br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>int</span></b><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>array&nbsp;[n]</span></b></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l45 level1  lfo17'><span lang="DE"
+
+style='font-family:Symbol;mso-bidi-font-family:"Times New Roman"'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Also specify
+
+array lengths for the memory class </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>extern</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>.</span><span lang="EN-US">
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>These lengths must
+
+lie within the range of the corresponding external definitions.</span></p>
+
+
+
+<p class="NoteIcon1"><span style='mso-ansi-language:EN-GB'><img border="0" id=
+"_x0000_i1027" src="../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>To improve efficiency, only declare those variables
+
+in </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>EXEC&nbsp;SQL</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> declare sections that you are
+
+actually using as host variables in embedded SQL statements.</span></p>
+
+
+
+<p class="NoteIcon1"><span style='mso-ansi-language:EN-GB'><img border="0" id=
+"_x0000_i1028" src="../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteIcon1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+EXEC SQL BEGIN DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteIcon1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+char no [6];</span></span></p>
+
+
+
+<p class="NoteIcon1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+char fname [8], lname [8];</span></span></p>
+
+
+
+<p class="NoteIcon1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+EXEC SQL END DECLARE SECTION;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

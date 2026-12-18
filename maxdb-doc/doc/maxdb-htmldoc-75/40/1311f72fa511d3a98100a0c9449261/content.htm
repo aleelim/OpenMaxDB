@@ -1,0 +1,613 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:58:38 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B5A32359C36E4043A9E1076FA51DC048">
+
+<meta name="LOIO_GUID" content="401311F72FA511D3A98100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>FETCH Statement (fetch_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "401311f72fa511d3a98100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">FETCH Statement (fetch_statement)</span>&nbsp;<A HREF="../../40/1311f72fa511d3a98100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The FETCH statement assigns the values
+
+of the current row in a result table (see <A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">result table name</a>)
+
+to parameters. </span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"'>&lt;fetch_statement&gt; ::=<br>
+
+FETCH [FIRST | LAST | NEXT | PREV | &lt;position&gt; | SAME]
+
+[&lt;result_table_name&gt;] INTO &lt;parameter_spec&gt;,... </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Courier New"'>&lt;position&gt; ::= POS
+
+(&lt;unsigned_integer&gt;) | POS (&lt;parameter_spec&gt;)<br>
+
+| ABSOLUTE &lt;integer&gt; | ABSOLUTE &lt;parameter_spec&gt;<br>
+
+| RELATIVE &lt;integer&gt; | RELATIVE &lt;parameter_spec&gt;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">result_table_name</a>,
+
+<A HREF="../../1b/2e97deb42a11d2a97100a0c9449261/content.htm">parameter_spec</a>, <A HREF="../../d7/fa5199a62b11d2a97100a0c9449261/content.htm">unsigned_integer</a>,
+
+<A HREF="../../d7/fa519ca62b11d2a97100a0c9449261/content.htm">integer</a></span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If no result table name is specified,
+
+the <span style='text-transform:uppercase'>fetch </span>statement refers to
+
+the last unnamed result table that was generated (see <A HREF="../../6d/20c4b8382c11d3a98200a0c9449261/content.htm">named/unnamed result
+table</a>).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Depending on the search method, either
+
+all the rows in the result table are searched when the <A HREF="../../40/1311f42fa511d3a98100a0c9449261/content.htm">OPEN CURSOR
+statement</a>, the <A HREF="../../40/1312152fa511d3a98100a0c9449261/content.htm">SELECT statement
+(select_statement)</a>, or the <A HREF="../../40/1312122fa511d3a98100a0c9449261/content.htm">SELECT statement
+(named_select_statement)</a> is executed and the result table is generated, or
+
+each subsequent row in the result table is searched when a FETCH statement is
+
+executed, but they are not physically stored. This must be taken into account
+
+for the time behavior of FETCH statements. Depending on the isolation level
+
+selected, this can also cause locking problems with a FETCH, e.g. return code
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>500 - LOCK REQUEST
+
+TIMEOUT</span></span><span lang="EN-US">.</span></p>
+
+
+
+<h5><span lang="EN-US">Row not found</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Let C be the position in the result
+
+table. The return code </span><span class="ScreenOutput"><span lang="EN-US"
+
+style='font-family:"Courier New";mso-bidi-font-family:Arial'>100 - ROW NOT
+
+FOUND -</span></span><span lang="EN-US"> is output and no values are assigned
+
+to the parameters if any of the following conditions is satisfied:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The result table is empty.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">C is positioned on or after the last result
+
+table row, and FETCH or FETCH NEXT is specified.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">C is positioned on or before the first row of
+
+the result table and FETCH PREV is specified.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH is specified with a position which does
+
+not lie within the result table.</span></p>
+
+
+
+<h5><span lang="EN-US">FIRST | LAST | NEXT | PREV</span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH FIRST or FETCH LAST: the result table
+
+is not empty. C is positioned in the first or last row of the result table and
+
+the values of this row are assigned to the parameters.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH or FETCH NEXT: C is positioned before a
+
+row in the result table. C is positioned in this row and the values of this
+
+row are assigned to the parameters.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH or FETCH NEXT: C is positioned in a row
+
+that is not the last row in the result table. C is positioned in the next row
+
+and the values in this row are assigned to the parameters.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH PREV: C is positioned behind a row in
+
+the result table. C is positioned in this row and the values of this row are
+
+assigned to the parameters.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH PREV: C is positioned in a row that is
+
+not the first row in the result table. C is positioned in the previous row and
+
+the values in this row are assigned to the parameters.</span></p>
+
+
+
+<h5><span lang="EN-US">Position: POS</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Independently of whether an <A HREF="../../ac/738eeb3f4a11d3a98200a0c9449261/content.htm">ORDER clause</a> is
+
+specified, there is an implicit order of the rows in a result table, to enable
+
+internal numbering. This can be displayed by specifying a <span style=
+
+'text-transform:uppercase'>rowno </span>column as a <A HREF="../../a5/298aa13dae11d3a98200a0c9449261/content.htm">selected column</a>.
+
+The specified position refers to this internal numbering. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If a position is defined with POS, the
+
+parameter specification must denote a positive integer.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If a position that is less than or
+
+equal to the number of rows in the result table was defined with POS, C is set
+
+to the corresponding row and the values of this row are assigned to the
+
+parameters. If a position that is greater than the number of rows in the
+
+result table was specified, the message </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>100 &ndash; ROW NOT
+
+FOUND</span></span><span lang="EN-US"> is output. </span></p>
+
+
+
+<h5><span lang="EN-US">Position: ABSOLUTE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Let x be the value of the integer or
+
+parameter specification specified with the position. Let </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>abs_x</span></span><span
+
+ lang="EN-US"> be the absolute value of x.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH ABSOLUTE and x is : FETCH ABSOLUTE is
+
+the same as a FETCH POS. </span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH ABSOLUTE and x=0: the return code
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>100 &ndash; row not
+
+found</span></span><span lang="EN-US">is set.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH ABSOLUTE and x is negative: C is set
+
+after the last row of the result table where FETCH PREV is executed
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>abs_x</span></span><span
+
+ lang="EN-US"> times. The last row found is the result of the SQL statement.
+
+This description refers to the logic and not the flow of the statement. If
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>abs_x</span></span><span
+
+ lang="EN-US"> is larger than the number of rows in the result table, the
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>message 100 &ndash; ROW
+
+NOT FOUND</span></span><span lang="EN-US"> is output.</span></p>
+
+
+
+<h5><span lang="EN-US">Position: RELATIVE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Let x be the value of the integer or
+
+parameter specification specified with the position. Let </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>abs_x</span></span><span
+
+ lang="EN-US"> be the absolute value of x.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH RELATIVE and x is positive: FETCH NEXT
+
+is executed x times from the current position in the result table
+
+C.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH RELATIVE and x=0: corresponds to a
+
+FETCH SAME.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">FETCH RELATIVE and x is negative: FETCH PREV
+
+is executed </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>abs_x</span></span><span
+
+ lang="EN-US"> times starting from C. This description refers to the logic and
+
+not the flow of the statement. The return code </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>100 &ndash; row not
+
+found</span></span><span lang="EN-US"> is output if one of the conditions in
+
+the section "row not found" is fulfilled.</span></p>
+
+
+
+<h5><span lang="EN-US">FETCH SAME</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The last row found in the result table
+
+is output again.</span></p>
+
+
+
+<h5><span lang="EN-US">Parameter specification</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The <A HREF="../../1b/2e97deb42a11d2a97100a0c9449261/content.htm">parameter
+specification</a> specified in <b>position</b> must denote an
+
+integer.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The remaining parameters in the
+
+parameter specification are output parameters. The parameter identified by the
+
+n<sup>th</sup> parameter specification corresponds to the n<sup>th</sup> value
+
+in the current result table row. If the number of columns in this row exceeds
+
+the number of specified parameters, the column values for which no
+
+corresponding parameters exist are ignored. If the number of columns in the
+
+row is less than the number of specified parameters, no values are assigned to
+
+the remaining parameters. You must specify an <A HREF="../../8b/5fe528b04e11d2a97100a0c9449261/content.htm">indicator name</a> in
+
+order to assign <A HREF="../../18/9f92c0830811d4bb3a00508b5d5211/content.htm">NULL values</a> or <A HREF="../../5b/ebcc98b43f11d2a97100a0c9449261/content.htm">special NULL
+values</a>. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Numbers are converted and character
+
+strings are truncated or lengthened, if necessary, to suit the corresponding
+
+parameters. If an error occurs when assigning a value to a parameter, the
+
+value is not assigned and no further values are assigned to the corresponding
+
+parameters for this <span style='text-transform:uppercase'>fetch
+
+</span>statement. Any values that have already been assigned to parameters
+
+remain unchanged. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Let p be a parameter and v the
+
+corresponding value in the current row of the result table. </span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">v is a number: p must be a numeric parameter
+
+and v must be within the permissible range of p.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">v is a character string: p must be an
+
+alphanumeric parameter.</span></p>
+
+
+
+<h5><span lang="EN-US">Further Information</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If no FOR REUSE was specified in the
+
+QUERY statement (see <A HREF="../../40/1312152fa511d3a98100a0c9449261/content.htm">SELECT statement</a>),
+
+subsequent INSERT, <span style='text-transform:uppercase'>update</span>, or
+
+<span style='text-transform:uppercase'>delete </span>statements that refer to
+
+the underlying base table and are executed by the current user or by other
+
+users can cause several executions of a <span style=
+
+'text-transform:uppercase'>fetch </span>statement to denote different rows in
+
+the result table, even though the same position was specified. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">You can prevent other users from
+
+making changes by executing a <A HREF="../../5e/eba673440a11d3a98200a0c9449261/content.htm">LOCK statement</a> for
+
+the entire table or by using the <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation
+level</a><span style="mso-spacerun: yes">&nbsp; </span>2, 3, 15, 20, or 30
+
+with the <A HREF="../../5e/eba667440a11d3a98200a0c9449261/content.htm">CONNECT statement</a>
+
+or the <A HREF="../../ac/738ef13f4a11d3a98200a0c9449261/content.htm">LOCK
+option</a> of the <span style='text-transform:uppercase'>query
+
+</span>statement. <br>
+
+FOR REUSE must be specified if this is not possible or if the user makes
+
+changes to this table. Changes made in the meantime are not visible in this
+
+case. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If a result table that was physically
+
+created contains <A HREF="../../06/631422a4a211d2a97100a0c9449261/content.htm">LONG columns</a> and
+
+if the isolation levels 0, 1, and 15 are used, consistency between the content
+
+of the LONG columns and that of the other columns is not ensured. If the
+
+result table was not physically generated, consistency is not ensured at
+
+isolation level 0 only. For this reason, it is advisable to ensure consistency
+
+by using a LOCK statement or the isolation levels 2, 3, 20, or 30.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

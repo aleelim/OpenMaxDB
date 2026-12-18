@@ -1,0 +1,46 @@
+# sample script to create a database instance named TESTDB with
+# database manager DBM, password DBM
+# and database administrator DBA, password DBA
+#
+# execute with 'dbmcli -i insttestdb.dbm'
+#
+# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#
+#       MAKE SURE THE EXECUTING USER IS IN THE 'SDBA' USER GROUP AND
+#
+#                            IS *NOT* ROOT   
+#
+#      (for security reasons the database kernel will not run as root)
+# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#
+
+db_create testdb dbm,dbm
+param_startsession
+param_init OLTP
+#
+# all parameters can be adjusted either via dbmcli or WebDBM later on
+#
+# set maximum of 10 concurrent user connections:
+param_put MAXUSERTASKS 10
+# set datacache size (default is 10000 pages); the bigger the better as long
+# as you can spare the memory
+param_put CACHE_SIZE 20000
+#
+# uncomment the following line if you want to be able to create tables
+# containing unicode text
+# param_put _UNICODE YES
+#
+# validate parameters
+param_checkall
+param_commitsession
+# add log volume file with a size of 1000 pages (which is very small)
+param_adddevspace 1 LOG  LOG_001  F 1000
+# add data volume (you must have at least 2500 pages in your data volume),
+# otherwise the database kernel will not start
+param_adddevspace 1 DATA DAT_001  F 2500
+db_admin
+# initialize the data and log volumes
+db_activate dba,dba
+# load system tables
+load_systab -ud domp
+

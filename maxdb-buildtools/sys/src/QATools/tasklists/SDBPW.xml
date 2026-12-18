@@ -1,0 +1,196 @@
+<tasklist>
+
+	<!-- 1. Level: Only one start task allowed -->
+
+	<headtask>
+		<tasklistname>§OS_NAME§ Pre-TestServer §HOSTNAME§</tasklistname>
+		<taskname>Pre-Test §HOSTNAME§: Starter</taskname>
+		<command>NOP</command>
+		<host>§HOSTADDRESS§</host>
+		<user>makefact</user>
+		<platform>§PLATFORM§</platform>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/starter.log</logfile>
+		<successor>§HOSTNAME§: PreTest Scheduler</successor>
+		<successor>§HOSTNAME§: Housekeeping Scheduler</successor>
+	</headtask>
+	
+	<!-- 2. Level: Scheduler Tasks / Each time frame gets its own Scheduler, only TESTDB runs continuously -->
+	
+	<task>
+		<taskname>§HOSTNAME§: PreTest Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/pretest_scheduler.log</logfile>
+	    <executiontime>0-59/10 7-20 * * 1-5</executiontime>
+		<successor>§HOSTNAME§: PreTest Lock Machine</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Housekeeping Scheduler</taskname>
+		<command>NOP</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/housekeeping_scheduler.log</logfile>
+	    <executiontime>30 23 * * 1-5</executiontime>
+		<successor>§HOSTNAME§: Stop Tasks</successor>
+	</task>
+
+	<!-- PreTest task chain -->
+
+	<task>
+		<taskname>§HOSTNAME§: PreTest Lock Machine</taskname>
+		<command>perl c:\SAP_DB\TESTDB\file_sema.pl -name c:\SAP_DB\TESTDB\Locks\§HOSTNAME§ -timeout=10 -lock -debug</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/lock_machine.log</logfile>
+		<successor>§HOSTNAME§: PreTest Select Packages</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: PreTest Select Packages</taskname>
+		<command>perl c:\SAP_DB\TESTDB\pretest_selector.pl</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/pretest_selector_%DATE%.log</logfile>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>MAKE_ID</varname>
+		</export>
+		<successor>§HOSTNAME§: PreTest Install#0</successor>
+		<successor>§HOSTNAME§: PreTest Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: PreTest Install</taskname>
+		<command>perl c:\SAP_DB\TESTDB\testdb.pl %TEST_PKGS% -installonly -complete -preclean -no_objstat</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/pretest_install_%DATE%.log</logfile>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>MAKE_ID</varname>
+		</export>
+		<successor>§HOSTNAME§: PreTest Run Test#0</successor>
+		<successor>§HOSTNAME§: PreTest Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: PreTest Run Test</taskname>
+		<command>perl c:\SAP_DB\TESTDB\testdb.pl %TEST_PKGS% -no_objstat -testname pretest_lc</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/pretest_run_%DATE%.log</logfile>
+		<export>
+			<varname>TEST_PKGS</varname>
+		</export>
+		<export>
+			<varname>MAKE_ID</varname>
+		</export>
+		<error_continue>CONTINUE</error_continue>
+		<successor>§HOSTNAME§: PreTest Set Good Changelist</successor>
+		<successor>§HOSTNAME§: PreTest Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: PreTest Set Good Changelist</taskname>
+		<command>perl c:\SAP_DB\TESTDB\set_good_changelist.pl -makeid %MAKE_ID%</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/set_good_cl_%DATE%.log</logfile>
+		<error_continue>CONTINUE</error_continue>
+		<timeoutaction>BREAK</timeoutaction>
+		<successor>§HOSTNAME§: PreTest Unlock Machine 2#0</successor>
+		<successor>§HOSTNAME§: PreTest Unlock Machine#!0</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: PreTest Unlock Machine</taskname>
+		<command>perl c:\SAP_DB\TESTDB\file_sema.pl -name c:\SAP_DB\TESTDB\Locks\§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock_machine.log</logfile>
+		<timeoutaction>BREAK</timeoutaction>
+	</task>
+	<task>
+		<taskname>§HOSTNAME§: PreTest Unlock Machine 2</taskname>
+		<command>perl c:\SAP_DB\TESTDB\file_sema.pl -name c:\SAP_DB\TESTDB\Locks\§HOSTNAME§ -unlock -debug</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<predecessorlogic>OR</predecessorlogic>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/unlock_machine.log</logfile>
+		<timeoutaction>BREAK</timeoutaction>
+	</task>
+
+	<!-- Housekeeping task chain -->
+
+	<task>
+		<taskname>§HOSTNAME§: Stop Tasks</taskname>
+		<command>/devtool/local/bin/perl /sapmnt/depot/prodprojects/DTM/cons/cfg/scripts/stopTaskList.pl -debug -level=1</command>
+		<host>§DTMSERVER§</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<predecessorlogic>OR</predecessorlogic>
+		<timeout>0</timeout>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/stop_tasks.log</logfile>
+		<timeoutaction>BREAK</timeoutaction>
+		<successor>§HOSTNAME§: Reboot Machine</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Reboot Machine</taskname>
+		<command>/devtool/local/bin/perl /home/DTM/cons/makefact/scripts/sendCmdAndWait.pl -host §HOSTADDRESS§ -user makefact -force_rc=0 -cmd_timeout=60 -post_sleep §REBOOTTIME§ §REBOOTCMD§</command>
+		<host>§DTMSERVER§</host>
+		<platform>linuxintel</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/reboot_machine_%DATE%.log</logfile>
+		<successor>§HOSTNAME§: Init Machine Lock</successor>
+	</task>
+
+	<task>
+		<taskname>§HOSTNAME§: Init Machine Lock</taskname>
+		<command>perl c:\SAP_DB\TESTDB\file_sema.pl -name c:\SAP_DB\TESTDB\Locks\§HOSTNAME§ -timeout=10 -init=1 -forcable=0 -debug</command>
+		<host>§HOSTADDRESS§</host>
+		<platform>§PLATFORM§</platform>
+		<user>makefact</user>
+		<timeout>0</timeout>
+		<timeoutaction>BREAK</timeoutaction>
+		<logfile>/sapmnt/production/info/logs/SAP_DB/tests/§HOSTNAME§/init_machine_lock.log</logfile>
+	</task>
+
+</tasklist>

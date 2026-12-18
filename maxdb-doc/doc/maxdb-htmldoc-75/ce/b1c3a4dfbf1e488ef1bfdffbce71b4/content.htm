@@ -1,0 +1,121 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:17:02 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="65E4F0BF80D4E34BA1FA18E0261FD506">
+
+<meta name="LOIO_GUID" content="CEB1C3A4DFBF1E488EF1BFDFFBCE71B4">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>User task physical writes (MaxDB: Database Analyzer)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ceb1c3a4dfbf1e488ef1bfdffbce71b4";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>User task physical writes</span>&nbsp;<A HREF="../../ce/b1c3a4dfbf1e488ef1bfdffbce71b4/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+User task physical writes: &lt;count&gt;</span></span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Modified pages are
+
+displaced from the <A HREF="../../1f/347a1b07a1454593cf70b034adb38a/content.htm">data cache</a> to the
+
+<A HREF="../../18/d2f3ab57e0194ebd0ccae55301db9d/content.htm">data area</a>,
+
+since not all of the data used by the applications can be held in the data
+
+cache. </span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the data cache
+
+were large enough, the physical write would be delayed to the next <A HREF="../../ee/f76bae49726148badafada5877f354/content.htm">savepoint</a>, and be
+
+performed asynchronously. Cache displacements, however, use synchronous writes
+
+and reads, and should be avoided if possible.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>This phenomenon is
+
+almost unavoidable if load times (data import) are long, since the volume of
+
+imported data is usually much larger than the size of the data
+
+cache.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>User Response</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Increase the size
+
+of the data cache.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

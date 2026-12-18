@@ -1,0 +1,330 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:56:36 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="3CE76AB0E49752408B5DBA5A70460C54">
+
+<meta name="LOIO_GUID" content="30F7C7B35BE311D4AA1500A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Backing Up with External Backup Tools (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}span.ScreenOutput { }p.NoteParagraph5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "30f7c7b35be311d4aa1500a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Backing Up with External Backup
+
+Tools</span>&nbsp;<A HREF="../../30/f7c7b35be311d4aa1500a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+Database Manager supports the use of external backup tools for complete and
+
+incremental <A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">data backups</a>, as
+
+well as for the archiving of <A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm">log
+backups</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+information on which external backup tools are supported by MaxDB, <A HREF="../../9f/ead18c5567db49ab61c120520b4fa5/content.htm">External Backup
+Tool</a> in the <span class="Object">Database Administration</span>
+
+documentation.</span></p>
+
+
+
+<p class="NoteIcon5"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You can also use scripts to perform backups with
+
+external backup tools. However, if you do this, the Database Manager does not
+
+write a <A HREF="../../5d/6a400bf928584687acf902548dccf4/content.htm">backup
+history</a>. It therefore cannot check whether the backup procedure was
+
+successful.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Using the Backup
+
+Tools</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Start
+
+the backup operation directly from the Database Manager CLI. The <A HREF="../../27/8008777185a147b3271f246420b881/content.htm">naming conventions for
+backup media</a> enable the program to recognize the external backup tool and
+
+start it. The pipes for transferring the backup data are implicitly created by
+
+the Database Manager CLI during the backup process. They must not exist
+
+beforehand.</span></p>
+
+
+
+<h4><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h4>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have the
+
+DBM operator authorization <A HREF="../../23/41401c45d711d4aa1100a0c9430730/content.htm">Backup</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The database
+
+instance is in the operational state </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+ADMIN</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'> or
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ONLINE</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>.
+
+</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have
+
+defined the backup media in accordance with the naming conventions for
+
+external backup media (<A HREF="../../d1/b3866c4dc211d4aa1100a0c9430730/content.htm">Defining or Changing a
+Backup Medium</a>).</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have
+
+configured the MaxDB software installation for the backup tool you want to use
+
+(see <A HREF="../../43/e0f23ab6b4317de10000000a11402f/content.htm">Integration of
+External Backup Tools</a>).</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have
+
+inserted the required backup media in the external backup tool.</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Proceed as described under <A HREF="../../30/f7c7b05be311d4aa1500a0c9430730/content.htm">Backing Up the
+Database Instance</a> or <A HREF="../../e4/ce55b8a9909845a4933e4ae1c6446f/content.htm">Archiving the Version
+Files of the Log Area</a>.</span></p>
+
+
+
+<p class="NoteIcon5"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Backups with TSM:</span></p>
+
+
+
+<p class="NoteParagraph5"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli &ndash;u dbm,dbm
+
+&ndash;uUTL &ndash;d mydb backup_start ADSMData DATA</span></b></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:59.05pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="138" valign="top" style=
+
+'width:103.85pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+ADSMData</span></span></p>
+
+</td>
+
+<td width="276" valign="top" style=
+
+'width:207.05pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Backup medium for the external backup tool
+
+TSM</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="138" valign="top" style=
+
+'width:103.85pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+DATA</span></span></p>
+
+</td>
+
+<td width="276" valign="top" style=
+
+'width:207.05pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Complete data backup</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteParagraph5"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

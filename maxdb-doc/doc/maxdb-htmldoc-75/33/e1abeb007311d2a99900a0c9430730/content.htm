@@ -1,0 +1,116 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:57:38 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="86F716AB7137104FA3E006A13302A146">
+
+<meta name="LOIO_GUID" content="33E1ABEB007311D2A99900A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>-22005: Connection timeout occurred. Session reconnected (MaxDB: Messages)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "33e1abeb007311d2a99900a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>-22005: Connection
+
+timeout occurred. Session reconnected</span>&nbsp;<A HREF="../../33/e1abeb007311d2a99900a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="DE">Explanation:</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">The user&rsquo;s <A HREF="../../4b/88dd266cdd8e4dae39b3a6c6045fd6/content.htm">transaction</a> was
+
+cancelled and reset by a <A HREF="../../5e/eba66d440a11d3a98200a0c9449261/content.htm">ROLLBACK
+statement</a>. The database session was terminated because the user failed to
+
+carry out any operations during a certain period of time (database parameter
+
+<A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">SESSION_TIMEOUT</a> or
+
+the <A HREF="../../5f/04a521376fa44a910797138d4ed497/content.htm">timeout
+value</a> specified in the <A HREF="../../5e/eba667440a11d3a98200a0c9449261/content.htm">CONNECT
+statement</a>). </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The ODBC driver recognizes the timeout in
+
+this type of instance and logs the user back on to the database instance
+
+automatically using the original parameters (user name, password, database
+
+name, database host, etc.). Each statement of the relevant session signals
+
+this with return code SQL_SUCCESS_WITH_INFO and message -22005.</span></p>
+
+
+
+<h3><span lang="DE">User Action:</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">All statements having a result set
+
+(CURSOR) must be executed again in order to ensure that the result sets are
+
+built up again. If the connection is set to SQL_AUTOCOMMIT_OFF, all the other
+
+statements that were in an open transaction must also be executed
+
+again.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

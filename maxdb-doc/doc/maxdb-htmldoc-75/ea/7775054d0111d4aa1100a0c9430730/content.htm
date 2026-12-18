@@ -1,0 +1,404 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:21:42 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="8884751049630D4F9A3E528B1BABF4D3">
+
+<meta name="LOIO_GUID" content="EA7775054D0111D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating a List of the Database Files (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph19 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon19 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ea7775054d0111d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Creating a List of the Database
+
+Files</span>&nbsp;<A HREF="../../ea/7775054d0111d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You request a list
+
+of the database files of the current database instance.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You determine the
+
+scope of the displayed file list by using the parameter </span><b><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;list_level&gt;</span></b><span
+
+ style='mso-ansi-language:EN-US'>. </span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Possible values for
+
+</span><b><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;list_level&gt;</span></b><span
+
+ style='mso-ansi-language:EN-US'>:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="91" valign="top" style=
+
+'width:68.4pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>0</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Default value of
+
+the Database Manager CLI, display the most important files</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="91" valign="top" style=
+
+'width:68.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>1</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Display all
+
+files</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the DBM
+
+operator authorization <A HREF="../../23/41401945d711d4aa1100a0c9430730/content.htm">DBFileRead</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+file_getlist &lt;list_level&gt;</span></b></span></p>
+
+
+
+<p class="NoteIcon19"><span style='mso-ansi-language:EN-US'><img border="0"
+id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph19"><span style='mso-ansi-language:EN-US'>Only those
+
+files are listed that are actually available. The list may therefore vary with
+
+the state of the database instance.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The system displays
+
+an OK message. Then it lists the database files currently
+
+available.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK<br>
+
+key_name,mode,size,date,time,comment,file_name<br>
+
+&lt;file_id&gt; (ASCII|BINARY) &lt;file_lengthe&gt; &lt;date&gt; &lt;time&gt;
+
+&lt;comment&gt; &lt;file_name&gt;<br>
+
+&lt;file_id&gt; (ASCII|BINARY) &lt;file_length&gt; &lt;date&gt; &lt;time&gt;
+
+&lt;comment&gt; &lt;file_name&gt;<br>
+
+...</span></span></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>Values for the Individual Fields of
+
+the Reply</span></h4>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+file_id</span></span></p>
+
+</td>
+
+<td width="274" valign="top" style=
+
+'width:205.55pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Key identifying
+
+name of a database file</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+file_length</span></span></p>
+
+</td>
+
+<td width="274" valign="top" style=
+
+'width:205.55pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Size of database
+
+file</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+date</span></span></p>
+
+</td>
+
+<td width="274" valign="top" style=
+
+'width:205.55pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Date last
+
+changed</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+time</span></span></p>
+
+</td>
+
+<td width="274" valign="top" style=
+
+'width:205.55pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Time last
+
+changed</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+comment</span></span></p>
+
+</td>
+
+<td width="274" valign="top" style=
+
+'width:205.55pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Additional
+
+information</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+file_name</span></span></p>
+
+</td>
+
+<td width="274" valign="top" style=
+
+'width:205.55pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>File
+
+name</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

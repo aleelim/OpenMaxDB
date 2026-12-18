@@ -1,0 +1,463 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:23:59 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="551AD38F7E34024AA0D237597C91FA38">
+
+<meta name="LOIO_GUID" content="EE1C5BE2EBA711D4AA2800A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Anlegen einer Viewtabelle (MaxDB: SQL Studio)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}p.NoteParagraph6 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon6 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ee1c5be2eba711d4aa2800a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Anlegen einer Viewtabelle</span>&nbsp;<A HREF="../../ee/1c5be2eba711d4aa2800a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use SQL Studio to create view tables.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you want
+
+the view table to be based on a database query, you must have already saved
+
+this query as an <A HREF="../../ee/1c5bdfeba711d4aa2800a0c9430730/content.htm">SQL Studio
+object</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have the
+
+necessary user authorizations and the user attribute NOT EXCLUSIVE.</span></p>
+
+
+
+<p class="NoteIcon6"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For an explanation of user authorizations and user
+
+attributes, see the <A HREF="../../ed/4e51b0d1c97347a480ce878e624998/content.htm">User Concept</a>
+
+section of the documentation Database Administration and the <A HREF="../../48/f0daa2225811d3a97d00a0c9449261/content.htm">Authorization</a>
+
+section of the <i>Reference Manual</i>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="DE">...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose <span
+
+class="Object">Catalog Manager</span></span><span class="Object"><span lang=
+
+"EN-US" style=
+
+'font-family:Symbol;mso-ansi-language:EN-US;mso-char-type: symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol; mso-symbol-font-family:Symbol'>®</span></span></span><span
+
+ class="Object"><span lang="EN-US" style='mso-ansi-language:EN-US'> New
+
+</span></span><span class="Object"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-ansi-language:EN-US; mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type: symbol;mso-symbol-font-family:Symbol'>®</span></span></span><span
+
+ class="Object"><span lang="EN-US" style='mso-ansi-language:EN-US'> View
+
+Definition</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span><span lang="DE"><br>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>A window for
+
+defining the view table is opened.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>To use a
+
+database table as a basis for the view table, choose <span class=
+
+"Object">View&nbsp;Definition&nbsp;</span></span><span class="Object"><span
+
+lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol; mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span></span><span
+
+ class="Object"><span lang="EN-US" style='mso-ansi-language:EN-US'> Get
+
+Table</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span><span lang="EN-US"> </span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>Select the relevant database table,
+
+and choose <i>OK</i> to confirm.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>To use the
+
+structure of the result set of a stored database query as the basis for the
+
+view table, choose <span class=
+
+"Object">View&nbsp;Definition&nbsp;</span></span><span class="Object"><span
+
+lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol; mso-symbol-font-family:Symbol;font-style:normal;mso-bidi-font-style:italic'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span></span><span
+
+ class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Get&nbsp;Stored&nbsp;Query</span></span><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'>.</span><span lang="EN-US">
+
+</span><span lang="EN-US" style='mso-ansi-language: EN-US'>Select the relevant
+
+database query, and choose <i>OK</i> to confirm.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Enter a name
+
+for the view table.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you want
+
+to rename the columns of your view table, enter the new column names in <span
+
+class="Object">Alias in View</span>.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>6.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Select the
+
+required options:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:.25in; border-collapse:collapse;mso-table-layout-alt:fixed;border:none;mso-border-alt: solid windowtext .5pt;mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+
+<tr>
+
+<td width="205" valign="top" style=
+
+'width:153.9pt;border:solid windowtext .5pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoListContinue" style='margin-left:0in'><span class="Object"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Replace Existing
+
+View</span></span></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border:solid windowtext .5pt; border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoListContinue" style='margin-left:0in'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Replace the existing view table</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="205" valign="top" style=
+
+'width:153.9pt;border:solid windowtext .5pt; border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoListContinue" style='margin-left:0in'><span class="Object"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Check on Insert or
+
+Update</span></span></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border-top:none;border-left: none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt; mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoListContinue" style='margin-left:0in'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Check the view conditions when changing
+
+values</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="205" valign="top" style=
+
+'width:153.9pt;border:solid windowtext .5pt; border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoListContinue" style='margin-left:0in'><span class="Object"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Identifiers
+
+Uppercase</span></span></p>
+
+</td>
+
+<td width="414" valign="top" style=
+
+'width:310.5pt;border-top:none;border-left: none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt; mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoListContinue" style='margin-left:0in'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Automatic conversion of table names and column
+
+headers into upper case.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>7.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose <span
+
+class="Object">View Definition </span></span><span class="Object"><span lang=
+
+"EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span></span><span
+
+ class="Object"><span lang="EN-US" style='mso-ansi-language:EN-US'> Create
+
+View</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteIcon6"><span lang="DE"><img border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>To export the SQL statement for creating the view
+
+table to the SQL dialog, choose <i>View Definition</i> </span><span class=
+
+"Object"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language: EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span></span><i><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> Export to SQL
+
+Dialog</span></i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteParagraph6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For information on the syntax of CREATE VIEW
+
+statements, see the <A HREF="../../6d/117c44d14811d2a97400a0c9449261/content.htm">CREATE VIEW
+Statement</a> section of the <i>Reference Manual</i>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

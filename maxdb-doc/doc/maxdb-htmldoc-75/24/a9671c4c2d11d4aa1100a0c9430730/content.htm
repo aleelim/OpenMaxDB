@@ -1,0 +1,342 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:54:21 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E34C99B9113F1A49A7EE26AEFC11FB1D">
+
+<meta name="LOIO_GUID" content="24A9671C4C2D11D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Scrolling Through a Database File (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.UNIXName { }p.NoteParagraph13 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon13 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }span.UserInput { font-weight:bold;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "24a9671c4c2d11d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Scrolling Through a Database File</span>&nbsp;<A HREF="../../24/a9671c4c2d11d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You are requesting
+
+the rest of the content of an opened database file. Use the </span><span
+
+class="UserInput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+&lt;file_handle&gt;</span></span><span style='mso-ansi-language:EN-US'>
+
+displayed by the system when you <A HREF="../../ea/7775154d0111d4aa1100a0c9430730/content.htm">open the database
+file</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have opened a
+
+database file. The keyword </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+CONTINUE</span></span><span style='mso-ansi-language:EN-US'> in the reply
+
+shows that you have not yet read the whole file. </span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the DBM
+
+operator authorization <A HREF="../../23/41401945d711d4aa1100a0c9430730/content.htm">DBFileRead</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have determined
+
+the file ID of the file (<A HREF="../../ea/7775054d0111d4aa1100a0c9430730/content.htm">Creating a List of the
+Database Files</a>).</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+file_getnext &lt;file_id&gt; &lt;file_handle&gt;</span></b></span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>Output in ASCII Mode</span></h4>
+
+
+
+<p class="MsoNormal"><span class="UNIXName"><span style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>OK&lt;NL&gt;<br>
+
+[CONTINUE|END]&lt;NL&gt; <br>
+
+&lt;file_length&gt;:20&lt;data_length&gt;:20&lt;NL&gt; <br>
+
+&lt;data&gt;&lt;NL&gt;<br>
+
+&lt;data&gt;&lt;NL&gt;<br>
+
+...</span></span></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>Output in Binary Mode</span></h4>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK&lt;NL&gt;<br>
+
+[CONTINUE|END]&lt;NL&gt;<br>
+
+&lt;file_length&gt;&lt;data_length&gt;&lt;NL&gt;<br>
+
+</span></span><span class="UNIXName"><span style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;data&gt;</span></span><span
+
+ class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;NL&gt;</span></span></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>Values for the Individual Fields of
+
+the Reply</span></h4>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+END</span></span></p>
+
+</td>
+
+<td width="468" valign="top" style=
+
+'width:351.0pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Contents of the
+
+file have been completely transferred, file is automatically closed</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+CONTINUE</span></span></p>
+
+</td>
+
+<td width="468" valign="top" style=
+
+'width:351.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>File has additional
+
+entries that have not been transferred due to the limited size of the reply
+
+memory. Call these by entering the command used above again</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;file_length&gt;</span></span></p>
+
+</td>
+
+<td width="468" valign="top" style=
+
+'width:351.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>File
+
+length</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;data_length&gt;</span></span></p>
+
+</td>
+
+<td width="468" valign="top" style=
+
+'width:351.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Data
+
+length</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="127" valign="top" style=
+
+'width:95.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;data&gt;</span></span></p>
+
+</td>
+
+<td width="468" valign="top" style=
+
+'width:351.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Data
+
+value</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon13"><span style='mso-ansi-language:EN-US'><img border="0"
+id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph13"><span style='mso-ansi-language:EN-US'>The total
+
+length of file is not determined again and is, therefore, set to 0.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

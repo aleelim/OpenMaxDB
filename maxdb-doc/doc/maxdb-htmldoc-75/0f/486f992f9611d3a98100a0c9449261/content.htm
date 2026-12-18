@@ -1,0 +1,155 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:57 PM -->
+<HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252"><META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97"><title>QUERY statement (MaxDB: Reference Manual)</title>
+
+<META NAME="LOIO_GUID" CONTENT="0F486F992F9611D3A98100A0C9449261">
+
+<META NAME="PHIO_GUID" CONTENT="C7F35E3AE8C5074EE10000000A114084">
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0f486f992f9611d3a98100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P>QUERY statement&nbsp;<A HREF="../../0f/486f992f9611d3a98100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>A QUERY statement specifies a result table that can be ordered (see </FONT>
+
+<A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>result table name</FONT></A><FONT FACE="Arial" SIZE=2>). There are four different ways of formulating a QUERY statement.</P></FONT>
+
+<B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Syntax</P></B></FONT>
+
+<FONT FACE="Courier New" SIZE=2>
+
+<P>&lt;query_statement&gt; ::= &lt;declare_cursor_statement&gt; | &lt;recursive_declare_cursor_statement&gt;<BR>| &lt;named_select_statement&gt; | &lt;select_statement&gt;</P></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P></FONT>
+
+<A HREF="../../40/13120f2fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>declare_cursor_statement</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT>
+
+<A HREF="../../a7/41ee26605911d3a98800a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>recursive_declare_cursor_statement</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT>
+
+<A HREF="../../40/1312122fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>named_select_statement</FONT></A><FONT FACE="Arial" SIZE=2>, </FONT>
+
+<A HREF="../../40/1312152fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>select_statement</FONT></A></P><B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Explanation</P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>A QUERY statement generates a </FONT>
+
+<A HREF="../../6d/20c4b8382c11d3a98200a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>named/unnamed result table</FONT></A><FONT FACE="Arial" SIZE=2>.</P><P>A distinction is made between the following QUERY statements:</P></FONT>
+
+<TABLE BORDER  CELLSPACING=1 CELLPADDING=7 WIDTH=100%>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><B><FONT FACE="Arial" SIZE=2><P>Basic types of QUERY statement</B></FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">&nbsp;</TD></TR>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>DECLARE CURSOR statement</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>A named result table is defined. The table is generated with an </FONT>
+
+<A HREF="../../40/1311f42fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>OPEN CURSOR statement</FONT></A><FONT FACE="Arial" SIZE=2>.</FONT></TD></TR>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>Recursive DECLARE CURSOR statement</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>This statement can be used to generate bills of material.</FONT></TD></TR>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>SELECT statement (</FONT>
+
+<FONT FACE="Courier New" SIZE=2>named_select_statement</FONT>
+
+<FONT FACE="Arial" SIZE=2>)</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>A named result table is defined and generated.</FONT></TD></TR>
+
+<TR><TD WIDTH="50%" VALIGN="TOP"><FONT FACE="Arial" SIZE=2><P>SELECT statement (</FONT>
+
+<FONT FACE="Courier New" SIZE=2>select_statement</FONT>
+
+<FONT FACE="Arial" SIZE=2>)</FONT></TD>
+
+<TD WIDTH="50%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>An unnamed result table is defined and generated.</FONT></TD></TR></TABLE>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>&nbsp;</P><P>The SELECT statement (</FONT>
+
+<FONT FACE="Courier New" SIZE=2>named_select_statement</FONT>
+
+<FONT FACE="Arial" SIZE=2>) and SELECT statement (</FONT>
+
+<FONT FACE="Courier New" SIZE=2>select_statement</FONT>
+
+<FONT FACE="Arial" SIZE=2>) are subject to the rules that were specified for the </FONT>
+
+<A HREF="../../40/13120f2fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>DECLARE CURSOR statement</FONT></A><FONT FACE="Arial" SIZE=2> and those that were specified for the OPEN CURSOR statement.</P><P>The order of rows in the result table depends on the internal search strategies of the system and is arbitrary. The only reliable means of sorting the result rows is to specify an </FONT>
+
+<A HREF="../../ac/738eeb3f4a11d3a98200a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>ORDER clause</FONT></A><FONT FACE="Arial" SIZE=2>.</P></FONT>
+
+<B><FONT FACE="Arial" SIZE=2 COLOR="#000080"><P>Updateable result table</P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>A result table or the underlying base tables are updateable if the query statement satisfies the following conditions:</P><UL><LI>See the section entitled "Updateable result table" in the </FONT>
+
+<A HREF="../../40/1312122fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>SELECT statement (named_select_statement)</FONT></A><FONT FACE="Arial" SIZE=2> or </FONT>
+
+<A HREF="../../40/1312152fa511d3a98100a0c9449261/content.htm">
+<FONT FACE="Arial" SIZE=2>SELECT statement (select_statement)</FONT></A><FONT FACE="Arial" SIZE=2> </LI>
+
+<LI>The result table is a named result table, i.e. it must not have been generated by a select statement (</FONT>
+
+<FONT FACE="Courier New" SIZE=2>select_statement</FONT>
+
+<FONT FACE="Arial" SIZE=2>).</LI></UL></FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY></HTML>
+

@@ -1,0 +1,235 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:59:22 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="CE3C953FF1353C17E10000000A114084">
+
+<meta name="LOIO_GUID" content="45F99C85FBA58A489125D3B1976ECFB3">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Restore Function (MaxDB: Backint for MaxDB)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "45f99c85fba58a489125d3b1976ecfb3";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Restore Function</span>&nbsp;<A HREF="../../45/f99c85fba58a489125d3b1976ecfb3/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+restore function is used to send a request to Backint for MaxDB to restore
+
+backups. This request consists of the user ID (see also <A HREF="../../fe/58373f7b534f45e10000000a114084/content.htm">Variables</a>) and a
+
+list of the files and/or pipes that need to be restored.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+files, the information consists of the <A HREF="../../f4/d8e058d4240c47b442d6aedb7268b7/content.htm">backup ID</a>, its
+
+name, and the directory to which the file is to be restored. For pipes, the
+
+information consists of the backup ID, its name, and the name of the current
+
+pipe to which the content of the backup pipe is to be restored. The name of
+
+the directory for the new file and the name of the current pipe are optional
+
+pieces of information. If no backup ID is specified, then the last <A HREF="../../68/662ffac1ab5c4f96e491cbcd529494/content.htm">backup</a> of the file
+
+or pipe is restored. Information is returned that indicates which files or
+
+pipes have been restored successfully and which backups have been
+
+used.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+order in which the files in the list are restored is freely determined by
+
+Backint for MaxDB.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Type of Backup
+
+Medium</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+the restore function, Backint for MaxDB uses its own information or
+
+information from the backup tool to decide whether an object is a file or a
+
+pipe. Files and pipes can be combined in the input list.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Data
+
+Transfer</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If the
+
+input list contains files, these are restored in the file system.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+software (DBM Server) or user that called Backint for MaxDB, ensures that
+
+every pipe in the list is opened and closed at least once. Backint for MaxDB
+
+returns an error for every pipe that has not been opened. It restores the data
+
+in a pipe in the order in which it was read from the original pipe backup. To
+
+enable a data transfer, both sides of a pipe must be opened; one side by the
+
+database software or user, and the other side by Backint for MaxDB. If pipes
+
+listed in the input file do not exist, Backint for MaxDB either creates them
+
+or checks periodically to see whether they exist.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+pipes are opened for write access only. The data transfer through a pipe ends
+
+when one side of the pipe is closed.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If a
+
+database version lower than 7.4.03 is used and more than one pipe is specified
+
+in the input file, they must all be processed in parallel and in real time to
+
+avoid deadlocks. This means that Backint for MaxDB must process all pipes
+
+simultaneously, but independently of each other.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When
+
+one pipe is opened or written, this action must not block any other pipes
+
+listed in the input file from being opened, or any data from being
+
+transferred. This is why Backint for MaxDB checks every pipe periodically to
+
+make sure that it can be opened or that data can be written to the pipe. This
+
+can be achieved by starting one child process or thread for each pipe and by
+
+avoiding any synchronization between these processes and/or threads. In this
+
+way, the processes or threads can open and write to the pipes with normal
+
+blocking operations, since the operating system switches periodically to the
+
+processes or threads of the other pipes.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If a
+
+database version from 7.4.03 is being used, and multiple pipes are specified
+
+in the input file, then Backint for MaxDB processes a maximum number of these
+
+pipes in parallel. This minimizes restore times. Interdependencies between the
+
+pipes or the processes/threads that process these pipes do not need to be
+
+avoided while data is being restored, since the database itself processes the
+
+pipes independently of each other.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>MaxDB
+
+can support parallel restores with pipes, but this is not mandatory. You can
+
+also configure MaxDB for database version 7.4.03 only, or for all database
+
+versions covered by this documentation.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>However, the supported type of parallel restore must
+
+match the parallel backup type.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

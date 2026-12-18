@@ -1,0 +1,50 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 66_dbapi_py_imports.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Use correct import sdb.sql instead of outdated sapdb.sql.
+## DP: Thanks to Johannes Vetter for this patch.
+## DP: Fixes bug #311516.
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/dbapi.py /tmp/dpep.YsC1ic/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/dbapi.py
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/dbapi.py	2005-06-01 21:28:09.000000000 +0200
++++ /tmp/dpep.YsC1ic/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Scripting/dbapi.py	2005-06-01 21:29:48.000000000 +0200
+@@ -1,6 +1,6 @@
+ #
+ # dbapi.py An implementation of the Python database API 2.0 for MaxDB
+-#     contact: maxdb@lists.mysql.com.com
++#     contact: maxdb@lists.mysql.com
+ #
+ #
+ #    ========== licence begin  GPL
+@@ -43,7 +43,7 @@
+ 
+     _connectionLock = _PseudoLock ()
+ 
+-import sapdb.sql
++import sdb.sql
+ 
+ apilevel = '2.0'
+ 
+@@ -56,9 +56,9 @@
+         # print call, args
+         result = apply (call, args)
+         # print '==>', result
+-    except sapdb.sql.SQLError, err:
++    except sdb.sql.SQLError, err:
+         raise ProgrammingError (err)
+-    except sapdb.sql.CommunicationError, err:
++    except sdb.sql.CommunicationError, err:
+         raise OperationalError (err)
+     return result
+ 
+@@ -105,7 +105,7 @@
+         configString = string.join (['genericResults=true'] + configList, '&')
+         try:
+             _connectionLock.acquire ()
+-            self.__connection = wrapCall (sapdb.sql.connect, user, password,
++            self.__connection = wrapCall (sdb.sql.connect, user, password,
+                 database, host, configString)
+         finally:
+             _connectionLock.release ()

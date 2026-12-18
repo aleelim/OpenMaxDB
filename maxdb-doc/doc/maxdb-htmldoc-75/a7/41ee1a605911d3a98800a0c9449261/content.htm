@@ -1,0 +1,216 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:44 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="7D5B6A3802BB5D46A1757D1FFFC80682">
+
+<meta name="LOIO_GUID" content="A741EE1A605911D3A98800A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Database Procedure (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a741ee1a605911d3a98800a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">Database Procedure</span>&nbsp;<A HREF="../../a7/41ee1a605911d3a98800a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">In a well-structured database
+
+application, SQL statements are typically not distributed over the entire
+
+application but concentrated in a single access layer instead. This access
+
+layer has a procedural interface to the rest of the application at which the
+
+operations for application objects are made available in form of abstract data
+
+types.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">In client/server configurations, the
+
+client and server interact when an SQL statement is executed in the access
+
+layer. The number of these interactions can be reduced considerably by
+
+transferring the SQL access layer from the client to the server. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">MySQL MaxDB provides a language
+
+(special SQL syntax) for this purpose that allows an SQL access layer to be
+
+formulated on the server side. This special SQL syntax can be used to define
+
+database procedures and <A HREF="../../a7/41ee1d605911d3a98800a0c9449261/content.htm">triggers</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">This has three main
+
+advantages:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The number of interactions between client and
+
+server is reduced considerably (several factors). Client/server communication
+
+is only required for each operation on the application object, and not for
+
+each SQL statement. This enhances the performance of client-server
+
+configurations considerably.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The SQL access layer contains the
+
+procedurally formulated integrity and business rules. By concentrating these
+
+rules on the server side and eliminating them from the database applications,
+
+modifications can be made centrally and thus become valid immediately in all
+
+database applications. In this way, the integrity and decision rules also
+
+become a part of the catalog in the database system.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">An SQL access layer in the form of database
+
+procedures transferred to the server side is an essential customizing tool, as
+
+it allows customer-specific database functionality to be included.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">To execute a database procedure, users
+
+must have the call privilege. This call privilege is independent of the user
+
+privileges for the tables and columns used in the database procedure. As a
+
+result, users may be able to use a database procedure to execute SQL
+
+statements that they otherwise would not have access to. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Database procedures are called
+
+explicitly from the programming language of the application. They can contain
+
+parameters, except for <A HREF="../../06/631422a4a211d2a97100a0c9449261/content.htm">LONG column</a>s. The
+
+extent to which LONG columns can be used within database procedures depends on
+
+the length of the LONG columns and the amount of storage space available.
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">As with any SQL statement, precautions
+
+must be taken to ensure that calling a database procedure has the desired
+
+effect, and that errors do not have any lasting effects on the database
+
+system. MySQL MaxDB provides nested transactions for this purpose. Each
+
+database procedure call can run in a <A HREF="../../ac/be98c8a56511d2a97100a0c9449261/content.htm">subtransaction</a>
+
+that can be reset without interfering with transaction control in the database
+
+application. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">You can define any number of database
+
+procedures.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../a7/41ee20605911d3a98800a0c9449261/content.htm">Name of a database
+procedure</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,860 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:06:16 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="D1500B40C6C01961E10000000A155106">
+
+<meta name="LOIO_GUID" content="805B3C3CF0344E4DE10000000A11402F">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Software Components (MaxDB: Installation Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }p.MsoCaption { margin-top:6.0pt; margin-right:0in; margin-bottom:6.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListBullet2 {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; text-indent:-17.3pt; tab-stops:list 59.05pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}span.Object1 { font-family:Arial; font-style:italic;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "805b3c3cf0344e4de10000000a11402f";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Software Components&nbsp;<A HREF="../../80/5b3c3cf0344e4de10000000a11402f/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3>Use</h3>
+
+
+
+<p class="MsoNormal">You install installation packages that contain only
+
+individual components of the database software. You can do this to install
+
+missing components without updating components that you do not need.</p>
+
+
+
+<p class="MsoNormal">The installation of software components is more complex
+
+than the installation of <A HREF="../../a7/54393c3eb3036be10000000a11402f/content.htm">installation
+profiles</a>, and demands that the user understands and takes into account the
+
+dependencies determined by the content or versions of the software.</p>
+
+
+
+<p class="MsoNormal">Since this installation is not interactive and can run in
+
+the background only, you must in advance determine any other components you
+
+need to install first, and in which order. The installation program terminates
+
+the installation as soon as it recognizes that a dependency has been ignored.
+
+For this reason, use this installation type in special cases only.</p>
+
+
+
+<p class="MsoCaption"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database software is split into the following components:</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+width="595" style=
+
+'width:6.2in;border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.5pt  solid  windowtext;  mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Name</span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Description</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Base</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1">Programs for registering the installation,
+
+uninstallation tool, InstallRegistryViewer, and programs that the SAP
+
+application server needs to access the database system (including XUSER and
+
+SQLCLI)</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>PCR&lt;version&gt;</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1">Precompiler Runtime Package<br>
+
+ Contains runtime libraries for applications created with the C/C++
+
+Precompiler for Embedded SQL<br>
+
+ Can exist in multiple versions in the local installation directory</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Server Utilities</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1">Tools for the administration of the database kernel
+
+(including Database Manager CLI, XPU and XCONS)</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Database Kernel</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1">Database kernel with runtime environment</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>CPC Base</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>C++
+
+Precompiler base (call programs for the precompiler)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>CPC SDK &lt;version&gt;</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>C++
+
+Precompiler</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>ODBC</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>ODBC
+
+driver</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>DB Analyzer</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Database Analyzer: Tool for analyzing database
+
+performance</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Web Tools</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1">Web Server and Web-based database tools (WebDBM, WebSQL,
+
+WebDAV)</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Python Interface</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Python interface</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Perl Interface</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Perl
+
+interface</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>XML Indexing Engine</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1">XML Indexing Engine; can be installed on a computer
+
+other than the database host to improve performance</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Loader</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Loader: tool for loading and unloading
+
+data</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>JDBC</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1">MaxDB JDBC driver for accessing the MaxDB database
+
+system</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes'>
+
+<td width="139" valign="top" style=
+
+'width:1.45in;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span class="Object1">APO LC APPS</span> (from APO
+
+Version 4.0) or<span class="Object1"> APO COM</span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:4.75in;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+SAP liveCache in the SAP APO system only: Libraries with APO liveCache
+
+routines</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon1"><img border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></p>
+
+
+
+<p class="NoteParagraph1">You must place any names of software components that
+
+contain blanks in double quotation marks.</p>
+
+
+
+<h3>Dependencies</h3>
+
+
+
+<p class="MsoNormal">The following dependencies exist between software
+
+components:</p>
+
+
+
+<p class="MsoNormal"><i>Base</i> <span lang="EN-US" style=
+
+'font-family:Symbol; mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;  mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type: symbol;mso-symbol-font-family:Symbol'>®</span></span><span
+
+lang="EN-US"> </span><i><span style='mso-spacerun:yes'>&nbsp;</span>PCR
+
+&lt;version&gt;<br>
+
+Base</i> <span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial; mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span>
+
+<i>Server Utilities</i> <span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span><i>Database
+
+Kernel</i> <span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span> <i>APO
+
+LC APPS | APO COM<br>
+
+</i><span class="Object1">Base</span> <i>[</i><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family: Symbol;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:  Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span><i><span
+
+lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'>
+
+</span><span lang="EN-US"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span></i><span class="Object1">ODBC]*</span>
+
+<i></i><i><span lang="EN-US" style=
+
+'font-family:Symbol; mso-bidi-font-family:Symbol;mso-ansi-language:EN-US'><span
+
+ style='mso-spacerun:yes'>&nbsp;</span></span></i><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span><i><span
+
+lang="EN-US" style=
+
+'font-family:Symbol; mso-bidi-font-family:Symbol;mso-ansi-language:EN-US'>
+
+</span><span style='mso-spacerun:yes'>&nbsp;</span>DB Analyzer<br>
+
+</i><span class="Object1">Base</span> <i></i><i><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US'><span
+
+style='mso-spacerun:yes'>&nbsp;</span></span></i><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span><i><span
+
+lang="EN-US" style=
+
+'font-family:Symbol; mso-bidi-font-family:Symbol;mso-ansi-language:EN-US'>
+
+</span>ODBC</i> <i><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span
+
+ style='mso-spacerun:yes'>&nbsp;</span></span></i><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US; mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type: symbol;mso-symbol-font-family:Symbol'>®</span></span><i><span
+
+style='mso-spacerun:yes'>&nbsp;</span>Web Tools<br>
+
+Base</i> <span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial; mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span> <i>CPC
+
+Base<br>
+
+Base</i> <span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial; mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span> <i>CPC
+
+Base</i> <span lang="EN-US" style=
+
+'font-family: Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language:  EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span><i>CPC SDK
+
+&lt;version&gt;<br>
+
+Base</i> <span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial; mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span>
+
+<i>Perl<br>
+
+Base</i> <span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial; mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span>
+
+<i>Python<br>
+
+Base<span style='mso-spacerun:yes'>&nbsp; </span></i><span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span><i>ODBC</i>
+
+<i><span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span> XML
+
+Indexing Engine</i><br>
+
+<i>Base</i> <span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span>
+
+<i>Loader<br>
+
+Base</i> <span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial; mso-hansi-font-family:Arial;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span>
+
+<i>JDBC</i></p>
+
+
+
+<p class="MsoNormal"><b>*</b> Required for DB Analyzer on Microsoft Windows
+
+only</p>
+
+
+
+<h4>Explanation of Dependencies</h4>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+<i>Base</i> software component is independent of all other
+
+packages.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>PCR &lt;version&gt;</i> cannot be installed until
+
+<i>Base</i> has been installed.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>Server Utilities</i> cannot be installed until
+
+<i>Base</i> has been installed.</p>
+
+
+
+<p class="MsoListBullet2"><span style=
+
+'font-size:7.0pt; mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-fareast-font-family:Wingdings;  mso-bidi-font-family:Wingdings'><span style='mso-list:Ignore'>¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>Database Kernel</i> cannot be installed until
+
+<i>Server Utilities</i> has been installed.</p>
+
+
+
+<p class="MsoListBullet2"><span style=
+
+'font-size:7.0pt; mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-fareast-font-family:Wingdings;  mso-bidi-font-family:Wingdings'><span style='mso-list:Ignore'>¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>APO LC APPS</i> or APO COM cannot be installed until
+
+<i>Database Kernel</i> has been installed</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>DB Analyzer</i> cannot be installed until you have
+
+installed <i>Base</i> (on UNIX) or <i>Base</i> and <i>ODBC</i> (on Microsoft
+
+Windows).</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>ODBC</i> cannot be installed until <i>Base</i> has
+
+been installed.</p>
+
+
+
+<p class="MsoListBullet2"><span style=
+
+'font-size:7.0pt; mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-fareast-font-family:Wingdings;  mso-bidi-font-family:Wingdings'><span style='mso-list:Ignore'>¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>Web Tools</i> cannot be installed until <i>ODBC</i>
+
+has been installed.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>CPC Bases</i> cannot be installed until <i>Base</i>
+
+has been installed.</p>
+
+
+
+<p class="MsoListBullet2"><span style=
+
+'font-size:7.0pt; mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-fareast-font-family:Wingdings;  mso-bidi-font-family:Wingdings'><span style='mso-list:Ignore'>¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="Object1">CPC SDK &lt;version&gt;</span>
+
+cannot be installed until <i>CPC Base</i> has been installed.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>Perl</i> cannot be installed until <i>Base</i> has
+
+been installed.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>Python</i> cannot be installed until <i>Base</i> has
+
+been installed.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>ODBC</i> cannot be installed until <i>Base</i> has
+
+been installed.</p>
+
+
+
+<p class="MsoListBullet2"><span style=
+
+'font-size:7.0pt; mso-bidi-font-size:12.0pt;font-family:Wingdings;mso-fareast-font-family:Wingdings;  mso-bidi-font-family:Wingdings'><span style='mso-list:Ignore'>¡<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="Object1">XML Indexing Engine</span> cannot
+
+be installed until <i>ODBC</i> has been installed.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="Object1">Loader</span> cannot be installed
+
+until <i>Base</i> has been installed.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><i>JDBC</i> cannot be installed until <i>Base</i> has
+
+been installed.</p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,557 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:24 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="24C883F88A74D24AAC663F70CC224E9A">
+
+<meta name="LOIO_GUID" content="09CC8F2B775411D4AA87006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Opening the Database Parameter History (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "09cc8f2b775411d4aa87006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Opening the Database Parameter
+
+History</span>&nbsp;<A HREF="../../09/cc8f2b775411d4aa87006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You open the <A HREF="../../bd/5a028564adcb43b4259580bca22a7e/content.htm">database
+parameter history</a> and transfer the first block of the contents. The
+
+entries are output in reverse chronological sequence, that is, starting with
+
+the most recent and ending with the oldest.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You can limit the
+
+output by specifying options. If you enter several selection criteria, then
+
+only those parameter changes that correspond to all the criteria are
+
+output.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the parameter
+
+history entries have been incompletely transferred, you can call up the rest
+
+of the contents using the command for <A HREF="../../09/cc8f28775411d4aa87006094b92fad/content.htm">scrolling through the
+database parameter history</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the server
+
+authorization <A HREF="../../05/36ca0845f111d4aa1100a0c9430730/content.htm">ParamRead</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+param_gethistory [fields=&lt;field_list&gt;] [name=&lt;parameter_name&gt;]
+
+[date=&lt;yyyymmdd&gt;] [group=&lt;group_list&gt;]
+
+[state=&lt;state_list&gt;]</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../10/698c2d8a7811d5aab1006094b92fad/content.htm">Example</a></span></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>Options</span></h4>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>&lt;field_list&gt;</span></b></p>
+
+</td>
+
+<td width="469" valign="top" style=
+
+'width:351.9pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You can restrict
+
+the quantity of history fields supplied by the Database Manager by specifying
+
+a field list. <br>
+
+ Enter the fields that you want display here using a comma as a separator.<br>
+
+ The fields you select will always be output in the following
+
+sequence:</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Possible
+
+entries:</span></p>
+
+
+
+<p class="MsoNormal"><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>DATE</span></b><span
+
+style='mso-ansi-language:EN-US'><span style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Date when parameter was changed (YYYYMMDD)<br>
+
+ TIME<span style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Time when parameter was changed (00HHMMSS)<br>
+
+ NAME<span style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Name of parameter<br>
+
+ NEWVALUE<span style=
+
+'mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>New value of parameter<br>
+
+ OLDVALUE<span style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Old value of parameter<br>
+
+ STATE<span style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Change state of parameter<br>
+
+ GROUP<span style=
+
+'mso-tab-count:3'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Group to which the parameter is assigned</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If you do not
+
+specify a field list, then all fields are displayed.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>&lt;parameter_name&gt;</span></p>
+
+</td>
+
+<td width="469" valign="top" style=
+
+'width:351.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You can display the
+
+history of one specific parameter by specifying the parameter name.<br>
+
+ If you do not specify a parameter name, the entries for all parameters in the
+
+history are displayed.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>&lt;yyyymmdd&gt;</span></p>
+
+</td>
+
+<td width="469" valign="top" style=
+
+'width:351.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If you specify a
+
+date, then only those parameter changes that have taken place since this date
+
+are displayed.<br>
+
+ If you do not specify a date, all entries in the history are
+
+displayed.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>&lt;group_list&gt;</span></p>
+
+</td>
+
+<td width="469" valign="top" style=
+
+'width:351.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You can restrict
+
+the database parameters for which the changes are displayed by specifying a
+
+parameter group. Use a comma to separate entries. </span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Possible values
+
+are: <br>
+
+ GENERAL:</span><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'> </span></b><span style=
+
+'mso-ansi-language:EN-US'><A HREF="../../e2/26e7ec6183744eaabf88a7a3f2951e/content.htm">General database
+parameters</a></span><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'><br>
+
+ </span></b><span style='mso-ansi-language:EN-US'>EXTENDED:</span><b><span
+
+style='font-family:"Courier New";mso-ansi-language:EN-US'> </span></b><span
+
+style='mso-ansi-language:EN-US'><A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">Special database
+parameters</a></span><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'><br>
+
+ </span></b><span style='mso-ansi-language:EN-US'>SUPPORT:</span><b><span
+
+style='font-family:"Courier New";mso-ansi-language:EN-US'> </span></b><span
+
+style='mso-ansi-language:EN-US'>Support database parameters</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If you do not
+
+specify a parameter group, then the parameter changes for all groups are
+
+displayed.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="150" valign="top" style=
+
+'width:112.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>&lt;state_list&gt;</span></p>
+
+</td>
+
+<td width="469" valign="top" style=
+
+'width:351.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You can specify the
+
+change state to determine whether active, changed or deleted database
+
+parameters are displayed. Use a comma to separate entries.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Possible values
+
+are: A (active), C (changed), D (deleted)</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>if you do not
+
+specify a state, then all parameter changes are displayed.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK<br>
+
+&lt;header_line&gt;&lt;NL&gt;<br>
+
+&lt;param_line&gt;&lt;NL&gt;<br>
+
+&lt;param_line&gt;&lt;NL&gt;<br>
+
+...</span></span></p>
+
+
+
+<h4><span class="ScreenOutput"><span style=
+
+'font-size:10.0pt;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Values for the Individual Fields of the Reply</span></span></h4>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;header_line&gt;</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+contains the names of the fields displayed<br>
+
+ S stands for STATE and describes the parameter's stat</span></span><span
+
+class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+us</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="169" valign="top" style=
+
+'width:126.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;param_line&gt;</span></span></p>
+
+</td>
+
+<td width="438" valign="top" style=
+
+'width:328.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+contains the values for the fields described in the
+
+&lt;header</span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+_</span></span><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language: EN-US'>
+
+line&gt;, the values are in the same column position as the field description
+
+in the &lt;header</span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+_</span></span><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+line&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Field S for STATE </span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+(change status of the database parameters) </span></span><span class=
+
+"ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US'>
+
+can contain any of the following entries:</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+c: changed<br>
+
+ d: deleted<br>
+
+ a: active</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

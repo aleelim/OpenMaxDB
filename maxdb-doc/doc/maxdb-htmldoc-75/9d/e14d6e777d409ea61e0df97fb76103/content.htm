@@ -1,0 +1,366 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:10:58 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="813B0DBA510AF743B0F851E6B5CBB67E">
+
+<meta name="LOIO_GUID" content="9DE14D6E777D409EA61E0DF97FB76103">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>PUTVAL Statement (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.userinputlong { font-weight:bold;}p.NoteParagraph3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l73:level1 { margin-left:28.1pt; text-indent:-16.6pt; font-family:Symbol; }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "9de14d6e777d409ea61e0df97fb76103";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>PUTVAL Statement</span>&nbsp;<A HREF="../../9d/e14d6e777d409ea61e0df97fb76103/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use PUTVAL statements to insert data in a <A HREF="../../0d/996e9f96784d7892cedae547020cce/content.htm">LONG column</a>
+
+piecewise.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+PUTVAL statements must follow a <A HREF="../../34/ee7fb7293911d3a97d00a0c9449261/content.htm">INSERT statement</a>.
+
+Each PUTVAL statement that follows this INSERT statement appends the current
+
+content of the corresponding <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host variable</a> to
+
+the LONG column of the database table.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisite</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have started to insert the data in the LONG column with an INSERT
+
+statement.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="userinputlong"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>EXEC SQL
+
+[&lt;session_spec&gt;] PUTVAL INTO &lt;table_name&gt;<br>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[(&lt;column_name&gt;,...)] VALUES
+
+(&lt;parameter_list&gt;)</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Apart from
+
+the key word </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>PUTVAL</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>, the PUTVAL statement must be
+
+the same as the preceding INSERT statement. For example, the order and number
+
+of the parameters in the parameter list must be the same as the parameter list
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;parameter_list&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> of the INSERT
+
+statement.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Before each
+
+PUTVAL statement, assign the new data to the host variable for the LONG
+
+column.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The PUTVAL
+
+statement ignores any values in the parameter list that refer to table columns
+
+other than the LONG column.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You cannot
+
+execute any other SQL statements between the INSERT statement and the
+
+subsequent PUTVAL statement, or between the PUTVAL statements
+
+themselves.</span></p>
+
+
+
+<p class="NoteIcon3"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Every other SQL statement closes the LONG column in
+
+the database table, so that no more data can be appended.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1 lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Inform
+
+yourself about the <A HREF="../../8c/d7900cf9004912a1bafbe648e275a8/content.htm">special features when
+using the data type SQLLongDesc</a>.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1 lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you want
+
+to insert more than one row in a table, use an <A HREF="../../60/f4031da92f0b4a8a3b31a5af826135/content.htm">array
+statement</a>.</span></p>
+
+
+
+<p class="NoteIcon3"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL CREATE TABLE LONGTEST<br>
+
+(I1 INTEGER, L1 LONG BYTE, L2 LONG BYTE);</span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL BEGIN DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp; </span>int
+
+array_size;</span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp; </span>VARCHAR l1[100][500],
+
+l2[100][50];</span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp; </span>int i1[100];</span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL END DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+array_size = 100;</span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL FOR :array_size INSERT INTO LONGTEST VALUES<br>
+
+(:i1, :l1 :il1, :l2 :il2);</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you do
+
+<b>not</b> want a PUTVAL statement to insert any data in a certain LONG
+
+column, then assign the predefined constant </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+SQL_IGNORE</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> to
+
+the appropriate <A HREF="../../89/470cd41c634401ad7842037a3cd5e9/content.htm">indicator value</a> in
+
+this statement.</span></p>
+
+
+
+<p class="NoteIcon3"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1028" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You cannot insert LONG data with the length
+
+NULL.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

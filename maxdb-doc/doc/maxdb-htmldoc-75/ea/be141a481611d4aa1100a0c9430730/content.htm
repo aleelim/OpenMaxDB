@@ -1,0 +1,241 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:10 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="123D26405F2C1A5DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="EABE141A481611D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Initializing the Database Parameters for a New Database Instance (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.TableText4 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }span.ScreenOutput4 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eabe141a481611d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Initializing the Database Parameters for a New
+
+Database Instance</span>&nbsp;<A HREF="../../ea/be141a481611d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+initialize all of the <A HREF="../../bd/5a028564adcb43b4259580bca22a7e/content.htm">database
+parameters</a> needed to generate a new database instance.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+procedure uses the <A HREF="../../84/5b0288467f11d4aa1100a0c9430730/content.htm">name of the database
+instance</a> from the session with the database manager. There must be no
+
+database parameter file for this database instance.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+database parameters are first assigned their default values from the
+
+description file (see also: <A HREF="../../f6/f856c9469c11d4aa1100a0c9430730/content.htm">Configuring Database
+Instances</a>). Then a complete calculation run is carried out. The values
+
+from the calculation run overwrite the default values.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+new parameter values in the database parameter file are checked for correct
+
+syntax. The system does not display a message about conditions that are not
+
+fulfilled or missing obligatory values. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+initialization is performed only within the database manager. The parameters
+
+are not saved to the database parameter file until you <A HREF="../../ea/be1411481611d4aa1100a0c9430730/content.htm">confirm changes to the
+database parameter file</a>. </span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have <A HREF="../../ea/be1417481611d4aa1100a0c9430730/content.htm">opened a
+parameter session</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have the server authorization <A HREF="../../23/41401f45d711d4aa1100a0c9430730/content.htm">InstallMgm</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput4"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_init
+
+[&lt;db_instance_type&gt;]</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.75pt  solid  windowtext;  mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="149" valign="top" style=
+
+'width:111.95pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText4"><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>db_instance_type</span></span></p>
+
+</td>
+
+<td width="470" valign="top" style=
+
+'width:352.45pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText4"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../40/241d99f6a06340aa7456fd0be5e3de/content.htm">Database instance
+type</a></span></p>
+
+
+
+<p class="TableText4"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Permitted values are:<br>
+
+ </span><span class="ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>OLTP<span style=
+
+'mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>(OLTP)</span><span class=
+
+"ScreenOutput4"><span lang="EN-US" style='mso-ansi-language:EN-US'><br>
+
+ LVC<span style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>(liveCache)</span><span class="ScreenOutput4"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'><br>
+
+ ARCHIVE</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><span
+
+style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp; </span>(Archive)</span></p>
+
+
+
+<p class="TableText4"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+you do not enter a database parameter, the system uses </span><span class=
+
+"ScreenOutput4"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>OLTP.</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+system displays an OK message.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+event of errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

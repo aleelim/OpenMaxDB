@@ -1,0 +1,258 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:00:17 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="92065098640D9948894004A861143525">
+
+<meta name="LOIO_GUID" content="48F0DACA225811D3A97D00A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>REVOKE Statement (revoke_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph4 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon4 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "48f0daca225811d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>REVOKE Statement
+
+(revoke_statement)</span>&nbsp;<A HREF="../../48/f0daca225811d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+REVOKE statement revokes <A HREF="../../48/8af5a7a54f11d2a97100a0c9449261/content.htm">privileges</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;revoke_statement&gt; ::= REVOKE &lt;priv_spec&gt;,... FROM
+
+&lt;grantee&gt;,... [&lt;cascade_option&gt;]<br>
+
+| REVOKE EXECUTE ON &lt;dbproc_name&gt; FROM &lt;grantee&gt;,...<br>
+
+| REVOKE SELECT ON &lt;sequence_name&gt; FROM &lt;grantee&gt;,...
+
+[&lt;cascade_option&gt;]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../a4/2938b7248811d3a97d00a0c9449261/content.htm">priv_spec</a>, <A HREF="../../a4/2938b4248811d3a97d00a0c9449261/content.htm">grantee</a>, <A HREF="../../d7/efa648014c11d3a97d00a0c9449261/content.htm">cascade_option</a>, <A HREF="../../a7/41ee20605911d3a98800a0c9449261/content.htm">dbproc_name</a>,
+
+<A HREF="../../8b/5fe53db04e11d2a97100a0c9449261/content.htm">sequence_name</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../8b/5fe52bb04e11d2a97100a0c9449261/content.htm">owner</a> of a
+
+table can revoke the privileges granted for this table from any <A HREF="../../b7/deb93a4b15cb42a14afde79c88f2d9/content.htm">user</a>. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">If a user is not the owner of the table,
+
+he may only revoke the privileges he has granted. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">If the SELECT privilege was granted for a
+
+table without specifying any column names, REVOKE SELECT (&lt;column
+
+name&gt;,...) can be used to revoke the SELECT privilege (see <A HREF="../../32/302d68249411d3a97d00a0c9449261/content.htm">privilege type</a>)
+
+for the specified columns. </span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>The SELECT privilege for table columns that have
+
+not been specified remains unchanged. The same is true for the UPDATE,
+
+REFERENCES, and SELUPD privileges.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The REVOKE statement can cascade; that
+
+is, revoking a privilege from one user can result in this privilege being
+
+revoked from other users who have received the privilege from the user in
+
+question.</span></p>
+
+
+
+<p class="NoteIcon4"><span lang="DE"><img border="0" id="_x0000_i1025" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph4"><span lang="DE">Let U1, U2, and U3 be users. <br>
+
+U1 grants U2 the privilege set P WITH GRANT OPTION.<br>
+
+U1 grants U3 the privilege set P' (P'&lt;=P).</span></p>
+
+
+
+<p class="NoteParagraph4"><span lang="DE">If U1 revokes the privilege set P''
+
+(P''&lt;=P) from user U2, the privilege set (P'*P'') is revoked implicitly
+
+from user U3.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Whenever the
+
+SELECT privilege is revoked from the owner of a view table for a selected that
+
+does not occur in the </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+table_expression</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> of the view definition (<A HREF="../../6d/117c44d14811d2a97400a0c9449261/content.htm">CREATE VIEW
+statement</a>), the column defined by </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+select_column</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> is dropped from the view table.<br>
+
+If this view table is used in the <A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm">FROM clause</a> of
+
+another view table, the described procedure is applied recursively to this
+
+view table.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If the SELECT
+
+privilege is revoked from the owner of a view table for a column or table
+
+occurring in the </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+table_expression</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> of the view definition, the view table is dropped,
+
+along with all <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">view tables</a>,
+
+privileges, and <A HREF="../../48/8af5a1a54f11d2a97100a0c9449261/content.htm">synonyms</a> that are
+
+dependent on this view table, if no <A HREF="../../d7/efa648014c11d3a97d00a0c9449261/content.htm">CASCADE option</a> or
+
+the <span style='text-transform:uppercase'>cascade </span>option CASCADE is
+
+specified. The REVOKE statement will fail if the CASCADE option
+
+<b>RESTRICT</b> is specified.</span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>REVOKE
+
+EXECUTE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+REVOKE EXECUTE is specified, the authorization to execute the <A HREF="../../a7/41ee1a605911d3a98800a0c9449261/content.htm">database procedure</a>
+
+is revoked from the user identified by </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+grantee</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>. The
+
+authorization for execution can only be revoked by the owner of the database
+
+procedure.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

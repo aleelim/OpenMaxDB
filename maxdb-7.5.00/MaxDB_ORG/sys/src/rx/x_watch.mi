@@ -1,0 +1,230 @@
+:
+# @(#)x_watch		run watcher parallel to some activity
+# 
+# @(#)Versions: ADABAS-D   3.1.2       1996-Jan-12
+#
+# 1996-Jan-12 J.Bruehe  initial version (for: crash while saving to ADSM)
+#
+# Parameter:
+#  on		start watcher
+#  off		stop watcher
+#
+# Options and default values:
+#  -d DBNAME         $DBNAME (environment)
+#  -R DBROOT         $DBROOT (environment)
+#  -U userkey        Userkey for connect
+#
+
+USAGE1='Usage: x_watch [ option ... ] { on | off }'
+USAGE2='Options: { -d $DBNAME } | { -R $DBROOT } | { -U userkey }'
+
+################
+
+write_usage ()
+{
+echo $USAGE1
+echo $USAGE2
+}
+
+#######################################################################
+
+_check_dir ()
+# $1 , $2 , ... = name of directory to check for existence
+{
+for LOOP_VAR in $@
+do
+     if [ ! -d $LOOP_VAR ]
+     then echo "$0 : Directory '$LOOP_VAR' is missing - ABORT"
+          exit 9
+     fi
+done
+}
+
+#######################################################################
+
+_check_fil ()
+# $1 , $2 , ... = name of file to check for existence and readability
+{
+for LOOP_VAR in $@
+do
+     if [ ! -r $LOOP_VAR ]
+     then echo "$0 : File '$LOOP_VAR' is missing - ABORT"
+          exit 9
+     fi
+done
+}
+
+#######################################################################
+
+_check_exe ()
+# $1 , $2 , ... = name of file to check for execute permission
+{
+for LOOP_VAR in $@
+do
+     if [ ! -x $LOOP_VAR ]
+     then echo "$0 : File '$LOOP_VAR' is not executable - ABORT"
+          exit 9
+     fi
+done
+}
+
+#######################################################################
+
+run_these_diagnostics ()
+{
+MY_PID=$$
+# the above is evaluated by the PARENT shell - at least in AIX 3.2.5
+COUNT=1
+sleep 10 # so that parent process can write check line to '$F.active'
+
+echo 'show statistics lock config' > $F.qu.cmd
+echo 'report' >> $F.qu.cmd
+echo "put $F.tmp" >> $F.qu.cmd
+
+# ATTENTION! the following string is checked  -  DO NOT CHANGE !!!
+while fgrep "process $MY_PID finished" $F.active
+do
+    PROT=$F.$COUNT
+    while [ -f $PROT ]
+    do
+        COUNT=`expr $COUNT + 1`
+        PROT=$F.$COUNT
+    done
+
+    echo "$0 at `date`" > $PROT
+    x_cons $DBNAME show state io process > $F.tmp
+    cat $F.tmp >> $PROT
+    ps aux | sort -n +2 | tail -22 >> $PROT
+    if fgrep 'The database state is WARM' $F.tmp
+    then
+        :
+    else
+        break
+    fi
+    xquery $CONNECT -b $F.qu.cmd
+    cat $F.tmp >> $PROT
+
+    rm -f `ls -t $F.[0-9]* | tail +11`
+    sleep 60
+done
+
+xutil $CONNECT diagnose vtrace default off
+rm -f $F.active
+
+}
+
+#######################################################################
+#
+# Main part
+#
+
+CONNECT=''         # empty
+DO_ON=0
+DO_OFF=0
+F=`basename $0`
+
+while [ $# -gt 0 ]
+do
+    OPTCHAR=$1
+#  b/r [-R DBROOT] [-d DBNAME] [-U key]
+    case "$1" in
+    -vv ) set -x ;;
+    -V ) what $0 ; exit 1 ;;
+    -h ) write_usage ; exit 1 ;;
+    -r ) shift ; DBROOT=$1 export DBROOT ;;
+    -R ) shift ; DBROOT=$1 export DBROOT ;;
+    -d ) shift ; DBNAME=$1 export DBNAME ;;
+    -U ) shift ; CONNECT="-U$1" ;;
+    -U* ) CONNECT=$1 ;;
+    on  ) DO_ON=1 ;;
+    off ) DO_OFF=1 ;;
+    * )
+        echo "Unexpected parameter '$1'"
+        write_usage
+        echo "$0 : ABORT" ; exit 9
+        ;;
+    esac
+    if [ $# -gt 0 ]
+    then
+        shift
+    else
+        echo "Option '$OPTCHAR' needs a value"
+        write_usage
+        echo "$0 : ABORT" ; exit 9
+    fi
+done
+
+if [ "$DBROOT" = "" ]
+then
+    echo "'DBROOT' must be given from environment or as '-R' value"
+    write_usage
+    echo "$0 : ABORT" ; exit 9
+fi
+if [ "$DBNAME" = "" ]
+then
+    echo "'DBNAME' must be given from environment or as '-d' value"
+    write_usage
+    echo "$0 : ABORT" ; exit 9
+fi
+if [ `expr $DO_ON + $DO_OFF` -ne 1 ]
+then
+    echo "Either parameter 'on' or 'off' must be given"
+    write_usage
+    echo "$0 : ABORT" ; exit 9
+fi
+
+
+_check_dir $DBROOT $DBROOT/bin $DBROOT/pgm $DBROOT/etc
+_check_fil $DBROOT/pgm/getparam
+_check_exe $DBROOT/pgm/getparam
+
+_check_dir /usr/spool/sql/config
+_check_fil /usr/spool/sql/config/$DBNAME
+
+RUNDIR=`$DBROOT/pgm/getparam $DBNAME RUNDIRECTORY`
+_check_dir $RUNDIR
+
+cd $RUNDIR
+
+if [ $DO_ON -eq 1 ]
+then
+    if [ -f $F.active ]
+    then
+        echo "$0 : Already running : `ls -l $F.active`"
+        cat $F.active
+        echo 'Cannot correct that automatically - ABORT'
+        exit 9
+    else
+        what $0 > $F.active
+        echo "starting at `date`" >> $F.active
+    fi
+else
+    if [ -f $F.active ]
+    then
+        echo "$0 : Watcher is running:"
+        cat $F.active
+        echo "stopping them at `date`"
+        rm -f $F.active
+        exit $?
+    else
+        echo "$0 : No running watcher - ERROR"
+        exit 1
+    fi
+fi
+
+#
+# This point is reached only if 
+# - parameter was 'on' == watcher shall start
+# - file was not present == no running in parallel
+# So let us start them (in background)
+#
+
+xutil $CONNECT diagnose vtrace default on
+
+run_these_diagnostics >/dev/null 2>&1 &
+PARENT_PID=$$
+
+# ATTENTION! the following string is checked  -  DO NOT CHANGE !!!
+echo "process $PARENT_PID finished at `date`" | tee -a $F.active
+ps -fp $PARENT_PID
+exit $?

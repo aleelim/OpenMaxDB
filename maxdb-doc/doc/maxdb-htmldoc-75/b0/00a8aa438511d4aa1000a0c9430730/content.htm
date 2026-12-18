@@ -1,0 +1,282 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:13:38 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="0A1DE979028E9B40A981A7E498766026">
+
+<meta name="LOIO_GUID" content="B000A8AA438511D4AA1000A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Reply Format (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}span.ScreenOutput { }p.NoteParagraph4 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon4 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "b000a8aa438511d4aa1000a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Reply Format</span>&nbsp;<A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Normally
+
+communication is in ASCII format. Only in special cases, such as binary data
+
+access, do the request and reply also contain binary data.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>This ensures that
+
+the replies on the client side can be easily read. It also largely avoids
+
+dependence on the hardware architecture.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Successful Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the request is
+
+successful, an OK message is given in the following format:</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK[,&lt;description&gt;]&lt;NL&gt;<br>
+
+[&lt;answer&gt;]</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The character
+
+string <span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family: Arial'>OK</span></span> is
+
+the first token of the reply. There is an optional explanatory text on the
+
+same line. The meta character <span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial'>&lt;NL&gt;</span></span>
+
+stands for a line feed.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The reply data is
+
+provided after the line feed. The structure of the reply data depends on the
+
+concrete <A HREF="../../1b/00b5d645ba11d4aa1100a0c9430730/content.htm">DBM
+command</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Error Message</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ERR[,&lt;description&gt;]&lt;NL&gt;<br>
+
+[&lt;errcode&gt;,&lt;errdescription&gt;&lt;NL&gt;<br>
+
+[&lt;subcode&gt;,&lt;subdescription&gt;&lt;NL&gt;]<br>
+
+[&lt;extended_description&gt;&lt;NL&gt;]]</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>An error always
+
+starts with the character string <span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial'>ERR</span></span>.
+
+The same line may also contain a description. </span></p>
+
+
+
+<p class="MsoNormal" style='margin-left:36.0pt'><span style=
+
+'mso-ansi-language: EN-US'>On the first continuation line, the number of the
+
+error</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+(&lt;errcode&gt;)</span></span><span style='mso-ansi-language:EN-US'> and a
+
+relevant text</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+(&lt;errdescription&gt;</span></span><span style='mso-ansi-language:EN-US'>)
+
+can be included<br>
+
+(<b><span style='color:navy'>See also: </span></b><A HREF="../../bf/e3c635d0998e4be10000009b38f839/content.htm">Messages</a><span
+
+class="Object">)</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the system has
+
+the error number and relevant text of a subcomponent (for example, runtime
+
+environment or operating system), these are transferred as <span class=
+
+"ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family: Arial'>&lt;subcode&gt;</span></span>
+
+and <span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial'>&lt;subdescription&gt;</span></span>.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Possible additional
+
+information follows in the </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;extended_description&gt;</span></span><span style=
+
+'mso-ansi-language: EN-US'>. Special cases in which the </span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;extended description&gt;</span></span><span style=
+
+'mso-ansi-language: EN-US'> has a structured format are described with the
+
+relevant DBM commands.</span></p>
+
+
+
+<p class="NoteIcon4"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1026" src="../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph4"><b><span style='mso-ansi-language:EN-US'>Internal
+
+Error of the Database Manager:</span></b></p>
+
+
+
+<p class="NoteParagraph4"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ERR<br>
+
+-24979,ERR_XPNOTFOUND_CN00 : parameter not found</span></span></p>
+
+
+
+<p class="NoteParagraph4"><b><span style='mso-ansi-language:EN-US'>Error in
+
+the Runtime Environment:</span></b></p>
+
+
+
+<p class="NoteParagraph4"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ERR<br>
+
+-24994,ERR_RTE_CN00 : runtime environment error<br>
+
+3,cannot access PARAM file [32]</span></span></p>
+
+
+
+<p class="NoteParagraph4"><b><span style='mso-ansi-language:EN-US'>Error when
+
+analyzing the description file </span></b><span style=
+
+'mso-ansi-language:EN-US'>(see also: <A HREF="../../f6/f856c9469c11d4aa1100a0c9430730/content.htm">Configuring Database
+Instances</a>)<b>:</b></span></p>
+
+
+
+<p class="NoteParagraph4"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ERR<br>
+
+-24978,ERR_XPSYNTAX_CN00 : xparam syntax error<br>
+
+16,XPERR_IVSEQ_CN21 : error in IF-ELSIF-ELSE sequence<br>
+
+D:\d628\usr\env\cserv.pcf(60) :<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp; </span>ELSE</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

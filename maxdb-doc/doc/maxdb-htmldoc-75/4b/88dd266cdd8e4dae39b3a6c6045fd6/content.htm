@@ -1,0 +1,175 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:00:33 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B6F636E415708944BA606D691A24273B">
+
+<meta name="LOIO_GUID" content="4B88DD266CDD8E4DAE39B3A6C6045FD6">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Transactions (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon9 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "4b88dd266cdd8e4dae39b3a6c6045fd6";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Transactions</span>&nbsp;<A HREF="../../4b/88dd266cdd8e4dae39b3a6c6045fd6/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Among
+
+other things, the transaction management functions of a database system make
+
+sure that parallel transactions from multiple <A HREF="../../b4/856a7f8b6c9c44a3d68c917e514557/content.htm">database sessions</a>
+
+are processed correctly, and that they deliver the same results as if the
+
+transactions were processed sequentially.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+transaction is a sequence of <span style='text-transform:uppercase'>sql
+
+</span>statements that are handled by the database system as a unit, in the
+
+sense that any modifications made to the database by the <span style=
+
+'text-transform:uppercase'>sql </span>statements are either all reflected in
+
+the state of the database, or else none of the database modifications are
+
+retained.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When
+
+you open an SQL session, you also open the first transaction. A transaction is
+
+concluded with a <A HREF="../../6f/6f8d67012d384c8209463838de595b/content.htm">COMMIT</a> or a <A HREF="../../23/5f5fd653b6f64d9bb0b468a8689838/content.htm">ROLLBACK</a>.
+
+This has the following consequences:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>When a
+
+transaction is successfully concluded with a <span style=
+
+'text-transform:uppercase'>commit</span>, all of the changes to the database
+
+are retained.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>However, if a
+
+transaction is terminated using a <span style=
+
+'text-transform:uppercase'>rollback </span>statement, or if it is terminated
+
+in another way, all of the changes to the database made by the transaction are
+
+rolled back.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Both
+
+COMMITs and ROLLBACKs open a new transaction implicitly.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Since
+
+the database system allows concurrent transactions to access the same database
+
+objects, <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">locks</a> are required
+
+to isolate individual transactions.</span></p>
+
+
+
+<p class="NoteIcon9"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For information on the SQL statements that manage
+
+transactions, see the <i>Reference Manual</i> under <A HREF="../../5e/eba664440a11d3a98200a0c9449261/content.htm">Transactions</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

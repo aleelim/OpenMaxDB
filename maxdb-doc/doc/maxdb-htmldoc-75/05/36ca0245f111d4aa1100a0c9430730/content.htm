@@ -1,0 +1,292 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:50:29 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="8B5CE885E35680449A5EC3FC018EF455">
+
+<meta name="LOIO_GUID" content="0536CA0245F111D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Accessing Database Parameters (Checked Writing): ParamCheckWrite (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0536ca0245f111d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Accessing Database Parameters (Checked
+
+Writing): ParamCheckWrite</span>&nbsp;<A HREF="../../05/36ca0245f111d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><a name="_Hlt521310216"></a><a name=
+"_Hlt521310209"></a><a name="_Hlt521310224"><span style=
+'mso-bookmark:_Hlt521310209'><span style='mso-bookmark:_Hlt521310216'><span
+style='mso-ansi-language:EN-US'>Operators that have been assigned the
+<i>ParamCheckWrite</i> </span></span></span></a><A HREF="../../4a/c7414345d011d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt521310224'><span style='mso-bookmark:_Hlt521310209'><span
+style='mso-bookmark:_Hlt521310216'><span style=
+'mso-ansi-language:EN-US'>server
+authorization</span></span></span></span></a><span style=
+
+'mso-bookmark:_Hlt521310224'><span style='mso-bookmark:_Hlt521310209'><span
+
+style='mso-bookmark:_Hlt521310216'><span style='mso-ansi-language:EN-US'> can
+
+execute all of the commands listed under the </span></span></span></span><A HREF="../../05/36ca0845f111d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt521310224'><span style='mso-bookmark:_Hlt521310209'><span
+style='mso-bookmark:_Hlt521310216'><span style=
+'mso-ansi-language:EN-US'>ParamRead</span></span></span></span></a><span
+
+style='mso-bookmark:_Hlt521310224'><span style=
+
+'mso-bookmark:_Hlt521310209'><span style='mso-bookmark:_Hlt521310216'><span
+
+style='mso-ansi-language:EN-US'>. They can <b>additionally</b> execute the
+
+following </span></span></span></span><A HREF="../../1b/00b5d645ba11d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt521310224'><span style='mso-bookmark:_Hlt521310209'><span
+style='mso-bookmark:_Hlt521310216'><span style='mso-ansi-language:EN-US'>DBM
+commands</span></span></span></span></a><span style=
+
+'mso-bookmark:_Hlt521310224'><span style='mso-bookmark:_Hlt521310209'><span
+
+style='mso-bookmark:_Hlt521310216'><span style=
+
+'mso-ansi-language:EN-US'>:</span></span></span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../ea/be140e481611d4aa1100a0c9430730/content.htm">Changing the Value of
+a Database Parameter</a></span></p>
+
+</td>
+
+<td width="204" valign="top" style=
+
+'width:153.0pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>param_put</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../ea/be1432481611d4aa1100a0c9430730/content.htm">Changing Volume
+Parameters</a></span></p>
+
+</td>
+
+<td width="204" valign="top" style=
+
+'width:153.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>param_addvolume</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../ea/be1411481611d4aa1100a0c9430730/content.htm">Confirming Changes to
+the Database Parameter File</a></span></p>
+
+</td>
+
+<td width="204" valign="top" style=
+
+'width:153.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>param_commitsession</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../ea/be1423481611d4aa1100a0c9430730/content.htm">Correcting
+Parameters</a></span></p>
+
+</td>
+
+<td width="204" valign="top" style=
+
+'width:153.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>param_putconfirm</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../ea/77750f4d0111d4aa1100a0c9430730/content.htm">Deleting Volume
+Parameters</a></span></p>
+
+</td>
+
+<td width="204" valign="top" style=
+
+'width:153.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>param_delvolume</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../ea/be142f481611d4aa1100a0c9430730/content.htm">Checking All Database
+Parameters</a></span></p>
+
+</td>
+
+<td width="204" valign="top" style=
+
+'width:153.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>param_checkall</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="373" valign="top" style=
+
+'width:279.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../ea/be1435481611d4aa1100a0c9430730/content.htm">Resetting the
+Parameter File to a Previous Version</a></span></p>
+
+</td>
+
+<td width="204" valign="top" style=
+
+'width:153.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="Object"><span style=
+
+'mso-ansi-language:EN-US; font-style:normal;mso-bidi-font-style:italic'>param_restore</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

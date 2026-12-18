@@ -1,0 +1,172 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:25:11 PM -->
+<HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252"><META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97"><title>Execution of the VBMAKE Program (MaxDB: Source Code for Tools)</title>
+
+<META NAME="LOIO_GUID" CONTENT="F816F9862DAC11D5AA9B006094B92FAD">
+
+<META NAME="PHIO_GUID" CONTENT="94F4DB3AD6F1E505E10000000A11402F">
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "f816f9862dac11d5aa9b006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P><IMG SRC="../../images/procedur.gif">&nbsp;Execution of the VBMAKE Program&nbsp;<A HREF="../../f8/16f9862dac11d5aa9b006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P></FONT>
+
+<FONT FACE="Arial" SIZE=4 COLOR="#000080">
+
+<P>Calling the Program</P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>The program file </FONT>
+
+<FONT FACE="Courier New" SIZE=2>vbmake.exe</FONT>
+
+<FONT FACE="Arial" SIZE=2> is in the </FONT>
+
+<FONT FACE="Courier New" SIZE=2>bin</FONT>
+
+<FONT FACE="Arial" SIZE=2> directory.</P><P>Open this file by double clicking it, if you want to work with VBMAKE.<BR>VBMAKE read the file </FONT>
+
+<FONT FACE="Courier New" SIZE=2>VBMake.ini</FONT>
+
+<FONT FACE="Arial" SIZE=2>, in which all of the main components to be managed are listed. Among the project files listed there (file extension .</FONT>
+
+<FONT FACE="Courier New" SIZE=2>vbp</FONT>
+
+<FONT FACE="Arial" SIZE=2>), there may be a file in the project file directory with the name </FONT>
+
+<FONT FACE="Courier New" SIZE=2>vbmake.dep</FONT>
+
+<FONT FACE="Arial" SIZE=2>. In this file all projects that are dependent on the corresponding project are listed.</P><P>After calling the VBMAKE program, you will see a directory structure on the left side of the screen with all projects and their dependent projects as subnodes.<BR>When you choose a project, various information about the project is displayed on the right side of the screen.</P></FONT>
+
+<B><FONT FACE="Arial" SIZE=4 COLOR="#000080"><P>Available Functions</P></B></FONT>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Use the toolbar to call the VBMAKE functions.</P></FONT>
+
+<TABLE CELLSPACING=0 BORDER=0 CELLPADDING=7 WIDTH=100%>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><B><FONT FACE="Arial" SIZE=2><P>Function</B></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<B><FONT FACE="Arial" SIZE=2><P>Description</B></FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Open</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Open a new input file</FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Open VB</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Open the Microsoft Visual Basic development environment with the chosen project</FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Edit vbp</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Open the project file in the Notepad program</FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Options</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Define options for creating the software</P><I><P>Check project file date</P></I><P>Takes the project file date into consideration when deciding if a component should be updated (recompiled).</P><I><P>Ignore read only attributes on targets</P></I><P>Ignore the </FONT>
+
+<FONT FACE="Courier New" SIZE=2>read only</FONT>
+
+<FONT FACE="Arial" SIZE=2> attribute of files to be created</P><I><P>Make typelib compatible before compilation</P></I><P>Create a project file before compilation in which the type lib information of ActiveX components is reconciled with the information in the registry. <BR>This file is then called during compilation. </P><I><P>Make winrunner support file before compilation</P></I><P>Create a project file before compilation that contains the required information for the WinRunner tool (Mercury Interactive Corporation). <BR>This file is then called during compilation. </FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Make</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Compile the selected project<BR>Possibility to decide exactly what should be compiled:</P><I><P>Make current and all dependent projects</P></I><P>Compile all dependent projects and then the selected project</P><I><P>Make current projects only</P></I><P>Compile only the selected project</P><I><P>Make dependent projects only</P></I><P>Compile only the dependent projects</FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Execute</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Run the selected project if it is an executable program</FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Register</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Register the selected project (or the created components)</FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Set</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Define selected properties of a project file, for example for Debug purposes</FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Touch</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Set the current time stamp for the selected project file</FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Cancel</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>Terminate the current action</FONT></TD></TR>
+
+<TR><TD WIDTH="16%" VALIGN="TOP"><I><FONT FACE="Arial" SIZE=2><P>Info</I></FONT></TD>
+
+<TD WIDTH="84%" VALIGN="TOP">
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>General Public Licence Info</FONT></TD></TR></TABLE>
+
+<FONT FACE="Arial" SIZE=2>
+
+<P>&nbsp;</P><P>&nbsp;</P></FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY></HTML>
+

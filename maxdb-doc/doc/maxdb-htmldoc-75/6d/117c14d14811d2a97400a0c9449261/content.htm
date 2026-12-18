@@ -1,0 +1,595 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:04:05 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="9EE53B408ABE2E34E10000000A155106">
+
+<meta name="LOIO_GUID" content="6D117C14D14811D2A97400A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>CREATE TABLE Statement (create_table_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.ScreenOutput1 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "6d117c14d14811d2a97400a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>CREATE TABLE Statement
+
+(create_table_statement) </span>&nbsp;<A HREF="../../6d/117c14d14811d2a97400a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+CREATE TABLE statement (</span><span class="ScreenOutput1"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>create_table_statement</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>) defines a <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">base
+table</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&lt;create_table_statement&gt; ::= <br>
+
+&nbsp;&nbsp;CREATE TABLE &lt;table_name&gt;
+
+(&lt;column_definition&gt;[,&lt;table_description_element&gt;,...])<br>
+
+&nbsp;&nbsp;[IGNORE ROLLBACK] [NO FIXED LENGTH COLUMN]
+
+[&lt;sample_definition&gt;]<br>
+
+|&nbsp;CREATE TABLE &lt;table_name&gt;
+
+[(&lt;table_description_element&gt;,...)] <br>
+
+&nbsp;&nbsp;[IGNORE ROLLBACK] [NO FIXED LENGTH COLUMN]
+
+[&lt;sample_definition&gt;] AS &lt;query_expression&gt;
+
+[&lt;duplicates_clause&gt; ]<br>
+
+|&nbsp;CREATE TABLE &lt;table_name&gt; LIKE &lt;table_name&gt; [IGNORE
+
+ROLLBACK]</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&lt;table_description_element&gt; ::=
+
+&lt;column_definition&gt; | &lt;</span></span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>constraint_definition</span><span
+
+ class="ScreenOutput1"><span lang="EN-US" style='mso-ansi-language:EN-US'>&gt;
+
+| &lt;referential_constraint_definition&gt; | &lt;key_definition&gt; |
+
+&lt;unique_definition&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><a name="_Hlt460215023"></a><a name=
+"_Hlt460215015"></a><A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm"><span style=
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+lang="EN-US" style=
+'mso-ansi-language:EN-US'>table_name</span></span></span></a><span style=
+
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>, </span></span></span><A HREF="../../6d/117c56d14811d2a97400a0c9449261/content.htm"><span style=
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+lang="EN-US" style=
+'mso-ansi-language:EN-US'>sample_definition</span></span></span></a><span
+
+style='mso-bookmark:_Hlt460215015'><span style=
+
+'mso-bookmark:_Hlt460215023'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, </span></span></span><A HREF="../../0f/486fa22f9611d3a98100a0c9449261/content.htm"><span style=
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+lang="EN-US" style=
+'mso-ansi-language:EN-US'>query_expression</span></span></span></a><span
+
+style='mso-bookmark:_Hlt460215015'><span style=
+
+'mso-bookmark:_Hlt460215023'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, </span></span></span><A HREF="../../82/60cd68d21711d2a97400a0c9449261/content.htm"><span style=
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+lang="EN-US" style=
+'mso-ansi-language:EN-US'>duplicates_clause</span></span></span></a><span
+
+style='mso-bookmark:_Hlt460215015'><span style=
+
+'mso-bookmark:_Hlt460215023'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, </span></span></span><A HREF="../../6d/117c59d14811d2a97400a0c9449261/content.htm"><span style=
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+lang="EN-US" style=
+'mso-ansi-language:EN-US'>column_definition</span></span></span></a><span
+
+style='mso-bookmark:_Hlt460215015'><span style=
+
+'mso-bookmark:_Hlt460215023'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, </span></span></span><A HREF="../../6d/117c5cd14811d2a97400a0c9449261/content.htm"><span style=
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+lang="EN-US" style=
+'mso-ansi-language:EN-US'>constraint_definition</span></span></span></a><span
+
+style='mso-bookmark:_Hlt460215015'><span style=
+
+'mso-bookmark:_Hlt460215023'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, </span></span></span><A HREF="../../6d/117c5fd14811d2a97400a0c9449261/content.htm"><span style=
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+lang="EN-US" style=
+'mso-ansi-language:EN-US'>referential_constraint_definition</span></span></span></a><span
+
+ style='mso-bookmark:_Hlt460215015'><span style=
+
+'mso-bookmark:_Hlt460215023'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, </span></span></span><A HREF="../../6d/117c62d14811d2a97400a0c9449261/content.htm"><span style=
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+lang="EN-US" style=
+'mso-ansi-language:EN-US'>key_definition</span></span></span></a><span style=
+
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>, </span></span></span><A HREF="../../6d/117c65d14811d2a97400a0c9449261/content.htm"><span style=
+'mso-bookmark:_Hlt460215015'><span style='mso-bookmark:_Hlt460215023'><span
+lang="EN-US" style=
+'mso-ansi-language:EN-US'>unique_definition</span></span></span></a></p>
+
+
+
+ 
+
+
+
+<p class="NoteIcon1"><img border="0" id="_x0000_i1025" src=  "../../images/beispiel.gif"></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQL statement for creating a table called
+
+</span><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>person</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>:</span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput1"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>CREATE TABLE person (cno FIXED(4), firstname
+
+CHAR(7), name CHAR(7), account FIXED(7,2))</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>This CREATE TABLE statement comprises the keywords
+
+CREATE TABLE followed by the table name and (in parentheses) a list of column
+
+names, separated by commas.</span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You can also define other criteria, such as a
+
+primary key, or referential integrity conditions.</span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Other examples: <A HREF="../../27/d83c38ba7411d2a97100a0c9449261/content.htm">customer</a>, <A HREF="../../27/d83c3bba7411d2a97100a0c9449261/content.htm">hotel</a>, <A HREF="../../85/041c68bb5311d2a97100a0c9449261/content.htm">reservation</a>, <A HREF="../../d2/f61990bb5e11d2a97100a0c9449261/content.htm">room</a></span></p>
+
+
+
+<h3>Explanation</h3>
+
+
+
+<p class="MsoNormal">Executing a CREATE TABLE statement causes data that
+
+describes the table (or base table) to be stored in the database catalog. This
+
+data is called metadata.</p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+CREATE TABLE statement cannot contain more than one key definition
+
+(</span><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>key_definition</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+table name (</span><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>table_name</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>) must not be identical with the name of an existing
+
+table of the current user.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+current user becomes the <A HREF="../../8b/5fe52bb04e11d2a97100a0c9449261/content.htm">owner</a> of the new
+
+table.</span><span lang="EN-US" style='mso-ansi-language:EN-GB'> </span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>In other words, he or she obtains
+
+the INSERT, UPDATE, DELETE, and SELECT privileges for this table.</span><span
+
+lang="EN-US" style='mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If the table is not a temporary table, the owner is
+
+also granted the INDEX, REFERENCES, and ALTER privileges.</span></p>
+
+
+
+<p class="MsoNormal"><b><span style='color:navy'>See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../41/bf33c977c7f240832dcd166653ec29/content.htm">Technical
+Specifications</a></span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>Owner of a
+
+table</span></h5>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><b>The owner of a table is specified before the table
+
+name</b>: <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">Temporary tables</a>
+
+are identified by the owner TEMP before their name.<br>
+
+If a table name has an owner other than TEMP, the owner must be identical to
+
+the name of the current user and the user must have the status <A HREF="../../48/0c160e85a546448bce36208d0256dc/content.htm">database administrator
+(DBA user)</a> or <A HREF="../../0c/7ccfd639c8df40a5b2326423ab53d2/content.htm">RESOURCE user</a>.</p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><b>The owner of the table is not specified</b>: the
+
+result is the same as if the current user were the owner.</p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>CREATE TABLE &hellip;
+
+AS &lt;query_expression&gt; &hellip;</span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+<b>no QUERY expression</b> (</span><span class="ScreenOutput1"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>query_expression</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>) is specified, the CREATE TABLE
+
+statement must contain at least one column definition (</span><span class=
+
+"ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>column_definition</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>).</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If a
+
+<b>query expression</b> is specified, a base table is defined with the same
+
+structure as the result table defined by the QUERY expression.</span><span
+
+lang="EN-GB" style='mso-ansi-language:EN-GB'> <br>
+
+</span><b><span lang="EN-US" style='mso-ansi-language:EN-US'>If column
+
+definitions are specified</span></b><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>, the column definition may only consist of a <A HREF="../../fa/1e3161aa3211d2a97100a0c9449261/content.htm">column name</a>
+
+and the number of column definitions must be equal to the number of columns in
+
+the result table generated by the QUERY expression.</span><span lang="EN-GB"
+
+style='mso-ansi-language:EN-GB'><br>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../d0/763898d21c11d2a97400a0c9449261/content.htm">data_type</a> of the
+
+i<sup>th</sup> column in the base table is identical to that of the
+
+i<sup>th</sup> column in the result table generated by the QUERY
+
+expression.</span><span lang="EN-GB" style='mso-ansi-language:EN-GB'><br>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>The result table may
+
+also contain <A HREF="../../06/631422a4a211d2a97100a0c9449261/content.htm">LONG
+columns</a>.</span><span lang="EN-GB" style='mso-ansi-language:EN-GB'><br>
+
+</span><b><span lang="EN-US" style='mso-ansi-language:EN-US'>If no column
+
+definitions are specified</span></b><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>, the column names of the result table are
+
+used.</span><span lang="EN-GB" style='mso-ansi-language:EN-GB'><br>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>The rows of the
+
+result table are implicitly inserted in the generated base table.</span><span
+
+lang="EN-US" style='mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The <A HREF="../../82/60cd68d21711d2a97400a0c9449261/content.htm">DUPLICATES clause</a>
+
+can be used to determine how key collisions are handled.</span><span lang=
+
+"EN-GB" style='mso-ansi-language:EN-GB'><br>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>The QUERY expression
+
+is subject to certain restrictions that also apply to the <A HREF="../../34/ee7fb7293911d3a97d00a0c9449261/content.htm">INSERT
+statement</a>.</span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>LIKE
+
+&lt;table_name&gt;</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+</span><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>LIKE &lt;table_name&gt;</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>is specified, an empty base table is
+
+created which, from the point of view of the current user, has the same
+
+structure as the source table, that is, it has all the columns with the same
+
+column names and definitions as the source table. This view does not
+
+necessarily have to be identical to the actual structure of the source table,
+
+since the user may not know all the columns because of privilege
+
+limitations.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+specified <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">table</a> must be
+
+either a base table, a view table, or a <A HREF="../../48/8af5a1a54f11d2a97100a0c9449261/content.htm">synonym</a>.</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-GB'> </span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>The user must have at least one privilege for
+
+this table. </span></p>
+
+
+
+<p class="MsoNormal">The current user is the owner of the base table.</p>
+
+
+
+<p class="MsoNormal">If all the key columns of the table specified after LIKE
+
+are contained in the base table, they form the key columns in this table.
+
+Otherwise, the database system implicitly inserts a key column SYSKEY CHAR(8)
+
+BYTE which then represents the key for the base table.</p>
+
+
+
+<p class="MsoNormal"><A HREF="../../d0/7638a1d21c11d2a97400a0c9449261/content.htm">DEFAULT
+specification</a>s or <A HREF="../../6d/117c5cd14811d2a97400a0c9449261/content.htm">CONSTRAINT
+definitions</a> for columns that are copied to the base table also apply to
+
+the new base table.</p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>IGNORE
+
+ROLLBACK</span></h5>
+
+
+
+<p class="MsoNormal">IGNORE ROLLBACK is optional and can only be specified for
+
+temporary tables. Temporary tables with this characteristic are not affected
+
+by the transaction mechanism; i.e., changes affecting these tables are not
+
+reversed by rolling back a transaction.</p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>NO FIXED LENGTH
+
+COLUMN</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>NO
+
+FIXED LENGTH COLUMN is optional.</span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you specify NO FIXED LENGTH COLUMN, all character
+
+columns and numeric columns are stored with variable lengths.</span><span
+
+lang="EN-US" style='mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The only columns excluded from this rule are the
+
+first n-1 primary key columns and any columns whose length does not exceed
+
+2.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+character columns, this is the same as specifying <A HREF="../../03/5087f383c411d4bb3a00508b5d5211/content.htm">VARCHAR</a>.</span></p>
+
+
+
+<h3>SQL Statements for Changing Table Properties</h3>
+
+
+
+<h5>Adding and Deleting Columns; Changing Data Types; Changing the CONSTRAINT
+
+Definition</h5>
+
+
+
+<p class="MsoNormal"><A HREF="../../6d/117c1ad14811d2a97400a0c9449261/content.htm">ALTER TABLE
+statement</a></p>
+
+
+
+<h5>Renaming Columns</h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../85/b39098022c11d3a97d00a0c9449261/content.htm">RENAME COLUMN
+statement</a></span></p>
+
+
+
+<h5>Renaming Tables</h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../6d/117c1dd14811d2a97400a0c9449261/content.htm">RENAME TABLE
+statement</a></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

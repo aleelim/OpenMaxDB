@@ -1,0 +1,83 @@
+#! /bin/sh -e
+## 10_add_lib_version_info.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Patch to add version information for shared libs.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libodcompr.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libodcompr.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libodcompr.dld	2006-03-04 09:54:26.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libodcompr.dld	2006-03-04 09:54:37.000000000 +0100
+@@ -27,6 +27,10 @@
+ odbc.mac	nobind	distrib
+ 
+ # ODBC
++&if $OSSPEC in [ LINUX ]
++-Wl,-fPIC,-soname=libodcompr.so.7.5.00
++&else
+ -lsqlod
++&endif
+ 
+ odcompr.rel
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libpcr.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libpcr.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libpcr.dld	2006-03-04 09:54:26.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libpcr.dld	2006-03-04 09:54:37.000000000 +0100
+@@ -96,6 +96,7 @@
+ 
+ &if $OSSPEC = LINUX
+ -lm
++-Wl,-fPIC,-soname=libpcr.so.7.5.00
+ &endif
+ &if $OS != WIN32
+ &if not variant(nothread)
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlod.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlod.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlod.dld	2006-03-04 09:54:26.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlod.dld	2006-03-04 09:54:37.000000000 +0100
+@@ -36,6 +36,7 @@
+ &if $OSSPEC in [ LINUX ]
+  -lm
+  -lpthread
++ -Wl,-fPIC,-soname=libsqlod.so.7.5.00
+ &endif
+ &if $OSSPEC in [ OSF1 ]
+  -lpthread
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC.dld	2006-03-04 09:54:26.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC.dld	2006-03-04 09:54:37.000000000 +0100
+@@ -84,6 +84,7 @@
+ 
+ &if $OSSPEC = LINUX 
+  -lpthread
++ -Wl,-fPIC,-soname=libSQLDBC.so.7.5.00
+ &endif
+ 
+ &if ($OSSPEC = HPUX) && ($MACH = IA64) 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC_C.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC_C.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC_C.dld	2006-03-04 09:54:26.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC_C.dld	2006-03-04 09:54:37.000000000 +0100
+@@ -85,6 +85,7 @@
+ 
+ &if $OSSPEC = LINUX 
+  -lpthread
++ -Wl,-fPIC,-soname=libSQLDBC_C.so.7.5.00
+ &endif
+ 
+ &endif

@@ -1,0 +1,1858 @@
+#! /bin/sh -e
+## 51_remove_relocatbles.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Rename some vmake input files from .rel to .lib.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/ClientRunTime.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/ClientRunTime.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/ClientRunTime.lib	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/ClientRunTime.lib	2006-03-17 19:03:18.000000000 +0100
+@@ -47,9 +47,9 @@
+ veo200.cpp
+ 
+ &ifvar crypt
+-SAPDBRTE-crypt.rel
++SAPDBRTE-crypt.lib
+ &else
+-SAPDBRTE.rel
++SAPDBRTE.lib
+ &endif
+ 
+ & if $OSSPEC in [ LINUX ]
+@@ -67,6 +67,6 @@
+ RTEComm_URIUtils.cpp
+ 
+ 
+-# needed i.e. by SAPDBRTE.rel
++# needed i.e. by SAPDBRTE.lib
+ RTE_NonKernelCrash.cpp
+ RTEMem_UnregisteredAllocator.cpp
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/ContentStorage.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/ContentStorage.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/ContentStorage.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/ContentStorage.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -39,13 +39,13 @@
+ # Unix
+ #############################
+ 
+-libsqlod.rel
++libsqlod.lib
+ 
+ # >>>>> copied from libsqlrte.dld
+ # >>>>>
+-libsqlrte.rel
++libsqlrte.lib
+ libsqlptc.rel
+-libsqlthread.rel
++libsqlthread.lib
+ &if $OSSPEC in [ LINUX ]
+  -lpthread
+ &endif
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/MultiThreadRTE.rel maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/MultiThreadRTE.rel
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/MultiThreadRTE.rel	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/MultiThreadRTE.rel	2006-03-17 19:03:18.000000000 +0100
+@@ -28,4 +28,4 @@
+ #
+ veo41.cpp
+ veo200.cpp
+-SAPDBRTE.rel
++SAPDBRTE.lib
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/RegUpd.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/RegUpd.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/RegUpd.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/RegUpd.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -66,7 +66,7 @@
+ #-lsqlrte
+ 
+ # Static Libs
+-libsqlrte.rel
++libsqlrte.lib
+ 
+ &if $OSSPEC in [ LINUX ]
+  -ldl
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/SAPDBRTE.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/SAPDBRTE.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/SAPDBRTE.lib	1970-01-01 01:00:00.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/SAPDBRTE.lib	2006-03-17 19:03:18.000000000 +0100
+@@ -0,0 +1,145 @@
++# @(#)   desc/SAPDBRTE.lib   7.4.0   02/04/2001
++#
++#
++#
++#    ========== licence begin  GPL
++#    Copyright (c) 2000-2005 SAP AG
++#
++#    This program is free software; you can redistribute it and/or
++#    modify it under the terms of the GNU General Public License
++#    as published by the Free Software Foundation; either version 2
++#    of the License, or (at your option) any later version.
++#
++#    This program is distributed in the hope that it will be useful,
++#    but WITHOUT ANY WARRANTY; without even the implied warranty of
++#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++#    GNU General Public License for more details.
++#
++#    You should have received a copy of the GNU General Public License
++#    along with this program; if not, write to the Free Software
++#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++#    ========== licence end
++#
++
++#
++#
++# This collects all modules common from SAPDB/RunTime including Allocator, Assertion and Messages support
++#
++# It does not include 'RTE_IGlobal' interface and 'RTE_Crash' interface which are specific
++#
++SAPDB_OStream.cpp
++SAPDB_ToString.cpp
++SAPDB_UTF8Basis.cpp
++SAPDB_MemCopyMove.cpp
++SAPDBErr_MessageList.cpp
++SAPDBErr_MessageOutput.c
++SAPDBErr_MessageEventConverter.cpp
++RTE_Message.cpp
++RTE_CallDebugger.cpp
++RTESys_MemProtect.c
++#
++&if $OS in [ WIN32 ]
++# WIN32 system functions
++RTE_SystemNT.cpp
++&else
++# UNIX system functions
++RTE_SystemUNIX.cpp
++# Signal save variants of UNIX system calls
++RTE_saveUNIXcalls.c
++&ifvar crypt
++RTE_UNIXAuthenticate.cpp
++&else
++RTE_UNIXAuthenticate-nocrypt.cpp
++&endif
++veo28.cpp
++veo570.cpp
++&endif
++
++RTESys_Spinlock.c
++RTESys_AtomicOperation.c
++RTESys_SystemInfo.c
++##########################################
++# needed by RTESys_SystemInfo
++##########################################
++RTESys_CommandPipe.c
++&if $OS in [ WIN32 ]
++RTE_WindowsReleaseDependend.c
++&endif
++&if $MACH in [ _IBMR2 ]
++? parentlinkoption: -lperfstat
++&endif 
++&if $MACH in [ SUN ] 
++? parentlinkoption: -lkstat
++&endif 
++
++RTESys_IO.c
++RTEConf_ParameterAccess.cpp
++RTEConf_ParameterAccessSimple.cpp
++RTEConf_BuildParamFileName.c
++
++#
++# Memory Management and Allocator Interfaces
++#
++
++&ifvar kernel
++SAPDBMem_RawAllocator-k.cpp
++SAPDBMem_CallDirectory.cpp
++RTEConf_ParameterAccessKernelInterface.cpp
++&else
++SAPDBMem_RawAllocator.cpp
++&endif
++SAPDBMem_IncrementalBufferAllocator.cpp
++SAPDBMem_IncrementalRawAllocator.cpp
++RTEMem_RteAllocator.cpp
++RTEMem_Allocator.cpp
++RTEMem_AllocatorRegister.cpp
++RTEMem_AllocatorInfoReader.cpp
++RTESync_SpinlockRegister.cpp
++RTEMem_RawAllocator.cpp
++RTEMem_BlockAllocator.cpp
++RTEMem_SystemPageCache.cpp
++#RTEMem_ProtectingAllocator.cpp
++RTEMem_UnregisteredAllocator.cpp
++RTE_CommonInterfaceInstance.cpp
++RTE_ClientInterfaceInstance.cpp
++
++# new style (8.0) Tracing
++&slow
++SAPDBTrace_Topic.cpp
++SAPDBTrace_Stream.cpp
++SAPDBTrace_MethodBrace.cpp
++SAPDBTrace_Streaming.cpp
++&endslow
++
++# new Shared Library Access Module
++RTESys_SharedLib.cpp
++RTESys_SharedLibCode.c
++
++# (* PTS 1115043 U.J. New iterator class for Spinlocks*)
++RTESync_SpinlockReader.cpp
++
++&if not variant(nothread)
++# Console Common Modules
++RTE_ConsoleCommon.cpp
++RTE_ConsoleDataCommunication.cpp
++RTE_ConsoleRequestCommunication.cpp
++&endif
++&slow
++&if not variant(nothread)
++RTE_ConsoleTraceTopic.cpp
++&endif
++&endslow
++&if not variant(nothread)
++&if $OSSPEC == LINUX
++RTE_ConsoleSemaphoreTimeoutList.cpp
++&endif
++&endif
++
++# Communication
++RTEComm_PacketHeader.cpp  
++RTEComm_Swapping.cpp 
++
++#
++&slow
++RTE_ClientTraceTopics.cpp
++&endslow
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/SAPDBRTE.rel maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/SAPDBRTE.rel
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/SAPDBRTE.rel	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/SAPDBRTE.rel	1970-01-01 01:00:00.000000000 +0100
+@@ -1,142 +0,0 @@
+-# @(#)   desc/SAPDBRTE.lib   7.4.0   02/04/2001
+-#
+-#
+-#
+-#    ========== licence begin  GPL
+-#    Copyright (c) 2000-2005 SAP AG
+-#
+-#    This program is free software; you can redistribute it and/or
+-#    modify it under the terms of the GNU General Public License
+-#    as published by the Free Software Foundation; either version 2
+-#    of the License, or (at your option) any later version.
+-#
+-#    This program is distributed in the hope that it will be useful,
+-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-#    GNU General Public License for more details.
+-#
+-#    You should have received a copy of the GNU General Public License
+-#    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-#    ========== licence end
+-
+-# This collects all modules common from SAPDB/RunTime including Allocator, Assertion and Messages support
+-#
+-# It does not include 'RTE_IGlobal' interface and 'RTE_Crash' interface which are specific
+-#
+-SAPDB_OStream.cpp
+-SAPDB_ToString.cpp
+-SAPDB_UTF8Basis.cpp
+-SAPDB_MemCopyMove.cpp
+-SAPDBErr_MessageList.cpp
+-SAPDBErr_MessageOutput.c
+-SAPDBErr_MessageEventConverter.cpp
+-RTE_Message.cpp
+-RTE_CallDebugger.cpp
+-RTESys_MemProtect.c
+-#
+-&if $OS in [ WIN32 ]
+-# WIN32 system functions
+-RTE_SystemNT.cpp
+-&else
+-# UNIX system functions
+-RTE_SystemUNIX.cpp
+-# Signal save variants of UNIX system calls
+-RTE_saveUNIXcalls.c
+-&ifvar crypt
+-RTE_UNIXAuthenticate.cpp
+-&else
+-RTE_UNIXAuthenticate-nocrypt.cpp
+-&endif
+-veo28.cpp
+-veo570.cpp
+-&endif
+-
+-RTESys_Spinlock.c
+-RTESys_AtomicOperation.c
+-RTESys_SystemInfo.c
+-##########################################
+-# needed by RTESys_SystemInfo
+-##########################################
+-RTESys_CommandPipe.c
+-&if $OS in [ WIN32 ]
+-RTE_WindowsReleaseDependend.c
+-&endif
+-&if $MACH in [ _IBMR2 ]
+-? parentlinkoption: -lperfstat
+-&endif 
+-&if $MACH in [ SUN ] 
+-? parentlinkoption: -append=-lkstat
+-&endif 
+-
+-RTESys_IO.c
+-RTEConf_ParameterAccess.cpp
+-RTEConf_ParameterAccessSimple.cpp
+-RTEConf_BuildParamFileName.c
+-
+-#
+-# Memory Management and Allocator Interfaces
+-#
+-
+-&ifvar kernel
+-SAPDBMem_RawAllocator-k.cpp
+-SAPDBMem_CallDirectory.cpp
+-RTEConf_ParameterAccessKernelInterface.cpp
+-&else
+-SAPDBMem_RawAllocator.cpp
+-&endif
+-SAPDBMem_IncrementalBufferAllocator.cpp
+-SAPDBMem_IncrementalRawAllocator.cpp
+-RTEMem_RteAllocator.cpp
+-RTEMem_Allocator.cpp
+-RTEMem_AllocatorRegister.cpp
+-RTEMem_AllocatorInfoReader.cpp
+-RTESync_SpinlockRegister.cpp
+-RTEMem_RawAllocator.cpp
+-RTEMem_BlockAllocator.cpp
+-RTEMem_SystemPageCache.cpp
+-#RTEMem_ProtectingAllocator.cpp
+-RTEMem_UnregisteredAllocator.cpp
+-RTE_CommonInterfaceInstance.cpp
+-RTE_ClientInterfaceInstance.cpp
+-
+-# new style (8.0) Tracing
+-&slow
+-SAPDBTrace_Topic.cpp
+-SAPDBTrace_Stream.cpp
+-SAPDBTrace_MethodBrace.cpp
+-SAPDBTrace_Streaming.cpp
+-&endslow
+-
+-# new Shared Library Access Module
+-RTESys_SharedLib.cpp
+-RTESys_SharedLibCode.c
+-
+-# (* PTS 1115043 U.J. New iterator class for Spinlocks*)
+-RTESync_SpinlockReader.cpp
+-
+-&if not variant(nothread)
+-# Console Common Modules
+-RTE_ConsoleCommon.cpp
+-RTE_ConsoleDataCommunication.cpp
+-RTE_ConsoleRequestCommunication.cpp
+-&endif
+-&slow
+-&if not variant(nothread)
+-RTE_ConsoleTraceTopic.cpp
+-&endif
+-&endslow
+-&if not variant(nothread)
+-&if $OSSPEC == LINUX
+-RTE_ConsoleSemaphoreTimeoutList.cpp
+-&endif
+-&endif
+-
+-# Communication
+-RTEComm_PacketHeader.cpp  
+-RTEComm_Swapping.cpp 
+-
+-#
+-&slow
+-RTE_ClientTraceTopics.cpp
+-&endslow
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/cservlib.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/cservlib.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/cservlib.lib	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/cservlib.lib	2006-03-17 19:03:18.000000000 +0100
+@@ -101,7 +101,7 @@
+ 
+ DBMSrvBLabel_Label.cpp
+ 
+-SAPDBRTE-crypt.rel
++SAPDBRTE-crypt.lib
+ RTE_NonKernelCrash.cpp
+ 
+ ::extern/zlib/zlib.lib
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/diagnose.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/diagnose.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/diagnose.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/diagnose.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -69,7 +69,7 @@
+    
+ veo41.cpp
+ veo200.cpp
+-SAPDBRTE.rel
++SAPDBRTE.lib
+ 
+ 
+ &if $OS in [ WIN32, OS2 ]
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/irtrace.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/irtrace.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/irtrace.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/irtrace.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -34,7 +34,7 @@
+ &else
+ veo900.c
+ vpr08SharedMem.c
+-libsqlrte.rel
++libsqlrte.lib
+ &endif
+ 
+ :precom/irtrace.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libcpc.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libcpc.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libcpc.lib	1970-01-01 01:00:00.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libcpc.lib	2006-03-17 19:04:57.000000000 +0100
+@@ -0,0 +1,122 @@
++# @(#)libpcr.dld	7.2		1996-09-03
++#
++# libpcr.lib - makes pcrlibmt from modules
++# 
++# 1996-09-03 Josef, Rename pcrlib.dld to pcr62mt.dld 
++#		    (DLL, multithreaded and dynamic RTE)
++#		    (Use sqlusr rather than sqluser to have only on RTE)
++# 1996-07-07 Burkhard Diesing (D025086)
++#		    Rename pcr62md to libpcr
++#
++#
++#    ========== licence begin  GPL
++#    Copyright (c) 2000-2005 SAP AG
++#
++#    This program is free software; you can redistribute it and/or
++#    modify it under the terms of the GNU General Public License
++#    as published by the Free Software Foundation; either version 2
++#    of the License, or (at your option) any later version.
++#
++#    This program is distributed in the hope that it will be useful,
++#    but WITHOUT ANY WARRANTY; without even the implied warranty of
++#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++#    GNU General Public License for more details.
++#
++#    You should have received a copy of the GNU General Public License
++#    along with this program; if not, write to the Free Software
++#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++#    ========== licence end
++
++-BuildNrFunction=s98CPCDrvBuildNumber
++&if $OS = WIN32 && $MACHINE not in [ IA64 ]
++ -lib=largeint
++&endif
++vpr01
++vpr01sc
++vpr01e
++vpr03Abap.c 
++vpr03AbapInfo.c 
++vpr03Cancel.c 
++vpr03CheckPoint.c 
++vpr04d2c 
++vpr04orc.c  
++vpr05
++vpr05c.c 
++vpr07Macro.c
++vpr07c 
++vpr08c.c
++vpr08b
++vpr11c.c
++vpr12c.c
++# LZU Module
++veo900.c
++# common profiling modules
++vpr16c
++# C Precompiler interface modules
++vpi10ConnSync.c
++vpi30.c
++vpr01EXECSQL.c
++# Oracle Precompiler interface modules
++vpi30orc
++vmt90c
++
++# New Runtime Interface
++
++libira.lib
++&if variant(odbc) || variant(odbcunicode)
++vpr01c-w.c
++&else
++vpr01c.c
++&endif
++
++&if variant(odbc) || variant(odbcunicode)
++
++vpr01b-w
++vpr04Long-w.c
++vpr03-w
++vpr03c-w.c
++vpr03cac-w
++vpr03sc-w
++vpr04c-w.c
++vpr08-w
++vpr08trace-w.c
++vpr10-w 
++&ifvar odbc
++vpr10c.c 
++&else
++vpr10c-unicode.c 
++&endif
++vpr11-w
++# common call interface modules
++vpr12-w
++vpr15-w
++vpr09Config.c
++
++&else
++
++&ifvar oci
++vpr04Long-o.c
++&else
++vpr04Long.c
++&endif
++
++vpr01b
++vpr03
++vpr03c.c 
++vpr03cac
++vpr03sc 
++vpr04c.c
++vpr08
++vpr08trace.c
++vpr10
++vpr11
++# common call interface modules
++vpr12
++vpr15
++# C call interface modules
++#vpi35c 
++# Trigger Compiler
++vpi90c
++&endif
++
++
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libira.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libira.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libira.lib	1970-01-01 01:00:00.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libira.lib	2006-03-17 19:06:30.000000000 +0100
+@@ -0,0 +1,64 @@
++# @(#)libira.rel	7.2		1998-11-11
++#
++# libira.lib - makes Interface Runtime
++# 
++#
++#
++#    ========== licence begin  GPL
++#    Copyright (c) 2000-2005 SAP AG
++#
++#    This program is free software; you can redistribute it and/or
++#    modify it under the terms of the GNU General Public License
++#    as published by the Free Software Foundation; either version 2
++#    of the License, or (at your option) any later version.
++#
++#    This program is distributed in the hope that it will be useful,
++#    but WITHOUT ANY WARRANTY; without even the implied warranty of
++#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++#    GNU General Public License for more details.
++#
++#    You should have received a copy of the GNU General Public License
++#    along with this program; if not, write to the Free Software
++#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++#    ========== licence end
++
++vpr01Abort.c
++
++vpr01Con.c
++vpr01Cursor.c
++vpr01Error.c
++vpr01Env.c
++vpr01Init.c
++vpr01Module.c
++vpr01Precom.c
++vpr01StmtName.c
++vpr01SQL.c
++vpr01ParseInfo.c
++vpr08SharedMem.c
++vpr01Trace.c
++vpr02Con.c
++vpr03Con.c
++vpr05IfCom_String.c
++vpr05AnalyzeSQL.c
++&quick
++vpr03m.c q
++&endquick
++&slow
++vpr03m.c s
++&endslow
++&fast
++vpr03m.c f
++&endfast
++vpr03Packet.c
++vpr03Part.c
++vpr03Segment.c
++vpr04Param.c
++vpr06ParseId.c
++vpr07Check.c
++vpr09DynaDesc.c
++vpr09DynaHash.c
++vpr09HashTable.c
++vpr09LinkedList.c
++vpr09LRUList.c
++libsqldbg.lib # Environment independence call debug functions 
++#vpr102 nobind
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libomssimul.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libomssimul.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libomssimul.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libomssimul.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -115,7 +115,7 @@
+ ven38a
+ &endif
+ 
+-libsqlthread.rel
++libsqlthread.lib
+ libsqlptc.rel
+ 
+ RTESys_SharedLib.cpp
+@@ -127,7 +127,7 @@
+ RTEMem_BlockAllocator.cpp
+ veo670.c
+ RTE_SystemUNIX.cpp
+-libsqlrte.rel
++libsqlrte.lib
+ 
+ &if $OSSPEC in [ OSF1 ]
+ -lpthread
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libpcr.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libpcr.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libpcr.dld	2006-03-17 19:03:16.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libpcr.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -85,7 +85,7 @@
+ sqlusr.lib
+ &endif
+ &else
+-libsqlrte.rel
++libsqlrte.lib
+ libsqlptc.rel
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlcls.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlcls.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlcls.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlcls.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -46,7 +46,7 @@
+ #
+ # Linker reported strange errors ERROR:RENAME:tsp00_SmallSet...buildset,...
+ #
+-libsqlrte.rel
++libsqlrte.lib
+ &else
+ -lsqlrte
+ &endif
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqldbg.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqldbg.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqldbg.lib	1970-01-01 01:00:00.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqldbg.lib	2006-03-17 19:07:27.000000000 +0100
+@@ -0,0 +1,22 @@
++# @(#)   desc/libsqldbg.rel   7.2   11/26/1999
++#
++#
++#    ========== licence begin  GPL
++#    Copyright (c) 2000-2005 SAP AG
++#
++#    This program is free software; you can redistribute it and/or
++#    modify it under the terms of the GNU General Public License
++#    as published by the Free Software Foundation; either version 2
++#    of the License, or (at your option) any later version.
++#
++#    This program is distributed in the hope that it will be useful,
++#    but WITHOUT ANY WARRANTY; without even the implied warranty of
++#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++#    GNU General Public License for more details.
++#
++#    You should have received a copy of the GNU General Public License
++#    along with this program; if not, write to the Free Software
++#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++#    ========== licence end
++
++veo31.c # Environment independence call debug functions
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlod.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlod.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlod.dld	2006-03-17 19:03:16.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlod.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -21,7 +21,13 @@
+ 
+ ? tool option : CC
+ 
+-libsqlod.rel
++&if $OSSPEC in [ LINUX ]
++  -Wl,--allow-multiple-definition
++  "-Wl,--whole-archive ../obj/libsqlod.a -Wl,--no-whole-archive"
++  libsqlod.lib
++&else
++  libsqlod.lib
++&endif
+ 
+ -BuildNrFunction=SQLOD_DummyBuildNumber
+ 
+@@ -29,17 +35,31 @@
+ 
+ # >>>>> copied from libsqlrte.dld
+ # >>>>>
+-libsqlrte.rel
+-libsqlptc.rel
+-libsqlthread.rel
++&if $OSSPEC in [ LINUX ]
++  -Wl,-zmuldefs
++  "-Wl,--whole-archive ../obj/libsqlrte.a -Wl,--no-whole-archive"
++  libsqlrte.lib
++&else
++  libsqlrte.lib
++&endif
++
++libsqlptc.lib
++
++&if $OSSPEC in [ LINUX ]
++  -Wl,--allow-multiple-definition
++  "-Wl,--whole-archive ../obj/libsqlthread.a -Wl,--no-whole-archive"
++  libsqlthread.lib
++&else
++  libsqlthread.lib
++&endif
+ 
+ &if $OSSPEC in [ LINUX ]
+  -lm
+  -lpthread
+  -Wl,-fPIC,-soname=libsqlod.so.7.5.00
++&else
++
+ &endif
+-&if $OSSPEC in [ OSF1 ]
+- -lpthread
+-&endif
++
+ # <<<<<<
+ # <<<<<< end copied from libsqlrte.dld
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlod.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlod.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlod.lib	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlod.lib	2006-03-17 19:03:18.000000000 +0100
+@@ -19,15 +19,63 @@
+ #    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ #    ========== licence end
+ 
+-->$OWN/usr/lib/
++# Runtime module
++vpa01c
++vpa04gc
++vpa04fc
++vpa04tc
++vpa05num.c
++vpa06c
++vpa07wc
++vpa08msc
++vpa09ac 
++vpa09tc 
++# Core Level
++vpa10ac
++vpa10ac-unicode
++vpa10ec
++vpa10ec-unicode
++vpa10gc
++vpa10gc-unicode
++# Level 1
++vpa11ac
++vpa11ac-unicode
++vpa11pc
++vpa11pc-unicode
++# Level 2
++vpa12ac
++vpa12ac-unicode
++vpa12pc
++vpa12pc-unicode
++vpa30.c
+ 
+-libsqlod.rel
+-libsqlrte.rel
+-libsqlptc.rel
+-libsqlthread.rel
+-&if $OS = WIN32
+--lib=shell32
+-&endif
++# NEW
++vpa10Handle.c
++vpa10Handle-unicode.c
+ 
+-# <<<<<<
+-# <<<<<< end copied from libsqlrte.dld
++vpa20Desc.c
++vpa20Desc-unicode.c
++
++vpa21DescRec.c
++vpa30DiagArea.c
++vpa31DiagRec.c
++
++vpa40DBC.c
++vpa40DBC-unicode.c
++
++vpa41ESQBlock.c
++vpa50Env.c
++vpa50Env-unicode.c
++
++vpa60Stmt.c
++vpa60Stmt-unicode.c
++
++vpa61StmtAttr.c
++vpa70SQLDA.c
++vpa80String.c
++vpa82unix.c
++vpa82unix-unicode.c
++
++vpa90info.c
++
++libcpc-odbc.lib
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlod.rel maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlod.rel
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlod.rel	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlod.rel	1970-01-01 01:00:00.000000000 +0100
+@@ -1,81 +0,0 @@
+-#-BuildNrFunction=s98CPCDrvBuildNumber
+-#
+-#
+-#    ========== licence begin  GPL
+-#    Copyright (c) 2000-2005 SAP AG
+-#
+-#    This program is free software; you can redistribute it and/or
+-#    modify it under the terms of the GNU General Public License
+-#    as published by the Free Software Foundation; either version 2
+-#    of the License, or (at your option) any later version.
+-#
+-#    This program is distributed in the hope that it will be useful,
+-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-#    GNU General Public License for more details.
+-#
+-#    You should have received a copy of the GNU General Public License
+-#    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-#    ========== licence end
+-
+-# Runtime module
+-vpa01c
+-vpa04gc
+-vpa04fc
+-vpa04tc
+-vpa05num.c
+-vpa06c
+-vpa07wc
+-vpa08msc
+-vpa09ac 
+-vpa09tc 
+-# Core Level
+-vpa10ac
+-vpa10ac-unicode
+-vpa10ec
+-vpa10ec-unicode
+-vpa10gc
+-vpa10gc-unicode
+-# Level 1
+-vpa11ac
+-vpa11ac-unicode
+-vpa11pc
+-vpa11pc-unicode
+-# Level 2
+-vpa12ac
+-vpa12ac-unicode
+-vpa12pc
+-vpa12pc-unicode
+-vpa30.c
+-
+-# NEW
+-vpa10Handle.c
+-vpa10Handle-unicode.c
+-
+-vpa20Desc.c
+-vpa20Desc-unicode.c
+-
+-vpa21DescRec.c
+-vpa30DiagArea.c
+-vpa31DiagRec.c
+-
+-vpa40DBC.c
+-vpa40DBC-unicode.c
+-
+-vpa41ESQBlock.c
+-vpa50Env.c
+-vpa50Env-unicode.c
+-
+-vpa60Stmt.c
+-vpa60Stmt-unicode.c
+-
+-vpa61StmtAttr.c
+-vpa70SQLDA.c
+-vpa80String.c
+-vpa82unix.c
+-vpa82unix-unicode.c
+-
+-vpa90info.c
+-
+-libcpc-odbc
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlodw.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlodw.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlodw.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlodw.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -28,9 +28,9 @@
+ 
+ # >>>>> copied from libsqlrte.dld
+ # >>>>>
+-libsqlrte.rel
++libsqlrte.lib
+ libsqlptc.rel
+-libsqlthread.rel
++libsqlthread.lib
+ 
+ &if $OSSPEC in [ LINUX ]
+  -lm
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -26,13 +26,29 @@
+ ->$SAPDBSDKLIB/libsqlrte*
+ &endif
+ -BuildNrFunction=RTE_DummyBuildNumber
++
+ &ifvar nouniqueid
++
+ RTE_saveUNIXcalls.c
+ SAPDBErr_MessageOutput.c
+-libsqlrte-nouniqueid.rel
++
++&if $OSSPEC in [ LINUX ]
++  "-Wl,--allow-multiple-definition -Wl,--whole-archive ../obj/libsqlrte-nouniqueid.a -Wl,--no-whole-archive"
++  libsqlrte-nouniqueid.lib
+ &else
+-libsqlrte.rel
++libsqlrte-nouniqueid.lib
++&endif
++
++&else
++&if $OSSPEC in [ LINUX ]
++  "-Wl,--allow-multiple-definition -Wl,--whole-archive ../obj/libsqlrte.a -Wl,--no-whole-archive"
++  libsqlrte.lib
++&else
++libsqlrte.lib
+ &endif
++
++&endif
++
+ &if $OSSPEC in [ LINUX ]
+  -lpthread
+ libsqlptc.rel
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte.lib	1970-01-01 01:00:00.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte.lib	2006-03-17 19:03:18.000000000 +0100
+@@ -0,0 +1,36 @@
++# @(#)   desc/libsqlrte.lib   7.2   07/28/99
++#
++#
++#    ========== licence begin  GPL
++#    Copyright (c) 2000-2005 SAP AG
++#
++#    This program is free software; you can redistribute it and/or
++#    modify it under the terms of the GNU General Public License
++#    as published by the Free Software Foundation; either version 2
++#    of the License, or (at your option) any later version.
++#
++#    This program is distributed in the hope that it will be useful,
++#    but WITHOUT ANY WARRANTY; without even the implied warranty of
++#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++#    GNU General Public License for more details.
++#
++#    You should have received a copy of the GNU General Public License
++#    along with this program; if not, write to the Free Software
++#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++#    ========== licence end
++#
++
++#
++
++-BuildNrFunction=RTEBuildNumber
++
++libsqlrte1.lib
++&ifvar nouniqueid
++libsqlrte2-nouniqueid.lib
++&else
++libsqlrte2.lib
++&endif
++
++veo40-d.c
++
++
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte.rel maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte.rel
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte.rel	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte.rel	1970-01-01 01:00:00.000000000 +0100
+@@ -1,33 +0,0 @@
+-# @(#)   desc/libsqlrte.rel   7.2   07/28/99
+-#
+-#
+-#    ========== licence begin  GPL
+-#    Copyright (c) 2000-2005 SAP AG
+-#
+-#    This program is free software; you can redistribute it and/or
+-#    modify it under the terms of the GNU General Public License
+-#    as published by the Free Software Foundation; either version 2
+-#    of the License, or (at your option) any later version.
+-#
+-#    This program is distributed in the hope that it will be useful,
+-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-#    GNU General Public License for more details.
+-#
+-#    You should have received a copy of the GNU General Public License
+-#    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-#    ========== licence end
+-
+--BuildNrFunction=RTEBuildNumber
+-
+-libsqlrte1.rel
+-&ifvar nouniqueid
+-libsqlrte2-nouniqueid.rel
+-&else
+-libsqlrte2.rel
+-&endif
+-
+-veo40-d.c
+-
+-
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte1.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte1.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte1.lib	1970-01-01 01:00:00.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte1.lib	2006-03-17 19:03:18.000000000 +0100
+@@ -0,0 +1,89 @@
++
++#
++#
++#    ========== licence begin  GPL
++#    Copyright (c) 2000-2005 SAP AG
++#
++#    This program is free software; you can redistribute it and/or
++#    modify it under the terms of the GNU General Public License
++#    as published by the Free Software Foundation; either version 2
++#    of the License, or (at your option) any later version.
++#
++#    This program is distributed in the hope that it will be useful,
++#    but WITHOUT ANY WARRANTY; without even the implied warranty of
++#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++#    GNU General Public License for more details.
++#
++#    You should have received a copy of the GNU General Public License
++#    along with this program; if not, write to the Free Software
++#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++#    ========== licence end
++#
++
++#
++veo01.c
++ven904.c
++RTE_GetDBRootOfDB.c
++RTE_IniFileHandling.c
++veo44_0.c
++
++ven01.c
++ven02.c
++ven03.c
++veo03.c
++ven05.c
++ven07.c
++ven08.c
++
++ven12.c
++&if $MACH in [ _IBMR2, SUN, ALPHA, NMP ]
++ven12a
++&endif
++ven13.c
++veo13.c
++ven14.c
++
++ven17.c
++ven18.c
++
++veo21.c
++RTESys_Time.c
++ven22.c
++ven23.c
++
++# CTS 1106771
++ven32-s.c
++ven33.c
++
++ven37.c
++
++ven40.c
++ven41.c
++# CTS 1106771
++ven42-s.c
++ven43-s.c
++ven46.c
++veo46.c
++veo47.c
++veo49.c
++veo54.c
++ven48.c
++ven541.c
++
++&if $MACH in [ _IBMR2, PA11, PA20W ]
++  ven49.c
++&else
++&if $MACH in [ I386, ALPHA ]
++  ven76a
++&endif
++&endif
++
++veo16.c
++veo06.c 
++
++veo12.c
++veo130.c
++veo420.c
++veo601.c
++veo602.c
++RTE_EnvironmentVariables.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte1.rel maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte1.rel
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte1.rel	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte1.rel	1970-01-01 01:00:00.000000000 +0100
+@@ -1,87 +0,0 @@
+-
+-#
+-#
+-#    ========== licence begin  GPL
+-#    Copyright (c) 2000-2005 SAP AG
+-#
+-#    This program is free software; you can redistribute it and/or
+-#    modify it under the terms of the GNU General Public License
+-#    as published by the Free Software Foundation; either version 2
+-#    of the License, or (at your option) any later version.
+-#
+-#    This program is distributed in the hope that it will be useful,
+-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-#    GNU General Public License for more details.
+-#
+-#    You should have received a copy of the GNU General Public License
+-#    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-#    ========== licence end
+-
+-veo01.c
+-ven904.c
+-RTE_GetDBRootOfDB.c
+-RTE_IniFileHandling.c
+-veo44_0.c
+-
+-ven01.c
+-ven02.c
+-ven03.c
+-veo03.c
+-ven05.c
+-ven07.c
+-ven08.c
+-
+-ven12.c
+-&if $MACH in [ _IBMR2, SUN, ALPHA, NMP ]
+-ven12a
+-&endif
+-ven13.c
+-veo13.c
+-ven14.c
+-
+-ven17.c
+-ven18.c
+-
+-veo21.c
+-RTESys_Time.c
+-ven22.c
+-ven23.c
+-
+-# CTS 1106771
+-ven32-s.c
+-ven33.c
+-
+-ven37.c
+-
+-ven40.c
+-ven41.c
+-# CTS 1106771
+-ven42-s.c
+-ven43-s.c
+-ven46.c
+-veo46.c
+-veo47.c
+-veo49.c
+-veo54.c
+-ven48.c
+-ven541.c
+-
+-&if $MACH in [ _IBMR2, PA11, PA20W ]
+-  ven49.c
+-&else
+-&if $MACH in [ I386, ALPHA ]
+-  ven76a
+-&endif
+-&endif
+-
+-veo16.c
+-veo06.c 
+-
+-veo12.c
+-veo130.c
+-veo420.c
+-veo601.c
+-veo602.c
+-RTE_EnvironmentVariables.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte2.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte2.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte2.lib	1970-01-01 01:00:00.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte2.lib	2006-03-17 19:03:18.000000000 +0100
+@@ -0,0 +1,110 @@
++
++#
++#
++#    ========== licence begin  GPL
++#    Copyright (c) 2000-2005 SAP AG
++#
++#    This program is free software; you can redistribute it and/or
++#    modify it under the terms of the GNU General Public License
++#    as published by the Free Software Foundation; either version 2
++#    of the License, or (at your option) any later version.
++#
++#    This program is distributed in the hope that it will be useful,
++#    but WITHOUT ANY WARRANTY; without even the implied warranty of
++#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++#    GNU General Public License for more details.
++#
++#    You should have received a copy of the GNU General Public License
++#    along with this program; if not, write to the Free Software
++#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++#    ========== licence end
++#
++
++#
++vsp02.c f
++vsp03   f
++vsp20   f
++vsp25   f
++vsp26   f
++vsp36.c f
++vsp40   f
++vsp41   f
++vsp42   f
++vsp43   f
++vsp44   f
++vsp45.c f
++vsp46c  f
++vsp47   f
++vsp49   f
++vsp51   f
++vsp52   f
++vsp60   f
++vsp70   f
++# sprintf
++vsp77.c f
++# Konvertierungsmatrix
++vsp78_0.c f
++# UCS2 Convertierung
++vsp81.c f
++# UTF8 Convertierung
++vsp83.c f
++vsp80   f
++vsp82   f
++vsp91   f
++vsp99   f
++SAPDB_PascalMoveClient.c
++
++&if $DEVENV=YES
++    vsp10   f
++    vsp30   f
++    vsp31   f
++&elif $MACH in [ ALPHA ]
++    vsp10a  f
++    vsp31c  f
++    vsp32   f
++    vsp32a  f
++&else
++    vsp10c  f
++    vsp31c  f
++    vsp32   f
++    vsp32c  f
++&if $MACH in [ I386 ] and $OSSPEC in [ LINUX ]
++# only for sp30lenl which is coded directly in assembler for Linux/i386
++    vsp32a  f
++&endif
++&endif
++
++vsp102.c    f
++
++RTESys_MemoryBarrier.c
++
++&ifvar nouniqueid
++#
++# variant without UniqueId modules for
++# targets which use also SAPDBRTE.lib
++#
++&else
++#
++# RTE_UniqueId generation
++#
++    RTESys_Spinlock.c
++&if $OS not in [ WIN32 ] && $MACH not in [ _IBMR2 ]
++    RTESys_AsmSpinlock.c
++&endif
++    RTESys_AtomicOperation.c
++    RTESys_SystemInfo.c
++    RTESys_CommandPipe.c
++    ##########################################
++    # needed by RTESys_SystemInfo
++    ##########################################
++&   if $MACH in [ _IBMR2 ]
++? parentlinkoption: -lperfstat
++&   endif 
++&   if $MACH in [ SUN ] 
++? parentlinkoption: -lkstat
++&   endif 
++    RTESys_MemProtect.c
++    RTE_UniqueId.c
++    RTE_saveUNIXcalls.c
++    SAPDBErr_MessageOutput.c
++&endif
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte2.rel maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte2.rel
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlrte2.rel	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlrte2.rel	1970-01-01 01:00:00.000000000 +0100
+@@ -1,114 +0,0 @@
+-
+-#
+-#
+-#    ========== licence begin  GPL
+-#    Copyright (c) 2000-2005 SAP AG
+-#
+-#    This program is free software; you can redistribute it and/or
+-#    modify it under the terms of the GNU General Public License
+-#    as published by the Free Software Foundation; either version 2
+-#    of the License, or (at your option) any later version.
+-#
+-#    This program is distributed in the hope that it will be useful,
+-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-#    GNU General Public License for more details.
+-#
+-#    You should have received a copy of the GNU General Public License
+-#    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-#    ========== licence end
+-
+-vsp02.c f
+-vsp03   f
+-vsp20   f
+-vsp25   f
+-vsp26   f
+-vsp36.c f
+-vsp40   f
+-vsp41   f
+-vsp42   f
+-vsp43   f
+-vsp44   f
+-vsp45.c f
+-vsp46c  f
+-vsp47   f
+-vsp49   f
+-vsp51   f
+-vsp52   f
+-vsp60   f
+-vsp70   f
+-# sprintf
+-vsp77.c f
+-# Konvertierungsmatrix
+-vsp78_0.c f
+-# UCS2 Convertierung
+-vsp81.c f
+-# UTF8 Convertierung
+-vsp83.c f
+-vsp80   f
+-vsp82   f
+-vsp91   f
+-vsp99   f
+-SAPDB_PascalMoveClient.c
+-
+-&if $DEVENV=YES
+-    vsp10   f
+-    vsp30   f
+-    vsp31   f
+-&elif $MACH in [ ALPHA ]
+-    vsp10a  f
+-    vsp31c  f
+-    vsp32   f
+-    vsp32a  f
+-&else
+-    vsp10c  f
+-    vsp31c  f
+-    vsp32   f
+-    vsp32c  f
+-&if $MACH in [ I386 ] and $OSSPEC in [ LINUX ]
+-# only for sp30lenl which is coded directly in assembler for Linux/i386
+-    vsp32a  f
+-&endif
+-&endif
+-
+-vsp102.c    f
+-
+-&if ! defined SAPDB_INTERNAL && $MACHINE = "IX86" && $OSSPEC == WIN32
+-:SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
+-&else
+-&if $COMPILER != ICC
+-RTESys_MemoryBarrier.s
+-&endif
+-&endif
+-
+-&ifvar nouniqueid
+-#
+-# variant without UniqueId modules for
+-# targets which use also SAPDBRTE.rel
+-#
+-&else
+-#
+-# RTE_UniqueId generation
+-#
+-    RTESys_Spinlock.c
+-&if $OS not in [ WIN32 ] && $MACH not in [ _IBMR2 ] && $COMPILER != ICC
+-    RTESys_AsmSpinlock.s
+-&endif
+-    RTESys_AtomicOperation.c
+-    RTESys_SystemInfo.c
+-    RTESys_CommandPipe.c
+-    ##########################################
+-    # needed by RTESys_SystemInfo
+-    ##########################################
+-&   if $MACH in [ _IBMR2 ]
+-? parentlinkoption: -lperfstat
+-&   endif 
+-&   if $MACH in [ SUN ] 
+-? parentlinkoption: -append=-lkstat
+-&   endif 
+-    RTESys_MemProtect.c
+-    RTE_UniqueId.c
+-    RTE_saveUNIXcalls.c
+-    SAPDBErr_MessageOutput.c
+-&endif
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlthread.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlthread.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlthread.lib	1970-01-01 01:00:00.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlthread.lib	2006-03-17 19:03:18.000000000 +0100
+@@ -0,0 +1,25 @@
++# @(#)   desc/libsqlthraed.rel   7.2   07/28/99
++#
++#
++#    ========== licence begin  GPL
++#    Copyright (c) 2000-2005 SAP AG
++#
++#    This program is free software; you can redistribute it and/or
++#    modify it under the terms of the GNU General Public License
++#    as published by the Free Software Foundation; either version 2
++#    of the License, or (at your option) any later version.
++#
++#    This program is distributed in the hope that it will be useful,
++#    but WITHOUT ANY WARRANTY; without even the implied warranty of
++#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++#    GNU General Public License for more details.
++#
++#    You should have received a copy of the GNU General Public License
++#    along with this program; if not, write to the Free Software
++#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++#    ========== licence end
++#
++
++#
++
++veo07-u.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlthread.rel maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlthread.rel
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/libsqlthread.rel	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/libsqlthread.rel	1970-01-01 01:00:00.000000000 +0100
+@@ -1,22 +0,0 @@
+-# @(#)   desc/libsqlthraed.rel   7.2   07/28/99
+-#
+-#
+-#    ========== licence begin  GPL
+-#    Copyright (c) 2000-2005 SAP AG
+-#
+-#    This program is free software; you can redistribute it and/or
+-#    modify it under the terms of the GNU General Public License
+-#    as published by the Free Software Foundation; either version 2
+-#    of the License, or (at your option) any later version.
+-#
+-#    This program is distributed in the hope that it will be useful,
+-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-#    GNU General Public License for more details.
+-#
+-#    You should have received a copy of the GNU General Public License
+-#    along with this program; if not, write to the Free Software
+-#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-#    ========== licence end
+-
+-veo07-u.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/lserver.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/lserver.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/lserver.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/lserver.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -67,8 +67,8 @@
+ &if $OSSPEC == WIN32
+ sqlod32w.rel                         # odbc library win32  dynamic link versions : wapi.dld   , -lib=odbc32 , -lib=wapi
+ &else
+-libsqlrte-nouniqueid.rel
+-libsqlthread.rel
++libsqlrte-nouniqueid.lib
++libsqlthread.lib
+ libsqlodw.rel                        # odbc library unix   dynamic link versions : -L$INSTLIB , libwapi.dld nobind   distrib , -lwapi , -lsqlcls , libsqlod.dld nobind  distrib, -lsqlod
+ &endif 
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/oal.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/oal.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/oal.lib	2006-03-01 18:37:13.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/oal.lib	2006-03-17 19:08:57.000000000 +0100
+@@ -1,10 +1,17 @@
+-#
+-#
+-#
++# *******************************************************************************
++#  module:       oal.lib
++#  ------------------------------------------------------------------------------
++#  responsible:  Hans-GeorgB
++#  special area: 
++#  description:  "rel" description ODBC Result Class
++#  see also:     
++#  ------------------------------------------------------------------------------
++#                         Copyright (c) 1998-2005 SAP AG
++# *******************************************************************************
+ #
+ #
+ #    ========== licence begin  GPL
+-#    Copyright (c) 2000-2005 SAP AG
++#    Copyright (c) 1998-2005 SAP AG
+ #
+ #    This program is free software; you can redistribute it and/or
+ #    modify it under the terms of the GNU General Public License
+@@ -28,8 +35,6 @@
+ 
+ StudioOAL_WResult.cpp
+ StudioOAL_WColumn.cpp
+-StudioOAL_WError.cpp
+ StudioOAL_WParameters.cpp
+-
+-
++StudioOAL_WError.cpp
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/pc3.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/pc3.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/pc3.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/pc3.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -49,6 +49,6 @@
+ sqlusr-NoNI.lib
+ -lib=shell32
+ &else
+-libsqlrte-NoNI.rel
++libsqlrte-NoNI.lib
+ libsqlptc.rel
+ &endif
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/pchtab.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/pchtab.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/pchtab.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/pchtab.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -29,6 +29,6 @@
+ &else
+  libpcrs.lib
+  libsqlca.lib
+- libsqlrte.rel
++ libsqlrte.lib
+ &endif
+ splib
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/pu.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/pu.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/pu.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/pu.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -35,6 +35,6 @@
+ &else
+  libpcrs.lib
+  libsqlca.lib
+- libsqlrte.rel
++ libsqlrte.lib
+ &endif
+ splib
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/puclst.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/puclst.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/puclst.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/puclst.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -29,6 +29,6 @@
+ &else
+ libpcrs.lib
+ libsqlca.lib
+-libsqlrte.rel
++libsqlrte.lib
+ &endif
+ splib
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sapdbcbin.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sapdbcbin.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sapdbcbin.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sapdbcbin.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -53,7 +53,7 @@
+ splib
+ &else
+ libsqlptc.rel
+-libsqlrte-NoNI.rel
++libsqlrte-NoNI.lib
+ &endif
+ 
+ #copied from RTE libsqlrte.dld 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/service.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/service.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/service.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/service.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -94,7 +94,7 @@
+ RTE_SpeedInfo.cpp
+ 
+ # BEGIN BerndV
+-SAPDBRTE.rel
++SAPDBRTE.lib
+ RTE_NonKernelCrash.cpp
+ splib
+ sqlusr
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/show.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/show.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/show.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/show.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -42,7 +42,7 @@
+ sapdbntrte
+ 
+ # BEGIN BerndV
+-SAPDBRTE.rel
++SAPDBRTE.lib
+ RTE_NonKernelCrash.cpp
+ splib
+ sqlusr
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sql_run.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sql_run.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sql_run.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sql_run.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -39,7 +39,7 @@
+ veo953.c
+ veo954.c
+ 
+-SAPDBRTE.rel
++SAPDBRTE.lib
+ RTE_NonKernelCrash.cpp
+ 
+ # Unicode support
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sql_run_static.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sql_run_static.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sql_run_static.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sql_run_static.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -39,7 +39,7 @@
+ veo952.c
+ veo953.c
+ veo954.c
+-SAPDBRTE.rel
++SAPDBRTE.lib
+ RTE_NonKernelCrash.cpp
+ 
+ veo12_1.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlfilter.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlfilter.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlfilter.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlfilter.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -40,7 +40,7 @@
+ &else
+ libpcrs-NoNI.lib
+ libsqlca.lib
+-libsqlrte-NoNI.rel
++libsqlrte-NoNI.lib
+ &endif
+ splib
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlfiltern.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlfiltern.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlfiltern.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlfiltern.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -56,7 +56,7 @@
+ vni02c
+ libpcrs.lib
+ libsqlca.lib
+-libsqlrte.rel
++libsqlrte.lib
+ 
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlinst.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlinst.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlinst.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlinst.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -56,7 +56,7 @@
+ RTE_GetDBRootOfDB.c
+ 
+ # BEGIN BerndV
+-SAPDBRTE.rel
++SAPDBRTE.lib
+ RTE_NonKernelCrash.cpp
+ splib
+ sqlusr
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlrun.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlrun.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlrun.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlrun.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -37,7 +37,7 @@
+ veo952.c
+ veo953.c
+ veo954.c
+-SAPDBRTE.rel
++SAPDBRTE.lib
+ RTE_NonKernelCrash.cpp
+ 
+ veo12_1.c
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlusr.lib maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlusr.lib
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/sqlusr.lib	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/sqlusr.lib	2006-03-17 19:03:18.000000000 +0100
+@@ -138,7 +138,7 @@
+ &endif
+ &endif
+ 
+-SAPDBRTE.rel
++SAPDBRTE.lib
+ RTE_NonKernelCrash.cpp
+ RTE_IniFileHandling.c
+ RTESys_NTHighResTimer.cpp
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/updcol.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/updcol.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/updcol.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/updcol.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -28,6 +28,6 @@
+ libsqlca.lib
+ &if $OS in [ OS2,  WIN32 ]
+ &else
+-libsqlrte.rel
++libsqlrte.lib
+ 
+ &endif
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/DBanalyzer/dbanalyzer.lnk maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/DBanalyzer/dbanalyzer.lnk
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/DBanalyzer/dbanalyzer.lnk	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/DBanalyzer/dbanalyzer.lnk	2006-03-17 19:03:18.000000000 +0100
+@@ -58,8 +58,8 @@
+ 
+ &else
+ 
+-libsqlod.rel
+-libsqlthread.rel
++libsqlod.lib
++libsqlthread.lib
+ 
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC.dld	2006-03-17 19:03:16.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -43,7 +43,7 @@
+ &if $OSSPEC = LINUX 
+ veo40-d.c
+ &endif
+-libsqlthread.rel
++libsqlthread.lib
+ splib.lib
+ 
+ #Ptoc
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC_C.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC_C.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC_C.dld	2006-03-17 19:03:16.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/libSQLDBC_C.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -37,7 +37,7 @@
+ &if $OSSPEC = LINUX 
+ veo40-d.c
+ &endif
+-libsqlthread.rel
++libsqlthread.lib
+ splib.lib
+ 
+ #Ptoc
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmcperl.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmcperl.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmcperl.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmcperl.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -57,7 +57,7 @@
+ &else
+ ven905.c
+ ven906.c
+-libsqlrte-NoNI.rel
++libsqlrte-NoNI.lib
+ libsqlptc.rel
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmpyd.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmpyd.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmpyd.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmpyd.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -68,7 +68,7 @@
+ sqlusr-NoNI.lib
+ &else
+ ven905.c
+-libsqlrte.rel
++libsqlrte.lib
+ libsqlptc.rel
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmpyd2.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmpyd2.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmpyd2.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/dbmpyd2.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -68,7 +68,7 @@
+ sqlusr-NoNI
+ &else
+ ven905.c
+-libsqlrte-NoNI.rel
++libsqlrte-NoNI.lib
+ libsqlptc.rel
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loadercperl.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loadercperl.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loadercperl.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loadercperl.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -56,7 +56,7 @@
+ &else
+ ven905.c
+ ven906.c
+-libsqlrte.rel
++libsqlrte.lib
+ libsqlptc.rel
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loaderpyd.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loaderpyd.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loaderpyd.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loaderpyd.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -67,7 +67,7 @@
+ sqlusr-NoNI.lib
+ &else
+ ven905.c
+-libsqlrte.rel
++libsqlrte.lib
+ libsqlptc.rel
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loaderpyd2.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loaderpyd2.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loaderpyd2.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/loaderpyd2.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -67,7 +67,7 @@
+ sqlusr-NoNI
+ &else
+ ven905.c
+-libsqlrte-NoNI.rel
++libsqlrte-NoNI.lib
+ libsqlptc.rel
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sqlpyd.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sqlpyd.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sqlpyd.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sqlpyd.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -68,7 +68,7 @@
+ vos40-1.c
+ sqlusr-NoNI.lib
+ &else
+-libsqlrte.rel
++libsqlrte.lib
+ libsqlptc.rel
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sqlpyd2.dld maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sqlpyd2.dld
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sqlpyd2.dld	2006-03-17 19:03:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/sqlpyd2.dld	2006-03-17 19:03:18.000000000 +0100
+@@ -67,6 +67,6 @@
+ vos40-1.c
+ sqlusr-NoNI
+ &else
+-libsqlrte-NoNI.rel
++libsqlrte-NoNI.lib
+ libsqlptc.rel
+ &endif

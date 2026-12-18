@@ -1,0 +1,18 @@
+&if $OS == WIN32
+config/sapdbxie.reg
+pgm/sapdbxie.conf
+pgm/sapdbxie.exe
+pgm/sapdbxis.dll
+&if $_MSC_VER in [ 13, 14 ]
+symbols/WDVXIS.pdb
+symbols/XMLIdx.pdb
+&else
+symbols/WDVXIS.dbg
+symbols/XMLIdx.dbg
+&endif
+&else
+config/sapdbxie.ini
+$LIB/sapdbxis.$SOEXT
+pgm/sapdbxie.conf
+pgm/sapdbxie
+&endif

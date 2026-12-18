@@ -1,0 +1,73 @@
+#
+# creates SAP DB tools
+#    1. create base tools which are created by Makefiles
+#    2. calls 'imf alltools' to create the remaining tools
+#
+TOOL=@tool@
+BUILDDIR=@buildroot@
+INSTDIR=/usr/sapdb/devtools
+
+all: base basescripts # alltools
+
+include makedirs.mk
+
+#
+# creates everything made by Makefiles
+#
+base: targetdirs
+	(cd base;  $(MAKE) && $(MAKE) install)
+
+#
+# unpacks scripts required for basic vmake execution
+#
+basescripts: targetdirs
+	$(MAKE) -f basescripts.mk install
+
+#
+# runs vmake to create remaining tools
+#
+alltools:
+	$(BUILDDIR)/envexec $(BUILDDIR) $(TOOL) perl $(TOOL)/bin/imf.pl -i alltools.mac
+
+#
+# calls the registration script to make the tool location
+#    known to the source install script
+#
+#registeronly:
+#	@echo Registration script missing
+#
+#register: all registeronly
+
+clean:
+	(cd base; $(MAKE) clean)
+	-rm -rf sys/wrk
+
+distclean: clean
+	-rm -rf $(TOOL)/bin $(TOOL)/incl $(TOOL)/lib $(TOOL)/pgm $(TOOL)/data $(TOOL)/src $(TOOL)/Posix $(TOOL)/gnu
+	-rm -rf usr tmp
+	-rm -rf autom4te.cache config.log
+	-rm -rf  base/Makefile \
+                 base/Makedefs \
+                 base/concom/Makefile \
+                 base/mf/makefile \
+                 base/mfcline/Makefile \
+                 base/ptoc/Makefile \
+                 base/ptoc/Makedefs \
+                 base/ptoc/libpc/Makefile \
+                 base/ptoc/pcomp/Makefile \
+                 base/ptoc/ptoc/Makefile \
+                 base/ptoc/sqlsrc/Makefile \
+                 base/ptoc/tools/Makefile \
+                 base/ptoc/tools/eyacc/Makefile \
+                 base/ptoc/tools/makedepend/Makefile \
+                 base/ptoc/tools/mkvers/Makefile \
+                 base/ptoc/tools/tws/Makefile \
+                 base/sizeof/Makefile \
+                 base/vdistrib/Makefile \
+                 base/vmake/Makefile \
+                 base/inc/devconfig.h \
+                 base/vmake/devconfig.h \
+                 base/ptoc/include/devconfig.h \
+                 Makefile \
+                 makedirs.mk \
+                 basescripts.mk

@@ -1,0 +1,479 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:53 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5E53B390DD58DF48BF37844B4302FBCD">
+
+<meta name="LOIO_GUID" content="0E70683C40E87520E10000000A11402F">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Patch Installation with SDBUPD (MaxDB: Installation Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.TableHeading13 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }p.NoteParagraph131 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading51 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.NoteIcon131 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0e70683c40e87520e10000000a11402f";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Patch Installation with SDBUPD</span>&nbsp;<A HREF="../../0e/70683c40e87520e10000000a11402f/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+use the program SDBUPD to upgrade the database instance. When you do this,
+
+only the database software is replaced.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use this procedure for software with Version 7.5x if only the build number
+
+of the <A HREF="../../05/f8601f123cfa4f83ed5968ad23b438/content.htm">version</a> has
+
+changed between the source and target version, and also for upgrades from
+
+7.4.03 to 7.5x (see also <A HREF="../../a2/f3f63def83c452e10000000a114084/content.htm">Selection of the
+Upgrade Strategy</a>).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+use this upgrade strategy if your database instance is part of an SAP
+
+system.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use this procedure even if the database instance is <b>not</b> combined
+
+with an SAP system. To do this, however, the following prerequisites must be
+
+fulfilled:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The program
+
+SDBINST was used to install the existing software (that is, with a
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>tgz</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> package or a </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+zip</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> file, and
+
+not an </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+rpm</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+package)</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Each database
+
+instance refers to a separate software installation.</span></p>
+
+
+
+<p class="NoteIcon131"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph131"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The procedure depends on whether your source version
+
+is lower than 7.5.00 or 7.5.00 or higher, and on which operating system you
+
+work.</span></p>
+
+
+
+<p class="NoteParagraph131"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you work on <b>UNIX or Linux</b> and your source
+
+version is lower than 7.5.00, then you must stop the <A HREF="../../0c/4a5c1bd2420240b8a044100222d7a2/content.htm">X Server</a> and all
+
+database instances before the upgrade. Remember that this interrupts the
+
+communication between the clients and <b>all</b> local database instances. If
+
+your source version is 7.5.00 or higher, then the X Server software supports
+
+an update of the database software while the X Server is running. You no
+
+longer need to stop the X Server. The database instance that you want to
+
+upgrade is stopped by SDBUPD during the upgrade.</span></p>
+
+
+
+<p class="NoteParagraph131"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you work on <b>Microsoft Windows</b>, you must
+
+always stop the X Server <b>and</b> all database instances.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="NoteIcon131"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/recommen.gif"></span></p>
+
+
+
+<p class="NoteParagraph131"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Before you start upgrading a database instance, make
+
+sure that you have up-to-date <A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm">log backups</a> and/or
+
+<A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">data
+backups</a> for recovering this database instance in the event of
+
+errors.</span></p>
+
+
+
+<p class="NoteParagraph131"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The database parameters of the database instance you
+
+want to upgrade must not have been changed since the last <A HREF="../../81/d5ae8e27bfe34893ace1b5d5562cc0/content.htm">restart</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The database
+
+instance that you want to upgrade is the only instance that refers to the
+
+installation path of the software you want to update.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The database
+
+instances is in one of the three defined <A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm">operational
+states</a>, which means that there are no errors.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If necessary,
+
+stop each database instance with the following command:</span></p>
+
+
+
+<p class="MsoListContinue"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli &ndash;d
+
+&lt;database_name&gt; -u &lt;dbm_user&gt;, &lt;password&gt;
+
+db_offline</span></b></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If necessary,
+
+stop the X Server.</span></p>
+
+
+
+<p class="MsoListContinue"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>x_server
+
+stop</span></b></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Start the
+
+program SDBUPD for the database instance by entering the following
+
+commands:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:.45in; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="258" valign="top" style=
+
+'width:193.5pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading51"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>UNIX, Linux:</span></p>
+
+</td>
+
+<td width="294" valign="top" style=
+
+'width:220.5pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading51"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Microsoft Windows:</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="258" valign="top" style=
+
+'width:193.5pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>./SDBUPD &ndash;d
+
+&lt;database_name&gt; -u &lt;dbm_user&gt;,&lt;password&gt;<br>
+
+ [-o &lt;sdb_user&gt;<br>
+
+ -g &lt;sdba_group&gt;]</span></b></p>
+
+</td>
+
+<td width="294" valign="top" style=
+
+'width:220.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading13"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>
+
+sdbupd &ndash;d &lt;database_name&gt; -u
+
+&lt;dbm_user&gt;,&lt;password&gt;</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon131"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1028" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph131"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You only need to specify the special operating
+
+system user </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;sdb_user&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> and the group </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;sdba_group&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> (according to the <A HREF="../../f5/79cbc15e25954690932796279eaf03/content.htm">Authorization Concept
+for UNIX Operating Systems</a>) if you are upgrading to software version
+
+7.5.00.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>SDBUPD
+
+performs the upgrade, and displays a success message if the upgrade is
+
+completed successfully. It then flags the installation as complete.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database instance and its software have been upgraded.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+have upgraded a <A HREF="../../be/35455a0962f24a87e12d8d3031015c/content.htm">liveCache</a> database
+
+instance, it is now in the operational state OFFLINE.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+have upgraded an <A HREF="../../22/eef6258cee8f4c890e8f2e1c7913cb/content.htm">OLTP</a> database
+
+instance, it is now in the operational state ONLINE.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

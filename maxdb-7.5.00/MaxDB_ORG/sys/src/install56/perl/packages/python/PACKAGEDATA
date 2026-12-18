@@ -1,0 +1,29 @@
+INTERFACE_VERSION = "0.1"
+PACKAGE_NAME = "Python Interface"
+PACKAGE_VERSION = "0"
+&if ($OS == WIN32 && defined BIT64) || $OSSPEC = OSF1 || ($OSSPEC = LINUX && $MACH in [ IA64, X86_64 ])
+MODE = "64"
+&else
+MODE = "32"
+&endif
+SOFTWARE_VERSION = "§RELEASE"
+MIN_VERSION = "7.2.4.4"
+TYPE = "FULL"
+&if $OS in [ WIN32 ]
+&if defined BIT64
+TEST_FILE = "misc/sapdb/python-py21/dbm.pyd"
+&else
+TEST_FILE = "misc/sapdb/python-py15/dbm.pyd"
+&endif
+&else
+TEST_FILE = "misc/sapdb/python-py15/dbmmodule.$SOEXT"
+&endif
+MAGIC_MODE = "NOBIT"
+ALLOW_SKIP = "1"
+DEFAULT_USER = "sdb"
+DEFAULT_GROUP = "sdba"
+PART_OF = "Script Interface,Development"
+IS_TOP_OF = "Script Interface"
+REQUIRE = "Base"
+FILELIST = "py.lst"
+SCRIPT = "instpy"

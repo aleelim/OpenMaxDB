@@ -1,0 +1,314 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:23 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="EC2D7C7C5F780D4088C21F3758306160">
+
+<meta name="LOIO_GUID" content="09CC8F28775411D4AA87006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Scrolling in the Database Parameter History (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph15 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon15 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "09cc8f28775411d4aa87006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Scrolling in the Database Parameter
+
+History</span>&nbsp;<A HREF="../../09/cc8f28775411d4aa87006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You call up the
+
+rest of the contents of the database parameter history.</span></p>
+
+
+
+<p class="NoteIcon15"><span style='mso-ansi-language:EN-US'><img id=
+"_x0000_i1026" src="../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph15"><span style='mso-ansi-language:EN-US'>If you have
+
+set selection criteria in the options on opening the database parameter
+
+history, then these also apply while you are scrolling through the parameter
+
+history.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have opened the
+
+database parameter history (<A HREF="../../09/cc8f2b775411d4aa87006094b92fad/content.htm">Opening the Database
+Parameter History</a>).</span></p>
+
+
+
+<p class="MsoNormal"><a name="_Hlt521823860"><span style=
+'mso-ansi-language:EN-US'>You have the server authorization </span></a><A HREF="../../05/36ca0845f111d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt521823860'><span style=
+'mso-ansi-language:EN-US'>ParamRead</span></span></a><span style=
+
+'mso-bookmark:_Hlt521823860'><span style=
+
+'mso-ansi-language:EN-US'>.</span></span></p>
+
+
+
+ 
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+param_gethistorynext</span></b></span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK<br>
+
+&lt;header_line&gt;&lt;NL&gt;<br>
+
+&lt;param_line&gt;&lt;NL&gt;<br>
+
+&lt;param_line&gt;&lt;NL&gt;<br>
+
+...</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+If you </span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+receive </span></span><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language: EN-US'>
+
+a reply of only:</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK<br>
+
+&lt;header_line&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>then all specified
+
+entries have already been displayed.</span></p>
+
+
+
+<h4><span class="ScreenOutput"><span style=
+
+'font-size:10.0pt;font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Values for the Individual Fields of the Reply</span></span></h4>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="157" valign="top" style=
+
+'width:117.9pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;header_line&gt;</span></span></p>
+
+</td>
+
+<td width="390" valign="top" style=
+
+'width:292.5pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+contains the names of the fields displayed<br>
+
+ S stands for STATE and describes the </span></span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+database </span></span><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language: EN-US'>
+
+parameter's change state</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="157" valign="top" style=
+
+'width:117.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;param_line&gt;</span></span></p>
+
+</td>
+
+<td width="390" valign="top" style=
+
+'width:292.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+contains the values for the fields described in the
+
+&lt;header</span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+_</span></span><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language: EN-US'>
+
+line&gt;, the values are in the same column position as the field description
+
+in the &lt;header</span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+_</span></span><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+line&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Field S for STATE can contain any of the following entries:</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+c: changed<br>
+
+ d: deleted<br>
+
+ a: active</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

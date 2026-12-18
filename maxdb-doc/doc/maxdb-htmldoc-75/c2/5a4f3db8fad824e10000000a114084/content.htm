@@ -1,0 +1,212 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:15:40 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="95F312BA8507F543908497C620A185E3">
+
+<meta name="LOIO_GUID" content="C25A4F3DB8FAD824E10000000A114084">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Indicator Variables (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.screenoutput0 { }p.NoteParagraph3 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon3 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "c25a4f3db8fad824e10000000a114084";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Indicator Variables</span>&nbsp;<A HREF="../../c2/5a4f3db8fad824e10000000a114084/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+want your application program to process NULL values or DEFAULT values, or if
+
+values might be truncated when they are exchanged between <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host variables</a> and
+
+the database, then you must specify an indicator variable as well as the host
+
+variable in the <A HREF="../../b8/ca38971c204a0eb21106120fa1cfcf/content.htm">embedded SQL
+statement</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Observe the <A HREF="../../4c/6111951a9048abaa0276b6b08c13c7/content.htm">rules for indicator
+variables</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+value of an indicator variable is called an <A HREF="../../89/470cd41c634401ad7842037a3cd5e9/content.htm">indicator value</a>,
+
+and performs the following tasks:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>It provides
+
+information on whether the corresponding host variables have been processed
+
+correctly.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For this reason, query the indicator value after the
+
+SQL statement has been processed.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>It is used to
+
+<A HREF="../../2c/2438529e084dbbb1334a5795ecf391/content.htm">transfer NULL
+values to the database instance</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>It is used to
+
+<A HREF="../../e7/e9fac15bbc4a719f7cc7c72d2b2580/content.htm">transfer
+DEFAULT values to the database instance</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>It is used in
+
+<A HREF="../../4b/138d54e598415cbbde6cba55fdc720/content.htm">GETVAL
+statements</a> and <A HREF="../../9d/e14d6e777d409ea61e0df97fb76103/content.htm">PUTVAL statements</a>
+
+to ignore individual LONG columns.</span></p>
+
+
+
+<p class="NoteIcon3"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If a SELECT statement or a FETCH statement specifies
+
+that values are transferred from columns in which NULL values can appear, then
+
+you must specify an indicator variable.</span><span lang="EN-US"> </span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Otherwise the C/C++ precompiler
+
+writes a warning when the <A HREF="../../bf/25533d32dafb0fe10000000a114084/content.htm">precompiler runs</a>
+
+with the <A HREF="../../f7/25533d32dafb0fe10000000a114084/content.htm">precompiler option</a>
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+check</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>, and
+
+you see an error message when you select a NULL value at runtime (</span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+sqlcode = -809</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>).</span></p>
+
+
+
+<p class="NoteIcon3"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>In dynamic SQL statements with a <A HREF="../../5e/31162d83aaeb4ab907013817fbe308/content.htm">descriptor</a>, the
+
+</span><span class="screenoutput0"><span lang="EN-US" style=
+
+'font-family:Courier; mso-ansi-language:EN-US'>hostindicator</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> component of an <A HREF="../../c2/e219028a77bb469800478cbbdfa6c3/content.htm">sqlvar entry</a>
+
+performs the same task as an indicator variable.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

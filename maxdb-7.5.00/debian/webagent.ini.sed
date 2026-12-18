@@ -1,0 +1,11 @@
+s/^DocumentRoot.*$/DocumentRoot=\/usr\/share\/maxdb\/web\/Documents/;
+s/^documentRoot.*$/documentRoot=\/usr\/share\/maxdb\/web\/Documents\/WARoot/;
+s/^MimeTypeFile.*$/MimeTypeFile=\/etc\/mime.types/;
+s/^MIMETypes.*$/MIMETypes=\/etc\/mime.types/;
+s/^Library=\$OWN32\$/Library=\/usr\/lib\/maxdb\/programs/;
+s/^Library=\$OWN64\$/Library=\/usr\/lib\/maxdb\/programs/;
+s/^IDXSearchLib=\$OWN32\$/IDXSearchLib=\/usr\/lib\/maxdb\/programs/;
+s/^IDXSearchLib=\$OWN64\$/IDXSearchLib=\/usr\/lib\/maxdb\/programs/;
+s/<SDB_SUBST_ENV:INSTLIBRELOC(path)>/lib/;
+s/<SDB_SUBST_ENV:DLL_TYPE>/so/;
+s/\$LOG\$/\/var\/log\/maxdb/;

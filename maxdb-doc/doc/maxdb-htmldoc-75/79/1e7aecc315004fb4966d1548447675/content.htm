@@ -1,0 +1,679 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:05:45 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="0FA79724C8DA19458008533B3BE9332D">
+
+<meta name="LOIO_GUID" content="791E7AECC315004FB4966D1548447675">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating a Single Archive of the Version Files (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph14 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText3 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }p.NoteIcon14 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "791e7aecc315004fb4966d1548447675";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Creating a Single Archive of the Version
+
+Files</span>&nbsp;<A HREF="../../79/1e7aecc315004fb4966d1548447675/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You archive the
+
+original <A HREF="../../25/c8094eceda1d4e9df813231e9fd85b/content.htm">Version Files for the
+Log Backups</a>. To do this, you copy the version files using an <A HREF="../../9f/ead18c5567db49ab61c120520b4fa5/content.htm">external backup
+tool</a> to an external backup medium.</span></p>
+
+
+
+<p class="NoteIcon14"><span style='mso-ansi-language:EN-US'><img border="0"
+id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph14"><span style='mso-ansi-language:EN-US'>The command
+
+for archiving the version files once to external backup media is supported
+
+from database version 7.04.03.</span></p>
+
+
+
+<p class="NoteParagraph14"><span style='mso-ansi-language:EN-US'>If you want
+
+to backup the same version files more than once to different external backup
+
+media, first use the </span><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>archive_stage</span><span
+
+style='mso-ansi-language:EN-US'> command described here and then the command
+
+for <A HREF="../../5d/e73fcab095e34cb1dfe0b46f43e452/content.htm">creating
+multiple archives of the version files of the log area</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Your database
+
+instance has at least Version 7.04.03.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the DBM
+
+operator authorization <A HREF="../../23/41401c45d711d4aa1100a0c9430730/content.htm">Backup</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have backed up
+
+the log (<A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm">Log
+Backup</a>). </span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The external backup
+
+medium is defined for the backup type </span><span style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>LOG</span><span style=
+
+'mso-ansi-language:EN-US'> (<A HREF="../../d1/b3866c4dc211d4aa1100a0c9430730/content.htm">Defining or Changing a
+Backup Medium</a>).</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+archive_stage &lt;ext_backup_medium&gt; &lt;log_medium&gt; [VERIFY | NOVERIFY]
+
+[REMOVE | KEEP] [FNL &lt;list&gt;]</span></b></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;ext_backup_medium&gt;</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:342.0pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Name of the
+
+external backup medium</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;log_medium&gt;</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:342.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Name of the <A HREF="../../41/e7b54b9f03974191698dc2b8a57388/content.htm">backup medium</a>
+
+that was used for the log backup</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+VERIFY</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:342.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>System default
+
+value</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The archived files
+
+are compared with the original files.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NOVERIFY</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:342.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Only the usual
+
+checks as to whether the backup was successful are performed by the system.
+
+The system displays error messages and the output of the backup
+
+tools.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+REMOVE</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:342.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>System default
+
+value</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The original files
+
+are deleted after they have been successfully archived to the external backup
+
+medium.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+KEEP</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:342.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The original files
+
+are archived, but not then deleted.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+FNL </span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:342.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>File Number List:
+
+Keyword of the list of files to be archived</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;list&gt;</span></span></p>
+
+</td>
+
+<td width="456" valign="top" style=
+
+'width:342.0pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>File name or area
+
+or file names: </span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>you can leave out
+
+leading zeros. Separate multiple specifications using commas.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If you do not
+
+specify a file list, all version files on the backup medium that are also in
+
+the <A HREF="../../5d/6a400bf928584687acf902548dccf4/content.htm">backup
+history</a> are copied.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon14"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="NoteIcon14"><span style='mso-ansi-language:EN-US'><img border="0"
+id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph14"><span style='mso-ansi-language:EN-US'>In most
+
+cases, it is not necessary to specify a file number list, as all completed
+
+version files are archived with the command </span><span style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>archive_stage</span><span
+
+style='mso-ansi-language: EN-US'>. The system obtains the information about
+
+which files are complete from the backup history. <br>
+
+Only specify the keyword </span><span style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>FNL</span><span style=
+
+'mso-ansi-language:EN-US'> and the file number list if version files that you
+
+are sure were created are not in the backup history due to an error. This
+
+would be the case, for example, if the version files with the number 10 and 12
+
+are in the backup history, but number 11 is missing.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="NoteIcon14"><span style='mso-ansi-language:EN-US'><img border="0"
+id="_x0000_i1028" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph14"><span style='mso-ansi-language:EN-US'>Archiving the
+
+originals of the version files </span><span style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>1</span><span style=
+
+'mso-ansi-language:EN-US'> and </span><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>3-10<br>
+
+</span><span style='mso-ansi-language:EN-US'>These are on the backup medium
+
+</span><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>LOGMEDIUM </span><span
+
+style='mso-ansi-language:EN-US'>and are archived to the external backup medium
+
+</span><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>EXTMEDIUM</span><span
+
+style='mso-ansi-language:EN-US'>. Only the usual system checks are to be
+
+performed. The version files are not then to be deleted.</span></p>
+
+
+
+<p class="NoteParagraph14"><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>archive_stage EXTMEDIUM
+
+LOGMEDIUM NOVERIFY KEEP FNL 1,3-10</span></b></p>
+
+
+
+<p class="NoteParagraph14"><span style=
+
+'mso-ansi-language:EN-US'>Reply:</span></p>
+
+
+
+<p class="NoteParagraph14"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>OK<br>
+
+Processed Stage Files<span style='mso-tab-count:1'>&nbsp; </span>9<span style=
+
+'mso-tab-count:1'>&nbsp; </span><br>
+
+Bytes Processed<span style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>12845056<br>
+
+Deleted Stage Files<span style='mso-tab-count:2'>&nbsp;&nbsp;&nbsp;
+
+</span>0<br>
+
+Remaining Stage Files<span style='mso-tab-count:1'>&nbsp; </span>2</span></p>
+
+
+
+<p class="NoteParagraph14" style='margin-left:0cm'><span style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The system displays
+
+an OK message and information about the archived version files.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The archived
+
+version files are assigned their own <A HREF="../../3b/28d4d42cbad94cbeb1881f7383e8e5/content.htm">external backup
+IDs</a> and are entered in the backup history.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="253" valign="top" style=
+
+'width:189.9pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText3"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Processed Stage
+
+Files</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Processed version
+
+files</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="253" valign="top" style=
+
+'width:189.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Bytes
+
+Processed</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Processed
+
+bytes</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="253" valign="top" style=
+
+'width:189.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Deleted Stage
+
+Files</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Deleted version
+
+files</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="253" valign="top" style=
+
+'width:189.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>Remaining Stage
+
+Files</span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Remaining version
+
+files</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,270 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:45 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="9EC7410643E63A4A9380E361F73DCA25">
+
+<meta name="LOIO_GUID" content="0D996E9F96784D7892CEDAE547020CCE">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Working with LONG Columns (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph6 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon6 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0d996e9f96784d7892cedae547020cce";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Working with LONG Columns</span>&nbsp;<A HREF="../../0d/996e9f96784d7892cedae547020cce/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>To
+
+make it easier to work with LONG columns, the C/C++ Precompiler offers the
+
+predefined data types <A HREF="../../c5/1312c1353b774992dad9d81372beae/content.htm">SQLFILE</a> and <A HREF="../../31/357602f5974f13841a3e2735d35051/content.htm">SQLLongDesc</a>,
+
+as well as the <A HREF="../../4b/138d54e598415cbbde6cba55fdc720/content.htm">GETVAL statement</a>
+
+and the <A HREF="../../9d/e14d6e777d409ea61e0df97fb76103/content.htm">PUTVAL
+statement</a>, for step-by-step processing of the columns. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>However, you can also declare <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host variables</a> for
+
+LONG columns as </span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>char</span><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'> arrays or <A HREF="../../5c/2d420a8803924b8cdfac20a2a77361/content.htm">VARCHAR</a> data
+
+types.</span></p>
+
+
+
+<p class="NoteIcon6"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL CREATE TABLE LONGTEST<br>
+
+(I1 INTEGER, L1 LONG BYTE, L2 LONG BYTE);</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL BEGIN DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+VARCHAR l1[1000], l2[50];</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+int i1, il1, il2;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL END DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL INSERT INTO LONGTEST VALUES<br>
+
+(:i1, :l1 :il1, :l2 :il2);</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&nbsp;</span></span></p>
+
+
+
+<p class="NoteIcon6"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Example for <A HREF="../../5e/31162d83aaeb4ab907013817fbe308/content.htm">using a
+descriptor</a>:</span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+sqlvartype *actvar;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL BEGIN DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+char *insert = "INSERT INTO LONGTEST VALUES (:I1, :L1,
+
+:L2)";</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL END DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL PREPARE ins from :insert;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL DECLARE :C1 CURSOR FOR ins;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL DESCRIBE ins;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+/* ... */</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+actvar = &amp;sqlda.sqlvar[1];</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+(*actvar).hostvartype = sqlvchar;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+/* ... */</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL OPEN :C1 USING DESCRIPTOR;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

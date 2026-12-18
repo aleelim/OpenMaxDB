@@ -1,0 +1,195 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:22 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="4E6E2F40B2702C22E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="094CF010EB7C694ABEDD9DB935065AD5">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Table Access (DELETE) Using a B* Tree (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput11 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "094cf010eb7c694abedd9db935065ad5";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1026" src=  "../../images/backgrou.gif"></span><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span>Table Access (DELETE) Using a B*
+
+Tree</span>&nbsp;<A HREF="../../09/4cf010eb7c694abedd9db935065ad5/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><u><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; color:green;mso-ansi-language:EN-US'><A HREF="../../0a/4f379438e5d441b37e5202f35310e4/content.htm">Table access
+using a B* tree</a></span></u><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>is
+
+illustrated using the example of a DELETE statement.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-bidi-font-family:"Times New Roman"'><img
+border="0" src="TEMPLATE_image002.gif"></span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>The
+
+</span><span class="ScreenOutput11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>address</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> table is
+
+defined by the column with the </span><span class="ScreenOutput11"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>city</span></span><span lang="EN-US"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>
+
+</span><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../10/b26909277fcb48b69ce8e4031a48e5/content.htm"><span lang="EN-US"
+style='mso-ansi-language:EN-US'>primary key</span></a></span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>. </span></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>A DELETE
+
+statement is used to delete from the table an entry with the value
+
+</span><span class="ScreenOutput11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Apach</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> for the
+
+primary key field </span><span class="ScreenOutput11"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>city</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If an entry
+
+is deleted from the table, gaps appear in the data section and in the position
+
+list of the</span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../40/9011cd8dfe054e8b7dcd5854f71ce6/content.htm"><span lang="EN-US"
+style='mso-ansi-language:EN-US'>leaf page</span></a></span><span style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>in
+
+the</span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'> </span><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><A HREF="../../ff/66858a24d36f4f9a7ecb668adeece9/content.htm"><span lang="EN-US"
+style='mso-ansi-language:EN-US'>B*</span><span lang="EN-US" style=
+'font-family: "Times New Roman";mso-ansi-language:EN-US'> </span><span lang=
+"EN-US" style='mso-ansi-language:EN-US'>tree</span></a></span><span lang=
+
+"EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> The
+
+database system closes these gaps and updates the position list to save
+
+storage space.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

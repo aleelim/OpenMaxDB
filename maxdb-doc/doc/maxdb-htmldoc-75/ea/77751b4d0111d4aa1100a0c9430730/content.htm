@@ -1,0 +1,567 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:21:47 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="E7DF2F4066712E22E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="EA77751B4D0111D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Displaying the Logged Activities of the Database Trace (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.UNIXName { font-family:"Courier New"; }p.NoteIcon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.ScreenOutput1 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ea77751b4d0111d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Displaying the Logged Activities of the
+
+Database Trace</span>&nbsp;<A HREF="../../ea/77751b4d0111d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+id="_x0000_i1026" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Use this DBM command for the database trace function
+
+only when told to do so by <A HREF="../../9b/8dd96e46df024092e9e58aeb55d065/content.htm">Support</a>. The
+
+database trace is not required for normal database operation.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+display which activities of the database instance are currently
+
+logged.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+activities that can be logged are displayed under the column name </span><span
+
+class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Description</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>. The word </span><span class="ScreenOutput1"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>ON</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> appears in the </span><span class=
+
+"ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>State</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> column for activities that are actually currently
+
+being logged.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+specify the option </span><span class="ScreenOutput1"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>verbose</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, the system displays an extended description of the
+
+<A HREF="../../06/891e93c4690143b2faa966a9734e9d/content.htm">database
+trace</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have the server authorization <A HREF="../../4a/c7414645d011d4aa1100a0c9430730/content.htm">DBInfoRead</a> or <A HREF="../../23/41401945d711d4aa1100a0c9430730/content.htm">DBFileRead</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="UNIXName"><b><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>trace_show [verbose]</span></b></span></p>
+
+
+
+<p class="NoteIcon1"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput1"><b><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>dbmcli -d DB -u dbm,dbm
+
+trace_show</span></b></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput1"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>OK<br>
+
+Name<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>State<span style='mso-spacerun:yes'>&nbsp;&nbsp; </span>Level<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp; </span>Description<br>
+
+DEFAULT<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Default<br>
+
+INDEX<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Index<br>
+
+LOCK<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>ON<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Lock<br>
+
+LONG<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Long<br>
+
+PAGES<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Pages<br>
+
+STANDARD<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>OFF<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>-<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Standard<br>
+
+TABLE<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Table<br>
+
+OBJECT<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp; </span><span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;</span>-<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Objects<br>
+
+OBJECTADD<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Objects add<br>
+
+OBJECTGET<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Objects get<br>
+
+OBJECTALTER<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Objects alter<br>
+
+OBJECTFREE<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Objects free<br>
+
+SELECT<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Select<br>
+
+INSERT<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Insert<br>
+
+UPDATE<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Update<br>
+
+DELETE<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Delete<br>
+
+ORDER<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Order<br>
+
+OPTIMIZER<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Optimize<br>
+
+TIME<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Time<br>
+
+CHECK<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>-<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Check<br>
+
+COMMANDS<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>ON<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>-<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Commands<br>
+
+TOPICCONVERTER<span style='mso-spacerun:yes'>&nbsp; </span>OFF<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Topic
+
+Converter<br>
+
+TOPICDATA<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>0<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Topic Data<br>
+
+TOPICFRAMECTRL<span style='mso-spacerun:yes'>&nbsp; </span>OFF<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Topic
+
+Framecontrol<br>
+
+TOPICLOG<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>OFF<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Topic Log<br>
+
+TOPICIOMAN<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>ON<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>7<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Topic I/O manager<br>
+
+TOPICMEMORY<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>0<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Topic Memory<br>
+
+TOPICVOLUME<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>0<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Topic Devspace<br>
+
+TOPICRUNTIME<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>OFF<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Topic
+
+Runtime<br>
+
+TOPICALLOCATOR<span style='mso-spacerun:yes'>&nbsp; </span>OFF<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Topic
+
+Allocator<br>
+
+CHECKCONVERTER<span style='mso-spacerun:yes'>&nbsp; </span>OFF<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Check
+
+Converter<br>
+
+CHECKDATA<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>0<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Check Data<br>
+
+CHECKFRAMECTRL<span style='mso-spacerun:yes'>&nbsp; </span>OFF<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Check
+
+Framecontrol<br>
+
+CHECKLOG<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>OFF<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Check Log<br>
+
+CHECKIOMAN<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>0<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Check I/O manager<br>
+
+CHECKMEMORY<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>OFF<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>0<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Check Memory<br>
+
+CHECKVOLUME<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>ON<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Check Devspace<br>
+
+CHECKRUNTIME<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>OFF<span
+
+style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Check
+
+Runtime<br>
+
+CHECKALLOCATOR<span style='mso-spacerun:yes'>&nbsp; </span>OFF<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>0<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Check
+
+Allocator</span></span></p>
+
+
+
+<p class="NoteParagraph1"><span class="ScreenOutput1"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>...</span></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>OK&lt;NL&gt;<br>
+
+name<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp; </span>State<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>Level<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>Description&lt;NL&gt;<br>
+
+&lt;name&gt;<span style='mso-spacerun:yes'>&nbsp; </span>(ON|OFF)<span style=
+
+'mso-spacerun:yes'>&nbsp; </span>(-|&lt;level&gt;)<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>&lt;short
+
+description&gt;[,&lt;long description&gt;]&lt;NL&gt;<br>
+
+&lt;name&gt;<span style='mso-spacerun:yes'>&nbsp; </span>(ON|OFF)<span style=
+
+'mso-spacerun:yes'>&nbsp; </span>(-|&lt;level&gt;)<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp; </span>&lt;short
+
+description&gt;[,&lt;long description&gt;]&lt;NL&gt;<br>
+
+...</span></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

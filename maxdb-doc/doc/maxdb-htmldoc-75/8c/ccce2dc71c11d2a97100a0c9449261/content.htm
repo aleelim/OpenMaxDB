@@ -1,0 +1,861 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:09:02 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="719F503E30A9D549E10000000A114084">
+
+<meta name="LOIO_GUID" content="8CCCCE2DC71C11D2A97100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Quantified Predicate (quantified_predicate) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoCaption { margin-top:6.0pt; margin-right:0in; margin-bottom:6.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}p.NoteIcon5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "8cccce2dc71c11d2a97100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'>Quantified Predicate
+
+(quantified_predicate)</span>&nbsp;<A HREF="../../8c/ccce2dc71c11d2a97100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>By specifying a
+
+quantity <A HREF="../../85/166658c71b11d2a97100a0c9449261/content.htm">predicate</a>, you can
+
+compare a value or list of values to a set of values or value
+
+lists.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;quantified_predicate&gt; ::=<br>
+
+&nbsp;&nbsp;&lt;expression&gt; &lt;comp_op&gt; &lt;quantifier&gt;
+
+&lt;expression_list&gt;<br>
+
+|&nbsp;&lt;expression&gt; &lt;comp_op&gt; &lt;quantifier&gt;
+
+&lt;subquery&gt;<br>
+
+|&nbsp;&lt;expression_list&gt; &lt;equal_or_not&gt; &lt;quantifier&gt;
+
+(&lt;expression_list&gt;,...)<br>
+
+| &lt;expression_list&gt; &lt;equal_or_not&gt; &lt;quantifier&gt;
+
+&lt;subquery&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../60/515f3eca2a11d2a97100a0c9449261/content.htm">subquery</a>, <A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression_list</a>
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The following
+
+operators are available for comparing values: <br>
+
+&lt;, &gt;, &lt;&gt;, !=, =, &lt;=, &gt;= (<A HREF="../../60/515f38ca2a11d2a97100a0c9449261/content.htm">comp
+op</a>)</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Value lists can
+
+only be compared with the = and &lt;&gt; operators (<A HREF="../../60/515f3bca2a11d2a97100a0c9449261/content.htm">equal_or_not</a>).</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The quantified
+
+predicate can be qualified with ALL, SOME, or ANY (<A HREF="../../2d/df7478d08111d2a97400a0c9449261/content.htm">quantifier</a>).</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The subquery must
+
+supply a result table (see <A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">result table name</a>)
+
+that contains the same number of columns as the number of values specified by
+
+the expression or expression list on the left-hand side of the operator.
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Each list of values
+
+specified to the right of the </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+equal_or_not</span></span><span style='mso-ansi-language:EN-US'>operator
+
+(</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+expression_list</span></span><span style='mso-ansi-language:EN-US'>) must
+
+contain the same number of values as specified in the value list in front of
+
+the </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+equal_or_not</span></span><span style=
+
+'mso-ansi-language:EN-US'>operator.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span style='mso-ansi-language:EN-US'>Let x be the result of the
+
+first expression and S the result of the subquery or sequence of values. S is
+
+a set of values s. The value x and the values in S must be comparable with
+
+each other.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span style='mso-ansi-language:EN-US'>If a value list
+
+(</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+expression_list</span></span><span style='mso-ansi-language:EN-US'>) is
+
+specified on the left of the comparison operator </span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+equal_or_not</span></span><span style='mso-ansi-language:EN-US'>, then let x
+
+be the value list comprising the results of the values x</span><sub><span
+
+style='font-size:9.0pt;mso-ansi-language: EN-US'>1</span></sub><span style=
+
+'mso-ansi-language:EN-US'>, x</span><sub><span style=
+
+'font-size:9.0pt;mso-ansi-language:EN-US'>2</span></sub><span style=
+
+'mso-ansi-language:EN-US'>, ..., x<sub>n</sub> of this value list. Let S be
+
+the result of the subquery consisting of a set of value lists s or a sequence
+
+of value lists s. A value list s consists of the results of the values
+
+s</span><sub><span style=
+
+'font-size:9.0pt;mso-ansi-language:EN-US'>1</span></sub><span style=
+
+'mso-ansi-language:EN-US'>, s</span><sub><span style=
+
+'font-size:9.0pt; mso-ansi-language:EN-US'>2</span></sub><span style=
+
+'mso-ansi-language:EN-US'>, ..., s<sub>n</sub>. A value xm must be comparable
+
+with all values sm.<br>
+
+x=s is true if xm=sm, m=1,...,n<br>
+
+x&lt;&gt;s is true if there is at least one m for which xm&lt;&gt;sm<br>
+
+x </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;equal or not&gt;</span></span><span style='mso-ansi-language:EN-US'> s is
+
+undefined if there is no m for which xm </span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+&lt;equal or not&gt;</span></span><span style='mso-ansi-language:EN-US'> sm is
+
+false and if there is at least one m for which xm </span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;equal_or_not&gt;</span></span><span style='mso-ansi-language:EN-US'> sm is
+
+undefined.<br>
+
+If one xm or one ym is a NULL value, or if the result of the subquery is
+
+empty, x </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;equal_or_not&gt;</span></span><span style='mso-ansi-language:EN-US'> y is
+
+undefined.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The entry '------'
+
+in the list below means that no statement can be made if only the result of
+
+the comparison with one s is known.</span></p>
+
+
+
+<p class="MsoCaption"><span style='mso-ansi-language:EN-US'>x &lt;compare&gt;
+
+&lt;quantifier&gt; S, whereby compare ::= comp_op | equal_or_not</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading2">&nbsp;</p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading2"><span style='mso-ansi-language:EN-US'>quantifier ::=
+
+ALL</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading2"><span style='mso-ansi-language:EN-US'>quantifier ::=
+
+ANY | SOME</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>S is
+
+empty</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>true</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>false</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x &lt;compare&gt; S</span></span><span style='mso-ansi-language:EN-US'> is
+
+true for at least one s from S</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>------</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>true</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x &lt;compare&gt; S</span></span><span style='mso-ansi-language:EN-US'> is
+
+true for all s from S</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>true</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>true</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x &lt;compare&gt; S</span></span><span style='mso-ansi-language:EN-US'> is not
+
+false for any value from S and is undefined for at least one value
+
+s</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style=
+
+'mso-ansi-language:EN-US'>undefined</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3">&nbsp;</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>S contains NULL
+
+values and </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x &lt;compare&gt; S</span></span><span style='mso-ansi-language:EN-US'> is
+
+true for all other s</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style=
+
+'mso-ansi-language:EN-US'>undefined</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>true</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x &lt;compare&gt; S</span></span><span style='mso-ansi-language:EN-US'> is
+
+false for at least one value s from S</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>false</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>------</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x &lt;compare&gt; S</span></span><span style='mso-ansi-language:EN-US'> is
+
+false for all s from S</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>false</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>false</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x &lt;compare&gt; S</span></span><span style='mso-ansi-language:EN-US'> is not
+
+true for any value s from S and is undefined for at least one value
+
+s</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3">&nbsp;</p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style=
+
+'mso-ansi-language:EN-US'>undefined</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>S contains NULL
+
+values and </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x &lt;compare&gt; S</span></span><span style='mso-ansi-language:EN-US'> is
+
+false for all other s</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style='mso-ansi-language:EN-US'>false</span></p>
+
+</td>
+
+<td width="197" valign="top" style=
+
+'width:2.05in;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText3"><span style=
+
+'mso-ansi-language:EN-US'>undefined</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon5"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1025" src="../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span style='mso-ansi-language:EN-US'>Example table:
+
+<A HREF="../../27/d83c3bba7411d2a97100a0c9449261/content.htm">hotel</a></span></p>
+
+
+
+<p class="NoteParagraph5"><span style='mso-ansi-language:EN-US'>List of hotels
+
+that have the same name as other cities in the base table. </span></p>
+
+
+
+<p class="NoteParagraph5"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+SELECT name, city FROM hotel<br>
+
+WHERE name = ANY (SELECT city FROM hotel)</span></span></p>
+
+
+
+<p class="NoteParagraph5"><span style='mso-ansi-language:EN-US'>The subquery
+
+</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+SELECT city FROM hotel</span></span><span style='mso-ansi-language:EN-US'>
+
+determines the list of city names that are compared with the hotel
+
+names.</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:59.05pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" align="center" style=
+
+'margin-left:0in;text-align:center'><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+NAME</span></span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" align="center" style=
+
+'margin-left:0in;text-align:center'><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+CITY</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Los Angeles</span></span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Cincinatti</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Long Beach</span></span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Long Beach</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Dallas</span></span></p>
+
+</td>
+
+<td width="327" valign="top" style=
+
+'width:245.45pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph5" style='margin-left:0in'><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Dallas</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteParagraph5"><span style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

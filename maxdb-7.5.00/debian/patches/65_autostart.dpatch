@@ -1,0 +1,19 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 65_autostart.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Do not lose command line arguments during kernel restart via x_start.
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/en/ven81.c maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/en/ven81.c
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/en/ven81.c	2006-03-04 09:53:12.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/en/ven81.c	2006-03-04 09:53:35.000000000 +0100
+@@ -512,7 +512,7 @@
+ 		rc = e74_create_big_comsegs ();
+     }
+ 
+-    KGS->ulStartupOptions = 0;
++    KGS->ulStartupOptions = startupOptions;
+ 
+     if ( rc == 0 )
+     {

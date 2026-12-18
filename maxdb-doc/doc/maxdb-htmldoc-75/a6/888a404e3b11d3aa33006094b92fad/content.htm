@@ -1,0 +1,194 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:34 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B21E1A403233DD5FE10000000A155106">
+
+<meta name="LOIO_GUID" content="A6888A404E3B11D3AA33006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Examples of DATALOAD Commands (MaxDB: Loader)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a6888a404e3b11d3aa33006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"'><img id=
+"_x0000_i1025" src="../../images/examplic.gif"></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><span style='mso-spacerun:yes'>&nbsp;</span>Examples of DATALOAD
+
+Commands</span>&nbsp;<A HREF="../../a6/888a404e3b11d3aa33006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>DATALOAD TABLE
+
+sqltravel20.reservation IF POS 4 &gt;= '11.08.1999"<br>
+
+&nbsp;&nbsp;rno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
+
+&nbsp;&nbsp;cno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<br>
+
+&nbsp;&nbsp;hno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br>
+
+&nbsp;&nbsp;arrival&nbsp;&nbsp;&nbsp;4<br>
+
+&nbsp;&nbsp;departure&nbsp;5<br>
+
+&nbsp;&nbsp;roomtype&nbsp;&nbsp;6<br>
+
+INSTREAM 'reservation.data'<br>
+
+&nbsp;&nbsp;DATE 'dd.mm.yyyy'</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>DATALOAD TABLE
+
+sqltravel10.room<br>
+
+&nbsp;&nbsp;IF (POS 41-44 REAL &lt; '400.00')<br>
+
+&nbsp;&nbsp;AND<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(POS 41-44 REAL &gt;= '50.00')<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01-04
+
+INTEGER<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;roomtype&nbsp;09-15<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;price&nbsp;&nbsp;&nbsp;&nbsp;41-44
+
+REAL<br>
+
+INSTREAM 'room.data' FORMATTED</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>DATALOAD TABLE
+
+edemo.products<br>
+
+&nbsp;&nbsp;productid&nbsp;&nbsp;&nbsp;&nbsp;01-10<br>
+
+&nbsp;&nbsp;productname&nbsp;&nbsp;11-51&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NULL
+
+IF POS 10-12 = '&nbsp;&nbsp;&nbsp;'<br>
+
+&nbsp;&nbsp;unitinstock&nbsp;&nbsp;52-55&nbsp;INTEGER&nbsp;NULL IF POS 52-55
+
+INTEGER &lt; '0'<br>
+
+&nbsp;&nbsp;unitprice&nbsp;&nbsp;&nbsp;&nbsp;60-67 DECIMAL (2) NULL IF POS 60
+
+&lt;&gt; 'X'<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR
+
+POS 60-67 DECIMAL &lt; '0'<br>
+
+INSTREAM 'products.data' FORMATTED</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>DATALOAD TABLE
+
+edemo.suppliers<br>
+
+&nbsp;&nbsp;supplierid&nbsp;&nbsp;&nbsp;1<br>
+
+&nbsp;&nbsp;phone&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 DEFAULT
+
+NULL<br>
+
+&nbsp;&nbsp;address&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3 DEFAULT NULL<br>
+
+INSTREAM 'suppliers.data'<br>
+
+NULL
+
+'-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>DATALOAD TABLE
+
+edemo.orders<br>
+
+&nbsp;&nbsp;oderid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>
+
+&nbsp;&nbsp;orderdate&nbsp;&nbsp;&nbsp;&nbsp;DATE<br>
+
+&nbsp;&nbsp;requireddate&nbsp;2<br>
+
+INSTREAM 'orders.data'</span></span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

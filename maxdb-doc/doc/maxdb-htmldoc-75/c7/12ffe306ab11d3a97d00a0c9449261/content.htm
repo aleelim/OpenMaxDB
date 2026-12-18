@@ -1,0 +1,110 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:16:00 PM -->
+<HTML>
+
+<HEAD>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<META NAME="Generator" CONTENT="Microsoft Word 97">
+
+<title>Updateable join view table (MaxDB: Reference Manual)</title>
+
+<META NAME="LOIO_GUID" CONTENT="C712FFE306AB11D3A97D00A0C9449261">
+
+<META NAME="PHIO_GUID" CONTENT="302A453CAFF4F703E10000000A114084">
+
+<META NAME="Template" CONTENT="U:\DB interface packs\BCDB9\sapkeeh.dot">
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "c712ffe306ab11d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</HEAD>
+
+<BODY LINK="#0000ff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+
+
+<B><FONT FACE="Arial" SIZE=5 COLOR="#000080"><P>Updateable join view table&nbsp;<A HREF="../../c7/12ffe306ab11d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></P>
+
+</B></FONT><FONT FACE="Arial" SIZE=2><P>It is assumed that the definition of the join table V (see </FONT><A HREF="../../6d/117c44d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>CREATE VIEW statement</FONT></A><FONT FACE="Arial" SIZE=2>) in the </FONT><A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>FROM clause</FONT></A><FONT FACE="Arial" SIZE=2> contains the base tables T1,...,Tn (n&gt;1).</P>
+
+
+
+<UL>
+
+<LI>Let Ti and Tj be two base tables selected by V. Let Rij be a </FONT><A HREF="../../6d/117c5fd14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>referential CONSTRAINT definition</FONT></A><FONT FACE="Arial" SIZE=2> of Ti and Tj in which Ti is the referencing table and Tj the referenced table. <BR>
+
+Let PKj1,...,PKjm be the key columns of Tj. <BR>
+
+Let Fki1,...,Fkim be the corresponding foreign key columns of Ti. <BR>
+
+The referential CONSTRAINT definition is <B>relevant</B> for V if the </FONT><A HREF="../../8c/ccce24c71c11d2a97100a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>JOIN predicate</FONT></A><FONT FACE="Arial" SIZE=2> (PKj1=Fki1 AND ... AND PKjm=FKjm) is part of the </FONT><A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>search condition</FONT></A><FONT FACE="Arial" SIZE=2> of V.</LI>
+
+<LI>Let Ti and Tj be two base tables selected by V and Rij a referential CONSTRAINT definition of Ti and Tj that is relevant for V. <BR>
+
+Ti is the <B>predecessor</B> of Tj (Ti&lt;Tj) if  Rij is the only referential CONSTRAINT definition of Ti and Tj that is relevant for V.</LI>
+
+<LI>Let Rij be a referential CONSTRAINT definition that is relevant for V. <BR>
+
+Rij defines a <B>1&nbsp;:&nbsp;1 relationship </B>between Ti and Tj if the foreign key columns of Rij make up the key columns of Tj.</LI>
+
+<LI>Let Rij be a referential CONSTRAINT definition that is relevant to V and s a key column of Tj or a foreign key column of this referential CONSTRAINT definition of Ti. The <B>column s can be derived from V</B> if exactly one of the following conditions is satisfied:<BR>
+
+- s is a </FONT><A HREF="../../a5/298aa13dae11d3a98200a0c9449261/content.htm"><FONT FACE="Arial" SIZE=2>selected column</FONT></A><FONT FACE="Arial" SIZE=2> of V.<BR>
+
+– a key column or a foreign key column s' of a referential CONSTRAINT definition that is relevant to V exists that can be derived from V and the JOIN predicate s=s' is part of the search condition of V.</LI>
+
+<LI>A column v of V <B>corresponds </B>to a column s of a base table T if one of the following conditions is satisfied <BR>
+
+- v is the i<SUP>th</SUP> column of V and s is the i<SUP>th</SUP> selected column of V<BR>
+
+- v corresponds to a key column PK of Tj of a referential CONSTRAINT definition Rij that is relevant to V and s is the foreign key column of Ti that is assigned to PK <BR>
+
+- v corresponds to a foreign key column FK of Ti of a referential CONSTRAINT definition Rij that is relevant to V and s is the key column of Tj that is assigned to FK.</LI></UL>
+
+
+
+<P>A <B>join view table V is updateable</B> if the following conditions are satisfied:</P>
+
+
+
+<UL>
+
+<LI>Each base table Ti (1 &lt;= i &lt;= n) has a key defined by the user. </LI>
+
+<LI>The database system must be able to determine a processing sequence for the underlying base tables; i.e. an order Ti1,…,Tin of the tables T1,…,Tn must exist so that j &lt; k can be deduced from Tij&lt;Tik. The columns of V from which the key columns of Ti1 can be derived make up the key of V. Ti1 is called the key table of V. The order of the tables does not have to be unique. </LI>
+
+<LI>Starting with a row in the key table of V, it must be possible to assign each underlying base table exactly one row; that is, there is a sequence of tables Ti1,...,Tij for each table Tij (1 &lt;= j &lt;= n) such that Ti1 &lt; .. &lt; Tij <BR>
+
+This sequence is unique for each base table referred to by V. </LI>
+
+<LI>It must be possible to derive the key columns and foreign key columns of all referential CONSTRAINT definitions relevant to V from the columns of V. </LI>
+
+<LI>The join predicates needed to recognize the relevance of a referential CONSTRAINT definition must be specified in parts of the search condition defined with the WITH CHECK OPTION. If the view definition only contains base tables, this means that the view table must be defined WITH CHECK OPTION. If a view table V is derived from a view table V' and if V' was defined WITH CHECK OPTION, then V inherits the CHECK OPTION for the part of the qualification passed on by V'. </LI></UL>
+
+
+
+</FONT> <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></BODY>
+
+</HTML>
+

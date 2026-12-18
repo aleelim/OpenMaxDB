@@ -1,0 +1,513 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:17:12 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A2002227F7593F459D06D0199134FD3A">
+
+<meta name="LOIO_GUID" content="D076389BD21C11D2A97400A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Column Attributes (column_attributes) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.TableHeading5 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText6 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "d076389bd21c11d2a97400a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">Column Attributes (column_attributes)</span>&nbsp;<A HREF="../../d0/76389bd21c11d2a97400a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">A <A HREF="../../6d/117c59d14811d2a97400a0c9449261/content.htm">column_definition</a>
+
+can contain the column name and column attributes.</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;column_attributes&gt;
+
+::= [&lt;key_or_not_null_spec&gt;] [&lt;default_spec&gt;] [UNIQUE]
+
+[&lt;constraint_definition&gt;] <br>
+
+[REFERENCES &lt;referenced_table&gt; [(&lt;referenced_column&gt;)]
+
+[&lt;delete_rule&gt;]]</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;key_or_not_null_spec&gt;
+
+::= [PRIMARY] KEY | NOT NULL [WITH DEFAULT]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../d0/7638a1d21c11d2a97400a0c9449261/content.htm">default_spec</a>, <A HREF="../../6d/117c5cd14811d2a97400a0c9449261/content.htm">constraint_definition</a>,
+
+<A HREF="../../b7/3a02376c0aa215e10000009b38f889/content.htm">delete_rule</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">A <A HREF="../../6d/117c5cd14811d2a97400a0c9449261/content.htm">CONSTRAINT
+definition</a> defines a condition that must be fulfilled by all the column
+
+values in the columns defined by the <A HREF="../../6d/117c59d14811d2a97400a0c9449261/content.htm">column
+definition</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>[REFERENCES
+
+&lt;referenced_table&gt; [(&lt;referenced_column&gt;)]
+
+[&lt;delete_rule&gt;]<br>
+
+</span></span><span lang="EN-US">has the same effect as specifying the <A HREF="../../6d/117c5fd14811d2a97400a0c9449261/content.htm">referential
+CONSTRAINT definition</a><br>
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>FOREIGN KEY
+
+[&lt;referential_constraint_name&gt;] (&lt;referencing_column&gt;) <br>
+
+REFERENCES &lt;referenced_table&gt; [(&lt;referenced_column&gt;,...)]
+
+[&lt;delete_rule&gt;]</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:18.9pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="270" valign="top" style=
+
+'width:202.5pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>referenced_table</span></span><span
+
+ lang="EN-US"><br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>referenced_column</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US">referenced table<br>
+
+ referenced column</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The [PRIMARY] KEY and UNIQUE column
+
+attributes must not be used together in a column definition.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the [PRIMARY] KEY column attribute
+
+is specified, the <A HREF="../../6d/117c14d14811d2a97400a0c9449261/content.htm">CREATE TABLE
+statement</a> must not contain a <A HREF="../../6d/117c62d14811d2a97400a0c9449261/content.htm">key
+definition</a>.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">LONG </span></b><span lang=
+
+"EN-US">data type: you may only specify NOT NULL or a <A HREF="../../d0/7638a1d21c11d2a97400a0c9449261/content.htm">DEFAULT
+specification</a> as a column attribute for <A HREF="../../03/5087f683c411d4bb3a00508b5d5211/content.htm">LONG</a>
+
+columns.</span></p>
+
+
+
+<h5><span lang="EN-US">UNIQUE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The UNIQUE column attribute determines
+
+the uniqueness of column values (see also <A HREF="../../6d/117c4dd14811d2a97400a0c9449261/content.htm">CREATE INDEX
+statement</a>).</span></p>
+
+
+
+<h5><span lang="EN-US">KEY</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the KEY column attribute is
+
+specified, this column is part of the key of a table and is called the key
+
+column. The database system ensures that the key values in a table are unique.
+
+To improve performance, the key should start with key columns which can assume
+
+many different values and which are to be used frequently in conditions with
+
+the "=" operator.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../41/bf33c977c7f240832dcd166653ec29/content.htm">Technical
+Specifications</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If a table is defined without a key
+
+column, the database system implicitly creates a key column SYSKEY CHAR(8)
+
+BYTE. This column is not visible with a SELECT *. However, it can be specified
+
+explicitly and has then the same function as a key column. The SYSKEY column
+
+can be used to obtain unique keys generated by the database system. The keys
+
+are in ascending order, thus reflecting the order of insertion in the table.
+
+The key values in the SYSKEY column are only unique within a table; that is,
+
+the SYSKEY column in two different tables may contain the same values. If a
+
+unique key is required across the entire database system, a key column of the
+
+data type CHAR(8) BYTE with the <A HREF="../../d0/7638a1d21c11d2a97400a0c9449261/content.htm">DEFAULT
+specification</a> STAMP can be defined.</span></p>
+
+
+
+<h5><span lang="EN-US">NOT NULL</span></h5>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">NOT NULL</span></b><span lang=
+
+"EN-US">must not be used together with the <A HREF="../../d0/7638a1d21c11d2a97400a0c9449261/content.htm">DEFAULT
+specification</a> DEFAULT NULL.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">NOT NULL WITH DEFAULT
+
+</span></b><span lang="EN-US">defines a default value that is dependent on the
+
+data type of the column. NOT NULL WITH DEFAULT must not be used with any of
+
+the DEFAULT specifications.</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Column Data Type</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>DEFAULT Value</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><a name="_Hlt493044281"></a><A HREF="../../03/5087f083c411d4bb3a00508b5d5211/content.htm"><span style=
+'mso-bookmark:_Hlt493044281'><span lang="EN-US">CHAR</span></span></a><span
+
+style='mso-bookmark:_Hlt493044281'><span lang="EN-US"> (n); </span></span><A HREF="../../03/5087f383c411d4bb3a00508b5d5211/content.htm"><span style=
+'mso-bookmark:_Hlt493044281'><span lang="EN-US">VARCHAR</span></span></a><span
+
+style='mso-bookmark:_Hlt493044281'><span class="ScreenOutput"><span lang=
+
+"EN-US" style='font-family:"Courier New"; mso-bidi-font-family:Arial'>
+
+(n)</span></span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US" style='font-family:"Courier New"'>'
+
+'</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US">CHAR(n) BYTE; VARCHAR(n)
+
+BYTE</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US" style=
+
+'font-family:"Courier New"'>X'00'</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US"><A HREF="../../03/5087fc83c411d4bb3a00508b5d5211/content.htm">FIXED</a> (p,s), <A HREF="../../03/5087ff83c411d4bb3a00508b5d5211/content.htm">INT</a>, <A HREF="../../03/50880283c411d4bb3a00508b5d5211/content.htm">SMALLINT</a>, <A HREF="../../03/50880583c411d4bb3a00508b5d5211/content.htm">FLOAT</a>
+
+(p)</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US" style=
+
+'font-family:"Courier New"'>0</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US"><A HREF="../../03/50880883c411d4bb3a00508b5d5211/content.htm">DATE</a></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US" style=
+
+'font-family:"Courier New"'>DATE</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US"><A HREF="../../03/50880b83c411d4bb3a00508b5d5211/content.htm">TIME</a></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US" style=
+
+'font-family:"Courier New"'>TIME</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US"><A HREF="../../03/50880e83c411d4bb3a00508b5d5211/content.htm">TIMESTAMP</a></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US" style=
+
+'font-family:"Courier New"'>TIMESTAMP</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US"><A HREF="../../03/5087f983c411d4bb3a00508b5d5211/content.htm">BOOLEAN</a></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText6"><span lang="EN-US" style=
+
+'font-family:"Courier New"'>FALSE</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

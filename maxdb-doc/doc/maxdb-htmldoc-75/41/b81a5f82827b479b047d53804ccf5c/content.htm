@@ -1,0 +1,178 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:58:53 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="9F5F319C9124894B90D38D4579F1C479">
+
+<meta name="LOIO_GUID" content="41B81A5F82827B479B047D53804CCF5C">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Structures as Host Variables (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph6 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon6 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "41b81a5f82827b479b047d53804ccf5c";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Structures as Host Variables</span>&nbsp;<A HREF="../../41/b81a5f82827b479b047d53804ccf5c/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">Host
+variables</a> can be structures. When the <A HREF="../../bf/25533d32dafb0fe10000000a114084/content.htm">precompiler runs</a>,
+
+it splits the structure into its individual components, in the order of the
+
+component declarations.</span></p>
+
+
+
+<p class="NoteIcon6"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>When you use structures as host variables, you can,
+
+for example, specify multiple values in the INTO clause of a SELECT statement
+
+at the same time.</span></p>
+
+
+
+<p class="NoteIcon6"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL BEGIN DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+typedef char string8 [8];</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+<span style="mso-spacerun: yes">&nbsp; </span>struct {<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>char addr [6];<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>struct {<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>string8
+
+lname, fname [3];<br>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </span>} name; <br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>} person;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL END DECLARE SECTION;</span></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+EXEC SQL SELECT !person INTO :person<br>
+
+<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>FROM customer WHERE cno = 100;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use a <A HREF="../../0e/ab4e3d3e760645e10000000a114084/content.htm">simplified
+notation</a> for structures in SQL statements.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can also specify the corresponding <A HREF="../../c2/5a4f3db8fad824e10000000a114084/content.htm">indicator variable</a>
+
+as a structure with the same number of components.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can <A HREF="../../28/a84e3d3e760645e10000000a114084/content.htm">generate</a> the
+
+structure definition from a database table or a database procedure.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

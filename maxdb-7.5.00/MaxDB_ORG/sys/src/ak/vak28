@@ -1,0 +1,3696 @@
+.nf
+ 
+ .nf
+ 
+    ========== licence begin  GPL
+    Copyright (c) 1999-2005 SAP AG
+ 
+    This program is free software; you can redistribute it and/or
+    modify it under the terms of the GNU General Public License
+    as published by the Free Software Foundation; either version 2
+    of the License, or (at your option) any later version.
+ 
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+ 
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+    ========== licence end
+.fo
+ 
+ 
+.fo
+*****************************************************
+Copyright (c) 1999-2005 SAP AG
+SAP Database Technology
+ 
+Release :      Date : 2000-11-22
+*****************************************************
+modname : VAK28
+changed : 2000-11-22
+module  : AK_update_statistics
+ 
+Author  : ThomasA
+Created : 1985-02-06
+*****************************************************
+ 
+Purpose : Semantics of SQL statement 'UPDATE STATISTICS'
+ 
+Define  :
+ 
+        VAR
+              a28statlog_tree       : tgg00_FileId;
+              a28updstatwanted_tree : tgg00_FileId;
+ 
+        PROCEDURE
+              a28column_statistics (
+                    VAR acv            : tak_all_command_glob;
+                    base_ptr           : tak_sysbufferaddress;
+                    VAR col_info       : tak00_columninfo;
+                    VAR statistics     : tak_column_statistics;
+                    VAR stat_rec_found : boolean);
+ 
+        PROCEDURE
+              a28info (
+                    VAR acv        : tak_all_command_glob;
+                    base_ptr       : tak_sysbufferaddress;
+                    VAR pages      : tsp00_Int4;
+                    VAR rows       : tsp00_Int4;
+                    VAR date       : tsp00_Int4;
+                    VAR time       : tsp00_Int4);
+ 
+        PROCEDURE
+              a28insert_sysupdstat (
+                    VAR acv        : tak_all_command_glob;
+                    VAR base_rec   : tak_baserecord;
+                    VAR columnname : tsp00_KnlIdentifier);
+ 
+        PROCEDURE
+              a28new_statistic_info (
+                    VAR acv     : tak_all_command_glob;
+                    base_ptr    : tak_sysbufferaddress);
+ 
+        FUNCTION
+              a28nextUpdStatWantedEntry(
+                    VAR acv  : tak_all_command_glob;
+                    VAR a41v : tak40_show_glob;
+                    VAR key  : tgg00_Lkey) : boolean;
+ 
+        FUNCTION
+              a28prim_pages (
+                    VAR acv     : tak_all_command_glob;
+                    VAR baserec : tak_baserecord) : tsp00_Int4;
+ 
+        FUNCTION
+              a28primrows (
+                    VAR acv     : tak_all_command_glob;
+                    VAR baserec : tak_baserecord) : tsp00_Int4;
+ 
+        PROCEDURE
+              a28set_col_info (
+                    VAR stat_rec : tak_statisticsinfo;
+                    colno        : integer;
+                    dist_values  : tsp00_Int4;
+                    pages        : tsp00_Int4;
+                    avg_lst_len  : tsp00_Int4);
+ 
+        PROCEDURE
+              a28sys_upd_statistics (
+                    VAR acv     : tak_all_command_glob;
+                    VAR tree    : tgg00_FileId;
+                    mtype       : tgg00_MessType;
+                    m2type      : tgg00_MessType2;
+                    known_pages : tsp00_Int4;
+                    found_pages : tsp00_Int4);
+ 
+        PROCEDURE
+              a28table_upd_statistics (
+                    VAR acv       : tak_all_command_glob;
+                    bForceUpdStat : boolean;
+                    sample_rows   : tsp00_Int4;
+                    sample_pct    : integer;
+                    page_cnt      : tsp00_Int4;
+                    rec_cnt       : tsp00_Int4;
+                    sec_cnt       : tsp00_Int4;
+                    colno         : integer;
+                    add           : boolean;
+                    commit        : boolean);
+ 
+        PROCEDURE
+              a28transfer_statistics (
+                    VAR t           : tgg00_TransContext;
+                    VAR base_rec    : tak_baserecord;
+                    is_catalog_sel  : boolean);
+ 
+        FUNCTION
+              a28TreeStoredInVar (VAR tree : tgg00_FileId) : boolean;
+ 
+        PROCEDURE
+              a28update_statistics (VAR acv : tak_all_command_glob);
+ 
+        PROCEDURE
+              a28rows_and_colstat (
+                    VAR acv        : tak_all_command_glob;
+                    base_ptr       : tak_sysbufferaddress;
+                    VAR col_info   : tak00_columninfo;
+                    VAR statistics : tak_column_statistics;
+                    VAR prim_rows  : tsp00_Int4);
+ 
+.CM *-END-* define --------------------------------------
+***********************************************************
+ 
+Use     :
+ 
+        FROM
+              Scanner : VAK01;
+ 
+        VAR
+              a01defaultkey        : tgg00_SysInfoKey;
+              a01_i_asterisk       : tsp00_KnlIdentifier;
+              a01_il_b_identifier  : tsp00_KnlIdentifier;
+              a01_i_sysstatistics  : tsp00_KnlIdentifier;
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_semantic_scanner_tools : VAK05;
+ 
+        PROCEDURE
+              a05identifier_get (
+                    VAR acv     : tak_all_command_glob;
+                    tree_index  : integer;
+                    obj_len     : integer;
+                    VAR moveobj : tsp00_KnlIdentifier);
+ 
+        PROCEDURE
+              a05_int4_unsigned_get (
+                    VAR acv : tak_all_command_glob;
+                    pos     : integer;
+                    l       : tsp00_Int2;
+                    VAR int : tsp00_Int4);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_universal_semantic_tools : VAK06;
+ 
+        PROCEDURE
+              a06a_mblock_init (
+                    VAR acv      : tak_all_command_glob;
+                    mtype        : tgg00_MessType;
+                    m2type       : tgg00_MessType2;
+                    VAR tree     : tgg00_FileId);
+ 
+        PROCEDURE
+              a06lsend_mess_buf (
+                    VAR acv         : tak_all_command_glob;
+                    VAR mblock      : tgg00_MessBlock;
+                    call_from_rsend : boolean;
+                    VAR b_err       : tgg00_BasisError);
+ 
+        PROCEDURE
+              a06rsend_mess_buf (
+                    VAR acv    : tak_all_command_glob;
+                    VAR mblock : tgg00_MessBlock;
+                    result_req : boolean;
+                    VAR e      : tgg00_BasisError);
+ 
+        PROCEDURE
+              a06_systable_get (
+                    VAR acv      : tak_all_command_glob;
+                    dstate       : tak_directory_state;
+                    VAR tableid  : tgg00_Surrogate;
+                    VAR base_ptr : tak_sysbufferaddress;
+                    get_all      : boolean;
+                    VAR ok       : boolean);
+ 
+        FUNCTION
+              a06_table_exist (
+                    VAR acv      : tak_all_command_glob;
+                    dstate       : tak_directory_state;
+                    VAR authname : tsp00_KnlIdentifier;
+                    VAR tablen   : tsp00_KnlIdentifier;
+                    VAR sparr    : tak_syspointerarr;
+                    get_all      : boolean) : boolean;
+ 
+        PROCEDURE
+              a06determine_username (
+                    VAR acv       : tak_all_command_glob;
+                    VAR userid    : tgg00_Surrogate;
+                    VAR user_name : tsp00_KnlIdentifier);
+ 
+        PROCEDURE
+              a06get_page_cnt (
+                    VAR acv          : tak_all_command_glob;
+                    VAR file_id      : tgg00_FileId;
+                    do_sample        : boolean;
+                    VAR page_count   : tsp00_Int4;
+                    VAR b_err        : tgg00_BasisError);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_Identifier_Handling : VAK061;
+ 
+        FUNCTION
+              a061exist_columnname (
+                    VAR base_rec    : tak_baserecord;
+                    VAR column      : tsp00_KnlIdentifier;
+                    VAR colinfo_ptr : tak00_colinfo_ptr) : boolean;
+ 
+        FUNCTION
+              a061identifier_len (VAR id : tsp00_KnlIdentifier) : integer;
+ 
+        PROCEDURE
+              a061get_colname (
+                    VAR col_info : tak00_columninfo;
+                    VAR colname  : tsp00_KnlIdentifier);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_error_handling : VAK07;
+ 
+        PROCEDURE
+              a07_b_put_error (
+                    VAR acv  : tak_all_command_glob;
+                    b_err    : tgg00_BasisError;
+                    err_code : tsp00_Int4);
+ 
+        PROCEDURE
+              a07_nb_put_error (
+                    VAR acv  : tak_all_command_glob;
+                    b_err    : tgg00_BasisError;
+                    err_code : tsp00_Int4;
+                    VAR n    : tsp00_KnlIdentifier);
+ 
+        PROCEDURE
+              a07_kw_put_error (
+                    VAR acv  : tak_all_command_glob;
+                    b_err    : tgg00_BasisError;
+                    err_code : tsp00_Int4;
+                    kw       : integer);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_error_handling : VAK071;
+ 
+        FUNCTION
+              a07_return_code (
+                    b_err   : tgg00_BasisError;
+                    sqlmode : tsp00_SqlMode) : tsp00_Int2;
+ 
+      ------------------------------ 
+ 
+        FROM
+              Systeminfo_cache   : VAK10;
+ 
+        PROCEDURE
+              a10add_sysinfo (
+                    VAR acv      : tak_all_command_glob;
+                    VAR syspoint : tak_sysbufferaddress;
+                    VAR b_err    : tgg00_BasisError);
+ 
+        PROCEDURE
+              a10get_sysinfo (
+                    VAR acv      : tak_all_command_glob;
+                    VAR syskey   : tgg00_SysInfoKey;
+                    dstate       : tak_directory_state;
+                    VAR syspoint : tak_sysbufferaddress;
+                    VAR b_err    : tgg00_BasisError);
+ 
+        PROCEDURE
+              a10next_sysinfo (
+                    VAR acv      : tak_all_command_glob;
+                    VAR syskey   : tgg00_SysInfoKey;
+                    stop_prefix  : integer;
+                    dstate       : tak_directory_state;
+                    rec_kind     : tsp00_C2;
+                    VAR syspoint : tak_sysbufferaddress;
+                    VAR b_err    : tgg00_BasisError);
+ 
+        PROCEDURE
+              a10_nil_get_sysinfo (
+                    VAR acv      : tak_all_command_glob;
+                    VAR syskey   : tgg00_SysInfoKey;
+                    dstate       : tak_directory_state;
+                    syslen       : tsp00_Int2;
+                    VAR syspoint : tak_sysbufferaddress;
+                    VAR b_err    : tgg00_BasisError);
+ 
+        PROCEDURE
+              a10repl_sysinfo (
+                    VAR acv      : tak_all_command_glob;
+                    VAR syspoint : tak_sysbufferaddress;
+                    VAR b_err    : tgg00_BasisError);
+ 
+        PROCEDURE
+              a10_fix_len_get_sysinfo (
+                    VAR acv      : tak_all_command_glob;
+                    VAR syskey   : tgg00_SysInfoKey;
+                    dstate       : tak_directory_state;
+                    required_len : integer;
+                    plus         : integer;
+                    VAR syspoint : tak_sysbufferaddress;
+                    VAR b_err    : tgg00_BasisError);
+ 
+        PROCEDURE
+              a10rel_sysinfo (syspointer : tak_sysbufferaddress);
+ 
+        PROCEDURE
+              a10key_del (
+                    VAR acv        : tak_all_command_glob;
+                    VAR syspointer : tak_sysbufferaddress);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_Table : VAK11;
+ 
+        PROCEDURE
+              a11put_date_time (
+                    VAR date : tsp00_Int4;
+                    VAR time : tsp00_Int4);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_Index : VAK24;
+ 
+        PROCEDURE
+              a24init_index_scan (
+                    VAR acv            : tak_all_command_glob;
+                    VAR tabid          : tgg00_Surrogate;
+                    VAR index_scan_rec : tak_index_scan_record);
+ 
+        PROCEDURE
+              a24get_indexname (
+                    VAR acv        : tak_all_command_glob;
+                    indexbuf       : tak_sysbufferaddress;
+                    index          : integer;
+                    VAR index_name : tsp00_KnlIdentifier);
+ 
+        PROCEDURE
+              a24find_indexname (
+                    VAR acv            : tak_all_command_glob;
+                    VAR tabid          : tgg00_Surrogate;
+                    VAR indexname      : tsp00_KnlIdentifier;
+                    VAR index_scan_rec : tak_index_scan_record);
+ 
+        PROCEDURE
+              a24finish_index_scan (
+                    VAR acv            : tak_all_command_glob;
+                    VAR index_scan_rec : tak_index_scan_record);
+ 
+        FUNCTION
+              a24next_named_index (
+                    VAR acv            : tak_all_command_glob;
+                    VAR index_scan_rec : tak_index_scan_record) : boolean;
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_VIEW_SCAN  : VAK27;
+ 
+        PROCEDURE
+              a27init_viewscanpar (
+                    VAR acv         : tak_all_command_glob;
+                    VAR viewscanpar : tak_viewscan_par;
+                    v_type          : tak_viewscantype);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_cold_utility_functions : VAK36;
+ 
+        FUNCTION
+              a36tree_in_memory (VAR tree_id : tgg00_FileId) : boolean;
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_show_syntax : VAK41;
+ 
+        PROCEDURE
+              a41init_show_glob (
+                    VAR a41v  : tak40_show_glob;
+                    mess_code : tsp00_CodeType);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_Show_statistics : VAK42;
+ 
+        PROCEDURE
+              a42index_inf_to_messbuf(
+                    VAR acv         : tak_all_command_glob;
+                    VAR mblock      : tgg00_MessBlock;
+                    VAR a41v        : tak40_show_glob;
+                    VAR indexn      : tsp00_KnlIdentifier;
+                    VAR selectivity : boolean;
+                    diagnose_index  : boolean);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_Show_index_link : VAK45;
+ 
+        PROCEDURE
+              a45_call_semantic (
+                    VAR acv           : tak_all_command_glob;
+                    VAR a41v          : tak40_show_glob;
+                    onlyUpdStatWanted : boolean;
+                    sample_rows       : tsp00_Int4;
+                    sample_pct        : integer);
+ 
+      ------------------------------ 
+ 
+        FROM
+              AK_Lock_Commit_Rollback : VAK52;
+ 
+        PROCEDURE
+              a52_ex_commit_rollback (
+                    VAR acv                   : tak_all_command_glob;
+                    m_type                    : tgg00_MessType;
+                    n_rel                     : boolean;
+                    normal_release            : boolean);
+&       ifdef TRACE
+ 
+      ------------------------------ 
+ 
+        FROM
+              Test_Procedures : VTA01;
+ 
+        PROCEDURE
+              t01basis_error (
+                    debug : tgg00_Debug;
+                    nam   : tsp00_Sname;
+                    b_err : tgg00_BasisError);
+ 
+        PROCEDURE
+              t01int4 (
+                    layer   : tgg00_Debug;
+                    nam     : tsp00_Sname;
+                    int     : tsp00_Int4);
+&       endif
+ 
+      ------------------------------ 
+ 
+        FROM
+              KB_trans_state : VKB50;
+ 
+        FUNCTION
+              k50oms_have_obj_locks (TransIndex : tgg00_TransIndex) : boolean;
+ 
+      ------------------------------ 
+ 
+        FROM
+              Configuration_Parameter : VGG01;
+ 
+        VAR
+              g01glob           : tgg00_KernelGlobals;
+              g01tabid          : tgg04_TabIdGlobals;
+              g01unicode        : boolean;
+ 
+        PROCEDURE
+              g01datapart_init (
+                    VAR mblock    : tgg00_MessBlock;
+                    datapart_ptr  : tgg00_DataPartPtr;
+                    datapart_size : tsp00_Int4);
+ 
+        PROCEDURE
+              g01event_init (VAR new_event : tsp31_event_description);
+ 
+        PROCEDURE
+              g01mblock_init (
+                    VAR source_trans : tgg00_TransContext;
+                    mess_type        : tgg00_MessType;
+                    mess2_type       : tgg00_MessType2;
+                    VAR mblock       : tgg00_MessBlock);
+ 
+        PROCEDURE
+              g01stack_init (
+                    VAR mblock : tgg00_MessBlock;
+                    stack_ptr  : tgg00_StackListPtr;
+                    stack_size : tsp00_Int4;
+                    qual_ptr   : tgg00_QualBufPtr;
+                    qual_size  : tsp00_Int4);
+ 
+      ------------------------------ 
+ 
+        FROM
+              Select_Help_Procedures : VGG04;
+ 
+        PROCEDURE
+              g04index_tree_build (
+                    VAR file_id    : tgg00_FileId;
+                    VAR index_tree : tgg00_FileId;
+                    index_no       : tsp00_Int2);
+ 
+      ------------------------------ 
+ 
+        FROM
+              KernelAdministration_Interface : VGG999;
+ 
+        FUNCTION
+              gg999KernelStateIsOnline : boolean;
+ 
+      ------------------------------ 
+ 
+        FROM
+              filesysteminterface_1  : VBD01;
+ 
+        VAR
+              b01niltree_id : tgg00_FileId;
+ 
+        PROCEDURE
+              b01filestate (
+                    VAR t         : tgg00_TransContext;
+                    VAR file_id   : tgg00_FileId);
+ 
+        PROCEDURE
+              b01treeleafnodes (
+                    VAR t                 : tgg00_TransContext;
+                    VAR file_id           : tgg00_FileId;
+                    m_type                : tgg00_MessType;
+                    VAR old_treeleafnodes : tsp00_Int4);
+ 
+        PROCEDURE
+              bd01CalculateRecordsAndLeaves(
+                    VAR Trans           : tgg00_TransContext;
+                    VAR FileId          : tgg00_FileId;
+                    VAR NumberOfLeaves  : tsp00_Int4;
+                    VAR NumberOfRecords : tsp00_Int4 );
+ 
+        PROCEDURE
+              bd01SampleRecordsAndLeaves(
+                    VAR Trans            : tgg00_TransContext;
+                    VAR FileId           : tgg00_FileId;
+                    NumberOfSampleLeaves : tsp00_Int4;
+                    VAR NumberOfLeaves   : tsp00_Int4;
+                    VAR NumberOfRecords  : tsp00_Int4 );
+ 
+      ------------------------------ 
+ 
+        FROM
+              filesysteminterface_2 : VBD02;
+ 
+        PROCEDURE
+              b02add_record (
+                    VAR t       : tgg00_TransContext;
+                    VAR file_id : tgg00_FileId;
+                    VAR b       : tgg00_Rec);
+ 
+        PROCEDURE
+              b02del_record (
+                    VAR t       : tgg00_TransContext;
+                    VAR file_id : tgg00_FileId;
+                    VAR rk      : tgg00_Lkey);
+ 
+        PROCEDURE
+              b02next_record (
+                    VAR t       : tgg00_TransContext;
+                    VAR file_id : tgg00_FileId;
+                    VAR rk      : tgg00_Lkey;
+                    inclusive   : boolean;
+                    VAR b       : tgg00_Rec);
+ 
+      ------------------------------ 
+ 
+        FROM
+              filesysteminterface_3 : VBD03;
+ 
+        PROCEDURE
+              bd03SimpleInvStatistics (
+                    VAR t           : tgg00_TransContext;
+                    VAR FiledId     : tgg00_FileId;
+                    VAR leafnodes   : tsp00_Int4;
+                    VAR sec_key_cnt : tsp00_Int4);
+ 
+      ------------------------------ 
+ 
+        FROM
+              Kernel_move_and_fill : VGG101;
+ 
+        PROCEDURE
+              SAPDB_PascalFill (
+                    mod_id      : tsp00_C6;
+                    mod_num     : tsp00_Int4;
+                    obj_upb     : tsp00_Int4;
+                    obj         : tsp00_MoveObjPtr;
+                    obj_pos     : tsp00_Int4;
+                    length      : tsp00_Int4;
+                    fillchar    : char;
+                    VAR e       : tgg00_BasisError);
+ 
+        PROCEDURE
+              SAPDB_PascalUnicodeFill (
+                    mod_id      : tsp00_C6;
+                    mod_num     : tsp00_Int4;
+                    obj_upb     : tsp00_Int4;
+                    obj         : tsp00_MoveObjPtr;
+                    obj_pos     : tsp00_Int4;
+                    length      : tsp00_Int4;
+                    fillchar    : tsp00_C2;
+                    VAR e       : tgg00_BasisError);
+ 
+        PROCEDURE
+              SAPDB_PascalForcedUnicodeFill (
+                    obj_upb     : tsp00_Int4;
+                    obj         : tsp00_MoveObjPtr;
+                    obj_pos     : tsp00_Int4;
+                    length      : tsp00_Int4;
+                    fillchar    : tsp00_C2 );
+ 
+        PROCEDURE
+              SAPDB_PascalMove (
+                    mod_id      : tsp00_C6;
+                    mod_num     : tsp00_Int4;
+                    source_upb  : tsp00_Int4;
+                    dest_upb    : tsp00_Int4;
+                    source      : tsp00_MoveObjPtr;
+                    src_pos     : tsp00_Int4;
+                    destin      : tsp00_MoveObjPtr;
+                    dest_pos    : tsp00_Int4;
+                    length      : tsp00_Int4;
+                    VAR e       : tgg00_BasisError);
+ 
+        PROCEDURE
+              SAPDB_PascalOverlappingMove (
+                    mod_id      : tsp00_C6;
+                    mod_num     : tsp00_Int4;
+                    source_upb  : tsp00_Int4;
+                    dest_upb    : tsp00_Int4;
+                    source      : tsp00_MoveObjPtr;
+                    src_pos     : tsp00_Int4;
+                    destin      : tsp00_MoveObjPtr;
+                    dest_pos    : tsp00_Int4;
+                    length      : tsp00_Int4;
+                    VAR e       : tgg00_BasisError);
+ 
+        PROCEDURE
+              SAPDB_PascalForcedFill (
+                    size        : tsp00_Int4;
+                    m           : tsp00_MoveObjPtr;
+                    pos         : tsp00_Int4;
+                    len         : tsp00_Int4;
+                    fillchar    : char);
+ 
+        PROCEDURE
+              SAPDB_PascalForcedMove (
+                    source_upb  : tsp00_Int4;
+                    destin_upb  : tsp00_Int4;
+                    source      : tsp00_MoveObjPtr;
+                    source_pos  : tsp00_Int4;
+                    destin      : tsp00_MoveObjPtr;
+                    destin_pos  : tsp00_Int4;
+                    length      : tsp00_Int4);
+ 
+        PROCEDURE
+              SAPDB_PascalForcedOverlappingMove (
+                    source_upb  : tsp00_Int4;
+                    destin_upb  : tsp00_Int4;
+                    source      : tsp00_MoveObjPtr;
+                    source_pos  : tsp00_Int4;
+                    destin      : tsp00_MoveObjPtr;
+                    destin_pos  : tsp00_Int4;
+                    length      : tsp00_Int4);
+ 
+        PROCEDURE
+              g10mv (
+                    mod_id      : tsp00_C6;
+                    mod_num     : tsp00_Int4;
+                    source_upb  : tsp00_Int4;
+                    dest_upb    : tsp00_Int4;
+                    source      : tsp00_MoveObjPtr;
+                    src_pos     : tsp00_Int4;
+                    destin      : tsp00_MoveObjPtr;
+                    dest_pos    : tsp00_Int4;
+                    length      : tsp00_Int4;
+                    VAR e       : tgg00_BasisError);
+ 
+        PROCEDURE
+              s10mv (
+                    source_upb  : tsp00_Int4;
+                    destin_upb  : tsp00_Int4;
+                    source      : tsp00_MoveObjPtr;
+                    source_pos  : tsp00_Int4;
+                    destin      : tsp00_MoveObjPtr;
+                    destin_pos  : tsp00_Int4;
+                    length      : tsp00_Int4);
+ 
+      ------------------------------ 
+ 
+        FROM
+              GET-Conversions : VSP40;
+ 
+        PROCEDURE
+              s40glint (
+                    VAR buf  : tgg00_RecBody;
+                    pos      : tsp00_Int4;
+                    len      : integer;
+                    VAR dest : tsp00_Int4;
+                    VAR res  : tsp00_NumError);
+ 
+      ------------------------------ 
+ 
+        FROM
+              PUT-Conversions : VSP41;
+ 
+        PROCEDURE
+              s41plint (
+                    VAR buf : tsp00_Buf;
+                    pos      : tsp00_Int4;
+                    len      : integer;
+                    frac     : integer;
+                    source   : tsp00_Int4;
+                    VAR res  : tsp00_NumError);
+ 
+      ------------------------------ 
+ 
+        FROM
+              RTE_kernel : VEN101;
+ 
+        PROCEDURE
+              vtimestamp (VAR timestamp : tsp00_Timestamp);
+ 
+        PROCEDURE
+              vinsert_event (VAR event : tsp31_event_description );
+ 
+.CM *-END-* use -----------------------------------------
+***********************************************************
+ 
+Synonym :
+ 
+        PROCEDURE
+              a05identifier_get;
+ 
+              tsp00_MoveObj tsp00_KnlIdentifier
+ 
+        FUNCTION
+              s20or4a;
+ 
+              tsp00_MoveObj  tgg00_QualBuf
+ 
+        PROCEDURE
+              s40glint;
+ 
+              tsp00_MoveObj tgg00_RecBody
+ 
+        PROCEDURE
+              s41plint;
+ 
+              tsp00_MoveObj tsp00_Buf
+ 
+.CM *-END-* synonym -------------------------------------
+***********************************************************
+ 
+Specification:
+ 
+The table SYSSTATISTICS is used to import statistics into
+the kernel catalog :
+ 
+Table SYSSTATISTICS (
+   OWNER          CHAR(18),
+   TABLENAME      CHAR(18),
+   COLUMNNAME     CHAR(18),
+   INDEXNAME      CHAR(18),
+   PAGECOUNT      FIXED(10),
+   DISTINCTVALUES FIXED(10),
+   AVGLISTLEN     FIXED(10,1));
+ 
+.CM *-END-* specification -------------------------------
+***********************************************************
+.CM -lll-
+Code    :
+ 
+ 
+CONST
+      c_100_pct        = 100;
+      c_undefined      = -1;
+      c_not_used       = 0; (* h.b. PTS 1105036 *)
+      c_get_all        = true;
+      c_num_io_len     = 7; (* FIXED(10) *)
+      c_lock_exclusive = true;
+      c_load_stats     = true;
+ 
+TYPE
+      tak28_col_info = ARRAY[1..MAX_COL_PER_TAB_GG00] OF tak00_colinfo_ptr;
+ 
+      tak28_statlog_row = RECORD
+            slr_owner           : tsp00_KnlIdentifier;
+            slr_tablename       : tsp00_KnlIdentifier;
+            slr_tableid         : tgg00_Surrogate;
+            slr_columnname      : tsp00_KnlIdentifier;
+            slr_indexname       : tsp00_KnlIdentifier;
+            slr_executed_at     : tsp00_Timestamp;
+            slr_sample_pct      : tsp00_Int4;
+            slr_sample_row      : tsp00_Int4;
+            slr_execution_start : tsp00_Timestamp;
+            slr_execution_end   : tsp00_Timestamp;
+            slr_session         : tgg91_SessionNo;
+            slr_termid          : tsp00_TermId;
+            slr_pages_known     : tsp00_Int4;
+            slr_pages_found     : tsp00_Int4;
+            slr_seqno           : tsp00_Int4;
+      END;
+ 
+ 
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28assign_col_info (
+            VAR acv      : tak_all_command_glob;
+            base_ptr     : tak_sysbufferaddress;
+            VAR stat_buf : tak_sysbufferaddress;
+            colno        : integer;
+            dist_values  : tsp00_Int4;
+            pages        : tsp00_Int4;
+            avg_lst_len  : tsp00_Int4);
+ 
+VAR
+      b_err       : tgg00_BasisError;
+      sysk        : tgg00_SysInfoKey;
+ 
+BEGIN
+&ifdef trace
+t01int4 (ak_sem, 'colno       ', colno);
+t01int4 (ak_sem, 'dist_values ', dist_values);
+t01int4 (ak_sem, 'pages       ', pages);
+t01int4 (ak_sem, 'avg_lst_len ', avg_lst_len);
+&endif
+sysk           := base_ptr^.syskey;
+sysk.sentrytyp := cak_estatistics;
+a10_fix_len_get_sysinfo (acv, sysk, d_fix,
+      sizeof (tak_statisticsinfo) - (MAX_COL_STATS_AK00 - 1) *
+      sizeof (tak_col_stats),
+      sizeof (tak_col_stats), stat_buf, b_err);
+IF  acv.a_returncode = 0
+THEN
+    BEGIN
+    IF  stat_buf^.b_sl <
+        sizeof (tak_statisticsinfo) - (MAX_COL_STATS_AK00 - 1) *
+        sizeof (tak_col_stats)
+    THEN
+        a10_fix_len_get_sysinfo (acv, sysk, d_fix, 0,
+              sizeof (tak_statisticsinfo) - (MAX_COL_STATS_AK00 - 1) *
+              sizeof (tak_col_stats) - stat_buf^.b_sl,
+              stat_buf, b_err);
+    (*ENDIF*) 
+    END;
+(*ENDIF*) 
+IF  acv.a_returncode = 0
+THEN
+    a28set_col_info( stat_buf^.sstatistics,
+          colno, dist_values, pages, avg_lst_len );
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28cnt_values (
+            VAR acv         : tak_all_command_glob;
+            VAR statlog_row : tak28_statlog_row;
+            VAR stat_buf    : tak_sysbufferaddress;
+            col_cnt         : integer;
+            VAR col_info    : tak28_col_info;
+            sample_rows     : tsp00_Int4;
+            sample_pct      : integer);
+ 
+VAR
+      b_err       : tgg00_BasisError;
+      ix          : integer;
+ 
+BEGIN
+(* constructs a message buffer, that describes the columns *)
+(* whose values are to be counted.                         *)
+(* The message buffer is sent to the KB Layer. As the      *)
+(* result, the number of different values are returned for *)
+(* the required columns. These values are inserted into    *)
+(* the corresponding column catalog information            *)
+WITH acv DO
+    BEGIN
+    a06a_mblock_init (acv,
+          m_column_statistic, mm_clear, a_p_arr1.pbasep^.sbase.btreeid);
+    ak28ColStatinfo (acv, a_mblock, a_p_arr1.pbasep,
+          a_into_tree, sample_rows, sample_pct);
+    a_mblock.mb_qual^.mcol_pos := 1;
+    FOR ix := 1 TO col_cnt DO
+        WITH a_mblock, mb_qual^ DO
+            mb_st^ [mcol_pos + ix - 1] := col_info[ix]^.ccolstack;
+        (*ENDWITH*) 
+    (*ENDFOR*) 
+    a_mblock.mb_qual^.mcol_cnt    := col_cnt;
+    a_mblock.mb_qual^.mfirst_free := a_mblock.mb_qual^.mcol_cnt + 1;
+    vtimestamp (statlog_row.slr_execution_start);
+    a06rsend_mess_buf (acv, a_mblock, cak_return_req, b_err);
+    vtimestamp (statlog_row.slr_execution_end);
+    IF  b_err <> e_ok
+    THEN
+        a07_b_put_error (acv, b_err, 1)
+    ELSE
+        WITH stat_buf^.sstatistics DO
+            BEGIN
+            sti_pages := a_mblock.mb_data^.mbp_ColStat.ColStatNumberOfLeaves_gg00;
+            sti_rows  := a_mblock.mb_data^.mbp_ColStat.ColStatNumberOfRecords_gg00;
+            statlog_row.slr_indexname := a01_il_b_identifier;
+            FOR ix := 1 TO col_cnt DO
+                BEGIN
+                a061get_colname (col_info[ix]^, statlog_row.slr_columnname);
+                ak28insert_statlog (acv, statlog_row, NOT c_load_stats);
+                IF  acv.a_returncode = 0
+                THEN
+                    ak28assign_col_info (acv, a_p_arr1.pbasep,
+                          stat_buf, col_info[ix]^.cextcolno,
+                          a_mblock.mb_data^.mbp_ColStat.ColStatDistValues_gg00[ix],
+                          cak_is_undefined, cak_is_undefined)
+                (*ENDIF*) 
+                END
+            (*ENDFOR*) 
+            END;
+        (*ENDWITH*) 
+    (*ENDIF*) 
+    END;
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+FUNCTION
+      ak28col_stat_required (
+            VAR acv                  : tak_all_command_glob;
+            VAR col_cnt              : integer;
+            VAR col_in_sysstatistics : integer;
+            VAR col_info : tak28_col_info) : boolean;
+ 
+CONST
+      c_inclusive = true;
+ 
+VAR
+      stat_rec_found : boolean;
+      b_err          : tgg00_BasisError;
+      colname_pos    : integer;
+      ix             : integer;
+      col_set        : tak_columnset;
+      col_name       : tsp00_KnlIdentifier;
+      Owner          : tsp00_KnlIdentifier;
+      pOwner         : ^tsp00_KnlIdentifier;
+      pTablen        : ^tsp00_KnlIdentifier;
+      statistics     : tak_column_statistics;
+      lkey           : tgg00_Lkey;
+      Rec            : tgg00_Rec;
+      htreeid        : tgg00_FileId;
+ 
+BEGIN
+WITH acv DO
+    BEGIN
+    col_cnt              := 0;
+    col_in_sysstatistics := 0;
+    col_set              := [];
+    IF  (a28updstatwanted_tree.fileName_gg00 <> cgg_zero_fn)
+    THEN
+        BEGIN
+        htreeid := a28updstatwanted_tree;
+        a06determine_username (acv, a_p_arr1.pbasep^.sbase.bauthid, Owner);
+        ak28BuildUpdStatWantedKey (lkey, Owner,
+              a_p_arr1.pbasep^.sbase.btablen^, a01_il_b_identifier);
+        pOwner  := @Rec.recKey_gg00.k[2];
+        pTablen := @Rec.recKey_gg00.k[1 + sizeof(Owner) + 1 + 1];
+        colname_pos := 1 + sizeof(Owner) +
+              1 + sizeof(a_p_arr1.pbasep^.sbase.btablen^) + 1 + 1;
+        REPEAT
+            b02next_record (acv.a_transinf.tri_trans, a28updstatwanted_tree,
+                  lkey, NOT c_inclusive, Rec);
+            IF  acv.a_transinf.tri_trans.trError_gg00 = e_key_not_found
+            THEN
+                BEGIN
+                IF  (pOwner^  <> Owner) OR
+                    (pTablen^ <> a_p_arr1.pbasep^.sbase.btablen^)
+                THEN
+                    b_err := e_no_next_record
+                ELSE
+                    b_err := e_ok
+                (*ENDIF*) 
+                END
+            ELSE
+                b_err := e_no_next_record;
+            (*ENDIF*) 
+            IF  b_err = e_ok
+            THEN
+                BEGIN
+                col_cnt  := col_cnt + 1;
+                col_name := a01_il_b_identifier;
+                g10mv ('VAK28 ',   1,    
+                      sizeof (Rec.recKey_gg00.k), sizeof (col_name),
+                      @Rec.recKey_gg00.k, colname_pos,
+                      @col_name, 1, Rec.recKey_gg00.len - colname_pos + 1,
+                      a_returncode);
+                IF  a061exist_columnname (a_p_arr1.pbasep^.sbase,
+                    col_name, col_info[col_cnt])
+                THEN
+                    col_set := col_set +
+                          [col_info[col_cnt]^.creccolno]
+                ELSE
+                    col_cnt := col_cnt - 1;
+                (*ENDIF*) 
+                b02del_record (acv.a_transinf.tri_trans,
+                      a28updstatwanted_tree, Rec.recKey_gg00);
+                b_err := acv.a_transinf.tri_trans.trError_gg00
+                END;
+            (*ENDIF*) 
+        UNTIL
+            (b_err <> e_ok) OR (a_returncode <> 0);
+        (*ENDREPEAT*) 
+        (* errors are ignored !! *)
+        END;
+    (*ENDIF*) 
+    col_in_sysstatistics := col_cnt;
+    (* PTS 1115043 E.Z. *)
+    stat_rec_found := false;
+    a28column_statistics (acv, a_p_arr1.pbasep,
+          a_p_arr1.pbasep^.sbase.bcolumn[a_p_arr1.pbasep^.sbase.bfirstindex]^,
+          statistics, stat_rec_found);
+    IF  stat_rec_found
+    THEN
+        WITH a_p_arr1.pbasep^.sbase DO
+            FOR ix := bfirstindex TO blastindex DO
+                BEGIN
+                WITH bcolumn[ix]^ DO
+                    IF  NOT (creccolno in col_set)
+                        AND
+                        (NOT (ctkey in ccolpropset) OR
+                        (bkeycolcount > 1))
+                    THEN
+                        BEGIN
+                        a28column_statistics (acv, a_p_arr1.pbasep,
+                              bcolumn[ix]^, statistics,stat_rec_found);
+                        IF  statistics.c_values > cak_is_undefined
+                        THEN
+                            BEGIN
+                            col_cnt           := col_cnt + 1;
+                            col_info[col_cnt] := bcolumn[ix]
+                            END;
+                        (*ENDIF*) 
+                        END
+                    (*ENDIF*) 
+                (*ENDWITH*) 
+                END;
+            (*ENDFOR*) 
+        (*ENDWITH*) 
+    (*ENDIF*) 
+    ak28col_stat_required := (col_cnt > 0)
+    END;
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28init_statlog_row (
+            VAR acv         : tak_all_command_glob;
+            VAR baserec     : tak_baserecord;
+            sample_pct      : tsp00_Int4;
+            sample_rows     : tsp00_Int4;
+            VAR statlog_row : tak28_statlog_row);
+ 
+BEGIN
+WITH statlog_row DO
+    BEGIN
+    a06determine_username( acv, baserec.bauthid, slr_owner );
+    slr_tablename       := baserec.btablen^;
+    slr_tableid         := baserec.bsurrogate;
+    slr_columnname      := a01_il_b_identifier;
+    slr_indexname       := a01_il_b_identifier;
+    vtimestamp( slr_executed_at );
+    slr_execution_start := slr_executed_at;
+    slr_execution_end   := slr_executed_at;
+    slr_sample_pct      := sample_pct;
+    slr_sample_row      := sample_rows;
+    slr_session         := acv.a_transinf.tri_trans.trSessionId_gg00;
+    slr_termid          := acv.a_acc_termid;
+    slr_pages_known     := cak_is_undefined;
+    slr_pages_found     := cak_is_undefined;
+    slr_seqno           := 0;
+    END;
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28insert_statlog (
+            VAR acv         : tak_all_command_glob;
+            VAR statlog_row : tak28_statlog_row;
+            load_stats      : boolean);
+ 
+VAR
+      exit_loop    : boolean;
+      b_err        : tgg00_BasisError;
+      m_type       : tgg00_MessType;
+      defined_byte : char;
+      ix           : integer;
+      power        : tsp00_Int4;
+      session_int  : tsp00_Int4;
+      mblock       : tgg00_MessBlock;
+      stack        : ARRAY[0..1] OF tgg00_StackEntry;
+      qual         : tgg00_QualBuf;
+      data         : tgg00_Rec;
+ 
+BEGIN
+(* PTS 1104302 E.Z. *)
+IF  (a28statlog_tree.fileRoot_gg00 <> NIL_PAGE_NO_GG00) AND
+    (acv.a_returncode = 0)
+THEN
+    BEGIN
+    (* insert a row into table SYSUPDSTATLOG *)
+    m_type := m_update_rec;
+    (* ADIS 1000682, insert first, if duplicate key ==> update *)
+    REPEAT
+        exit_loop := true;
+        g01mblock_init (acv.a_transinf.tri_trans,
+              m_type, mm_nil, mblock);
+        g01stack_init    (mblock, @stack, sizeof (stack), @qual, sizeof (qual));
+        g01datapart_init (mblock, @data, sizeof (data));
+        WITH mblock DO
+            BEGIN
+            mb_qual^.mtree                   := a28statlog_tree;
+            mb_qual^.mtree.fileHandling_gg00 := [hsNoWait_egg00]
+            END;
+        (*ENDWITH*) 
+        (* PTS 1105449 E.Z. *)
+        IF  g01unicode
+        THEN
+            defined_byte := csp_unicode_def_byte
+        ELSE
+            defined_byte := csp_ascii_blank;
+        (*ENDIF*) 
+        mblock.mb_data^.mbp_buf[cgg_rec_key_offset+1] := defined_byte;
+        g10mv ('VAK28 ',   2,    
+              sizeof (statlog_row.slr_owner), mblock.mb_data_size,
+              @statlog_row.slr_owner, 1, @mblock.mb_data^.mbp_rec.buf,
+              cgg_rec_key_offset + 2, sizeof (statlog_row.slr_owner),
+              acv.a_returncode);
+        mblock.mb_data^.mbp_rec.len :=
+              cgg_rec_key_offset + 1 + sizeof (statlog_row.slr_owner);
+        mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+1] := defined_byte;
+        g10mv ('VAK28 ',   3,    
+              sizeof (statlog_row.slr_tablename), mblock.mb_data_size,
+              @statlog_row.slr_tablename, 1, @mblock.mb_data^.mbp_rec.buf,
+              mblock.mb_data^.mbp_rec.len + 2, sizeof (statlog_row.slr_tablename),
+              acv.a_returncode);
+        mblock.mb_data^.mbp_rec.len :=   mblock.mb_data^.mbp_rec.len +
+              1 + sizeof (statlog_row.slr_tablename);
+        IF  m_type = m_update_rec
+        THEN
+            statlog_row.slr_seqno := statlog_row.slr_seqno + 1;
+        (*ENDIF*) 
+        ak28put_number    (mblock, statlog_row.slr_seqno, 5);
+        WHILE (mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len] = chr(0)) DO
+            mblock.mb_data^.mbp_rec.len := mblock.mb_data^.mbp_rec.len - 1;
+        (*ENDWHILE*) 
+        mblock.mb_data^.mbp_rec.keylen :=
+              mblock.mb_data^.mbp_rec.len - cgg_rec_key_offset;
+        (*================= end of key construction ================*)
+        mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+1] :=
+              csp_defined_byte;
+        g10mv ('VAK28 ',   4,    
+              sizeof (statlog_row.slr_tableid), mblock.mb_data_size,
+              @statlog_row.slr_tableid, 1, @mblock.mb_data^.mbp_rec.buf,
+              mblock.mb_data^.mbp_rec.len + 2, sizeof (statlog_row.slr_tableid),
+              acv.a_returncode);
+        mblock.mb_data^.mbp_rec.len := mblock.mb_data^.mbp_rec.len + 1 +
+              sizeof (statlog_row.slr_tableid);
+        ak28put_timestamp (mblock, statlog_row.slr_executed_at);
+        mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+1] :=
+              csp_ascii_blank;
+        IF  load_stats
+        THEN
+            BEGIN
+            mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+2] := 'Y';
+            mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+3] := 'E';
+            mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+4] := 'S';
+            mblock.mb_data^.mbp_rec.len := mblock.mb_data^.mbp_rec.len + 4;
+            END
+        ELSE
+            BEGIN
+            mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+2] := 'N';
+            mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+3] := 'O';
+            mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+4] := ' ';
+            mblock.mb_data^.mbp_rec.len := mblock.mb_data^.mbp_rec.len + 4;
+            END;
+        (*ENDIF*) 
+        ak28put_number    (mblock, statlog_row.slr_sample_pct, 3);
+        ak28put_number    (mblock, statlog_row.slr_sample_row, 10);
+        ak28put_timestamp (mblock, statlog_row.slr_execution_start);
+        ak28put_timestamp (mblock, statlog_row.slr_execution_end);
+        power       := 1;
+        session_int := 0;
+        FOR ix := sizeof (statlog_row.slr_session) DOWNTO 1 DO
+            BEGIN
+            session_int := session_int +
+                  ord (statlog_row.slr_session.ci4_gg00[ix]) * power;
+            power := power * 256
+            END;
+        (*ENDFOR*) 
+        ak28put_number    (mblock, session_int, 10);
+        mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+1] :=
+              csp_ascii_blank;
+        g10mv ('VAK28 ',   5,    
+              sizeof (statlog_row.slr_termid), mblock.mb_data_size,
+              @statlog_row.slr_termid, 1, @mblock.mb_data^.mbp_rec.buf,
+              mblock.mb_data^.mbp_rec.len + 2, sizeof (statlog_row.slr_termid),
+              acv.a_returncode);
+        mblock.mb_data^.mbp_rec.len :=   mblock.mb_data^.mbp_rec.len +
+              1 + sizeof (statlog_row.slr_termid);
+        ak28put_number (mblock, statlog_row.slr_pages_known, 10);
+        ak28put_number (mblock, statlog_row.slr_pages_found, 10);
+        mblock.mb_data^.mbp_varcol_offset := mblock.mb_data^.mbp_rec.len -
+              cgg_rec_key_offset - mblock.mb_data^.mbp_rec.keylen;
+        mblock.mb_data^.mbp_varcol_cnt    := 2;
+        ak28put_column (acv, mblock, statlog_row.slr_columnname);
+        ak28put_column (acv, mblock, statlog_row.slr_indexname);
+        mblock.mb_data_len := mblock.mb_data^.mbp_rec.len;
+        mblock.mb_qual_len := mblock.mb_qual_len + sizeof (stack[0]);
+        a06lsend_mess_buf (acv, mblock, false, b_err);
+        IF  (b_err = e_key_not_found) AND (m_type = m_update_rec)
+        THEN
+            BEGIN
+            exit_loop := false;
+            m_type    := m_insert
+            END;
+        (*ENDIF*) 
+    UNTIL
+        exit_loop;
+    (*ENDREPEAT*) 
+    END;
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+FUNCTION
+      ak28locked_trans (VAR acv : tak_all_command_glob) : boolean;
+ 
+VAR
+      is_locked  : boolean;
+ 
+BEGIN
+WITH acv DO
+    BEGIN
+    is_locked := k50oms_have_obj_locks
+          (a_transinf.tri_trans.trIndex_gg00); (* PTS 1001485 UH 19980910 *)
+    IF  tsLocked_egg00 in a_transinf.tri_trans.trState_gg00
+    THEN
+        is_locked := true;
+    (*ENDIF*) 
+    ak28locked_trans := is_locked
+    END;
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28lock_stat_catalog_rec (
+            VAR acv       : tak_all_command_glob;
+            base_ptr      : tak_sysbufferaddress;
+            lockExclusive : boolean;
+            VAR stat_buf  : tak_sysbufferaddress;
+            VAR b_err     : tgg00_BasisError);
+ 
+VAR
+      sysk     : tgg00_SysInfoKey;
+ 
+BEGIN
+sysk           := base_ptr^.syskey;
+sysk.sentrytyp := cak_estatistics;
+a06a_mblock_init( acv, m_lock, mm_nil, g01tabid.sys2_cat );
+acv.a_mblock.mb_qual^.mlock_cnt := 2;
+WITH acv.a_mblock.mb_qual^.mlock[ 1 ] DO
+    BEGIN
+    (* set update statistics lock before lock on catalog record, otherwise  *)
+    (* a second update statistics operation on the same table would prevent *)
+    (* the first one from writing its result to the catalog                 *)
+    lockTabId_gg00  := base_ptr^.sbase.btreeid.fileTabId_gg00;
+    lockSite_gg00   := cgg_zero_c2;
+    lockMode_gg00   := lckRowExcl_egg00;
+    lockState_gg00  := [];
+    lockKeyLen_gg00 := 1;
+    lockKeyPos_gg00 := sysk.skeylen + 1;
+    acv.a_mblock.mb_data^.
+          mbp_buf[ cgg_rec_key_offset + lockKeyPos_gg00 ] := chr( 1 );
+    acv.a_mblock.mb_data_len := cgg_rec_key_offset + sysk.skeylen + 1;
+    acv.a_mblock.mb_qual_len :=
+          MB_PART1_LOCKHEAD_MXGG04 + 2 * LOCK_MXGG04;
+    END;
+(*ENDWITH*) 
+WITH acv.a_mblock.mb_qual^.mlock[ 2 ] DO
+    BEGIN
+    lockTabId_gg00  := g01tabid.sys2_cat.fileTabId_gg00;
+    lockSite_gg00   := cgg_zero_c2;
+    IF  lockExclusive
+    THEN
+        lockMode_gg00   := lckRowExcl_egg00
+    ELSE
+        lockMode_gg00   := lckRowShare_egg00;
+    (*ENDIF*) 
+    lockState_gg00  := [];
+    lockKeyLen_gg00 := sysk.skeylen;
+    lockKeyPos_gg00 := 1;
+    g10mv ('VAK28 ',   6,    
+          sizeof( sysk.all ),
+          acv.a_mblock.mb_data_size, @sysk.all, 1,
+          @acv.a_mblock.mb_data^.mbp_buf, cgg_rec_key_offset + lockKeyPos_gg00,
+          sysk.skeylen, acv.a_returncode);
+    END;
+(*ENDWITH*) 
+a06rsend_mess_buf( acv, acv.a_mblock, cak_return_req, b_err );
+IF  ( b_err = e_ok )
+THEN
+    BEGIN
+    a10_fix_len_get_sysinfo( acv, sysk, d_fix,
+          sizeof( tak_statisticsinfo ) -
+          ( MAX_COL_STATS_AK00 * sizeof( tak_col_stats ) ),
+          0, stat_buf, b_err );
+    IF  ( b_err = e_sysinfo_not_found )
+    THEN (* this should never happen, emergency code *)
+        a10add_sysinfo( acv, stat_buf, b_err );
+    (*ENDIF*) 
+    END;
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28index_upd_statistics (
+            VAR acv               : tak_all_command_glob;
+            statlog_row           : tak28_statlog_row;
+            sample_rows           : tsp00_Int4;
+            sample_pct            : integer);
+ 
+VAR
+      _replace        : boolean;
+      _dummy_rows     : tsp00_Int4;
+      _b_err          : tgg00_BasisError;
+      _index_scan_rec : tak_index_scan_record;
+      _index_file_id  : tgg00_FileId;
+ 
+BEGIN
+_b_err := e_ok; (* h.b. PTS 1102319 *)
+IF  ( acv.a_p_arr1.pbasep^.sbase.bindexexist )
+THEN
+    BEGIN
+    (***************************************)
+    (*      update multiindex record       *)
+    (***************************************)
+    statlog_row.slr_columnname := a01_il_b_identifier;
+    _replace                   := false;
+    a24init_index_scan( acv, acv.a_p_arr1.pbasep^.sbase.bsurrogate,
+          _index_scan_rec );
+    WHILE a24next_named_index( acv, _index_scan_rec ) DO
+        WITH _index_scan_rec.isr_buf^.smindex.
+             indexdef[ _index_scan_rec.isr_index ] DO
+            BEGIN
+            IF  indexno <> 0
+            THEN
+                BEGIN
+&               ifdef trace
+                t01int4( ak_sem, 'upd_stat    ', indexno );
+&               endif
+                g04index_tree_build (acv.a_p_arr1.pbasep^.sbase.btreeid,
+                      _index_file_id, ord (icolstack[1].ecol_tab [1]));
+                vtimestamp (statlog_row.slr_execution_start);
+                bd03SimpleInvStatistics (acv.a_transinf.tri_trans,
+                      _index_file_id, ipages, _dummy_rows);
+                vtimestamp (statlog_row.slr_execution_end);
+                IF  ( _b_err <> e_ok )
+                THEN
+                    BEGIN (* h.b. PTS 1001421 *)
+&                   ifdef trace
+                    t01basis_error( ak_sem, 'upd_stat err', _b_err );
+&                   endif
+                    IF  ( _b_err <> e_file_not_accessible )
+                    THEN
+                        a07_b_put_error( acv, _b_err, 1 );
+                    (*ENDIF*) 
+                    END
+                ELSE
+                    BEGIN
+                    a24get_indexname( acv, _index_scan_rec.isr_buf,
+                          _index_scan_rec.isr_index,
+                          statlog_row.slr_indexname );
+                    ak28insert_statlog( acv, statlog_row, NOT c_load_stats );
+                    _replace := true;
+                    END;
+                (*ENDIF*) 
+                END;
+            (*ENDIF*) 
+            IF  ( _index_scan_rec.isr_index =
+                _index_scan_rec.isr_buf^.smindex.indexcount )
+                AND
+                _replace
+            THEN
+                BEGIN
+&               ifdef trace
+                t01int4 (ak_sem, 'index pages ', ipages );
+&               endif
+                _replace := false;
+                a10repl_sysinfo( acv, _index_scan_rec.isr_buf, _b_err );
+                IF  ( _b_err <> e_ok )
+                THEN
+                    a07_b_put_error( acv, _b_err, 1 );
+                (*ENDIF*) 
+                END;
+            (*ENDIF*) 
+            END;
+        (*ENDWITH*) 
+    (*ENDWHILE*) 
+    a24finish_index_scan( acv, _index_scan_rec );
+    END;
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28repl_statistics_rec (
+            VAR acv         : tak_all_command_glob;
+            base_ptr        : tak_sysbufferaddress;
+            stat_buf        : tak_sysbufferaddress);
+ 
+VAR
+      b_err  : tgg00_BasisError;
+      qual   : tgg00_QualBuf;
+      mblock : tgg00_MessBlock;
+ 
+BEGIN
+IF  stat_buf^.sstatistics.sti_pages <= 0
+THEN
+    stat_buf^.sstatistics.sti_pages := 1;
+(*ENDIF*) 
+stat_buf^.b_sl := sizeof (stat_buf^.sstatistics) -
+      sizeof (stat_buf^.sstatistics.sti_col_stats) +
+      stat_buf^.sstatistics.sti_col_cnt * sizeof (stat_buf^.sstatistics.sti_col_stats[1]);
+a10repl_sysinfo (acv, stat_buf, b_err);
+IF  b_err = e_ok
+THEN
+    BEGIN
+    IF  base_ptr^.sbase.btreeid.fileLeafNodes_gg00 <>
+        stat_buf^.sstatistics.sti_pages
+    THEN
+        BEGIN
+        (* old and new treeleafnodes are different, *)
+        (* inform KB                                *)
+        base_ptr^.sbase.btreeid.fileLeafNodes_gg00 :=
+              stat_buf^.sstatistics.sti_pages;
+        g01mblock_init (acv.a_transinf.tri_trans,
+              m_set, mm_pages, mblock);
+        g01stack_init  (mblock, NIL, 0, @qual, sizeof (qual));
+        mblock.mb_qual^.mtree := base_ptr^.sbase.btreeid;
+        a06rsend_mess_buf (acv,
+              mblock, cak_return_req, b_err)
+        END
+    (*ENDIF*) 
+    END;
+(*ENDIF*) 
+IF  b_err <> e_ok
+THEN
+    a07_b_put_error (acv, b_err, 1)
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28ColStatinfo (
+            VAR acv      : tak_all_command_glob;
+            VAR mblock   : tgg00_MessBlock;
+            base_ptr     : tak_sysbufferaddress;
+            sample_tree  : tgg00_FileId;
+            sample_rows  : tsp00_Int4;
+            sample_pct   : integer);
+ 
+CONST
+      c_sample = true;
+ 
+VAR
+      _b_err          : tgg00_BasisError;
+      _page_count     : tsp00_Int4;
+      _file_id        : tgg00_FileId;
+ 
+BEGIN
+mblock.mb_data_len                                      :=
+      sizeof(mblock.mb_data^.mbp_ColStat.ColStatCalculate_gg00)      +
+      sizeof(mblock.mb_data^.mbp_ColStat.ColStatNoSampleLeaves_gg00) +
+      sizeof(mblock.mb_data^.mbp_ColStat.ColStatTreeId_gg00)         +
+      sizeof(mblock.mb_data^.mbp_ColStat.ColStatFill1_gg00)          +
+      sizeof(mblock.mb_data^.mbp_ColStat.ColStatFill2_gg00);
+mblock.mb_qual^.mtree.fileLeafNodes_gg00               := cgg_nil_leafnodes;
+mblock.mb_data^.mbp_ColStat.ColStatTreeId_gg00         := sample_tree;
+mblock.mb_data^.mbp_ColStat.ColStatNoSampleLeaves_gg00 := 0;
+mblock.mb_data^.mbp_ColStat.ColStatFill1_gg00          := false;
+mblock.mb_data^.mbp_ColStat.ColStatFill2_gg00          := 0;
+(* calculate number of sample leaves from percent or row specification *)
+mblock.mb_data^.mbp_ColStat.ColStatCalculate_gg00 :=
+      (sample_pct = c_100_pct)                                     OR
+      ((sample_rows = c_undefined) AND (sample_pct = c_undefined)) OR
+      ((sample_rows = c_not_used) AND (sample_pct = c_not_used));
+IF  NOT mblock.mb_data^.mbp_ColStat.ColStatCalculate_gg00
+THEN
+    BEGIN
+    _file_id                    := base_ptr^.sbase.btreeid;
+    _file_id.fileLeafNodes_gg00 := cgg_nil_leafnodes; (* no leaf node check *)
+    IF  sample_rows > 0
+    THEN
+        BEGIN
+        (* PTS 1118179
+              Data Access handles sample pages so we have to calculate *)
+        mblock.mb_data^.mbp_ColStat.ColStatNoSampleLeaves_gg00 :=
+              sample_rows DIV (cak_page80percent DIV base_ptr^.sbase.bavgrowlen);
+        a06get_page_cnt (acv, _file_id, c_sample, _page_count, _b_err);
+        IF  _b_err = e_ok
+        THEN
+            BEGIN
+            IF  _page_count < mblock.mb_data^.mbp_ColStat.ColStatNoSampleLeaves_gg00
+            THEN
+                mblock.mb_data^.mbp_ColStat.ColStatCalculate_gg00 := true;
+            (*ENDIF*) 
+            END
+        ELSE
+            a07_b_put_error (acv, _b_err, 1);
+        (*ENDIF*) 
+        END
+    ELSE
+        BEGIN
+        a06get_page_cnt (acv, _file_id, c_sample, _page_count, _b_err);
+        IF  _b_err <> e_ok
+        THEN
+            a07_b_put_error (acv, _b_err, 1);
+        (*ENDIF*) 
+        IF  acv.a_returncode = 0
+        THEN
+            mblock.mb_data^.mbp_ColStat.ColStatNoSampleLeaves_gg00 :=
+                  _page_count * sample_pct DIV 100;
+        (*ENDIF*) 
+        END;
+    (*ENDIF*) 
+    IF   mblock.mb_data^.mbp_ColStat.ColStatNoSampleLeaves_gg00 = 0
+    THEN
+        mblock.mb_data^.mbp_ColStat.ColStatCalculate_gg00 := true;
+    (*ENDIF*) 
+    END;
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28interpret_sample_info (
+            VAR acv          : tak_all_command_glob;
+            base_ptr         : tak_sysbufferaddress;
+            sample_rows      : tsp00_Int4;
+            sample_pct       : integer;
+            VAR calculate    : boolean;
+            VAR sample_pages : integer);
+ 
+CONST
+      c_sample = true;
+ 
+VAR
+      _b_err          : tgg00_BasisError;
+      _page_count     : tsp00_Int4;
+ 
+BEGIN (* PTS 1118179 *)
+calculate :=
+      (sample_pct = c_100_pct)                                     OR
+      ((sample_rows = c_undefined) AND (sample_pct = c_undefined)) OR
+      ((sample_rows = c_not_used) AND (sample_pct = c_not_used));
+IF  NOT  calculate
+THEN
+    IF  sample_rows > 0
+    THEN
+        sample_pages :=
+              (sample_rows DIV
+              (cak_page80percent DIV base_ptr^.sbase.bavgrowlen + 1) + 1)
+    ELSE
+        BEGIN
+        a06get_page_cnt (acv, base_ptr^.sbase.btreeid, c_sample, _page_count, _b_err);
+        IF  _b_err <> e_ok
+        THEN
+            a07_b_put_error (acv, _b_err, 1);
+        (*ENDIF*) 
+        IF  (acv.a_returncode = 0)
+        THEN
+            sample_pages := _page_count * sample_pct DIV 100;
+        (*ENDIF*) 
+        IF  sample_pages < 1 (* PTS 1118261 *)
+        THEN
+            sample_pages := 1;
+        (*ENDIF*) 
+        END;
+    (*ENDIF*) 
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28sample_info (
+            VAR mblock  : tgg00_MessBlock;
+            sample_rows : tsp00_Int4;
+            sample_pct  : integer);
+ 
+BEGIN
+WITH mblock, mb_data^.mbp_sample DO
+    BEGIN
+    mb_qual^.mtree.fileLeafNodes_gg00 := cgg_nil_leafnodes;
+    sam_tree_id                       := b01niltree_id;
+    sam_rows                          := sample_rows;
+    sam_percent                       := sample_pct;
+    sam_with_long                     := false; (* PTS 1115096 *)
+    sam_fill1                         := false;
+    sam_fill2                         := 0;
+    mb_data_len := sizeof (sam_tree_id) +
+          sizeof (sam_rows) + sizeof (sam_percent)
+    END;
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28upd_column_statistics (
+            VAR acv     : tak_all_command_glob;
+            sample_rows : tsp00_Int4;
+            sample_pct  : integer);
+ 
+VAR
+      selectivity    : boolean;
+      all_columns    : boolean;
+      ignore         : boolean;
+      b_err          : tgg00_BasisError;
+      isample_rows   : tsp00_Int4;
+      isample_pct    : integer;
+      stat_buf       : tak_sysbufferaddress;
+      index_name     : tsp00_KnlIdentifier;
+      statlog_row    : tak28_statlog_row;
+      a41v           : tak40_show_glob;
+ 
+BEGIN
+WITH acv, a41v DO
+    BEGIN
+    isample_rows      := c_not_used; (* h.b. PTS 1105036 *)
+    isample_pct       := c_not_used;
+    a41v.a4ti         := 1;
+    a41v.a4authname   := a01_il_b_identifier;
+    a41v.a4tablen     := a01_il_b_identifier;
+    a41v.a4coln       := a01_il_b_identifier;
+    a41v.a4sh_kind    := sh_no_kind;
+    selectivity       := true;
+    all_columns       := false;
+    a42index_inf_to_messbuf (acv,
+          a_mblock, a41v, index_name, selectivity, false);
+    a_p_arr1 := a4p_arr;
+&   ifdef trace
+    t01int4 (ak_sem, 'a4ti        ', a4ti);
+&   endif
+    IF  (a_returncode =
+        a07_return_code (e_column_not_indexed, a_sqlmode)) OR
+        ((a4ti <> 0) AND (a_returncode = 0))
+    THEN
+        BEGIN
+        a_returncode := 0;
+        WITH a4col_ptr^ DO
+            IF  (cdatatyp in [ dstra, dstrb, dstruni,
+                dlonga, dlongb, dlonguni ])
+            THEN
+                a07_b_put_error (acv, e_command_for_string_not_allow, 1)
+            (*ENDIF*) 
+        (*ENDWITH*) 
+        END
+    ELSE
+        IF  (a_returncode =
+            a07_return_code (e_unknown_columnname, a_sqlmode)) AND
+            (a4coln = a01_i_asterisk)
+        THEN
+            BEGIN
+            (* UPDATE STAT COLUMN ( * ) FOR <table name> *)
+            a_returncode := 0;
+            all_columns := true
+            END;
+        (*ENDIF*) 
+    (*ENDIF*) 
+    IF  ( a_returncode = 0 ) AND
+        ( acv.a_p_arr1.pbasep^.sbase.btreeid.fileTfn_gg00 <> tfnTemp_egg00 )
+    THEN
+        IF  ftsArchive_egg00 in acv.a_p_arr1.pbasep^.sbase.btreeid.fileType_gg00
+        THEN
+            a07_b_put_error (acv, e_invalid_tabletype, 1)
+        ELSE
+            BEGIN
+            ignore := false;
+            (* PTS 1103579 E.Z. *)
+            IF  sample_pct = c_undefined
+            THEN
+                WITH a_p_arr1.pbasep^.sbase DO
+                    BEGIN
+                    (* estimate with values from                      *)
+                    (* <sample definition> during <create table>      *)
+                    (* bsample < 0 indicates sample percent was given *)
+                    IF  bsample = 0
+                    THEN
+                        ignore := true
+                    ELSE
+                        IF  bsample < 0
+                        THEN
+                            isample_pct := -bsample
+                        ELSE
+                            isample_rows := bsample
+                        (*ENDIF*) 
+                    (*ENDIF*) 
+                    END
+                (*ENDWITH*) 
+            ELSE
+                BEGIN
+                isample_rows := sample_rows;
+                isample_pct  := sample_pct;
+                END;
+            (*ENDIF*) 
+            IF  NOT ignore
+            THEN
+                BEGIN
+                ak28init_statlog_row (acv,
+                      a_p_arr1.pbasep^.sbase, isample_pct, isample_rows, statlog_row);
+                ak28lock_stat_catalog_rec (acv,
+                      a_p_arr1.pbasep, NOT c_lock_exclusive, stat_buf, b_err);
+                IF  b_err <> e_ok
+                THEN
+                    a07_b_put_error (acv, b_err, 1);
+                (*ENDIF*) 
+                IF  a_returncode = 0
+                THEN
+                    BEGIN
+                    ak28value_cnt (acv, a41v, statlog_row, stat_buf,
+                          isample_rows, isample_pct, all_columns);
+                    END;
+                (*ENDIF*) 
+                IF  a_returncode = 0
+                THEN
+                    ak28repl_statistics_rec (acv,
+                          a_p_arr1.pbasep, stat_buf);
+                (*ENDIF*) 
+                IF  a_returncode = 0
+                THEN
+                    a52_ex_commit_rollback (acv, m_commit, false, false)
+                (*ENDIF*) 
+                END;
+            (*ENDIF*) 
+            END;
+        (*ENDIF*) 
+    (*ENDIF*) 
+    END;
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28update_statistics (
+            VAR acv           : tak_all_command_glob;
+            onlyUpdStatWanted : boolean;
+            sample_rows       : tsp00_Int4;
+            sample_pct        : integer);
+ 
+VAR
+      a41v : tak40_show_glob;
+ 
+BEGIN
+&ifdef trace
+t01int4 (ak_sem, 'sample_rows ', sample_rows);
+t01int4 (ak_sem, 'sample_pct  ', sample_pct);
+&endif
+a41init_show_glob( a41v, acv.a_cmd_packet_header.sp1h_mess_code );
+a41v.a4ti := acv.a_ap_tree^[ 0 ].n_lo_level;
+acv.a_ap_tree^[acv.a_ap_tree^[ 0 ].n_lo_level].n_subproc :=
+      cak_i_statistics;
+a45_call_semantic( acv, a41v, onlyUpdStatWanted, sample_rows, sample_pct );
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28value_cnt (
+            VAR acv         : tak_all_command_glob;
+            VAR a41v        : tak40_show_glob;
+            VAR statlog_row : tak28_statlog_row;
+            VAR stat_buf    : tak_sysbufferaddress;
+            sample_rows     : tsp00_Int4;
+            sample_pct      : integer;
+            all_columns     : boolean);
+ 
+VAR
+      jx         : integer;
+      col_cnt    : integer;
+      pos        : integer;
+      col_info   : tak28_col_info;
+ 
+BEGIN
+WITH acv, a41v DO
+    BEGIN
+    IF  all_columns
+    THEN
+        BEGIN
+        col_cnt := 0;
+        WITH a_p_arr1.pbasep^.sbase DO
+            FOR jx := bfirstindex TO blastindex DO
+                WITH bcolumn[jx]^ DO
+                    IF  NOT (cdatatyp in
+                        [ dstra, dstrb, dstruni,
+                        dlonga, dlongb, dlonguni ])
+                        AND
+                        (* PTS 1110277 E.Z. *)
+                        ((ccolstack.etype <> st_varlongchar) OR
+                        ( ccolstack.elen_var <= MAX_KEYLEN_GG00))
+                    THEN
+                        BEGIN
+                        col_cnt := col_cnt + 1;
+                        col_info[col_cnt] := bcolumn[jx]
+                        END;
+                    (*ENDIF*) 
+                (*ENDWITH*) 
+            (*ENDFOR*) 
+        (*ENDWITH*) 
+        END
+    ELSE
+        BEGIN
+        col_info[1] := a4col_ptr;
+        col_cnt     := 1;
+        WHILE a4ti <> 0 DO
+            BEGIN
+            (* inspect column list *)
+            WITH a_ap_tree^[a4ti] DO
+                BEGIN
+                a05identifier_get (acv, a4ti, sizeof (a4coln), a4coln);
+                pos  := n_pos;
+                a4ti := n_sa_level
+                END;
+            (*ENDWITH*) 
+            col_cnt := col_cnt + 1;
+            IF  a061exist_columnname (a_p_arr1.pbasep^.sbase, a4coln,
+                col_info[col_cnt])
+            THEN
+                WITH col_info[col_cnt]^ DO
+                    BEGIN
+                    IF  (cdatatyp in
+                        [ dstra, dstrb, dstruni,
+                        dlonga, dlongb, dlonguni ])
+                    THEN
+                        a07_b_put_error (acv,
+                              e_command_for_string_not_allow, 1)
+                              (* PTS 1110277 E.Z. *)
+                    ELSE
+                        IF  (ccolstack.etype = st_varlongchar) AND
+                            (ccolstack.elen_var > MAX_KEYLEN_GG00)
+                        THEN
+                            a07_b_put_error (acv,
+                                  e_varchar_not_allowed, 1)
+                        (*ENDIF*) 
+                    (*ENDIF*) 
+                    END
+                (*ENDWITH*) 
+            ELSE
+                a07_nb_put_error (acv, e_unknown_columnname,
+                      pos, a4coln);
+            (*ENDIF*) 
+            END;
+        (*ENDWHILE*) 
+        END;
+    (*ENDIF*) 
+    ak28cnt_values (acv, statlog_row, stat_buf,
+          col_cnt, col_info, sample_rows, sample_pct)
+    END;
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28column_statistics (
+            VAR acv            : tak_all_command_glob;
+            base_ptr           : tak_sysbufferaddress;
+            VAR col_info       : tak00_columninfo;
+            VAR statistics     : tak_column_statistics;
+            VAR stat_rec_found : boolean);
+ 
+VAR
+      b_err   : tgg00_BasisError;
+      prevCnt : integer;
+      ix      : integer;
+      sysbuf  : tak_sysbufferaddress;
+      sysk    : tgg00_SysInfoKey;
+ 
+BEGIN
+WITH statistics DO
+    BEGIN
+    c_values       := cak_is_undefined;
+    c_pages        := cak_is_undefined;
+    c_avg_list_len := cak_is_undefined;
+    END;
+(*ENDWITH*) 
+IF  acv.a_returncode = 0
+THEN
+    WITH base_ptr^.sbase DO
+        IF  ( base_ptr^.syskey.sentrytyp < cak_etemp )
+            AND
+            ( bv_tablekind <> tcatalog_table )
+            AND
+            ( col_info.ccolstack.etype <> st_func )
+        THEN
+            BEGIN
+            sysk := base_ptr^.syskey;
+            IF  btablekind = tview
+            THEN
+                BEGIN
+                sysk.sentrytyp := cak_eviewqual_basis;
+                a10get_sysinfo( acv, sysk, d_release, sysbuf, b_err );
+                IF  b_err = e_ok
+                THEN
+                    sysk.stableid := sysbuf^.
+                          sviewqual_basis.vtable[ col_info.ctabno ].vttableid;
+                (*ENDIF*) 
+                END
+            ELSE
+                BEGIN
+                IF  btablekind = tonebase
+                THEN
+                    sysk.stableid := btreeid.fileTabId_gg00
+                (*ENDIF*) 
+                END;
+            (*ENDIF*) 
+            sysk.sentrytyp := cak_estatistics;
+            a10get_sysinfo( acv, sysk, d_release, sysbuf, b_err );
+            IF  b_err = e_ok
+            THEN
+                BEGIN
+                (* PTS 1115043 E.Z. *)
+                stat_rec_found := true;
+                IF  ( col_info.ccolstack.etype = st_varkey )
+                    AND
+                    ( bkeycolcount = 1 )
+                THEN
+                    statistics.c_values := sysbuf^.sstatistics.sti_rows;
+                (*ENDIF*) 
+                IF  sysbuf^.sstatistics.sti_col_cnt > 0
+                THEN
+                    IF   ( col_info.creccolno in sysbuf^.sstatistics.sti_index )
+                    THEN
+                        BEGIN
+                        prevCnt := 0;
+                        FOR ix := 1 TO col_info.creccolno - 1 DO
+                            IF  ix in sysbuf^.sstatistics.sti_index
+                            THEN
+                                prevCnt := prevCnt + 1;
+                            (*ENDIF*) 
+                        (*ENDFOR*) 
+                        WITH sysbuf^.sstatistics.sti_col_stats[ prevCnt + 1 ] DO
+                            BEGIN
+                            IF  statistics.c_values = cak_is_undefined
+                            THEN
+                                statistics.c_values := cst_dist_values;
+                            (*ENDIF*) 
+                            END
+                        (*ENDWITH*) 
+                        END
+                    (*ENDIF*) 
+                (*ENDIF*) 
+                END
+            (*ENDIF*) 
+            END
+&       ifdef trace
+        (*ENDIF*) 
+    (*ENDWITH*) 
+(*ENDIF*) 
+;
+t01int4 (ak_sem, 'c_values    ', statistics.c_values);
+t01int4 (ak_sem, 'c_pages     ', statistics.c_pages);
+t01int4 (ak_sem, 'c_avg_lst_le', statistics.c_avg_list_len);
+&endif
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28info (
+            VAR acv        : tak_all_command_glob;
+            base_ptr       : tak_sysbufferaddress;
+            VAR pages      : tsp00_Int4;
+            VAR rows       : tsp00_Int4;
+            VAR date       : tsp00_Int4;
+            VAR time       : tsp00_Int4);
+ 
+VAR
+      b_err   : tgg00_BasisError;
+      sysbuf  : tak_sysbufferaddress;
+      sysk    : tgg00_SysInfoKey;
+ 
+BEGIN
+pages := cak_is_undefined;
+rows  := cak_is_undefined;
+date  := cak_is_undefined;
+time  := cak_is_undefined;
+IF  acv.a_returncode = 0
+THEN
+    IF  base_ptr^.syskey.sentrytyp < cak_etemp
+    THEN
+        WITH base_ptr^.sbase DO
+            BEGIN
+            (* PTS 1111576 E.Z. *)
+            IF  (btablekind in
+                [twithkey, twithoutkey, tonebase])
+                AND
+                (bv_tablekind <> tcatalog_table)
+            THEN
+                BEGIN
+                sysk := base_ptr^.syskey;
+                IF  btablekind = tonebase
+                THEN
+                    sysk.stableid := btreeid.fileTabId_gg00;
+                (*ENDIF*) 
+                sysk.sentrytyp := cak_estatistics;
+                a10get_sysinfo (acv, sysk,
+                      d_release, sysbuf, b_err);
+                IF  b_err = e_ok
+                THEN
+                    WITH sysbuf^.sstatistics DO
+                        BEGIN
+                        pages := sti_pages;
+                        rows  := sti_rows;
+                        date  := sti_date;
+                        time  := sti_time
+                        END;
+                    (*ENDWITH*) 
+                (*ENDIF*) 
+                END;
+            (*ENDIF*) 
+            END
+        (*ENDWITH*) 
+    ELSE
+        BEGIN
+        pages := base_ptr^.sbase.bpages;
+        rows  := base_ptr^.sbase.brows;
+        date  := cak_is_undefined;
+        time  := cak_is_undefined
+        END;
+    (*ENDIF*) 
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28insert_sysupdstat (
+            VAR acv        : tak_all_command_glob;
+            VAR base_rec   : tak_baserecord;
+            VAR columnname : tsp00_KnlIdentifier);
+ 
+VAR
+      event_description : tsp31_event_description;
+      text_value        : tsp00_C30;
+      Owner             : tsp00_KnlIdentifier;
+      Rec               : tgg00_Rec;
+      htreeid           : tgg00_FileId;
+ 
+BEGIN
+IF  (a28updstatwanted_tree.fileName_gg00 <> cgg_zero_fn) AND
+    (base_rec.btreeid.fileTfn_gg00       <> tfnTemp_egg00   ) AND
+    (base_rec.bsample <> 0)
+THEN
+    BEGIN
+    htreeid := a28updstatwanted_tree;
+    Rec.recVarcolOffset_gg00 := 0;
+    Rec.recVarcolCnt_gg00    := 0;
+    a06determine_username (acv, base_rec.bauthid, Owner);
+    ak28BuildUpdStatWantedKey (Rec.recKey_gg00, Owner,
+          base_rec.btablen^, columnname);
+    Rec.recLen_gg00 := cgg_rec_key_offset + Rec.recKeyLen_gg00;
+    b02add_record (acv.a_transinf.tri_trans, a28updstatwanted_tree, Rec);
+    (* ignore all errors ! *)
+    acv.a_transinf.tri_trans.trError_gg00 := e_ok;
+    (* PTS 1104572 E.Z. *)
+    g01event_init (event_description);
+    WITH event_description DO
+        BEGIN
+        sp31ed_ident      := sp31ei_upd_stat_wanted;
+        sp31ed_text_len   := 25;
+        sp31ed_priority   := sp31ep_low;
+        text_value := 'UPDATE STATISTICS WANTED      ';
+        g10mv('VAK28 ',   7,    
+              sizeof(text_value), sizeof(sp31ed_text_value),
+              @text_value, 1, @sp31ed_text_value, 1,
+              sp31ed_text_len, acv.a_returncode);
+        END;
+    (*ENDWITH*) 
+    vinsert_event (event_description)
+    END;
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28new_statistic_info (
+            VAR acv     : tak_all_command_glob;
+            base_ptr    : tak_sysbufferaddress);
+ 
+VAR
+      b_err    : tgg00_BasisError;
+      stat_buf : tak_sysbufferaddress;
+      sysk     : tgg00_SysInfoKey;
+ 
+BEGIN
+sysk           := base_ptr^.syskey;
+sysk.sentrytyp := cak_estatistics;
+a10_nil_get_sysinfo (acv, sysk, d_release,
+      sizeof (tak_statisticsinfo) - MAX_COL_STATS_AK00*sizeof (tak_col_stats) - sizeof(tak_columnset),
+      stat_buf, b_err);
+IF  b_err = e_ok
+THEN
+    WITH stat_buf^.sstatistics DO
+        BEGIN
+        sti_segmentid := base_ptr^.sbase.bsegmentid;
+        sti_col_cnt   := 0;
+        sti_rows      := cak_initrows;
+        sti_pages     := (sti_rows * base_ptr^.sbase.bavgrowlen) DIV
+              cak_page80percent;
+        sti_date      := base_ptr^.sbase.bupdstatdate;
+        sti_time      := base_ptr^.sbase.bupdstattime;
+        sti_filler    := 0;
+        a10add_sysinfo (acv, stat_buf, b_err)
+        END;
+    (*ENDWITH*) 
+(*ENDIF*) 
+IF  b_err <> e_ok
+THEN
+    a07_b_put_error (acv, b_err, 1)
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+FUNCTION
+      a28prim_pages (
+            VAR acv     : tak_all_command_glob;
+            VAR baserec : tak_baserecord) : tsp00_Int4;
+ 
+VAR
+      b_err    : tgg00_BasisError;
+      stat_buf : tak_sysbufferaddress;
+      sysk     : tgg00_SysInfoKey;
+ 
+BEGIN
+a28prim_pages := 1;
+IF  (baserec.bentrytype > cak_etemp       ) OR
+    (baserec.bv_tablekind = tcatalog_table) OR
+    (baserec.btablekind = tcatalog_table) OR
+    (baserec.btablekind = tview         ) OR
+    (baserec.btablekind = tcomplexview  ) OR
+    (baserec.btablekind = tdb2view      )
+THEN
+    a28prim_pages := baserec.bpages
+ELSE
+    BEGIN
+    sysk           := a01defaultkey;
+    sysk.stableid  := baserec.btreeid.fileTabId_gg00;
+    sysk.sentrytyp := cak_estatistics;
+    a10get_sysinfo (acv, sysk, d_release, stat_buf, b_err);
+    IF  b_err = e_ok
+    THEN
+        a28prim_pages := stat_buf^.sstatistics.sti_pages
+    (*ENDIF*) 
+    END
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28incopy_statistics (VAR acv : tak_all_command_glob);
+ 
+VAR
+      ok          : boolean;
+      b_err       : tgg00_BasisError;
+      ix          : integer;
+      pos         : integer;
+      len         : integer;
+      treeid      : tgg00_FileId;
+      owner       : tsp00_KnlIdentifier;
+      tablen      : tsp00_KnlIdentifier;
+      prevkey     : tsp00_KnlIdentifier;
+      prev_owner  : tsp00_KnlIdentifier;
+      prev_tablen : tsp00_KnlIdentifier;
+      sysbuf      : tak_sysbufferaddress;
+      p_arr       : tak_syspointerarr;
+      sysk        : tgg00_SysInfoKey;
+      statlog_row : tak28_statlog_row;
+ 
+BEGIN
+ok := NOT (acv.a_current_user_kind in [uprivate, unoprivate]);
+IF  NOT ok
+THEN
+    a07_kw_put_error (acv, e_missing_privilege, 1, cak_i_dba);
+(*ENDIF*) 
+IF  ok AND a06_table_exist (acv, d_release,
+    g01glob.sysuser_name, a01_i_sysstatistics,
+    p_arr, NOT c_get_all)
+THEN
+    BEGIN
+    treeid := p_arr.pbasep^.sbase.btreeid;
+    FOR ix := 1 TO SURROGATE_MXGG00 + 1 DO
+        prevkey[ix] := chr(0);
+    (*ENDFOR*) 
+    prev_owner := a01_il_b_identifier;
+    WITH acv.a_mblock DO
+        REPEAT
+            (* select next row *)
+            a06a_mblock_init (acv, m_select_row, mm_next, treeid);
+            mb_qual^.mqual_pos  := 1;
+            mb_qual^.mqual_cnt  := 1;
+            WITH  mb_st^ [1] DO
+                BEGIN
+                etype          := st_rec_output;
+                eop            := op_none;
+                epos           := 0;
+                elen_var       := 0;
+                ecol_tab [ 1 ] := chr(0);
+                ecol_tab [ 2 ] := chr(0)
+                END;
+            (*ENDWITH*) 
+            mb_qual^.mstrat_pos  := 2;
+            mb_qual^.mstrat_cnt  := 2;
+            WITH mb_st^ [2] DO
+                BEGIN
+                etype         := st_strat;
+                eop           := op_none;
+                epos          := cgg_rec_key_offset + 1;
+                elen_var      := SURROGATE_MXGG00 + 1;
+                ecol_tab[ 1 ] := chr(0);
+                ecol_tab[ 2 ] := chr(0)
+                END;
+            (*ENDWITH*) 
+            g10mv ('VAK28 ',   8,    
+                  sizeof (prevkey), sizeof (mb_data^.mbp_rec.info),
+                  @prevkey, 1, @mb_data^.mbp_rec.info, 1,
+                  SURROGATE_MXGG00 + 1, acv.a_returncode);
+            WITH mb_st^ [3] DO
+                BEGIN
+                epos     := 0;
+                elen_var := 0;
+                END;
+            (*ENDWITH*) 
+            mb_qual^.mfirst_free := 4;
+            mb_data_len          :=
+                  cgg_rec_key_offset + 1 + SURROGATE_MXGG00;
+            a06rsend_mess_buf (acv, acv.a_mblock,
+                  cak_return_req, b_err);
+            IF  b_err = e_ok
+            THEN
+                BEGIN
+                g10mv ('VAK28 ',   9,    
+                      sizeof (mb_data^.mbp_rec.info),
+                      sizeof (prevkey),
+                      @mb_data^.mbp_rec.info, 1, @prevkey, 1,
+                      SURROGATE_MXGG00 + 1,
+                      acv.a_returncode);
+                pos   := 1 + SURROGATE_MXGG00 + 3 * c_num_io_len + 1; (* PTS 1105308 *)
+                len   := ord (mb_data^.mbp_rec.info[pos]);
+                owner := a01_il_b_identifier;
+                g10mv ('VAK28 ',  10,    
+                      sizeof (mb_data^.mbp_rec.info), sizeof (owner),
+                      @mb_data^.mbp_rec.info, pos + 2, @owner, 1, len - 1,
+                      acv.a_returncode);
+                pos    := pos + 1 + len;
+                len    := ord (mb_data^.mbp_rec.info[pos]);
+                tablen := a01_il_b_identifier;
+                g10mv ('VAK28 ',  11,    
+                      sizeof (mb_data^.mbp_rec.info),sizeof (tablen),
+                      @mb_data^.mbp_rec.info, pos + 2, @tablen, 1, len - 1,
+                      acv.a_returncode);
+                pos := pos + 1 + len;
+                IF  (prev_owner <> owner) OR (prev_tablen <> tablen)
+                THEN
+                    BEGIN
+                    IF  a06_table_exist (acv, d_fix,
+                        owner, tablen, p_arr, c_get_all)
+                    THEN
+                        BEGIN
+                        prev_owner     := owner;
+                        prev_tablen    := tablen;
+                        sysk           := p_arr.pbasep^.syskey;
+                        sysk.sentrytyp := cak_estatistics;
+                        a10get_sysinfo (acv, sysk,
+                              d_fix, sysbuf, b_err)
+                        END
+                    ELSE
+                        sysbuf := NIL;
+                    (*ENDIF*) 
+                    IF  sysbuf <> NIL
+                    THEN
+                        ak28init_statlog_row( acv, p_arr.pbasep^.sbase, 0, 0, statlog_row );
+                    (*ENDIF*) 
+                    END;
+                (*ENDIF*) 
+                IF  sysbuf <> NIL
+                THEN
+                    ak28one_row_incopy (acv, p_arr.pbasep, sysbuf,
+                          statlog_row, pos);
+                (*ENDIF*) 
+                END;
+            (*ENDIF*) 
+        UNTIL
+            (b_err <> e_ok) OR
+            (acv.a_returncode <> 0);
+        (*ENDREPEAT*) 
+    (*ENDWITH*) 
+    END;
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28one_row_incopy (
+            VAR acv         : tak_all_command_glob;
+            base_ptr        : tak_sysbufferaddress;
+            VAR stat_buf    : tak_sysbufferaddress;
+            VAR statlog_row : tak28_statlog_row;
+            pos             : integer);
+ 
+TYPE
+      tvalue_index = (val_pages, val_distinct, val_avg_lst_len);
+ 
+CONST
+      c_in_out_len = 7;
+ 
+VAR
+      _insert_statlog : boolean;
+      _res            : tsp00_NumError;
+      _b_err          : tgg00_BasisError;
+      _ix             : tvalue_index;
+      _len            : integer;
+      _col_ptr        : tak00_colinfo_ptr;
+      _data           : tgg00_DataPartPtr;
+      _colname        : tsp00_KnlIdentifier;
+      _indexname      : tsp00_KnlIdentifier;
+      _num_values     : ARRAY[tvalue_index] OF tsp00_Int4;
+      _index_scan_rec : tak_index_scan_record;
+ 
+BEGIN
+_insert_statlog            := false;
+statlog_row.slr_columnname := a01_il_b_identifier;
+statlog_row.slr_indexname  := a01_il_b_identifier;
+_data    := acv.a_mblock.mb_data;
+_colname := a01_il_b_identifier;
+_len     := ord (_data^.mbp_rec.info[pos]);
+g10mv ('VAK28 ',  12,    
+      sizeof (_data^.mbp_rec.info), sizeof (_colname),
+      @_data^.mbp_rec.info, pos + 2, @_colname, 1, _len - 1,
+      acv.a_returncode);
+pos       := pos + 1 + _len;
+_indexname := a01_il_b_identifier;
+_len     := ord (_data^.mbp_rec.info[pos]);
+g10mv ('VAK28 ',  13,    
+      sizeof (_data^.mbp_rec.info), sizeof (_indexname),
+      @_data^.mbp_rec.info, pos + 2, @_indexname, 1, _len - 1,
+      acv.a_returncode);
+pos := 1 + SURROGATE_MXGG00 + 1;
+FOR _ix := val_pages TO val_avg_lst_len DO
+    BEGIN
+    IF  _data^.mbp_rec.info[pos] = csp_undef_byte
+    THEN
+        _num_values[_ix] := cak_is_undefined
+    ELSE
+        BEGIN
+        IF  (_ix = val_avg_lst_len) AND
+            (_data^.mbp_rec.info[pos + 1] <> chr(128))
+        THEN
+            _data^.mbp_rec.info[pos+1] :=
+                  succ (_data^.mbp_rec.info[pos+1]);
+        (*ENDIF*) 
+        s40glint (_data^.mbp_rec.info, pos + 1, 10,
+              _num_values [_ix], _res);
+        IF  (_res <> num_ok) OR (_num_values[_ix] <= 0)
+        THEN
+            _num_values[_ix] := cak_is_undefined
+        (*ENDIF*) 
+        END;
+    (*ENDIF*) 
+    pos := pos + c_in_out_len
+    END;
+(*ENDFOR*) 
+IF  _colname <> a01_il_b_identifier
+THEN
+    BEGIN
+    IF  a061exist_columnname (base_ptr^.sbase, _colname, _col_ptr)
+    THEN
+        BEGIN
+        ak28assign_col_info (acv, base_ptr,
+              stat_buf, _col_ptr^.creccolno,
+              _num_values[val_distinct],
+              _num_values[val_pages], _num_values [val_avg_lst_len]);
+        _insert_statlog            := true;
+        statlog_row.slr_columnname := _colname;
+        END
+    (*ENDIF*) 
+    END
+ELSE
+    BEGIN
+    IF  _indexname <> a01_il_b_identifier
+    THEN
+        BEGIN
+        IF  base_ptr^.sbase.bindexexist
+        THEN
+            BEGIN
+            a24find_indexname (acv, base_ptr^.sbase.bsurrogate,
+                  _indexname, _index_scan_rec);
+            IF  _index_scan_rec.isr_buf <> NIL
+            THEN
+                BEGIN
+                _insert_statlog            := true;
+                statlog_row.slr_indexname  := _indexname;
+                _index_scan_rec.isr_buf^.smindex.indexdef[_index_scan_rec.isr_index].ipages :=
+                      _num_values[val_pages];
+                a10repl_sysinfo (acv, _index_scan_rec.isr_buf, _b_err);
+                IF  _b_err <> e_ok
+                THEN
+                    a07_b_put_error (acv, _b_err, 1)
+                (*ENDIF*) 
+                END;
+            (*ENDIF*) 
+            END;
+        (*ENDIF*) 
+        END
+    ELSE
+        BEGIN
+        _insert_statlog := true;
+        stat_buf^.sstatistics.sti_pages := _num_values[val_pages];
+        stat_buf^.sstatistics.sti_rows  := _num_values[val_distinct];
+        a10repl_sysinfo (acv, stat_buf, _b_err);
+        a10key_del       (acv, stat_buf);
+        a10rel_sysinfo   (base_ptr);
+        IF  _b_err <> e_ok
+        THEN
+            a07_b_put_error (acv, _b_err, 1)
+        ELSE
+            a52_ex_commit_rollback (acv, m_commit, false, false)
+        (*ENDIF*) 
+        END;
+    (*ENDIF*) 
+    END;
+(*ENDIF*) 
+IF  (acv.a_returncode = 0) AND _insert_statlog
+THEN
+    ak28insert_statlog( acv, statlog_row, c_load_stats );
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28outcopy_statistics (VAR acv : tak_all_command_glob);
+ 
+VAR
+      ok             : boolean;
+      stat_rec_found : boolean;
+      b_err          : tgg00_BasisError;
+      ci             : integer;
+      base_buf       : tak_sysbufferaddress;
+      owner          : tsp00_KnlIdentifier;
+      colname        : tsp00_KnlIdentifier;
+      treeid         : tgg00_FileId;
+      indexname      : tsp00_KnlIdentifier;
+      b_arr          : tak_syspointerarr;
+      statistics     : tak_column_statistics;
+      index_scan_rec : tak_index_scan_record;
+      sysk           : tgg00_SysInfoKey;
+ 
+BEGIN
+ok := NOT (acv.a_current_user_kind in [uprivate, unoprivate]);
+IF  NOT ok
+THEN
+    a07_kw_put_error (acv, e_missing_privilege, 1, cak_i_dba);
+(*ENDIF*) 
+IF  ok AND a06_table_exist (acv, d_release,
+    g01glob.sysuser_name, a01_i_sysstatistics,
+    b_arr, NOT c_get_all)
+THEN
+    BEGIN
+    treeid               := b_arr.pbasep^.sbase.btreeid;
+    treeid.fileRoot_gg00 := NIL_PAGE_NO_GG00;
+    a06a_mblock_init (acv, m_delete, mm_trunc, treeid);
+    a06rsend_mess_buf (acv, acv.a_mblock,
+          cak_return_req, b_err);
+    IF  (b_err <> e_ok) AND (b_err <> e_no_next_record)
+    THEN
+        a07_b_put_error (acv, b_err, 1)
+    ELSE
+        ok := true
+    (*ENDIF*) 
+    END
+ELSE
+    ok := false;
+(*ENDIF*) 
+IF  ok
+THEN
+    BEGIN
+    sysk   := a01defaultkey;
+    REPEAT
+        a10next_sysinfo (acv, sysk, 0, d_release,
+              cak_etable, base_buf, b_err);
+        ok           := false;
+        IF  b_err = e_ok
+        THEN
+            IF  (base_buf^.sbase.btablekind in [twithkey, twithoutkey])
+                AND
+                (sysk.stableid <> cgg_sys1_catalog_id)
+                AND
+                (sysk.stableid <> cgg_sys2_catalog_id)
+            THEN
+                ok := true;
+            (*ENDIF*) 
+        (*ENDIF*) 
+        sysk.slinkage [ 2 ] := chr(255);
+        IF  ok
+        THEN
+            BEGIN
+            a06determine_username (acv,
+                  base_buf^.sbase.bauthid, owner);
+            IF  base_buf^.sbase.bindexexist
+            THEN
+                BEGIN
+                a24init_index_scan (acv,
+                      sysk.stableid, index_scan_rec);
+                WHILE a24next_named_index (acv, index_scan_rec) DO
+                    WITH index_scan_rec,
+                         isr_buf^.smindex.indexdef[isr_index] DO
+                        BEGIN
+                        IF  (indexno <> 0)
+                        THEN
+                            BEGIN
+                            colname                   := a01_il_b_identifier;
+                            statistics.c_pages        := ipages;
+                            statistics.c_values       := cak_is_undefined;
+                            statistics.c_avg_list_len := cak_is_undefined;
+                            a24get_indexname (acv, isr_buf, isr_index,
+                                  indexname);
+                            ak28add_one_row (acv, treeid, owner,
+                                  base_buf^.sbase.btablen^,
+                                  colname, indexname,
+                                  statistics.c_pages,
+                                  statistics.c_values,
+                                  statistics.c_avg_list_len);
+                            END;
+                        (*ENDIF*) 
+                        END;
+                    (*ENDWITH*) 
+                (*ENDWHILE*) 
+                a24finish_index_scan (acv, index_scan_rec)
+                END;
+            (*ENDIF*) 
+            WITH base_buf^.sbase DO
+                BEGIN
+                ci := bfirstindex;
+                (* PTS 1115043 E.Z. *)
+                stat_rec_found := false;
+                a28column_statistics (acv,
+                      base_buf, bcolumn[ci]^, statistics, stat_rec_found);
+                WHILE (ci <= blastindex) AND stat_rec_found DO
+                    BEGIN
+                    IF  ((base_buf^.sbase.bkeycolcount > 1) OR
+                        (bcolumn[ci]^.ccolstack.etype <> st_varkey))
+                    THEN
+                        BEGIN
+                        a28column_statistics (acv,
+                              base_buf, bcolumn[ci]^, statistics, stat_rec_found);
+                        a061get_colname (bcolumn[ci]^,
+                              colname);
+                        ak28add_one_row (acv, treeid, owner,
+                              base_buf^.sbase.btablen^,
+                              colname,
+                              a01_il_b_identifier,
+                              statistics.c_pages,
+                              statistics.c_values,
+                              statistics.c_avg_list_len)
+                        END;
+                    (*ENDIF*) 
+                    ci := ci + 1
+                    END;
+                (*ENDWHILE*) 
+                END;
+            (*ENDWITH*) 
+            ak28add_one_row (acv, treeid,
+                  owner, base_buf^.sbase.btablen^,
+                  a01_il_b_identifier, a01_il_b_identifier,
+                  a28prim_pages (acv, base_buf^.sbase),
+                  a28primrows   (acv, base_buf^.sbase),
+                  cak_is_undefined);
+            a10rel_sysinfo (base_buf);
+            IF  acv.a_returncode = 0
+            THEN
+                a52_ex_commit_rollback (acv, m_commit, false, false)
+            (*ENDIF*) 
+            END;
+        (*ENDIF*) 
+    UNTIL
+        b_err <> e_ok;
+    (*ENDREPEAT*) 
+    END;
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28add_one_row (
+            VAR acv         : tak_all_command_glob;
+            VAR treeid      : tgg00_FileId;
+            VAR owner       : tsp00_KnlIdentifier;
+            VAR tablen      : tsp00_KnlIdentifier;
+            VAR column      : tsp00_KnlIdentifier;
+            VAR indexn      : tsp00_KnlIdentifier;
+            pagecount       : tsp00_Int4;
+            distinct_values : tsp00_Int4;
+            avg_list_len    : tsp00_Int4);
+ 
+VAR
+      pos   : integer;
+      b_err : tgg00_BasisError;
+ 
+BEGIN
+IF  ((pagecount >= 0) OR (distinct_values >= 0) OR (avg_list_len >= 0))
+    AND
+    (acv.a_returncode = 0)
+THEN
+    BEGIN
+    a06a_mblock_init (acv, m_insert, mm_nokey, treeid);
+    acv.a_mblock.mb_data^.mbp_rec.keylen := 1 + SURROGATE_MXGG00;
+    acv.a_mblock.mb_data^.mbp_rec.len    :=
+          cgg_rec_key_offset + 1 + SURROGATE_MXGG00;
+    ak28put_number (acv.a_mblock, pagecount, 10);
+    ak28put_number (acv.a_mblock, distinct_values, 10);
+    pos := acv.a_mblock.mb_data^.mbp_rec.len + 1;
+    ak28put_number (acv.a_mblock, avg_list_len, 10);
+    IF  acv.a_mblock.mb_data^.mbp_rec.buf[pos] <> csp_undef_byte
+    THEN
+        acv.a_mblock.mb_data^.mbp_rec.buf[pos+1] :=
+              pred (acv.a_mblock.mb_data^.mbp_rec.buf[pos+1]);
+    (* PTS 1104680 E.Z. *)
+    (*ENDIF*) 
+    acv.a_mblock.mb_data^.mbp_rec.recVarcolOffset_gg00 := acv.a_mblock.mb_data^.mbp_rec.len -
+          cgg_rec_key_offset -
+          acv.a_mblock.mb_data^.mbp_rec.recKeyLen_gg00;
+    acv.a_mblock.mb_data^.mbp_rec.recVarcolCnt_gg00    := 4;
+    ak28put_column (acv, acv.a_mblock, owner);
+    ak28put_column (acv, acv.a_mblock, tablen);
+    ak28put_column (acv, acv.a_mblock, column);
+    ak28put_column (acv, acv.a_mblock, indexn);
+    acv.a_mblock.mb_data_len := acv.a_mblock.mb_data^.mbp_rec.len;
+    a06rsend_mess_buf (acv, acv.a_mblock,
+          cak_return_req, b_err);
+    IF  b_err <> e_ok
+    THEN
+        a07_b_put_error (acv, b_err, 1)
+    (*ENDIF*) 
+    END;
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28put_column (
+            VAR acv    : tak_all_command_glob;
+            VAR mblock : tgg00_MessBlock;
+            VAR id     : tsp00_KnlIdentifier);
+ 
+VAR
+      id_len : integer;
+ 
+BEGIN
+WITH mblock.mb_data^.mbp_rec DO
+    BEGIN
+    id_len     := a061identifier_len (id);
+    buf[len+1] := chr(id_len+1);
+    (* PTS 1105449 E.Z. *)
+    IF  g01unicode
+    THEN
+        buf[len+2] := csp_unicode_def_byte
+    ELSE
+        buf[len+2] := bsp_c1;
+    (*ENDIF*) 
+    g10mv ('VAK28 ',  14,    
+          sizeof (id), sizeof (buf),
+          @id, 1, @buf, len + 3, id_len,
+          acv.a_returncode);
+    len := len + 2 + id_len
+    END;
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28put_number (
+            VAR mblock  : tgg00_MessBlock;
+            value       : tsp00_Int4;
+            digits      : integer);
+ 
+VAR
+      ix  : integer;
+      res : tsp00_NumError;
+ 
+BEGIN
+WITH mblock.mb_data^.mbp_rec DO
+    BEGIN
+    IF  value < 0
+    THEN
+        BEGIN
+        buf[len+1] := csp_undef_byte;
+        FOR ix := 1 TO (1 + (digits + 1) DIV 2)  DO
+            buf[len+ix+1] := chr(0)
+        (*ENDFOR*) 
+        END
+    ELSE
+        BEGIN
+        buf[len+1] := csp_defined_byte;
+        s41plint (buf, len + 2, digits, 0, value, res);
+        END;
+    (*ENDIF*) 
+    len := len + 2 + (digits + 1) DIV 2
+    END;
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28put_timestamp (
+            VAR mblock  : tgg00_MessBlock;
+            VAR ts      : tsp00_Timestamp);
+ 
+BEGIN
+mblock.mb_data^.mbp_buf[mblock.mb_data^.mbp_rec.len+1] :=
+      csp_ascii_blank;
+g10mv ('VAK28 ',  15,    
+      sizeof (ts), mblock.mb_data_size,
+      @ts, 1, @mblock.mb_data^.mbp_rec.buf,
+      mblock.mb_data^.mbp_rec.len + 2, sizeof (ts),
+      mblock.mb_trns^.trError_gg00);
+mblock.mb_data^.mbp_rec.len := mblock.mb_data^.mbp_rec.len +
+      1 + sizeof (ts)
+END;
+ 
+(*------------------------------*) 
+ 
+FUNCTION
+      a28primrows (
+            VAR acv     : tak_all_command_glob;
+            VAR baserec : tak_baserecord) : tsp00_Int4;
+ 
+VAR
+      b_err    : tgg00_BasisError;
+      stat_buf : tak_sysbufferaddress;
+      sysk     : tgg00_SysInfoKey;
+ 
+BEGIN
+a28primrows := 1;
+IF  (baserec.bentrytype > cak_etemp       ) OR
+    (baserec.bv_tablekind = tcatalog_table) OR
+    (baserec.btablekind = tcatalog_table) OR
+    (baserec.btablekind = tview         ) OR
+    (baserec.btablekind = tcomplexview  ) OR
+    (baserec.btablekind = tdb2view      )
+THEN
+    a28primrows := baserec.brows
+ELSE
+    BEGIN
+    sysk           := a01defaultkey;
+    sysk.stableid  := baserec.btreeid.fileTabId_gg00;
+    sysk.sentrytyp := cak_estatistics;
+    a10get_sysinfo (acv, sysk, d_release, stat_buf, b_err);
+    IF  b_err = e_ok
+    THEN
+        a28primrows := stat_buf^.sstatistics.sti_rows
+    (*ENDIF*) 
+    END
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28rows_and_colstat (
+            VAR acv        : tak_all_command_glob;
+            base_ptr       : tak_sysbufferaddress;
+            VAR col_info   : tak00_columninfo;
+            VAR statistics : tak_column_statistics;
+            VAR prim_rows  : tsp00_Int4);
+ 
+VAR
+      b_err   : tgg00_BasisError;
+      prevCnt : integer;
+      ix      : integer;
+      sysbuf  : tak_sysbufferaddress;
+      sysk    : tgg00_SysInfoKey;
+ 
+BEGIN
+(* h.b. PTS 1104552 *)
+WITH statistics DO
+    BEGIN
+    c_values       := cak_is_undefined;
+    c_pages        := cak_is_undefined;
+    c_avg_list_len := cak_is_undefined;
+    END;
+(*ENDWITH*) 
+prim_rows := cak_initrows;
+IF  acv.a_returncode = 0
+THEN
+    WITH base_ptr^.sbase DO
+        IF  ( base_ptr^.syskey.sentrytyp < cak_etemp )
+            AND
+            ( bv_tablekind <> tcatalog_table )
+            AND
+            ( col_info.ccolstack.etype <> st_func )
+        THEN
+            BEGIN
+            sysk := base_ptr^.syskey;
+            IF  btablekind = tview
+            THEN
+                BEGIN
+                sysk.sentrytyp := cak_eviewqual_basis;
+                a10get_sysinfo( acv, sysk, d_release, sysbuf, b_err );
+                IF  b_err = e_ok
+                THEN
+                    sysk.stableid := sysbuf^.
+                          sviewqual_basis.vtable[ col_info.ctabno ].vttableid;
+                (*ENDIF*) 
+                END
+            ELSE
+                BEGIN
+                IF  btablekind = tonebase
+                THEN
+                    sysk.stableid := btreeid.fileTabId_gg00
+                (*ENDIF*) 
+                END;
+            (*ENDIF*) 
+            sysk.sentrytyp := cak_estatistics;
+            a10get_sysinfo( acv, sysk, d_release, sysbuf, b_err );
+            IF  b_err = e_ok
+            THEN
+                BEGIN
+                prim_rows := sysbuf^.sstatistics.sti_rows;
+                IF  ( col_info.ccolstack.etype = st_varkey )
+                    AND
+                    ( bkeycolcount = 1 )
+                THEN
+                    statistics.c_values :=
+                          sysbuf^.sstatistics.sti_rows;
+                (*ENDIF*) 
+                IF  sysbuf^.sstatistics.sti_col_cnt > 0
+                THEN
+                    IF  ( col_info.creccolno in
+                        sysbuf^.sstatistics.sti_index)
+                    THEN
+                        BEGIN
+                        prevCnt := 0;
+                        FOR ix := 1 TO col_info.creccolno - 1 DO
+                            IF  ix in sysbuf^.sstatistics.sti_index
+                            THEN
+                                prevCnt := prevCnt + 1;
+                            (*ENDIF*) 
+                        (*ENDFOR*) 
+                        WITH sysbuf^.sstatistics.
+                             sti_col_stats[ prevCnt + 1 ] DO
+                            BEGIN
+                            IF  statistics.c_values = cak_is_undefined
+                            THEN
+                                statistics.c_values := cst_dist_values;
+                            (*ENDIF*) 
+                            END
+                        (*ENDWITH*) 
+                        END
+                    (*ENDIF*) 
+                (*ENDIF*) 
+                END
+            (*ENDIF*) 
+            END
+&       ifdef trace
+        (*ENDIF*) 
+    (*ENDWITH*) 
+(*ENDIF*) 
+;
+t01int4 (ak_sem, 'c_values    ', statistics.c_values);
+t01int4 (ak_sem, 'c_pages     ', statistics.c_pages);
+t01int4 (ak_sem, 'c_avg_lst_le', statistics.c_avg_list_len);
+t01int4 (ak_sem, 'prim_rows   ', prim_rows);
+&endif
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28set_col_info (
+            VAR stat_rec : tak_statisticsinfo;
+            colno        : integer;
+            dist_values  : tsp00_Int4;
+            pages        : tsp00_Int4;
+            avg_lst_len  : tsp00_Int4);
+ 
+VAR
+      ix          : integer;
+      prevInfoCnt : integer;
+ 
+BEGIN
+prevInfoCnt := 0;
+IF  stat_rec.sti_col_cnt = 0
+THEN
+    BEGIN
+    stat_rec.sti_index   := [];
+    END
+ELSE
+    FOR ix := 1 TO colno - 1 DO
+        IF  ix in stat_rec.sti_index
+        THEN
+            prevInfoCnt := prevInfoCnt + 1;
+        (*ENDIF*) 
+    (*ENDFOR*) 
+(*ENDIF*) 
+IF  NOT (colno in stat_rec.sti_index)
+THEN
+    BEGIN
+    IF  stat_rec.sti_col_cnt < MAX_COL_STATS_AK00
+    THEN
+        BEGIN
+        IF  prevInfoCnt < stat_rec.sti_col_cnt
+        THEN
+            FOR ix := stat_rec.sti_col_cnt DOWNTO prevInfoCnt + 1 DO
+                stat_rec.sti_col_stats[ix+1] := stat_rec.sti_col_stats[ix];
+            (*ENDFOR*) 
+        (*ENDIF*) 
+        ix                   := prevInfoCnt + 1;
+        stat_rec.sti_index   := stat_rec.sti_index + [colno];
+        stat_rec.sti_col_cnt := stat_rec.sti_col_cnt + 1;
+        WITH stat_rec.sti_col_stats[ix] DO
+            BEGIN
+            (* h.b. PTS 1104683 *)
+            cst_dist_values := cak_is_undefined;
+            cst_pages       := cak_is_undefined;
+            cst_avg_lst_len := cak_is_undefined;
+            END;
+        (*ENDWITH*) 
+        END
+    ELSE
+        ix := -1;
+    (*ENDIF*) 
+    END
+ELSE
+    ix := prevInfoCnt + 1;
+(*ENDIF*) 
+IF  ix > 0
+THEN
+    WITH stat_rec.sti_col_stats[ix] DO
+        BEGIN
+        IF  dist_values <> cak_is_undefined (* h.b. PTS 1104683 *)
+        THEN
+            cst_dist_values := dist_values;
+        (*ENDIF*) 
+        IF  pages <> cak_is_undefined
+        THEN
+            cst_pages := pages;
+        (*ENDIF*) 
+        IF  avg_lst_len <> cak_is_undefined
+        THEN
+            cst_avg_lst_len := avg_lst_len
+        (*ENDIF*) 
+        END;
+    (*ENDWITH*) 
+(*ENDIF*) 
+stat_rec.sti_reclen := sizeof (stat_rec) -
+      sizeof (stat_rec.sti_col_stats) + stat_rec.sti_col_cnt * sizeof (stat_rec.sti_col_stats[1])
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28sys_upd_statistics (
+            VAR acv     : tak_all_command_glob;
+            VAR tree    : tgg00_FileId;
+            mtype       : tgg00_MessType;
+            m2type      : tgg00_MessType2;
+            known_pages : tsp00_Int4;
+            found_pages : tsp00_Int4);
+ 
+VAR
+      store_table : boolean;
+ 
+BEGIN
+WITH acv DO
+    BEGIN
+    store_table := false;
+&   ifdef TRACE
+    t01int4 (ak_sem, 'found_pages ', found_pages);
+    t01int4 (ak_sem, 'known_pages ', known_pages);
+&   endif
+    IF  (a28updstatwanted_tree.fileName_gg00 <> cgg_zero_fn) AND
+        (tree.fileTfn_gg00 <> tfnTemp_egg00) AND
+        gg999KernelStateIsOnline
+    THEN
+        IF  ((mtype = m_select_row) AND (m2type <> mm_direct))
+            OR
+            ( mtype = m_insert_select)
+            OR
+            ((mtype in [ m_update, m_delete]) AND
+            (* do not insert 'mm_trunc', 'mm_empty' in here *)
+            (* in this case page_cnt is x'3F90', unknown          *)
+            (m2type = mm_qual))
+        THEN
+            store_table := true
+        ELSE
+            IF  ((mtype = m_select) AND (m2type <> mm_with_join))
+            THEN
+                IF  a_mblock.mb_qual^.mr_res_build
+                THEN
+                    store_table := true;
+&               ifdef trace
+                (*ENDIF*) 
+            (*ENDIF*) 
+        (*ENDIF*) 
+    (*ENDIF*) 
+    t01int4 (ak_sem, 'store_table ', ord (store_table));
+&   endif
+    IF  store_table
+    THEN
+        IF  ((found_pages > cak68_updstat_minpages) AND
+            (found_pages > known_pages * cak68_updstat_factor) AND
+            NOT (ftsDynamic_egg00 in tree.fileType_gg00))
+            (* forced by R/3 via Rudi on 28.3.95 *)
+        THEN
+            BEGIN
+            ak28InsertUpdStatWanted (acv, tree.fileTabId_gg00)
+            END;
+        (*ENDIF*) 
+    (*ENDIF*) 
+    END
+(*ENDWITH*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28InsertUpdStatWanted (
+            VAR acv     : tak_all_command_glob;
+            VAR tabid   : tgg00_Surrogate);
+ 
+VAR
+      Ok      : boolean;
+      pSysbuf : tak_sysbufferaddress;
+ 
+BEGIN
+a06_systable_get (acv, d_release, tabid, pSysbuf, false, Ok);
+IF  Ok
+THEN
+    a28insert_sysupdstat (acv, pSysbuf^.sbase, a01_il_b_identifier);
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28del_in_updstatwanted (VAR acv : tak_all_command_glob);
+ 
+VAR
+      Owner   : tsp00_KnlIdentifier;
+      Key     : tgg00_Lkey;
+      htreeid : tgg00_FileId;
+ 
+BEGIN
+IF  (a28updstatwanted_tree.fileName_gg00 <> cgg_zero_fn)
+THEN
+    BEGIN
+    htreeid := a28updstatwanted_tree;
+    a06determine_username     (acv, acv.a_p_arr1.pbasep^.sbase.bauthid, Owner);
+    ak28BuildUpdStatWantedKey (Key, Owner,
+          acv.a_p_arr1.pbasep^.sbase.btablen^, a01_il_b_identifier);
+    b02del_record             (acv.a_transinf.tri_trans, a28updstatwanted_tree, Key);
+    (* ignore all errors ! *)
+    acv.a_transinf.tri_trans.trError_gg00 := e_ok
+    END
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28BuildUpdStatWantedKey (
+            VAR Key        : tgg00_Lkey;
+            VAR Owner      : tsp00_KnlIdentifier;
+            VAR Tablen     : tsp00_KnlIdentifier;
+            VAR ColumnName : tsp00_KnlIdentifier);
+ 
+VAR
+      DefByte : char;
+      pOwner  : ^tsp00_KnlIdentifier;
+      pTablen : ^tsp00_KnlIdentifier;
+      pColumn : ^tsp00_KnlIdentifier;
+ 
+BEGIN
+IF  g01unicode
+THEN
+    DefByte := csp_unicode_def_byte
+ELSE
+    DefByte := bsp_c1;
+(*ENDIF*) 
+Key.k[1]                     := DefByte;
+pOwner                       := @Key.k[2];
+pOwner^                      := Owner;
+Key.k[1 + sizeof(Owner) + 1] := DefByte;
+pTablen                      := @Key.k[1 + sizeof(Owner) + 1 + 1];
+pTablen^                     := Tablen;
+Key.k[1 + sizeof(Owner) + 1 + sizeof(Tablen) + 1] := DefByte;
+pColumn :=
+      @Key.k[1 + sizeof(Owner) + 1 + sizeof(Tablen) + 1 + 1];
+pColumn^ := ColumnName;
+Key. keyLen_gg00 := 1 + sizeof(Owner) + 1 + sizeof (Tablen) +
+      1 + a061identifier_len (ColumnName);
+END;
+ 
+(*------------------------------*) 
+ 
+FUNCTION
+      ak28GetUpdStatWantedTable (
+            VAR acv  : tak_all_command_glob;
+            VAR a41v : tak40_show_glob;
+            VAR rec  : tgg00_Rec) : boolean;
+ 
+VAR
+      key       : ^tgg00_Lkey;
+      pOwner    : ^tsp00_KnlIdentifier;
+      pTablen   : ^tsp00_KnlIdentifier;
+      (* PTS 1132459 M.Ki. *)
+ 
+BEGIN
+key := @rec;
+pOwner  := @key^.k[2];
+pTablen := @key^.k[
+      1 + sizeof(tsp00_KnlIdentifier)
+      + 1 + 1];
+ak28GetUpdStatWantedTable := a06_table_exist (acv, d_release,
+      pOwner^, pTablen^, a41v.a4p_arr, false)
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28table_upd_statistics (
+            VAR acv       : tak_all_command_glob;
+            bForceUpdStat : boolean;
+            sample_rows   : tsp00_Int4;
+            sample_pct    : integer;
+            page_cnt      : tsp00_Int4;
+            rec_cnt       : tsp00_Int4;
+            sec_cnt       : tsp00_Int4;
+            colno         : integer;
+            add           : boolean;
+            commit        : boolean);
+ 
+VAR
+      _b_err                : tgg00_BasisError;
+      _calculate            : boolean;
+      _ignore_file          : boolean;
+      _localCacheUsageOnly  : boolean;
+      _col_cnt              : integer;
+      _col_in_sysstatistics : integer;
+      _isample_rows         : tsp00_Int4;
+      _isample_pct          : integer;
+      _sample_pages         : integer;
+      _leaves               : tsp00_Int4;
+      _records              : tsp00_Int4;
+      _stat_buf             : tak_sysbufferaddress;
+      _col_info             : tak28_col_info;
+      _statlog_row          : tak28_statlog_row;
+      _viewscanpar          : tak_viewscan_par;
+      _sysk                 : tgg00_SysInfoKey;
+ 
+BEGIN
+IF  NOT bForceUpdStat
+THEN (* PTS 1137889 M.Ki *)
+    _ignore_file := NOT add AND (acv.a_p_arr1.pbasep^.sbase.bsample = 0)
+ELSE
+    _ignore_file := false;
+(*ENDIF*) 
+_ignore_file := _ignore_file
+      OR a36tree_in_memory (acv.a_p_arr1.pbasep^.sbase.btreeid)
+      OR (acv.a_p_arr1.pbasep^.sbase.btreeid.fileTabId_gg00 =
+      g01tabid.sys1_cat.fileTabId_gg00)
+      OR (acv.a_p_arr1.pbasep^.sbase.btreeid.fileTabId_gg00 =
+      g01tabid.sys2_cat.fileTabId_gg00)
+      OR (acv.a_p_arr1.pbasep^.sbase.btreeid.fileTfn_gg00 = tfnTemp_egg00);
+IF  NOT _ignore_file
+THEN
+    BEGIN
+    _stat_buf := NIL;
+    (* PTS 1103579 E.Z. *)
+    IF  ( sample_pct = c_undefined )
+    THEN
+        BEGIN
+        (* estimate with values *)
+        (* from <sample definition> during <create table> *)
+        IF  ( acv.a_p_arr1.pbasep^.sbase.bsample < 0 )
+        THEN
+            BEGIN
+            _isample_rows := c_not_used; (* h.b. PTS 1105036 *)
+            _isample_pct  := -acv.a_p_arr1.pbasep^.sbase.bsample;
+            END
+        ELSE
+            BEGIN
+            _isample_rows := acv.a_p_arr1.pbasep^.sbase.bsample;
+            _isample_pct  := c_not_used; (* h.b. PTS 1105036 *)
+            END;
+        (*ENDIF*) 
+        END
+    ELSE
+        BEGIN
+        _isample_rows := sample_rows;
+        _isample_pct  := sample_pct;
+        END;
+    (*ENDIF*) 
+    IF  (_isample_rows = 0) AND (_isample_pct = 0)
+    THEN
+        _ignore_file := true;
+    (*ENDIF*) 
+    _b_err := e_ok;
+    IF  NOT _ignore_file OR add
+    THEN
+        BEGIN
+        ak28init_statlog_row( acv, acv.a_p_arr1.pbasep^.sbase,
+              _isample_pct, _isample_rows, _statlog_row );
+&       ifdef trace
+        t01int4 (ak_sem, 'sample_rows ', _isample_rows);
+        t01int4 (ak_sem, 'sample_pct  ', _isample_pct);
+&       endif
+        _col_cnt              := 0;
+        _col_in_sysstatistics := 0;
+        a27init_viewscanpar( acv, _viewscanpar, v_statistics );
+        ak28lock_stat_catalog_rec( acv, acv.a_p_arr1.pbasep,
+              NOT c_lock_exclusive, _stat_buf, _b_err );
+        END;
+    (*ENDIF*) 
+    IF  ( _b_err = e_ok )
+    THEN
+        BEGIN
+        (*********************************************************)
+        (*    table statistics                                   *)
+        (*********************************************************)
+        IF  ( page_cnt = 0 ) AND
+            ( acv.a_init_ddl <> ddl_create_index ) AND
+            ( acv.a_init_ddl <> ddl_create_table ) (* PTS 1118261 *)
+            AND NOT _ignore_file
+        THEN
+            BEGIN
+            IF  ak28col_stat_required( acv, _col_cnt,
+                _col_in_sysstatistics, _col_info )
+            THEN
+                ak28cnt_values( acv, _statlog_row,
+                      _stat_buf, _col_cnt, _col_info,
+                      _isample_rows, _isample_pct )
+            ELSE
+                BEGIN (* PTS 1118179 *)
+                vtimestamp (_statlog_row.slr_execution_start);
+                ak28interpret_sample_info ( acv, acv.a_p_arr1.pbasep, _isample_rows, _isample_pct,
+                      _calculate, _sample_pages);
+                IF  _calculate
+                THEN
+                    bd01CalculateRecordsAndLeaves( acv.a_transinf.tri_trans, acv.a_p_arr1.pbasep^.sbase.btreeid,
+                          _leaves, _records )
+                ELSE
+                    bd01SampleRecordsAndLeaves( acv.a_transinf.tri_trans, acv.a_p_arr1.pbasep^.sbase.btreeid,
+                          _sample_pages, _leaves, _records);
+                (*ENDIF*) 
+                vtimestamp( _statlog_row.slr_execution_end );
+                IF  ( acv.a_transinf.tri_trans.trError_gg00 <> e_ok )
+                THEN
+                    a07_b_put_error( acv, acv.a_transinf.tri_trans.trError_gg00, 1 )
+                ELSE
+                    BEGIN
+                    ak28insert_statlog( acv, _statlog_row, NOT c_load_stats );
+                    _stat_buf^.sstatistics.sti_pages := _leaves;
+                    _stat_buf^.sstatistics.sti_rows  := _records;
+                    END;
+                (*ENDIF*) 
+                END
+            (*ENDIF*) 
+            END
+        ELSE
+            BEGIN
+            IF  ( add )
+            THEN
+                BEGIN
+                _stat_buf^.sstatistics.sti_pages :=
+                      _stat_buf^.sstatistics.sti_pages + page_cnt;
+                _stat_buf^.sstatistics.sti_rows  :=
+                      _stat_buf^.sstatistics.sti_rows  + rec_cnt;
+                END
+            ELSE
+                IF  NOT _ignore_file
+                THEN
+                    BEGIN
+                    _stat_buf^.sstatistics.sti_pages := page_cnt;
+                    _stat_buf^.sstatistics.sti_rows  := rec_cnt;
+                    IF  ( colno > 0 )
+                    THEN
+                        ak28assign_col_info (acv, acv.a_p_arr1.pbasep,
+                              _stat_buf, colno, sec_cnt,
+                              cak_is_undefined, cak_is_undefined)
+                    (*ENDIF*) 
+                    END;
+                (*ENDIF*) 
+            (*ENDIF*) 
+            END;
+        (*ENDIF*) 
+&       ifdef TRACE
+        IF  _stat_buf <> NIL
+        THEN
+            BEGIN
+            t01int4 (ak_sem, 'pages       ', _stat_buf^.sstatistics.sti_pages);
+            t01int4 (ak_sem, 'rows        ', _stat_buf^.sstatistics.sti_rows);
+            END;
+&       endif
+        (*ENDIF*) 
+        IF  (acv.a_returncode = 0) AND (_stat_buf <> NIL)
+        THEN
+            a11put_date_time( _stat_buf^.sstatistics.sti_date,
+                  _stat_buf^.sstatistics.sti_time );
+        (*ENDIF*) 
+        END
+    ELSE
+        a07_b_put_error( acv, _b_err, 1 );
+    (*ENDIF*) 
+    IF  ( acv.a_returncode = 0 ) AND (_stat_buf <> NIL)
+    THEN
+        BEGIN
+        (*********************************************************)
+        (*    multi index statictics                             *)
+        (*********************************************************)
+        IF  ( page_cnt = 0 ) AND
+            ( acv.a_init_ddl <> ddl_create_index ) AND
+            ( acv.a_init_ddl <> ddl_create_table ) (* PTS 1119748, T.A. *)
+        THEN
+            ak28index_upd_statistics( acv, _statlog_row,
+                  _isample_rows, _isample_pct);
+        (*ENDIF*) 
+        ;
+        (* we have to read statistics record again because        *)
+        (* it may be moved  by additional a10_fix_len_get_sysinfo *)
+        _sysk           := acv.a_p_arr1.pbasep^.syskey;
+        _sysk.sentrytyp := cak_estatistics;
+        a10get_sysinfo( acv, _sysk, d_fix, _stat_buf, _b_err );
+        IF  ( _b_err = e_ok )
+        THEN
+            ak28repl_statistics_rec( acv, acv.a_p_arr1.pbasep, _stat_buf )
+        ELSE
+            a07_b_put_error( acv, _b_err, 1 );
+        (*ENDIF*) 
+        IF  ( acv.a_returncode = 0 )
+        THEN
+            ak28del_in_updstatwanted( acv );
+        (*ENDIF*) 
+        END;
+    (*ENDIF*) 
+    END;
+(*ENDIF*) 
+IF  commit AND ( acv.a_returncode = 0 )
+THEN (* always commit to free locks *)
+    a52_ex_commit_rollback( acv, m_commit, false, false )
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28transfer_statistics (
+            VAR t           : tgg00_TransContext;
+            VAR base_rec    : tak_baserecord;
+            is_catalog_sel  : boolean);
+ 
+VAR
+      do_transfer  : boolean;
+      treeid       : tgg00_FileId;
+ 
+      lock_row     : RECORD
+            CASE boolean OF
+                true :
+                    (sysk : tgg00_SysInfoKey);
+                false :
+                    (k    : tgg00_Lkey);
+                END;
+            (*ENDCASE*) 
+ 
+ 
+BEGIN
+IF  base_rec.bseqno = cak_init_linkage
+THEN
+    BEGIN
+    do_transfer := false;
+    CASE base_rec.btablekind OF
+        (* PTS 1111576 E.Z. *)
+        twithkey, twithoutkey :
+            do_transfer := true;
+        tonebase :
+            IF  base_rec.bv_tablekind <> tcatalog_table
+            THEN
+                do_transfer := true
+            ELSE
+                base_rec.btreeid.fileLeafNodes_gg00 := 1;
+            (*ENDIF*) 
+        tview, tcomplexview, tdb2view :
+            base_rec.btreeid.fileLeafNodes_gg00 := 1;
+        OTHERWISE ;
+        END;
+    (*ENDCASE*) 
+    IF  do_transfer
+    THEN
+        BEGIN
+        base_rec.btreeid.fileRoot_gg00      := NIL_PAGE_NO_GG00;
+        base_rec.btreeid.fileLeafNodes_gg00 := cak_is_undefined;
+        IF  NOT is_catalog_sel
+        THEN
+            BEGIN
+            IF  t.trError_gg00 = e_ok
+            THEN
+                b01filestate (t, base_rec.btreeid);
+            (*ENDIF*) 
+            IF  (t.trError_gg00 = e_ok) OR (t.trError_gg00 = e_file_read_only) OR
+                (t.trError_gg00 = e_bad_file)
+            THEN
+                BEGIN
+                treeid := base_rec.btreeid;
+                treeid.fileVersion_gg00.ci2_gg00 := cgg_dummy_file_version;
+                b01treeleafnodes (t, treeid, m_fetch,
+                      base_rec.btreeid.fileLeafNodes_gg00)
+                END
+            ELSE
+                IF  (t.trError_gg00 = e_file_unloaded ) OR
+                    (t.trError_gg00 = e_file_not_found)
+                THEN
+                    t.trError_gg00 := e_ok
+                (*ENDIF*) 
+            (*ENDIF*) 
+            END
+        (*ENDIF*) 
+        END
+    (*ENDIF*) 
+    END;
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+FUNCTION
+      a28TreeStoredInVar (VAR tree : tgg00_FileId) : boolean;
+ 
+BEGIN
+a28TreeStoredInVar :=
+      (tree.fileTabId_gg00 = a28statlog_tree.fileTabId_gg00      ) OR
+      (tree.fileTabId_gg00 = a28updstatwanted_tree.fileTabId_gg00)
+END;
+ 
+(*------------------------------*) 
+ 
+PROCEDURE
+      a28update_statistics (VAR acv : tak_all_command_glob);
+ 
+CONST
+      c_onlyUpdStatWanted = true;
+ 
+VAR
+      error_pos   : integer;
+      ti          : integer;
+      val         : integer;
+      sample_rows : tsp00_Int4;
+      sample_pct  : tsp00_Int4;
+ 
+BEGIN
+IF  ( acv.a_ex_kind <> only_parsing ) OR NOT acv.a_progusage_add
+THEN
+    CASE acv.a_ap_tree^[ acv.a_ap_tree^[ 0 ].n_lo_level ].n_subproc OF
+        cak_x_upd_statistics, cak_x_upd_stat_col, cak_x_upd_stat_system_table :
+            BEGIN
+            (* PTS 1103579 E.Z. *)
+            IF  acv.a_ap_tree^[ acv.a_ap_tree^[ 0 ].n_lo_level ].n_length =
+                cak_i_compute
+            THEN
+                sample_pct  := c_100_pct
+            ELSE
+                sample_pct := c_undefined;
+            (*ENDIF*) 
+            sample_rows := c_not_used; (* h.b. PTS 1105036 *)
+            ti := acv.a_ap_tree^[ acv.a_ap_tree^[ 0 ].n_lo_level ].n_sa_level;
+            IF  ( ti <> 0 )
+            THEN
+                BEGIN
+                error_pos := acv.a_ap_tree^[ ti ].n_pos;
+                a05_int4_unsigned_get( acv, acv.a_ap_tree^[ ti ].n_pos,
+                      acv.a_ap_tree^[ ti ].n_length, val );
+                ti := acv.a_ap_tree^[ ti ].n_sa_level;
+                IF  ( acv.a_ap_tree^[ ti ].n_subproc = cak_i_rows )
+                THEN
+                    BEGIN
+                    sample_pct  := c_not_used; (* h.b. PTS 1105036 *)
+                    sample_rows := val;
+                    END
+                ELSE
+                    BEGIN
+                    IF  ( val < 1 ) OR ( val > 100 )
+                    THEN
+                        a07_b_put_error( acv,
+                              e_invalid_unsign_integer, error_pos )
+                    ELSE
+                        BEGIN
+                        sample_pct := val;
+                        sample_rows := c_not_used; (* h.b. PTS 1105036 *)
+                        END;
+                    (*ENDIF*) 
+                    END;
+                (*ENDIF*) 
+                END;
+            (*ENDIF*) 
+            CASE acv.a_ap_tree^[ acv.a_ap_tree^[ 0 ].n_lo_level ].n_subproc OF
+                cak_x_upd_statistics :
+                    ak28update_statistics( acv,
+                          NOT c_onlyUpdStatWanted, sample_rows, sample_pct );
+                cak_x_upd_stat_col :
+                    ak28upd_column_statistics( acv, sample_rows, sample_pct );
+                cak_x_upd_stat_system_table :
+                    ak28update_statistics( acv,
+                          c_onlyUpdStatWanted, sample_rows, sample_pct );
+                END;
+            (*ENDCASE*) 
+            END;
+        cak_i_load :
+            ak28incopy_statistics( acv );
+        cak_i_unload :
+            ak28outcopy_statistics( acv );
+        END;
+    (*ENDCASE*) 
+(*ENDIF*) 
+IF  ( acv.a_returncode <> 0 )
+THEN
+    acv.a_part_rollback := true
+(*ENDIF*) 
+END;
+ 
+(*------------------------------*) 
+ 
+FUNCTION
+      a28nextUpdStatWantedEntry(
+            VAR acv  : tak_all_command_glob;
+            VAR a41v : tak40_show_glob;
+            VAR key  : tgg00_Lkey) : boolean;
+ 
+CONST
+      c_inclusive = true;
+ 
+VAR
+      tabFound : boolean;
+      htree    : tgg00_FileId;
+      recBuf   : tgg00_Rec;
+      (* PTS 1132459 M.Ki. *)
+ 
+BEGIN
+tabFound                  := false;
+a28nextUpdStatWantedEntry := false;
+IF  (a28updstatwanted_tree.fileName_gg00 <> cgg_zero_fn)
+THEN
+    BEGIN
+    htree := a28updstatwanted_tree;
+    b02next_record(
+          acv.a_transinf.tri_trans,
+          htree,
+          key,
+          NOT c_inclusive,
+          recBuf );
+    WHILE (  (acv.a_transinf.tri_trans.trError_gg00 = e_ok)
+          OR (acv.a_transinf.tri_trans.trError_gg00 = e_key_not_found) )
+          AND (NOT tabFound) DO
+        BEGIN
+        acv.a_transinf.tri_trans.trError_gg00 := e_ok;
+        tabFound := ak28GetUpdStatWantedTable (acv, a41v, recBuf);
+        (* update key *)
+        SAPDB_PascalMove ('VAK28 ',  16,    
+              sizeof (recBuf.recKey_gg00), sizeof (key),
+              @recBuf.recKey_gg00, 1,
+              @key, 1,
+              recBuf.recKey_gg00.keyRecLenSpace_gg00,
+              acv.a_transinf.tri_trans.trError_gg00);
+        IF  tabFound
+        THEN
+            a28nextUpdStatWantedEntry := true
+        ELSE
+            BEGIN
+            (* assume that entry is broken *)
+            b02del_record (acv.a_transinf.tri_trans,
+                  a28updstatwanted_tree, key);
+            b02next_record(
+                  acv.a_transinf.tri_trans,
+                  htree,
+                  key,
+                  NOT c_inclusive,
+                  recBuf );
+            END;
+        (*ENDIF*) 
+        END;
+    (*ENDWHILE*) 
+    IF  NOT tabFound
+    THEN
+        BEGIN
+        a41v.a4p_arr.pbasep := NIL;
+        IF  (acv.a_transinf.tri_trans.trError_gg00 = e_no_next_record)
+        THEN
+            acv.a_transinf.tri_trans.trError_gg00 := e_ok;
+        (*ENDIF*) 
+        END;
+    (*ENDIF*) 
+    END;
+(*ENDIF*) 
+END;
+ 
+(* PTS 1103591 E.Z. *)
+&ifdef trace
+(*------------------------------*) 
+ 
+PROCEDURE
+      ak28trace (VAR sample_info : tgg00_SampleInfo);
+ 
+BEGIN
+WITH sample_info DO
+    BEGIN
+    t01int4 (ak_sem, 'leafnodes   ', leafnodes);
+    t01int4 (ak_sem, 'sec_key_cnt ', sec_key_cnt);
+    t01int4 (ak_sem, 'prim_key_cnt', prim_key_cnt);
+    t01int4 (ak_sem, 'avg_prim_p_l', avg_prim_per_list);
+    END;
+(*ENDWITH*) 
+END;
+ 
+&endif
+ 
+.CM *-END-* code ----------------------------------------
+.SP 2 
+***********************************************************
+.PA 

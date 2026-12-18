@@ -1,0 +1,57 @@
+# @(#)   desc/install56/perl/allpackages.mac   7.3   03/11/2000
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+# needed for base.mac, utils.mac .....
+&if $OS == UNIX
+&if (! $BIT64 == 1) || $OSSPEC == OSF1 || ($OSSPEC == LINUX) || ($OSSPEC == HPUX && $MACH == HP_IA64)
+	?propagate:_BITLIB=lib
+&else	
+	?propagate:_BITLIB=lib\/lib64
+&endif
+&endif
+
+::install56/perl/packages/apocom.mac
+::install56/perl/packages/base.mac
+::install56/perl/packages/cpcbase.mac
+::install56/perl/packages/cpcsdk.mac
+::install56/perl/packages/dbana.mac
+::install56/perl/packages/dbc.mac
+::install56/perl/packages/instance.mac
+::install56/perl/packages/jdbc.mac
+::install56/perl/packages/kernel.mac
+::install56/perl/packages/lcsim.mac
+::install56/perl/packages/loader.mac
+::install56/perl/packages/odbc.mac
+::install56/perl/packages/pcr.mac
+::install56/perl/packages/perl.mac
+::install56/perl/packages/python.mac
+::install56/perl/packages/tstapps.mac
+::install56/perl/packages/tstknl.mac
+::install56/perl/packages/utils.mac
+::install56/perl/packages/web.mac
+::install56/perl/packages/xie.mac
+::install56/perl/packages/instance.mac
+::install56/perl/packages/rdpy.mac
+:install56/perl/BuildPackage/PackDefs.pm
+:install56/perl/BuildPackage/LCPool/Items.pm
+&if $OSSPEC = LINUX
+::install56/rpm.mac
+&endif

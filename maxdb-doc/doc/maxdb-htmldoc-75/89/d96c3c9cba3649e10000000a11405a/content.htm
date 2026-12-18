@@ -1,0 +1,169 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:08:25 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="799BB64583FD4E468DA3B1EC4192AC86">
+
+<meta name="LOIO_GUID" content="89D96C3C9CBA3649E10000000A11405A">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>create_table_statement (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "89d96c3c9cba3649e10000000a11405a";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>create_table_statement</span>&nbsp;<A HREF="../../89/d96c3c9cba3649e10000000a11405a/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../f5/b6563ccf637246e10000000a11405a/content.htm">SQL statement</a>
+
+CREATE TABLE (create_table_statement) is known in MySQL MaxDB, but has
+
+different syntax and semantics to Oracle (<A HREF="../../6d/117c14d14811d2a97400a0c9449261/content.htm">CREATE TABLE
+statement</a>).</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+specification of PCTFREE &lt;integer&gt;, PCTUSED &lt;integer&gt;, INITRANS
+
+&lt;integer&gt;, MAXTRANS &lt;integer&gt;, TABLESPACE &lt;tablespace&gt;,
+
+STORAGE &lt;storage clause&gt;, and CLUSTER &lt;cluster&gt; is allowed by the
+
+syntax, but are all meaningless in MySQL MaxDB.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>MySQL MaxDB
+
+ignores the specification of DISABLE.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If a <A HREF="../../60/515f3eca2a11d2a97100a0c9449261/content.htm">subquery</a> is
+
+specified, MySQL MaxDB does not generate NOT NULL <A HREF="../../fa/1e315baa3211d2a97100a0c9449261/content.htm">constraints</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="DE">In Oracle, each table row has a unique address
+
+that can be accessed as ROWID. The row can be addressed directly by using the
+
+ROWID. The ROWID also exists if the table has a key. Such an address is not
+
+available in MySQL MaxDB, because the rows are always addressed using the key.
+
+<br>
+
+Table option ROWID can be used to better imitate Oracle behavior. </span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>This has the following effect:
+
+The table implicitly received key column ROWID from data type RAW(8). This
+
+column is usually invisible and can only be selected using the ROWID
+
+function.<br>
+
+- If the CREATE TABLE statement contains a <A HREF="../../6d/117c62d14811d2a97400a0c9449261/content.htm">key_definition</a>, an
+
+index with the UNIQUE attribute that corresponds to the key definition is
+
+generated.<br>
+
+<br>
+
+In this way, a row has a ROWID and can be selected with the ROWID and the
+
+key.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,348 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:53:58 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="7F2C773F12F14A18E10000000A114084">
+
+<meta name="LOIO_GUID" content="215CA126333E71448580E9F74EDC2034">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Starting the Standby Instance as an Active Instance (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }a:link, span.MsoHyperlink {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.noteparagraph1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.noteicon1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "215ca126333e71448580e9f74edc2034";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Starting the Standby Instance as an Active
+
+Instance</span>&nbsp;<A HREF="../../21/5ca126333e71448580e9f74edc2034/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you experience problems with your original
+
+instance, then you can stop it, and switch the <A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm">operational state</a>
+
+of the standby instance to <span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial'>ONLINE</span></span>.</span><span
+
+ lang="EN-US"> </span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+standby instance can then take over the role of the active instance
+
+immediately.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Loss of
+
+Data</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Remember that in this procedure, after you start the
+
+standby instance, it does not contain any data changes that have not yet been
+
+imported in <A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm">log backups</a> from
+
+the original instance.</span></p>
+
+
+
+<p class="noteicon1"><span lang="EN-US"><img border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="noteparagraph1"><span lang="EN-US">If you want to start the standby
+
+instance <b>without losing any data</b>, or you want to start it in a <b>state
+
+from the past</b>, you have the following options, depending on the
+
+configuration and state of your original instance:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;text-decoration:none;text-underline:none'><A HREF="../../38/53718efaf7d8469f989e228fed65f0/content.htm">Importing Log Backups
+up to a Specific Time</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../71/310b3f85b2754ca602b778789c743e/content.htm">Importing Another
+Manual Log Backup</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../72/7fbb19e4395c4a82d92c23f4b4d32b/content.htm">Copying the Log
+Volumes of the Original Instance</a></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You have set
+
+up a <A HREF="../../51/bce93985ac6b47854ec8de980a6e0e/content.htm">standby
+instance</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The standby
+
+instance has not been in the operational state </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ONLINE</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> since
+
+it was last initialized.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+the <A HREF="../../87/c9a70eff9c1c49aca4323e69e983a8/content.htm">Database
+Manager</a> for the following steps:</span></p>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="DE">...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Make sure
+
+that the original instance is in the operational state </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OFFLINE</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Start the
+
+standby instance in the operational state </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+ONLINE</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>In this
+
+standby instance, restore any indexes that are no longer up-to-date
+
+(</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+BAD INDEXES</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>).</span></p>
+
+
+
+<p class="noteicon1"><span lang="EN-US"><img border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="noteparagraph1"><span lang="EN-US">In the Database Manager GUI,
+
+proceed as described in <A HREF="../../30/5ada38596211d4aa83006094b92fad/content.htm">Restoring the Indexes
+After a Database Restore</a>.</span></p>
+
+
+
+<p class="noteparagraph1"><span lang="EN-US">In the Database Manager CLI, use
+
+the command </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"'>sql_recreateindex</span></b><span lang="EN-US"> to
+
+<A HREF="../../30/f7c7f25be311d4aa1500a0c9430730/content.htm">recreate a
+damaged index</a>.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Make a
+
+complete <A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">data
+backup</a> of the standby instance.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can now operate the former standby instance as an active database
+
+instance.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The original instance can become the standby
+
+instance.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>To do this, initialize the original instance, and
+
+proceed as described in <A HREF="../../51/bce93985ac6b47854ec8de980a6e0e/content.htm">Setting Up a Standby
+Instance</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

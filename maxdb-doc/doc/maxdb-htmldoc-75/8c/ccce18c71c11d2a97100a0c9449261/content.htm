@@ -1,0 +1,609 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:08:46 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5AE9D8E7081EAE479AAE9AAD862821E3">
+
+<meta name="LOIO_GUID" content="8CCCCE18C71C11D2A97100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Comparison Predicate (comparison_predicate) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph28 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText7 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }p.NoteIcon28 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "8cccce18c71c11d2a97100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">Comparison Predicate (comparison_predicate)</span>&nbsp;<A HREF="../../8c/ccce18c71c11d2a97100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">A comparison <A HREF="../../85/166658c71b11d2a97100a0c9449261/content.htm">predicate</a>
+
+specifies a comparison between two values or lists of values. </span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;comparison_predicate&gt;
+
+::= &lt;expression&gt; &lt;comp_op&gt; &lt;expression&gt;<br>
+
+| &lt;expression&gt; &lt;comp_op&gt; &lt;subquery&gt;<br>
+
+| &lt;expression_list&gt; &lt;equal_or_not&gt; (&lt;expression_list&gt;)<br>
+
+| &lt;expression_list&gt; &lt;equal_or_not&gt;
+
+&lt;subquery&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression</a>, <A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression_list</a>,
+
+<A HREF="../../60/515f3eca2a11d2a97100a0c9449261/content.htm">subquery</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The following operators are available
+
+for comparing two values: <br>
+
+&lt;, &gt;, &lt;&gt;, !=, =, &lt;=, &gt;= (<A HREF="../../60/515f38ca2a11d2a97100a0c9449261/content.htm">comp_op</a>)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Value lists can only be compared with
+
+the = and &lt;&gt; operators (<A HREF="../../60/515f3bca2a11d2a97100a0c9449261/content.htm">equal_or_not</a>).</span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The subquery (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>subquery</span></span><span
+
+ lang="EN-US">) must supply a result table (see <A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">result table name</a>)
+
+that contains the same number of columns as the number of values on the left
+
+of the operator. The result table may contain no more than one row.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The list of values specified to the
+
+right of the </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>equal_or_not</span></span><span
+
+ lang="EN-US"> operator (</span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>expression_list</span></span><span
+
+ lang="EN-US">) must contain the same number of values as specified in the
+
+value list in front of the </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>equal_or_not</span></span><span
+
+ lang="EN-US"> operator.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The <A HREF="../../8c/ccce24c71c11d2a97100a0c9449261/content.htm">JOIN predicate</a> is
+
+a special case.</span></p>
+
+
+
+<h3><span lang="EN-US">Comparing two values</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Let x be the result of the first
+
+expression and y the result of the second expression or of the
+
+subquery.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The values x and y must be comparable with
+
+one another.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">Numbers are compared to one another according
+
+to their algebraic values.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">Character strings are compared character by
+
+character. <br>
+
+Any blanks (<A HREF="../../6e/d1df3b48c90134e10000000a114084/content.htm">code attribute</a>
+
+ASCII, UNICODE) or binary zeros (code attribute BYTE) at the end of one or
+
+both of the character strings are removed. <br>
+
+If the character strings have the different code attributes ASCII and UNICODE,
+
+the character string with the code attribute ASCII is implicitly converted
+
+into a character string with the code attribute UNICODE.<br>
+
+Two character strings are identical if they have the same characters in all
+
+positions. <br>
+
+The relationship between two character strings that are not identical is
+
+defined by the first character that differs in a comparison from left to
+
+right. This comparison is performed according to the code attribute selected
+
+for the column (ASCII, UNICODE, or BYTE). If x or y are <A HREF="../../18/9f92c0830811d4bb3a00508b5d5211/content.htm">NULL values</a>, or if
+
+the result of the subquery is empty, then (x </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>&lt;comp_op&gt;</span></span><span
+
+ lang="EN-US"> y) is undefined.</span></p>
+
+
+
+<h3><span lang="EN-US">Comparing two value lists</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If a value list (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>expression_list</span></span><span
+
+ lang="EN-US">) is specified on the left of the comparison operator
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>equal_or_not</span></span><span
+
+ lang="EN-US">, x is the value list that comprises the results of the values
+
+x1, x2, ..., xn in this list. y is the result of the subquery or the result of
+
+the second value list. A value list y consists of the results of the values
+
+y</span><sub><span lang="EN-US" style='font-size:9.0pt'>1</span></sub><span
+
+lang="EN-US">, y</span><sub><span lang="EN-US" style=
+
+'font-size:9.0pt'>2</span></sub><span lang="EN-US">, ..., y<sub>n</sub>.
+
+</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">A value xm must be comparable with the
+
+associated value ym.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">x=y is true if for xm=ym for all m=1, ...,
+
+n.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">x&lt;&gt;y is true if at least xm&lt;&gt;ym
+
+for at least one m.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">(x </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>&lt;equal_or_not&gt;</span></span><span
+
+ lang="EN-US"> y) is undefined (not known) if there is no m for which (xm
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>&lt;equal_or_not&gt;</span></span><span
+
+ lang="EN-US">ym) is false and if there is at least one m for which (xm
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>&lt;equal_or_not&gt;</span></span><span
+
+ lang="EN-US">ym) is undefined.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">If one xm or one ym is a NULL value, or if
+
+the result of the subquery is empty, (x </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>&lt;equal_or_not&gt;</span></span><span
+
+ lang="EN-US"> y) is undefined.</span></p>
+
+
+
+<p class="NoteIcon28"><span lang="DE"><img border="0" id="_x0000_i1025" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph28"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Example table: <A HREF="../../27/d83c38ba7411d2a97100a0c9449261/content.htm">customer</a></span></p>
+
+
+
+<p class="NoteParagraph28"><span lang="DE">Which customers are
+
+female?</span></p>
+
+
+
+<p class="NoteParagraph28"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+SELECT title, firstname, name FROM customer<br>
+
+WHERE title = 'Mrs'</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:59.4pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+TITLE</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+FIRSTNAME</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NAME</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Mrs</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Jenny</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Porter</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Mrs</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Sally</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Peters</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Mrs</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Susan</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Brown</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="156" valign="top" style=
+
+'width:117.0pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Mrs</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Rose</span></span></p>
+
+</td>
+
+<td width="186" valign="top" style=
+
+'width:139.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Brown</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,88 @@
+# @(#)   desc/fast/diagnose.lnk   7.2   08/31/98
+#
+#
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+&if $OS in [ WIN32, OS2 ]
+-stack=2000000
+:Resource/diagnose.rc remake
+&else
+&if $OSSPEC in [ AIX ] or $MACH in [ SUN ] or ( $OSSPEC in [ LINUX ] )
+-ldl
+&endif
+&endif
+vxt01
+veo301-xt01.cpp f
+vxt02
+vxt03
+vxt04
+Log_Types-diagnose.cpp
+vxt05
+vxt07
+vxt08
+utlib
+vta05
+vta09
+vta12
+vta13
+vta14
+vsp91
+vsp99
+vgg06.cpp
+vgg10c-diagnose
+SAPDB_RangeCodeClient.cpp
+vgg90.cpp
+vgg91.cpp
+vgg92.cpp
+vgg17   f
+
+# CONVERTER PAGE LAYOUTS
+
+Converter_DiagnoseWrapper.cpp
+Converter_Page.cpp
+Converter_LeafPage.cpp
+Converter_BlockAddressIterator.cpp
+Converter_IndexPage.cpp
+Converter_FlagInfo.cpp
+Kernel_Page74.cpp
+RTE_NonKernelCrash.cpp
+SQLMan_ErrPascalWrapper.cpp
+SQLManErr_Instance.cpp
+   
+veo41.cpp
+veo200.cpp
+SAPDBRTE.rel
+
+
+&if $OS in [ WIN32, OS2 ]
+ sqluser74n
+&else
+ ven17.c
+ ven37.c
+ enalib
+&endif
+vsp101.cpp
+splib   f
+&if $MACH = SUN
+# for sqlyieldthread
+#  veo07-u.c
+&endif
+

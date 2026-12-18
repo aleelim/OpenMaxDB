@@ -1,0 +1,75 @@
+# OpenMaxDB 复活工程章程
+
+> **OpenMaxDB** — SAP MaxDB 7.5.00 的社区复活 fork。
+> 本文档是项目的唯一权威决策记录。
+
+## 0. 已定决策
+
+| 决策项 | 结论 | 日期 |
+|---|---|---|
+| 项目名称 | **OpenMaxDB**（全球无同名项目，2026-12-18 检索确认） | 2026-12-18 |
+| 源码基底 | SAP MaxDB 7.5.00.34-7（GPL v2, SAP AG 2004–2005），经 Debian 源码池取得 | 2026-12-18 |
+| 许可证 | 继续 GPL v2 | 2026-12-18 |
+| 目标平台 | x86_64 + aarch64 Linux（砍 ia64 / Windows / 32 位） | 2026-12-18 |
+
+**声明（进所有 README/包描述）**：OpenMaxDB is a community fork of SAP MaxDB 7.5.00,
+not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
+
+## 1. 资产与来源
+
+```
+/work/maxdb/
+├── maxdb-7.5.00/       # 数据库源码 156 万行 C/C++（已应用 Debian 25 补丁）
+├── maxdb-buildtools/   # 构建工具链：imf/vmake(C+Perl) + ptoc(3362 行 Python)
+├── maxdb-doc/          # 官方 HTML 文档
+├── dsc/                # Debian 原始源码包（GPL 合规来源链）
+└── README.md           # 源码结构导读
+```
+
+来源链：archive.debian.org UC 镜像 → `dpkg-source -x`（MD5 已校验）→ 本工作区。
+
+## 2. 路线图
+
+### 线 A：法律与社区启动（1–2 周）
+- [ ] GitHub org `openmaxdb` 注册
+- [ ] 现有源码导入为初始 commit（保留 Debian 补丁为已知基底）
+- [ ] 治理文档：CONTRIBUTING / 行为准则 / 上面的商标声明
+- [ ] （可选）致函 SAP 说明社区 fork
+
+### 线 B：构建复活（1–3 个月）— 技术主线
+- [ ] **B1（go/no-go 检查点）：ptoc Python2→3**（实测仅 3362 行），生成 `ggg00.h`，冒烟编译
+- [ ] B2：生成全部 547 个 Modula 语法头文件并**提交生成物进 git**（贡献者初期无需工具链）
+- [ ] B3：imf/vmake 复活（C 工具 + 144 Perl 脚本 + Python 辅助）
+- [ ] B4：gcc 11+ 全量编译修复（预计数百个机械错误，B 线最大时间块）
+- [ ] B5：64 位清理 + glibc API 更新（Debian 补丁有 sys_errlist 等先例）
+
+### 线 C：可运行验证（+1 个月）
+- [ ] 建实例 → dbmcli/sqlcli 走通 → CRUD → 崩溃重启不丢数据
+- [ ] 发布 `0.1.0-heritage`
+
+### 线 D：现代化与运营（0.1 之后）
+- [ ] QATools 测试集 + CI
+- [ ] 安全审计（2006 年认证/加密水平，重新开源前必须完成）
+- [ ] desc→CMake 渐进迁移（可选）；Python 绑定去留决策
+- [ ] 文档站复活（基于 maxdb-doc）
+
+## 3. 构建砍单（第一阶段不构建，代码保留）
+
+webdbm/WebDAV、ia64 目标、32 位路径、python2.3/2.4 绑定、Oms/liveCache 构建目标。
+
+## 4. 风险登记
+
+| 风险 | 应对 |
+|---|---|
+| ptoc 输出正确性（全内核地基，719 文件依赖 tgg00_） | 确定性源码变换；B1 后立即冒烟编译验证 |
+| 全量编译长尾未知 | 机械性修复，接受 1–3 个月区间 |
+| 社区冷启动 | B2 生成物入库 + 诚实定位 heritage/教学，直到现代化 |
+| 商标 | 改名已定 OpenMaxDB；加免责声明；可选致函 SAP |
+
+## 5. 里程碑时间预期
+
+1–2 名核心维护者：**半年内到 0.1.0-heritage**（参照 Debian 2006–2007 将此代码移植到 gcc4/amd64 的先例）。
+
+## 6. 下一步动作
+
+**B1 检查点**：移植 ptoc → 生成 `ggg00.h` → 冒烟编译第一个内核模块。

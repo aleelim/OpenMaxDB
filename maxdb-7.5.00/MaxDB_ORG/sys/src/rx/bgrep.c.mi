@@ -1,0 +1,460 @@
+/*
+
+
+
+    ========== licence begin  GPL
+    Copyright (c) 2000-2005 SAP AG
+
+    This program is free software; you can redistribute it and/or
+    modify it under the terms of the GNU General Public License
+    as published by the Free Software Foundation; either version 2
+    of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+    ========== licence end
+
+
+
+
+
+*/
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <ctype.h>
+#include <stdio.h>
+#include <errno.h>
+#include <fcntl.h>
+/* h.b. */
+#include <string.h>
+
+#define         BUF             4096 * 8
+#define         MAXVLEN         80
+#define         LINELENGTH      60
+#define         HEXNUM          16
+
+#ifdef DEBUG
+#               define DBG(text,value)  {fprintf(stderr,text,value);fflush(stderr);}
+#else
+#               define DBG(text,value)  {}
+#endif
+
+void wrong_usage ();   /* h.b. */
+void search ();        /* h.b. */
+void write_line ();    /* h.b. */
+void write_errline (); /* h.b. */
+
+int             vlen ;
+char            v               [ MAXVLEN + 1 ]   ;
+char            buf             [ BUF + MAXVLEN ] ;
+/*JH lint char            hex_string      [ MAXVLEN + 1 ]   ; */
+
+int             hex             = 0 ;
+int             write_hex       = 0 ;
+int             pos             = 0 ;
+int             delta           = 0 ;
+int             found           = 1 ;     /* returncode an shell */
+int             silent          = 1 ;
+int             only_regular    = 0 ;
+int             list_only       = 0 ;
+int             localfound      = 0 ;
+int             lfound          = 0 ;
+char            filename [ 80 ] ;
+
+int             f ;
+
+&if $MACH in [ _IBMR2, HP9, PA11, PA20W, HP_IA64 ]
+extern  int     errno ;
+extern  char    *sys_errlist [] ;
+&endif
+
+int
+main (argc,argv)
+int     argc ;
+char    **argv ;
+{
+char            *hex_string ;
+int             i ;
+int             argi ;
+struct  stat    mbuf ;
+
+if ( argc < 2 )
+	wrong_usage () ;
+
+for (i=1; i < argc ; i++)
+	{
+	if (argv[i][0] == '-')
+		switch (argv[i][1])
+			{
+			case 'x' : hex = 1 ;
+				   hex_string = argv [ ++i ] ;
+				   (void) hex_to_c ( v , hex_string , &vlen ) ;
+				   DBG ("vlen = %d\n" , vlen ) ;
+				   break ;
+
+			case 'h' : write_hex = 1 ;
+				   break ;
+
+			case 'r' : only_regular = 1 ;
+				   break ;
+
+			case 'l' : list_only = 1 ;
+				   break ;
+
+			case 'f' : silent = 0 ;
+				   break ;
+
+			default  : write_errline ("illegal option %s\n",argv[i]) ;
+				   wrong_usage () ;
+				   return (1) ;
+			}
+	else
+		break ;
+	}
+
+if ( ! hex )
+	{
+	strcpy ( v , argv [ i ] ) ;
+	vlen = strlen ( v ) ;
+	i++ ;
+	DBG ("v = %s\n" , v ) ;
+	}
+
+if ( argc == i )
+	{
+	DBG ("read stdin\n" ,"") ;
+	f = 0 ;
+	search () ;
+	}
+else
+	{
+	for ( argi = i ; argi < argc ; argi++ )
+		{
+		localfound = 0 ;
+		lfound = 0 ;
+		pos = 0 ;
+		delta = 0 ;
+		DBG ("read file %s\n" , argv [ argi ] ) ;
+		strcpy ( filename , argv [ argi ] ) ;
+		if ( ! silent )
+			printf( "%s :\n" , filename ) ;
+
+		if ( stat ( filename , &mbuf ) == -1 )
+			{
+&if $MACH in [ SUN ]
+			fprintf ( stderr , "cannot stat %s : %s\n" ,
+					    filename , strerror(errno) ) ;
+&else
+			fprintf ( stderr , "cannot stat %s : %s\n" ,
+					    filename , sys_errlist [errno] ) ;
+&endif
+			continue ;
+			}
+
+		if ( only_regular && ( mbuf.st_mode & S_IFMT ) != S_IFREG )
+			{
+			fprintf (stderr , "%s is not a regular file\n" , filename ) ;
+			continue ;
+			}
+
+		if ((mbuf.st_mode & S_IFMT) == S_IFREG && mbuf.st_size < vlen )
+			continue ;
+
+		if ( ( f = open ( filename , O_RDONLY ) ) == -1 )
+			{
+&if $MACH in [ SUN ]
+			fprintf ( stderr , "cannot open %s : %s\n" ,
+					    filename , strerror(errno) ) ;
+&else
+			fprintf ( stderr , "cannot open %s : %s\n" ,
+					    filename , sys_errlist [errno] ) ;
+&endif
+			continue ;
+			}
+		search () ;
+		}
+	}
+	return ( found ) ;
+
+}
+
+/*------------------------------------------------------------------------*/
+
+void /* h.b. */ search ()
+{
+int     l ;
+
+		while ( ( l = read ( f , buf + delta , BUF ) ) > 0 )
+		{
+
+		DBG ( "bytes read                = %d\n" , l ) ;
+		DBG ( "first buffer position pos = %d\n" , pos ) ;
+
+		search_buf ( buf , pos - delta , v , vlen , l + delta ) ;
+
+		if (lfound && list_only) break ;
+
+		delta = vlen - 1 ;
+
+		memcpy ( buf , buf + l - delta , delta ) ;
+
+		pos += l ;
+
+		if ( l == -1 )
+			perror ("read file") ;
+		}
+close ( f ) ;
+}
+
+/*------------------------------------------------------------------------*/
+
+search_buf ( sbuf , spos , str , len , num )
+register char   *sbuf ;          /* Pufferadresse */
+int             spos ;           /* Adresse des 1. Bytes im Puffer */
+char            *str ;          /* Vergleichsstring */
+register int    len ;           /* Laenge Vergleichsstring */
+int             num ;           /* Groesse des Puffers */
+{
+
+register char   first ;
+register char   second ;
+int             i ;
+register int    lastpos ;
+register char   *rbuf ;
+
+first = *str ;
+
+lastpos = num - len ;
+rbuf = sbuf ;
+
+if ( len == 1 )
+	{
+	while( lastpos-- )
+		if ( *(rbuf++) == first )
+			{
+			if ( list_only )
+			    {
+			    printf( "%s\n" , filename ) ;
+			    lfound = 1 ;
+			    found = 0 ;
+			    return ;
+			    }
+			else
+			    {
+			    i = (int) rbuf - (int) sbuf - 1 ;
+			    write_line ( spos + i , sbuf + i , len ) ;
+			    found = 0 ;
+			    }
+			}
+	}
+else
+	{
+	second = *(str+1) ;
+	while( lastpos-- )
+		{
+		if ( *(rbuf++) == first )
+		    {
+		    if ( *(rbuf) == second )
+			{
+			if ( ( len == 2 ) ||
+			     ( memcmp ( rbuf , str + 1 , len - 1 ) == 0 ) )
+			    {
+			    if ( list_only )
+				{
+				printf( "%s\n" , filename ) ;
+				lfound = 1 ;
+				found = 0 ;
+				return ;
+				}
+			    else
+				{
+				i = (int) rbuf - (int) sbuf - 1 ;
+				write_line ( spos + i , sbuf + i , len ) ;
+				found = 0 ;
+				}
+			    }
+			}
+		    }
+		}
+	 }
+}
+
+/*------------------------------------------------------------------------*/
+
+void /* h.b. */ write_line ( wpos , line , len )
+int     wpos ;
+char    *line ;
+int     len ;
+{
+char    outline  [ LINELENGTH + 1 ] ;
+int     i ;
+int     idel = 0 ;
+
+idel = ( wpos > 16 ) ? 16 : wpos ;
+
+if ( silent && localfound == 0 )
+	{
+	printf( "%s :\n" , filename ) ;
+	localfound = 1 ;
+	}
+
+memset ( outline , 0 , sizeof ( outline ) ) ;
+
+if ( hex || write_hex )
+	{
+	write_hex_line ( wpos , line , len ) ;
+	}
+else
+	{
+	for ( i = 0 ; i < LINELENGTH ;  i++ )
+		{
+		if ( isprint ( (unsigned char) line [i-idel] ) )
+			outline [i] = line [i-idel] ;
+		else
+			outline [i] = '.' ;
+		}
+	printf ("%8x   %s\n" , wpos - idel , outline ) ;
+	}
+
+}
+
+/*------------------------------------------------------------------------*/
+
+write_hex_line ( wpos , line , len )
+int     wpos ;
+char    *line ;
+int     len ;
+{
+char    outline  [ LINELENGTH + 1 ] ;
+char    outline2 [ LINELENGTH + 1 ] ;
+int     i ;
+int     idel = 0 ;
+int     l ;
+int     lno ;
+char    ch ;
+
+char    *hex2str () ;
+
+	idel = ( wpos > 4 ) ? 4 : wpos ;
+
+	lno = ( len + idel ) / HEXNUM ;
+
+	for ( l = 0 ; l <= lno ; l++ )
+		{
+		outline [ HEXNUM ] = (char) 0 ;
+		outline [0] = (char) 0 ;
+		for ( i = 0 ; i < HEXNUM  ; i ++ )
+			{
+			ch = line [i-idel+l*HEXNUM] ;
+			strcat ( outline , hex2str ( ch ) ) ;
+			if ( isprint ( (unsigned char) ch ) )
+				outline2 [i] = ch ;
+			else
+				outline2 [i] = '.' ;
+			}
+		printf ("%8x   %s   %s\n" , wpos - idel + l*HEXNUM  , outline , outline2 ) ;
+		}
+	if (lno) printf ("\n") ;
+}
+/*------------------------------------------------------------------------*/
+
+char *hex2str ( c )
+register unsigned char   c ;
+{
+static char hexstr[] = "0123456789abcdef" ;
+static char h [4] = "   " ;
+
+h [0] = hexstr [ (unsigned int) c / 0x10 ] ;
+h [1] = hexstr [ (unsigned int) c & 0xf ] ;
+
+return ( h ) ;
+
+}
+
+/*------------------------------------------------------------------------*/
+
+hex_to_c ( line , searchline , len )
+char    *line ;
+char    *searchline ;
+int     *len ;
+{
+char    li [80] ;
+char    li2 [80] ;
+int     ls ;
+int     ci;
+int     i ;
+
+DBG ( " hex_to_c :              line = %s\n" , line ) ;
+
+strcpy ( li , searchline ) ;
+
+ls = strlen ( li ) ;
+
+for ( i = 0 ; i < ls ; i++ )
+	{
+	if ( ! isxdigit ( li [i] ) )
+		{
+		fprintf ( stderr , "\nillegal hexadecimal number : %s\n\n" , li );
+		wrong_usage () ;
+		}
+	}
+
+if ( ls % 2 )
+	{
+	strcpy ( li2 , "0" ) ;
+	strcat ( li2 , li ) ;
+	strcpy ( li , li2 ) ;
+	ls++ ;
+	}
+
+DBG ( " hex_to_c :              li   = %s\n" , li   ) ;
+DBG ( " hex_to_c :              ls   = %d\n" , ls   ) ;
+
+li2 [2] = 0 ;
+
+for ( i = 0 ; i < ls ; i += 2 )
+	{
+	strncpy ( li2 , li + i , 2 ) ;
+	if ( sscanf ( li2 , "%x" , &ci ) != 1 )
+		{
+		write_errline ("illegal input\n","") ;
+		return (-1) ;
+		}
+	line [i/2] = (unsigned char) ci ;
+	DBG ( "hex_to_c :       li2 = %s , " , li2 ) ;
+	DBG ( "line [] = 0x%x\n" , line [i/2] ) ;
+	}
+
+*len = ls / 2 ;
+return (1) ;
+}
+
+/*------------------------------------------------------------------------*/
+
+void /* h.b. */ write_errline (s1,s2)
+char *s1 ;
+char *s2 ;
+{
+fprintf ( stderr,s1,s2 ) ;
+wrong_usage () ;
+}
+
+/*------------------------------------------------------------------------*/
+
+void /* h.b. */ wrong_usage ()
+{
+fprintf (stderr , "Usage : bgrep [-x] [-h] [-f] [-l] [-r] pattern [ files ] \n" ) ;
+fprintf (stderr , "\n" ) ;
+fprintf (stderr , "              -x     interpret pattern as hexadecimal\n") ;
+fprintf (stderr , "              -h     print output in hex\n" ) ;
+fprintf (stderr , "              -f     print all filenames\n") ;
+fprintf (stderr , "              -l     list only filenames where pattern found\n") ;
+fprintf (stderr , "              -r     search only in regular files\n") ;
+exit (1) ;
+}

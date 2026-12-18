@@ -1,0 +1,177 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:21:57 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="ED680118FAE805439A5C60201C21D1DF">
+
+<meta name="LOIO_GUID" content="EABE13EA481611D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Terminating a Parameter Session (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph9 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon9 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eabe13ea481611d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Terminating a Parameter Session</span>&nbsp;<A HREF="../../ea/be13ea481611d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You terminate the
+
+parameter session. All of the changes and corrections made to database
+
+parameters in this session are rejected. The internal data structures in which
+
+the contents of the description file and the parameter file were stored are
+
+removed (see also: <A HREF="../../f6/f856c9469c11d4aa1100a0c9430730/content.htm">Configuring Database
+Instances</a>).</span></p>
+
+
+
+<p class="NoteIcon9"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1026" src="../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph9"><a name="_Hlt521817629"></a><a name=
+"_Hlt521817619"></a><a name="_Hlt521817675"><span style=
+'mso-bookmark:_Hlt521817619'><span style='mso-bookmark:_Hlt521817629'><span
+style='mso-ansi-language:EN-US'>If you change values without a parameter
+session, that is, directly in the parameter file (Make direct changes with
+</span></span></span></a><A HREF="../../ea/be1414481611d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt521817675'><span style='mso-bookmark:_Hlt521817619'><span
+style='mso-bookmark:_Hlt521817629'><span style=
+'mso-ansi-language:EN-US'>param_directput</span></span></span></span></a><span
+
+style='mso-bookmark:_Hlt521817675'><span style=
+
+'mso-bookmark:_Hlt521817619'><span style='mso-bookmark:_Hlt521817629'><span
+
+style='mso-ansi-language:EN-US'> and delete directly with
+
+</span></span></span></span><A HREF="../../ea/be142c481611d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt521817675'><span style='mso-bookmark:_Hlt521817619'><span
+style='mso-bookmark:_Hlt521817629'><span style=
+'mso-ansi-language:EN-US'>param_directdel</span></span></span></span></a><span
+
+style='mso-bookmark:_Hlt521817675'><span style=
+
+'mso-bookmark:_Hlt521817619'><span style='mso-bookmark:_Hlt521817629'><span
+
+style='mso-ansi-language:EN-US'>), the changes are immediately written to the
+
+parameter file, that is, they cannot be
+
+rejected.</span></span></span></span></p>
+
+
+
+ 
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have <A HREF="../../ea/be1417481611d4aa1100a0c9430730/content.htm">opened a parameter
+session</a>.</span></p>
+
+
+
+<p class="MsoNormal"><a name="_Hlt521823860"><span style=
+'mso-ansi-language:EN-US'>You have the server authorization </span></a><A HREF="../../05/36ca0845f111d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:_Hlt521823860'><span style=
+'mso-ansi-language:EN-US'>ParamRead</span></span></a><span style=
+
+'mso-bookmark:_Hlt521823860'><span style=
+
+'mso-ansi-language:EN-US'>.</span></span></p>
+
+
+
+ 
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>param_abortsession</span></b></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The system displays
+
+an OK message.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>In the event of
+
+errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

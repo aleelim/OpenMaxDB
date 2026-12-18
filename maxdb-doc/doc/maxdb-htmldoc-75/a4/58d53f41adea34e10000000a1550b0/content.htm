@@ -1,0 +1,180 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:15 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="979E3E401B21E801E10000000A155106">
+
+<meta name="LOIO_GUID" content="A458D53F41ADEA34E10000000A1550B0">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Removing a Standby Component (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.UserInput6 { font-family:"Courier New"; font-weight:bold; }p.TableText61 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }span.ScreenOutput61 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a458d53f41adea34e10000000a1550b0";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style='mso-spacerun:yes'>&nbsp;</span>Removing
+
+a Standby Component</span>&nbsp;<A HREF="../../a4/58d53f41adea34e10000000a1550b0/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+remove a standby component from the hot standby system.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>In the Database Manager CLI, you are connected to
+
+the <A HREF="../../70/57d43fdd561165e10000000a114b1d/content.htm">hot
+standby</a> system via the master component.</span></span></p>
+
+
+
+<p class="MsoListBullet"><a name="OLE_LINK3"><span lang="EN-US" style=
+'font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family: Symbol;mso-ansi-language:EN-US'><span style='mso-list:Ignore'>·<span style=
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>You have the server authorization
+</span></span></a><A HREF="../../05/36ca0545f111d4aa1100a0c9430730/content.htm"><span style=
+'mso-bookmark:OLE_LINK3'><span lang="EN-US" style=
+'mso-ansi-language:EN-US'>ParamFull</span></span></a><span style=
+
+'mso-bookmark:OLE_LINK3'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></span></p>
+
+
+
+ 
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="UserInput6"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>hss_removestandby
+
+&lt;hs_node_nnn&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext .75pt; mso-padding-alt:0in 5.4pt 0in 5.4pt;mso-border-insideh:.75pt solid windowtext; mso-border-insidev:.75pt solid windowtext'><tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="103" valign="top" style=
+
+'width:77.0pt;border:solid windowtext 1.0pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText61"><span class="ScreenOutput61"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>hs_node_nnn</span></span></p>
+
+</td>
+
+<td width="357" valign="top" style=
+
+'width:267.75pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText61"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Server name/standby component address
+
+nnn.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+system displays an OK message.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

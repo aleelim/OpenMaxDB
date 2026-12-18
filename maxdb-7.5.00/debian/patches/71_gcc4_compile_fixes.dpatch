@@ -1,0 +1,129 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 71_gcc4_compile_fixes.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: No description.
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/DataAccess/Data_Chain.hpp maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/DataAccess/Data_Chain.hpp
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/DataAccess/Data_Chain.hpp	2006-03-01 21:18:53.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/DataAccess/Data_Chain.hpp	2006-03-01 21:19:03.000000000 +0100
+@@ -631,7 +631,8 @@
+     {
+         if ( title != 0 )
+             Kernel_VTrace() << title;
+-        Kernel_VTrace() << "Data_Chain: mode: " << m_RootId.PageRecoveryMode()
++        Kernel_VTrace()
++            // << "Data_Chain: mode: " << m_RootId.PageRecoveryMode()
+                         << ", root: "           << m_RootId.PageNo()
+                         << ", last: "           << m_LastPageNo;
+     }
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/KernelCommon/Kernel_Version.cpp maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/KernelCommon/Kernel_Version.cpp
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/KernelCommon/Kernel_Version.cpp	2006-03-01 21:18:53.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/KernelCommon/Kernel_Version.cpp	2006-03-01 21:19:03.000000000 +0100
+@@ -394,10 +394,10 @@
+ void Kernel_Version::WriteIncompatibleMessage(const SAPDB_Char * componentName) const
+ {
+     RTE_Message (Kernel_Exception(__CONTEXT__, KERNEL_INCOMPATIBLE_VERSION,
+-                        MajorVersion().IsValid()    ? SAPDB_ToString(MajorVersion())    : "-",
+-                        MinorVersion().IsValid()    ? SAPDB_ToString(MinorVersion())    : "-",
+-                        CorrectionLevel().IsValid() ? SAPDB_ToString(CorrectionLevel()) : "-",
+-                        BuildNo().IsValid()         ? SAPDB_ToString(BuildNo())         : "-",
++                        MajorVersion().IsValid()    ? (SAPDB_Char const *) SAPDB_ToString(MajorVersion())    : "-",
++                        MinorVersion().IsValid()    ? (SAPDB_Char const *) SAPDB_ToString(MinorVersion())    : "-",
++                        CorrectionLevel().IsValid() ? (SAPDB_Char const *) SAPDB_ToString(CorrectionLevel()) : "-",
++                        BuildNo().IsValid()         ? (SAPDB_Char const *) SAPDB_ToString(BuildNo())         : "-",
+                         componentName) );
+ }
+ /* --------------------------------------------------------------------------- */
+@@ -484,4 +484,4 @@
+         checkVersion2.WriteIncompatibleMessage("");
+         RTE_Crash( SAPDBErr_Exception(__CONTEXT__,SAPDBERR_ASSERT_STATE_FAILED, "check == 2") );
+     }
+-}
+\ No newline at end of file
++}
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Oms/OMS_Object.hpp maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Oms/OMS_Object.hpp
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Oms/OMS_Object.hpp	2006-03-01 21:18:53.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Oms/OMS_Object.hpp	2006-03-01 21:19:03.000000000 +0100
+@@ -566,7 +566,7 @@
+ inline
+ void OmsKeyedObject LIVECACHE_KEYEDOBJECT_TMPLPAR(Obj, Key, guid)::omsGetKey( OmsHandle&ah, Key& k ) const
+ { 
+-  omsKey ( ah, REINTERPRET_CAST(unsigned char*, &k) );
++  this->omsKey ( ah, REINTERPRET_CAST(unsigned char*, &k) );
+ }
+ 
+ #endif  // __OMS_OBJECT_HPP
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_SystemInfo.c maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_SystemInfo.c
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_SystemInfo.c	2006-03-01 21:18:53.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_SystemInfo.c	2006-03-01 21:19:03.000000000 +0100
+@@ -229,8 +229,6 @@
+  *===========================================================================*/
+ 
+ #if defined(WIN32)
+-
+-#if defined(WIN32)
+ static SYSTEM_INFO *getSystemInfo();
+ static SAPDB_UInt4 getNumOfLogicalProcessors();
+ #endif /* WIN32 */
+@@ -239,8 +237,6 @@
+ static SAPDB_UInt4 getNumOfPhysicalProcessors();
+ #endif
+ 
+-#endif /* WIN32 */
+-
+ #if defined(AIX)
+ /* unfortunately, there is no headerfile for swapqry() */
+ int swapqry(char *, struct pginfo *);
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_PascalMoveKernel.cpp maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_PascalMoveKernel.cpp
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_PascalMoveKernel.cpp	2006-03-01 21:18:53.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_PascalMoveKernel.cpp	2006-03-01 21:19:03.000000000 +0100
+@@ -261,8 +261,8 @@
+                                              , SAPDB_ToString((const void *)destination)
+                                              , SAPDB_ToString(destination_position)
+                                              , SAPDB_ToString(lengthInBytes)
+-                                             , (fillBytes ? SAPDB_ToString((SAPDB_UInt1)fillBytes[0], _T_x) : "null fillbytes")
+-                                             , (fillBytes ? SAPDB_ToString((SAPDB_UInt1)fillBytes[1], _T_x) : "") ) );
++                                             , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString((SAPDB_UInt1)fillBytes[0], _T_x) : "null fillbytes")
++                                             , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString((SAPDB_UInt1)fillBytes[1], _T_x) : "") ) );
+             SAPDB_HandleMoveErrorMessageList(errList);
+ 
+             errorCode = e_move_error;
+@@ -322,8 +322,8 @@
+                                        , SAPDB_ToString((const void *)destination)
+                                        , SAPDB_ToString(destination_position)
+                                        , SAPDB_ToString(lengthInBytes)
+-                                       , (fillBytes ? SAPDB_ToString((SAPDB_UInt1)fillBytes[0], _T_x) : "null fillbytes")
+-                                       , (fillBytes ? SAPDB_ToString((SAPDB_UInt1)fillBytes[1], _T_x) : "") ) );
++                                       , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString((SAPDB_UInt1)fillBytes[0], _T_x) : "null fillbytes")
++                                       , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString((SAPDB_UInt1)fillBytes[1], _T_x) : "") ) );
+     }
+     else
+     {
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_RangeCode.hpp maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_RangeCode.hpp
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_RangeCode.hpp	2006-03-01 21:18:53.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/SAPDBCommon/SAPDB_RangeCode.hpp	2006-03-01 21:19:03.000000000 +0100
+@@ -178,8 +178,8 @@
+                                              , SAPDB_ToString((const void *)destination)
+                                              , SAPDB_ToString(destination_position)
+                                              , SAPDB_ToString(lengthInBytes)
+-                                             , (fillBytes ? SAPDB_ToString(fillBytes[0]) : "null fillbytes")
+-                                             , (fillBytes ? SAPDB_ToString(fillBytes[1]) : "") ) );
++                                             , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString(fillBytes[0]) : "null fillbytes")
++                                             , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString(fillBytes[1]) : "") ) );
+             SAPDB_HandleMoveErrorMessageList(errList);
+ 
+             errorCode = e_move_error;
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/pa/vpa60Stmt.c maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/pa/vpa60Stmt.c
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/pa/vpa60Stmt.c	2006-03-01 18:40:35.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/pa/vpa60Stmt.c	2006-03-01 21:19:24.000000000 +0100
+@@ -91,7 +91,7 @@
+ tsp00_Int pa60_ComputeKernelPosition (UDWORD           long_pos,
+                                       tpa21DescRecord *impl_rec_ptr);
+ int pa60_isConnected (tpa40DBC *dbc_block_ptr);
+-void pa60_initFetchChunk(sqlmfentry *fChunk);
++static void pa60_initFetchChunk(sqlmfentry *fChunk);
+ /*!**********************************************************************
+ 
+   Chapter: ODBC functions

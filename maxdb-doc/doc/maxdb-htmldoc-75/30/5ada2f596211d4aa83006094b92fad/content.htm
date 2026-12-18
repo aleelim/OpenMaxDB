@@ -1,0 +1,360 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:55:45 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="3509294084E6E349E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="305ADA2F596211D4AA83006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Restoring the Last Backup in the Backup History (MaxDB: Database Manager GUI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon15 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph15 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.Object15 { font-family:Arial; font-style:italic;}span.ScreenOutput15 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "305ada2f596211d4aa83006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Restoring the Last Backup in the Backup
+
+History</span>&nbsp;<A HREF="../../30/5ada2f596211d4aa83006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You can use
+
+the <i>Recovery Wizard</i> to <A HREF="../../30/5ada2c596211d4aa83006094b92fad/content.htm">recover data</a>
+
+interactively.</span><span lang="EN-US" style='mso-ansi-language:EN-US'> You
+
+can perform a recovery that uses the last backup made.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../83/6f57a7761f47479307a7c87c275852/content.htm">log files</a>
+
+</span><span class="ScreenOutput15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>dbm.knl</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> and </span><span class="ScreenOutput15"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>dbm.mdf</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> exist and are not damaged.
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>This means
+
+that the <A HREF="../../5d/6a400bf928584687acf902548dccf4/content.htm">backup history</a> is
+
+complete.</span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you are
+
+performing a <A HREF="../../30/5ada44596211d4aa83006094b92fad/content.htm">restore using external
+backup tools</a>, the log file </span><span class="ScreenOutput15"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>dbm.ebf</span></span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> must also
+
+have remained uncorrupted.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database instance is in the ADMIN operational state.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Use the <A HREF="../../04/1ba143baade044ba25568fd439ede5/content.htm">Recovery
+Wizard</a>.</span></p>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+</span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Restore last backup</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>.<br>
+
+You can now choose a time up to which you want to restore data. In this case,
+
+select </span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Restore database until a specified
+
+time</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> and
+
+enter a time. <br>
+
+The system default is the current time. If you do not change the time proposed
+
+by the system, the database instance is restored completely, including all
+
+changes.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+last complete data backup, the corresponding incremental backup, and the
+
+required log backups are displayed. <br>
+
+You can remove the incremental data backup from the proposal. If you do this,
+
+the </span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Recovery Wizard</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> proposes the corresponding log backups, or
+
+another incremental data backup (if one exists).</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+system prompts you to insert the specified backup medium.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Start
+
+the recovery.<br>
+
+If you are using external backup tools, the <A HREF="../../3b/28d4d42cbad94cbeb1881f7383e8e5/content.htm">external backup
+IDs</a> are displayed at this point.<br>
+
+The complete data backup is restored.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+are restoring an incremental data backup, the </span><span class=
+
+"Object15"><span lang="EN-US" style='mso-ansi-language:EN-US'>Recovery
+
+Wizard</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+prompts you to confirm this. </span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>6.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+need to restore log backups, the <i>Recovery Wizard</i> prompts you to confirm
+
+that you want to restore all displayed log backups. After the log backups have
+
+been restored, the database instance is in the operational state ONLINE.<br>
+
+If no log backups need to be restored, the recovery is complete. You can also
+
+specify an UNTIL time. Choose <i>Restart</i> to start the database
+
+instance.</span></p>
+
+
+
+<p class="NoteIcon15"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>When you restore a series of backups, the
+
+</span><span class="Object15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Recovery Wizard</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> prompts you to insert the next backup medium
+
+each time, unless you are <A HREF="../../30/5ada41596211d4aa83006094b92fad/content.htm">restoring from an
+automatic tape loader</a>.</span></p>
+
+
+
+<p class="NoteParagraph15"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you want, you can stop the recovery and continue
+
+it at a later time (see <A HREF="../../30/5ada47596211d4aa83006094b92fad/content.htm">Continuing an
+Interrupted Recovery</a></span><span class="Object15"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US;font-style:normal'>)</span></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

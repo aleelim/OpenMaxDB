@@ -1,0 +1,126 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 35_ptoc.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Make ptoc 64bit safe
+
+@DPATCH@
+diff -urNad maxdb-buildtools-562049/sys/src/base/ptoc/common/commonalloc.c /tmp/dpep.JZ1oGj/maxdb-buildtools-562049/sys/src/base/ptoc/common/commonalloc.c
+--- maxdb-buildtools-562049/sys/src/base/ptoc/common/commonalloc.c	2005-06-16 18:34:19.000000000 +0200
++++ /tmp/dpep.JZ1oGj/maxdb-buildtools-562049/sys/src/base/ptoc/common/commonalloc.c	2005-06-16 18:34:22.000000000 +0200
+@@ -90,7 +90,7 @@
+    	if (current_Hdg_head == HDGNULL) {
+       	   InitHdg();
+ 	   ptrg = current_Hdg->head - field + 1;
+-#   if OSF1
++#   if defined(BIT64)
+ 	   /* field[ptrg+5] might be cast to a long or a double, so it must be
+ 	    * 8-byte aligned
+ 	    */
+@@ -99,7 +99,7 @@
+ 	   HdgLimit = ptrg + HdgSize - 1 - sizeof(struct HdgArray);
+ 	   return;
+ 	}
+-#   if OSF1
++#   if defined(BIT64)
+ 	/* field[ptrg+5] might be cast to a long or a double, so it must be
+ 	 * 8-byte aligned
+ 	 */
+diff -urNad maxdb-buildtools-562049/sys/src/base/ptoc/pascl/pcomp.P /tmp/dpep.JZ1oGj/maxdb-buildtools-562049/sys/src/base/ptoc/pascl/pcomp.P
+--- maxdb-buildtools-562049/sys/src/base/ptoc/pascl/pcomp.P	2005-06-16 18:34:19.000000000 +0200
++++ /tmp/dpep.JZ1oGj/maxdb-buildtools-562049/sys/src/base/ptoc/pascl/pcomp.P	2005-06-16 18:34:22.000000000 +0200
+@@ -52,14 +52,13 @@
+ 
+ 
+ var
+-   datafile: integer;
+-   datacnt: integer;
+-   freqfile: integer;
+-   yflag: integer;
+-   preprocessed: integer;
+-   first_time: boolean;
+-   OldSymPtr: integer;
+-   argstring: STRING;
++   datafile     : ^integer;
++   datacnt      : integer;
++   yflag        : integer;
++   preprocessed : integer;
++   first_time   : boolean;
++   OldSymPtr    : integer;
++    argstring   : STRING;
+ 
+ procedure ProcessFillOpt(opt: STRING);
+ external;
+diff -urNad maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/pcomp.c /tmp/dpep.JZ1oGj/maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/pcomp.c
+--- maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/pcomp.c	2005-06-16 18:34:19.000000000 +0200
++++ /tmp/dpep.JZ1oGj/maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/pcomp.c	2005-06-16 18:34:22.000000000 +0200
+@@ -401,9 +401,8 @@
+ int OpenObjFile();
+ #include <stdio.h>
+ FILE * ObjFile;
+-int datafile;
++int *datafile;
+ int datacnt;
+-int freqfile;
+ int yflag;
+ int preprocessed;
+ int first_time;
+diff -urNad maxdb-buildtools-562049/sys/src/base/ptoc/ptoc/ptoc.c /tmp/dpep.JZ1oGj/maxdb-buildtools-562049/sys/src/base/ptoc/ptoc/ptoc.c
+--- maxdb-buildtools-562049/sys/src/base/ptoc/ptoc/ptoc.c	2005-06-16 18:34:19.000000000 +0200
++++ /tmp/dpep.JZ1oGj/maxdb-buildtools-562049/sys/src/base/ptoc/ptoc/ptoc.c	2005-06-16 18:37:13.000000000 +0200
+@@ -32,6 +32,7 @@
+ /*JH    10.05.91  changed absolute pathnames for pcomp...              */
+ /*JH              into relative ones ($TOOL)                           */
+ 
++#include <stdlib.h>
+ #include <stdio.h>
+ #include <ctype.h>
+ #include <memory.h>
+@@ -47,6 +48,12 @@
+ #include <string.h>
+ #endif
+ 
++#include "../include/devconfig.h"
++
++#ifdef HAVE_UNISTD_H
++#include <unistd.h>
++#endif
++
+ #define WARN_UNKOWN_OPT(x) \
+ 	fprintf(stderr,"ptoc: warning: Ignoring unknown option '%s' \n", (x))
+ 
+@@ -66,7 +73,6 @@
+ 
+ char	*tfile;
+ 
+-/* MWa */ extern char *malloc () ;
+ extern  char *PTOC_id[] ; /* 92-Sep-15 J.Bruehe  forces 'Version.c' even on AIX */
+ 
+ char	*setsuf(), *savestr();
+@@ -265,12 +271,7 @@
+ 	}
+ }
+ 
+-/* 1992-Jul-14 J.Bruehe  machine specific ! */
+-#if defined ( _IBMR2 ) || defined ( __hp9000s700 ) || defined (__ia64)
+-void	onintr ();
+-#else
+-int	onintr ();
+-#endif
++RETSIGTYPE onintr ();
+ 
+ char	*getenv ();
+ 
+@@ -639,11 +640,7 @@
+ 		unlink(tfile);
+ }
+ 
+-#if defined ( _IBMR2 ) || defined ( __hp9000s700 ) || defined (__ia64)
+-void	onintr ()
+-#else
+-int	onintr ()
+-#endif
++RETSIGTYPE onintr ()
+ {
+ 
+ 	errs = 10;

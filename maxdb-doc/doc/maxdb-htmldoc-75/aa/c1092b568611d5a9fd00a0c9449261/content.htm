@@ -1,0 +1,320 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:13:01 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="D9F7A23FA34FFB47E10000000A114084">
+
+<meta name="LOIO_GUID" content="AAC1092B568611D5A9FD00A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating the Database Manager CLI (MaxDB: Development Environment)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.UserInput { font-weight:bold;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "aac1092b568611d5a9fd00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/procedur.gif"></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Creating the Database Manager CLI
+
+</span>&nbsp;<A HREF="../../aa/c1092b568611d5a9fd00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><a name="_Hlt516040548"><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>The Database Manager CLI is created in the MaxDB
+development environment by processing information from a </span></a><A HREF="../../96/2fe607e2f511d4aa9a006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt516040548'><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>link description</span></span></a><span style=
+
+'mso-bookmark:_Hlt516040548'><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>. This link description is a file of the
+
+</span></span><span style='mso-bookmark:_Hlt516040548'><span class=
+
+"ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+lnk</span></b></span></span><span style='mso-bookmark: _Hlt516040548'><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> file type, and is called
+
+</span></span><span style='mso-bookmark:_Hlt516040548'><span class=
+
+"ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+dbmcli.lnk</span></b></span></span><span style=
+
+'mso-bookmark:_Hlt516040548'><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> (</span></span><A HREF="../../dc/043d0ced2b11d4aa9a006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt516040548'><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>$OWN</span></span></a><span style=
+
+'mso-bookmark:_Hlt516040548'><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+/sys/desc/dbmcli.lnk</span></span></span><span style=
+
+'mso-bookmark:_Hlt516040548'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, see also </span></span><A HREF="../../96/2fe646e2f511d4aa9a006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt516040548'><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>General Directory Structure of the MySQL MaxDB
+Development Environment</span></span></a><span style=
+
+'mso-bookmark:_Hlt516040548'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>). </span></span></p>
+
+
+
+ 
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Processing this link description leads to the
+
+creation of an executable program. The file </span><span class=
+
+"UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+dbmcli.lnk</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+also defines where the executable program is stored:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Microsoft
+
+Windows: The executable program is stored in the directory </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+$OWN\usr\pgm</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>UNIX: The
+
+line </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+-&gt;</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../9e/732c8fe87d11d4aa9a006094b92fad/content.htm">$INSTROOT</a></span><span
+
+ class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+/bin/dbmcli</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+is inserted in the link description </span><span class="UserInput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+dbmcli.lnk</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>.
+
+As a result, the executable program is stored in the directory </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+$OWN/usr/bin</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Enter
+
+the following command:</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+imf dbmcli</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+information about the command <span class="ScreenOutput"><b><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial'>imf</span></b></span>,
+
+see <A HREF="../../dc/043d3ced2b11d4aa9a006094b92fad/content.htm">ims.pl;
+imq.pl; imf.pl</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+command instructs the development environment to process the <A HREF="../../aa/c10931568611d5a9fd00a0c9449261/content.htm">link description
+dbmcli.lnk</a> . </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+link description file does not have to be specified with its type
+
+(</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+lnk</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>), since
+
+its name is unique. The development environment automatically determines the
+
+type of the link description file, and, therefore, the type of
+
+processing.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+DBMCLI (Database Manager CLI) software component is created:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>UNIX:
+
+</span><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+$OWN/usr/bin/dbmcli</span></b></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Microsoft
+
+Windows: </span><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+$OWN\usr\pgm\dbmcli.exe</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Perform a <A HREF="../../aa/c1092e568611d5a9fd00a0c9449261/content.htm">function
+check</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Integration</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../fe/11163be70a904ae10000000a114084/content.htm">Creating DBMCLI
+with the MaxDB Development Environment</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

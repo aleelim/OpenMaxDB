@@ -1,0 +1,279 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:13:12 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="54284439BD73A847BF72B1B65F0E8CA7">
+
+<meta name="LOIO_GUID" content="AC738EEE3F4A11D3A98200A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>UPDATE Clause (update_clause) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ac738eee3f4a11d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>UPDATE Clause
+
+(update_clause)</span>&nbsp;<A HREF="../../ac/738eee3f4a11d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="DE">The UPDATE clause specifies that a result
+
+table (see <A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">result table name</a>)
+
+is to be updateable. The system sets <A HREF="../../bb/db5eadb832e642bffc9c8a07c4b193/content.htm">exclusive locks</a>
+
+for all rows that form this result table.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;update_clause&gt; ::= FOR UPDATE [OF &lt;column_name&gt;,...]
+
+[NOWAIT]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../fa/1e3161aa3211d2a97100a0c9449261/content.htm">column_name</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+specified column names must identify columns in the tables underlying the <A HREF="../../0f/486fa82f9611d3a98100a0c9449261/content.htm">QUERY
+specification</a>.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>They do not have to occur in a <A HREF="../../a5/298aa13dae11d3a98200a0c9449261/content.htm">selected
+column</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+QUERY statement that contains the UPDATE clause must generate an updateable
+
+result table.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+UPDATE clause is a prerequisite for using the results table with </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+CURRENT OF &lt;result_table_name&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> in the <A HREF="../../34/ee7fba293911d3a97d00a0c9449261/content.htm">UPDATE statement</a>,
+
+in the <A HREF="../../34/ee7fbd293911d3a97d00a0c9449261/content.htm">DELETE
+statement</a>, and in the <A HREF="../../5e/eba673440a11d3a98200a0c9449261/content.htm">LOCK
+statement</a>.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The <span style='text-transform:uppercase'>update
+
+</span>clause is meaningless for other forms of the above mentioned SQL
+
+statements, as well as in interactive mode.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+columns of the underlying base tables are updateable if the user has the
+
+corresponding privileges, irrespective of whether they were specified as a <A HREF="../../fa/1e3161aa3211d2a97100a0c9449261/content.htm">column
+name</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+performance reasons, it is recommended to specify column names only if the
+
+cursor is to be used in an <span style='text-transform:uppercase'>update
+
+</span>statement.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Assume
+
+that the a column x fulfills the following conditions:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>x is
+
+contained in the primary key or an index</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>x is
+
+contained in the <A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search condition</a>
+
+of the QUERY statement</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>x is
+
+contained in a <A HREF="../../8d/ff61682ec511d3a98100a0c9449261/content.htm">SET UPDATE clause</a>
+
+of the UPDATE statement in the type </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x&nbsp;=&nbsp;&lt;expression&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, where the <A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression</a>
+
+contains the column x.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If all
+
+of the conditions are fulfilled, it is essential that you specify the column x
+
+as a column name in the UPDATE clause. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If at
+
+least one of these conditions is not satisfied, the column name should not be
+
+specified.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>NOWAIT</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NOWAIT</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> is not
+
+specified and a lock collision occurs, the system waits for the locked data
+
+object to be released (but only as long as is specified by the <A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">special database
+parameter</a> REQUEST_TIMEOUT).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">If </span><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>NOWAIT</span></span><span
+
+ lang="DE"> is specified, the database system does not wait until another user
+
+has released a data object. </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Instead, it returns a message if a collision occurs.
+
+If there is no collision, the requested lock is set. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

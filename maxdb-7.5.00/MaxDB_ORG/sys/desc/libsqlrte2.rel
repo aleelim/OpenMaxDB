@@ -1,0 +1,114 @@
+
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+vsp02.c f
+vsp03   f
+vsp20   f
+vsp25   f
+vsp26   f
+vsp36.c f
+vsp40   f
+vsp41   f
+vsp42   f
+vsp43   f
+vsp44   f
+vsp45.c f
+vsp46c  f
+vsp47   f
+vsp49   f
+vsp51   f
+vsp52   f
+vsp60   f
+vsp70   f
+# sprintf
+vsp77.c f
+# Konvertierungsmatrix
+vsp78_0.c f
+# UCS2 Convertierung
+vsp81.c f
+# UTF8 Convertierung
+vsp83.c f
+vsp80   f
+vsp82   f
+vsp91   f
+vsp99   f
+SAPDB_PascalMoveClient.c
+
+&if $DEVENV=YES
+    vsp10   f
+    vsp30   f
+    vsp31   f
+&elif $MACH in [ ALPHA ]
+    vsp10a  f
+    vsp31c  f
+    vsp32   f
+    vsp32a  f
+&else
+    vsp10c  f
+    vsp31c  f
+    vsp32   f
+    vsp32c  f
+&if $MACH in [ I386 ] and $OSSPEC in [ LINUX ]
+# only for sp30lenl which is coded directly in assembler for Linux/i386
+    vsp32a  f
+&endif
+&endif
+
+vsp102.c    f
+
+&if ! defined SAPDB_INTERNAL && $MACHINE = "IX86" && $OSSPEC == WIN32
+:SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
+&else
+&if $COMPILER != ICC
+RTESys_MemoryBarrier.s
+&endif
+&endif
+
+&ifvar nouniqueid
+#
+# variant without UniqueId modules for
+# targets which use also SAPDBRTE.rel
+#
+&else
+#
+# RTE_UniqueId generation
+#
+    RTESys_Spinlock.c
+&if $OS not in [ WIN32 ] && $MACH not in [ _IBMR2 ] && $COMPILER != ICC
+    RTESys_AsmSpinlock.s
+&endif
+    RTESys_AtomicOperation.c
+    RTESys_SystemInfo.c
+    RTESys_CommandPipe.c
+    ##########################################
+    # needed by RTESys_SystemInfo
+    ##########################################
+&   if $MACH in [ _IBMR2 ]
+? parentlinkoption: -lperfstat
+&   endif 
+&   if $MACH in [ SUN ] 
+? parentlinkoption: -append=-lkstat
+&   endif 
+    RTESys_MemProtect.c
+    RTE_UniqueId.c
+    RTE_saveUNIXcalls.c
+    SAPDBErr_MessageOutput.c
+&endif

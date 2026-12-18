@@ -1,0 +1,292 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:15:17 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="FA7CB5133D6E234A8133BB58379822D4">
+
+<meta name="LOIO_GUID" content="BE78FABED3BB4B6ABE992EBED3CC6434">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Setting Up the WebDAV Service (MaxDB: Web Tools Installation Guide)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "be78fabed3bb4b6abe992ebed3cc6434";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Setting Up the WebDAV Service</span>&nbsp;<A HREF="../../be/78fabed3bb4b6abe992ebed3cc6434/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When
+
+you install the Web Tools, you also install a database-based <A HREF="../../6c/c24154cbde49ada32c8d1c10aac706/content.htm">WebDAV</a> service. A
+
+MaxDB database instance is used to store all WebDAV-related data, including
+
+the Web resources. Stored XML documents can be indexed; the <A HREF="../../15/5072aaaf58407ba5f92609a50f2c22/content.htm">SAP DB WebDAV GUI</a>
+
+provides a range of easy to use functions for handling documents and the <A HREF="../../6c/d1813556d46343b8593452e4367752/content.htm">indexing
+service</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Before
+
+you can use the WebDAV service, you must set up the connection to the required
+
+database instance.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Start the
+
+database instance with the <A HREF="../../87/c9a70eff9c1c49aca4323e69e983a8/content.htm">Database
+Manager</a>.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Start the
+
+<span class="Object"><span style=
+
+'font-style:normal;mso-bidi-font-style:italic'>Web
+
+Server</span></span>.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Call the
+
+administration tool for the Web Tools (see <A HREF="../../e7/b8e0d20eea11d5a9f600a0c9449261/content.htm">Calling the Web
+Tools</a>).</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose <span
+
+class="Object">Session Pools</span> </span><span class="Object"><span lang=
+
+"EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span></span><span
+
+ class="Object"><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+WebDAV.</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Specify the
+
+following parameters: the name of the database instance, the name of the host
+
+on which the database instance is installed, the name of the <A HREF="../../df/ce87b70c35b441af249146c65f5776/content.htm">database system
+administrator (SYSDBA user)</a> and his or her password.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>6.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If desired,
+
+adjust the size of the <span class="Object">Pool Size</span> value. This
+
+specifies the maximum number of parallel database sessions that the WebDAV
+
+service can use.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>7.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose <span
+
+class="Object">Services</span> </span><span class="Object"><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span></span><span
+
+ class="Object"><span lang="EN-US" style='mso-ansi-language:EN-US'> WebDAV
+
+</span></span><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal; mso-bidi-font-style:italic'>and
+
+then </span></span><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Reload Service</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>. The WebDAV service is restarted.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+WebDAV service is now set up with the database connection. The WebDAV server
+
+is automatically started every time the Web Server is started.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+want to use the options for indexing XML documents, you must now <A HREF="../../6c/d1813556d46343b8593452e4367752/content.htm">configure the index
+engine</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

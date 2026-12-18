@@ -1,0 +1,104 @@
+# @(#)libpcr.dld	7.2		1996-09-03
+#
+# libpcr.lib - makes pcrlibmt from modules
+# 
+# 1996-09-03 Josef, Rename pcrlib.dld to pcr62mt.dld 
+#		    (DLL, multithreaded and dynamic RTE)
+#		    (Use sqlusr rather than sqluser73 to have only on RTE)
+# 1996-07-07 Burkhard Diesing (D025086)
+#		    Rename pcr62md to libpcr
+# 1996-07-07 Marco Paskamp (D031096)
+#		    insert lm for Linux C-support
+#
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+&ifvar sdk
+->$SAPDBSDKLIB/libpcr$ARCH_TYPE
+&if $OS = WIN32
+-symbol_dir=$SAPDBSDK/../symbols
+-map_dir=$SAPDBSDK/../Support/Mapfiles
+&endif
+&else
+->$INSTRUNTIME/
+&if $OS = WIN32
+-symbol_dir=$INSTRUNTIME/../symbols
+-map_dir=$INSTRUNTIME/../Support/Mapfiles
+&endif
+&endif
+? tool option : CC
+&if $OS = WIN32
+-nodefaultlib:libc
+-lib=msvcrt
+&if $MACHINE in [ IA64, AMD64 ]
+-lib=ptocntr64    # fuer libpcr.lib
+-lib=Ws2_32
+&else
+-lib=ptocntr	  # fuer libpcr.lib
+-lib=largeint
+&endif
+-lib=kernel32
+-lib=wsock32
+-lib=user32
+-lib=gdi32
+-lib=advapi32
+&endif
+
+# C Precompiler Runtime
+libcpc.rel
+&if $OS = WIN32
+-lib=shell32
+&if $MACH in [ALPHA]
+-e=pr30LibMain
+&else
+&if $MACHINE in [ IA64, AMD64 ]
+-e=pr30LibMain
+&else
+-e=pr30LibMain@12
+&endif
+&endif
+
+:Resource/libpcr.def		definition
+:Resource/libpcr.rc remake
+
+splib
+&if $MACHINE in [ IA64, AMD64 ]
+sqlusr-tcp.lib
+&else
+sqlusr.lib
+&endif
+&else
+libsqlrte.rel
+libsqlptc.rel
+&endif
+
+&if $OS = WIN32
+vpr30wc
+vpa09mc
+&endif
+
+&if $OSSPEC = LINUX
+-lm
+&endif
+&if $OS != WIN32
+&if not variant(nothread)
+? error: libpcr only allowed for variant nothread
+&endif
+&endif

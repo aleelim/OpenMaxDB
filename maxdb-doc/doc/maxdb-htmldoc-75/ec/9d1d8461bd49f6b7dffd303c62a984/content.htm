@@ -1,0 +1,285 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:44 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="42530E408230C442E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="EC9D1D8461BD49F6B7DFFD303C62A984">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>CONNECT Statement in the SQL Mode ORACLE (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.UserInputLong { font-family:"Courier New"; font-weight:bold;}span.ScreenOutput3 { font-family:"Courier New"; }span.UserInputLong1 { font-family:"Courier New"; font-weight:bold;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ec9d1d8461bd49f6b7dffd303c62a984";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-GB" style='mso-ansi-language:EN-GB'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>CONNECT Statement in the SQL Mode
+
+ORACLE</span>&nbsp;<A HREF="../../ec/9d1d8461bd49f6b7dffd303c62a984/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+the <A HREF="../../28/eb166f8725c549b425870a262027ed/content.htm">CONNECT
+statement</a> to <A HREF="../../1e/dfeefa155d464cad18c783c3417807/content.htm">connect to the
+database instance</a>, and specify the user name, password, and options for
+
+the database session.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong1"><span lang="EN-US" style=
+
+'font-size:9.0pt;mso-ansi-language:EN-US;font-weight:normal'>EXEC&nbsp;SQL&nbsp;CONNECT<br>
+
+<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;user_name&gt;&nbsp;IDENTIFIED&nbsp;BY&nbsp;&lt;password&gt; |
+
+&lt;uidpwd&gt;]<br>
+
+<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>AT
+
+&lt;session_name&gt;<br>
+
+<span style='mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span><span style='mso-spacerun:yes'>&nbsp;</span>USING
+
+&lt;database_server-database_name&gt;<br>
+
+<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[&lt;connect_option&gt;...] [KEY&nbsp;&lt;key&gt;];</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong1"><span lang="EN-US" style=
+
+'font-size:9.0pt;mso-ansi-language:EN-US;font-weight:normal'>&lt;uidpwd&gt;
+
+::= &lt;user_name&gt;/&lt;password&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong1"><span lang="EN-US" style=
+
+'font-size:9.0pt;mso-ansi-language:EN-US;font-weight:normal'>&lt;connect_option&gt;
+
+::= [ISOLATION LEVEL &lt;unsigned_integer&gt;]<br>
+
+<span style=
+
+'mso-spacerun:yes'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>[TIMEOUT &lt;unsigned_integer&gt;]</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+a name for the database name in </span><b><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>&lt;session_name&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>. The only limit on the possible
+
+number of parallel database sessions in the SQL mode ORACLE is the maximum
+
+possible number of database sessions of the database instances.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+user name </span><span class="ScreenOutput3"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;user_name&gt;</span></b></span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> and password </span><b><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;password&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> can also be specified as a
+
+character string in a <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host variable</a>
+
+(character or <A HREF="../../c7/e7cd855f744a7eaac6bde885a00e85/content.htm">UNICODE data
+types</a>).</span></p>
+
+
+
+<p class="MsoListBullet"><span class="UserInputLong1"><span lang="EN-GB"
+
+style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-size:10.0pt; font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;  mso-ansi-language:EN-GB;font-weight:normal'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span></span><span class="UserInputLong"><span lang="EN-US"
+
+style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-size:10.0pt; font-family:Arial;mso-ansi-language:EN-US;font-weight:normal'>In </span></span><span class="UserInputLong"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-size:10.0pt;mso-ansi-language:EN-US'>&lt;connect_option&gt;</span></span><span class="UserInputLong"><span lang=
+
+"EN-US" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-size:10.0pt;font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal'> you can specify an <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation level</a>
+
+and <A HREF="../../5f/04a521376fa44a910797138d4ed497/content.htm">timeout
+value</a>.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="UserInputLong1"><span lang="EN-GB" style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-size:10.0pt;font-family:Arial; mso-ansi-language:EN-GB;font-weight:normal'>You can specify the </span></span><span class="UserInputLong1"><span lang=
+
+"EN-GB" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-size:10.0pt;mso-ansi-language:EN-GB'>&lt;key&gt;</span></span><span class="UserInputLong1"><span lang="EN-GB"
+
+style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-size:10.0pt;font-family:Arial;mso-ansi-language:EN-GB;font-weight:  normal'> in a host variable with data type </span></span><span class=
+
+"UserInputLong1"><span lang="EN-GB" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-size:10.0pt;mso-ansi-language:EN-GB'>char</span></span><span class="UserInputLong1"><span lang="EN-GB" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-size:10.0pt;font-family:Arial;mso-ansi-language:EN-GB;font-weight:  normal'>. </span></span><span class="UserInputLong"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-size:10.0pt;font-family:Arial; mso-ansi-language:EN-US;font-weight:normal'>You can specify an <A HREF="../../e2/6b2e99f14b1e478f666b794b38df52/content.htm">XUSER</a> user key,
+
+</span></span><span class="UserInputLong1"><span lang="EN-GB" style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language: EN-GB'>DEFAULT</span></span><span class="UserInputLong"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-size:10.0pt;font-family:Arial; mso-ansi-language:EN-US;font-weight:normal'> or the environment variable </span></span><span class="UserInputLong1"><span
+
+lang="EN-GB" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-size:10.0pt;mso-ansi-language:EN-GB;mso-bidi-font-weight:normal'>SQLOPT</span></span><span class="UserInputLong"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-size:10.0pt;font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal'>.</span></span><span class="UserInputLong1"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-size:10.0pt;font-family:Arial; mso-ansi-language:EN-GB;font-weight:normal'> </span></span><span class="UserInputLong"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-size:10.0pt;font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal'>For information on setting the <A HREF="../../c1/1cbd10d1c0644ebd5c74ce3cee3fdf/content.htm">connection options at
+runtime</a> in these environment variables</span></span><span lang="EN-US"
+
+style='mso-bidi-font-size:10.0pt;mso-ansi-language:EN-US'>, see your operating
+
+system documentation.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-GB" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-GB'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>&lt;key&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>values complete or override the
+
+explicitly specified user name, password, and CONNECT options.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

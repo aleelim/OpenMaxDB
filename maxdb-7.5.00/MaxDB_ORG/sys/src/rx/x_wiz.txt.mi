@@ -1,0 +1,1256 @@
+23
+ADABAS D   Performanceanalyse und Tuning
+_______________________________________________________________
+____________
+
+Jochen           Hartmann,          Tel.          030/390903-77
+18.09.95 13:19
+                               
+                               
+                           ADABAS D
+                               
+                 Performanceanalyse und Tuning
+                               
+                               
+                           x_wizard
+                           x_wiztrc
+                           x_wizbit
+
+
+
+
+
+
+Vorabversion Rel. 6.1.1
+Nur für internen SAG-Gebrauch
+x_wizard  -  Engpaßanalyse der laufenden Adabas-Datenbank
+
+AUFRUF
+   x_wizard [-t Zeitintervall] [-x] [-p|-a] [-b] [-s] [-D] [-
+   L] [-k|-K] [-l Sprache]
+
+BESCHREIBUNG
+   x_wizard versucht eine Analyse der Bottlenecks des
+   aktuellen Datenbanklaufs. Grundlage bilden das DB-
+   Monitoring sowie die Datenbankkonsole x_cons. Erkannte
+   Engpässe werden in Textform ausgegeben, um
+   Datenbankadministratoren einen schnellen Überblick über
+   mögliche Ursachen von Performanceproblemen zu ermöglichen1.
+   Die Analyse kann entweder einmalig erfolgen oder über die
+   Option -t in regelmäßigen Zeitabständen wiederholt werden.
+   
+   Der Aufruf von x_wizard sollte möglichst auf dem
+   Datenbankserver erfolgen, da die DB-Konsole x_cons nicht
+   remotefähig ist. Ist nur ein Remote-Aufruf möglich, kann
+   lediglich eine Analyse der Monitoring-Daten vorgenommen
+   werden. In diesem Fall darf die Option -x nicht genutzt
+   werden.
+   
+VORAUSSETZUNGEN
+   -   Adabas D ab Release 6.1.12
+   -   Das Datenbankmonitoring muß eingeschaltet sein3 (MONITOR
+     ON, erfolgt bei Verwendung der Option -t automatisch, ansonsten
+     mittels xquery -S adabas manuell einschalten).
+-   Der Connect an die Datenbank erfolgt über den DEFAULT-Key
+in xuser. Ist kein XUSER-File vorhanden, müssen die Connect-
+Parameter über die Shellvariable SQLOPT übergeben werden.
+
+OPTIONEN
+   -t Zeitintervall    Regelmäßige Auswertung nach
+                   Zeitintervall Sekunden. Die erste x_wizard-
+                   Ausgabe zeigt die Analyse für die Zeit seit
+                   Start des Datenbankmonitorings, alle
+                   weiteren Ausgaben beziehen sich auf das
+                   zurückliegende Zeitintervall. Die Cache-
+                   Hitraten werden für jedes Intervall neu
+                   berechnet.
+   
+   -x                                 Zusätzliche Auswertung
+                   der x_cons-Daten. Diese Option kann nur
+                   beim Aufruf von x_wizard auf dem
+                   Datenbankserver verwendet werden.
+   
+   -p             Protokollierung der Ergebnisse in der Datei
+                   x_wizard.prt
+   
+   -a             Protokollierung der Ergebnisse in der Datei
+                   x_wizard.prt im Append-Modus
+   
+   -b             Protokollierung der Meßdaten (Binärformat)
+                   in der Datei x_wizard.bin zur späteren
+                   Auswertung durch x_wiztrc.
+   
+   -D             Erzeugung von Protokollfiles yyyymmdd.wiz
+                   (Protokoll der Warnungstexte bei Option -p)
+                   bzw. yyyymmdd.wbi (Datenfile zur Verwendung
+                   durch x_wiztrc bei Option -b). Für jeden
+                   Tag werden neue Files angelegt.
+                   Existierende Files werden appended.
+   
+   -L             Erzeugen eines Lockfiles x_wizard.lck im
+                   Adabas-Rundirectory. Für eine Serverdb kann
+                   genau ein x_wizard gelockt werden.
+   
+   -k             Stoppt ein mit Lockfile gestartetes
+                   x_wizard (ohne Neustart).
+   
+   -K             Stoppt ein mit Lockfile gestartetes
+                   x_wizard und startet x_wizard mit den
+                   übrigen Optionen neu.
+   
+   -s             Keine Ausgabe auf stdout.
+   
+   -l Sprache     Ausgabe der Warnungstexte in der Sprache
+                   Sprache. Mögliche Werte für Sprache: e
+                   (englisch), d (deutsch, Default).
+   
+BEMERKUNGEN
+   Für eine routinemäßige Überwachung des Datenbankbetriebs in
+   Produktivsystemen ist ein Interall von 15 Minuten
+   ausreichend (-t 900), wobei die Protokollierung (-p)
+   aktiviert werden sollte, um dem Adabas-Support einen
+   Überblick über die DB-Aktivitäten zu ermöglichen. Sollen
+   hingegen gezielt Engpässe mit Hilfe des Tools  x_wizbit
+   gesucht werden, empfiehlt sich ein Meßintervall von 30
+   Sekunden.
+   
+   Die erkannten Engpässe werden entsprechend ihrer
+   Wichtigkeit klassifiziert (I : Info, W1 bis W3:
+   Engpaßwarnungen leichten bis schweren Grades). Die
+   Klassifizierung der Warnungen bezieht sich auf
+   eingeschwungene Applikationen. Warnungen beim Hochfahren
+   eines Systems können in der Regel ignoriert werden.
+   
+   Nicht alle Ausgaben von x_wizard müssen zwangsläufig echte
+   Engpässe als Ursache haben. So können Tablescans in
+   bestimmten Situationen sinnvoll sein, lange Laufzeiten von
+   Kommandos bei großen Datenmengen zwangsläufig entstehen
+   etc. . Insbesondere beim Verdacht auf schlechte Select-
+   Strategien (Rows Read/Rows Qual) wird man um eine genauere
+   Vtrace-Analyse nicht herumkommen (x_wizbit).
+
+Meldungstexte von x_wizard
+
+Niedrige Datacache Hitrate : <Prozentsatz> %
+    <Anzahl> Zugriffe, <Anzahl> erfolgreich, <Anzahl> nicht
+erfolgreich
+Die Trefferquote beim Zugriff auf den Datenbankcache ist zu
+niedrig. Bei einer eingeschwungenen DB-Anwendung sollte die
+Datacache Hitrate nicht unter 99 % liegen, da ansonsten zu
+viele Daten physisch gelesen werden müssen. Kurzzeitig kann es
+zu niedrigeren Hitraten kommen, falls z.B. Tabellen erstmals
+gelesen werden oder bei wiederholten Tablescans die Tabelle
+nicht in 10% des Datacaches paßt (nur bei DEFAULT_LRU=YES). Im
+Viertelstundenmittel sind Datacache-Hitraten unter 99% zu
+vermeiden.
+Aktion
+Neben einer Vergrößerung des Datacaches (auf Paging-Gefahr im
+Betriebssystem achten) sollte die Ursache der hohen
+Leseaktivitäten gesucht werden. Häufig verursachen einzelne
+Kommandos einen hohen Anteil an der gesamten logischen und
+physischen Leseaktivität. Eine Vergrößerung des Caches
+verlagert die Last lediglich von der Platte auf die CPU, obwohl
+z.B. durch einen zusätzlichen Index aus einem leseintensiven
+Tablescan ein preiswerter Direktzugriff werden könnte (s.
+x_wizbit)
+
+Niedrige Catalogcache Hitrate : <Prozentsatz> %
+    <Anzahl> Zugriffe, <Anzahl> erfolgreich, <Anzahl> nicht
+erfolgreich
+Die Trefferquote beim Zugriff auf den Catalogcache, in dem die
+geparsten SQL-Kommandos verwaltet werden,  ist zu niedrig. Bei
+einer eingeschwungenen DB-Anwendung sollte die Catalogcache
+Hitrate bei ca. 90% liegen. Werden neue Programmteile oder
+Programme gestartet, kann die Hitrate kurzfristig auf sehr
+kleine Werte sinken. Sie sollte im Viertelstundenmittel jedoch
+nicht unter 85% liegen.
+Aktion
+Die Größe des Catalogcaches sollte ca. 100 Pages pro
+Datenbanksession betragen4, was mittels xparam anhand der
+Parameter MAXUSERTASKS und CATALOG_CACHE_PAGS überprüft werden
+sollte. Der Catalogcache wird von den aktiven DB-Sessions
+dynamisch vergrößert und beim Release wieder freigegeben. Die
+aktuell belegten Cachegrößen können mittels SHOW USER CONNECTED
+ermittelt werden. Sollten Sessions erheblich mehr als 100 Pages
+benötigen, so empfiehlt sich mittelfristig eine entsprechende
+Vergrößerung des Catalogcaches, falls das Memory des Rechners
+dies zuläßt.
+
+Niedrige Convertercache Hitrate : <Prozentsatz> %
+
+    <Anzahl> Zugriffe, <Anzahl> erfolgreich, <Anzahl> nicht
+erfolgreich
+Die Trefferquote beim Zugriff auf den Convertercache, in dem
+die Zuordnung von logischen zu physikalischen Datenpages
+verwaltet wird, ist zu niedrig. Bei einer eingeschwungenen DB-
+Anwendung sollte die Convertercache Hitrate bei mindestens 98%
+liegen. Da bei dem Zugiff auf Datenpages, die sich nicht im
+Datencache befinden, zunächst deren physische Position in den
+Datendevices im Konverter gesucht werden muß, kann es bei zu
+kleinem Convertercache häufiger zu zusätzlichen I/Os kommen.
+Aktion
+Die Größe des Convertercaches sollte über den xparam-Parameter
+CONV_CACHE_PAGES vergrößert werden.
+
+Cache Verdraengungen: <Anzahl> Pages/sec
+Es findet eine Verdrängung von geänderten Pages aus dem
+Datencache auf Platte statt, da die von den Applikationen
+verwendeten Daten nicht vollständig im Datencache gehalten
+werden können. Bei ausreichendem Datencache würde das physische
+Schreiben bis zum nächsten Savepoint verzögert und dann
+asynchron erfolgen. Cacheverdrängungen führen demgegenüber zu
+synchronem I/O und sollten möglichst vermieden werden. Bei
+längeren Ladeläufen (Datenimport) kommt es allerdings fast
+zwangsläufig zu Verdrängungserscheinungen, da das importierte
+Datenvolumen in der Regel die Größe des Caches weit übersteigt.
+Aktion
+Vergrößerung des Daten- (und ggf. auch des Converter-) caches.
+Insbesondere bei größeren Datenimporten sollten die sog.
+Bufwriter für regelmäßige asynchrone Bufferflushs zwischen den
+Savepoints aktiviert werden5  (x_param-Parameter NUM_BUFREADER,
+BR_SLEEPTIME, BR_IF_IOCNT_LT). Für BR_SLEEPTIME und
+BR_IF_IOCNT_LT kann dies während des laufenden Betriebs mittels
+x_cons $DBNAME putparam ... erfolgen.
+
+Hohe Lese-Rate (physisch): <Anzahl> Pages pro Kommando
+    <Anzahl> Physical Reads , <Anzahl> Kommandos
+Die Anwendung enthält Kommandos, die sehr viele physische
+Lesezugriffe auf die Datenbank absetzen, da die angeforderten
+Daten nicht im Datencache gefunden werden. Wird auf eine
+Tabelle zum ersten Mal zugegriffen oder wurde sie längere Zeit
+nicht mehr benutzt und daher aus dem Datencache verdrängt, so
+ist dieses Verhalten unproblematisch.
+Aktion
+Läßt sich die Leseaktivität nicht aus dem erstmaligen Zugriff
+auf eine Tabelle erklären, sollte die Größe des Datencaches und
+die Datacache Hitrate überprüft werden. Außerdem ist möglichst
+auszuschließen, daß die von der Anwendung abgesetzten SQL-
+Kommandos erheblich mehr Daten lesen, als eigentlich zur
+Abarbeitung  benötigt werden (Tablescans oder ungünstige Select-
+Strategien, ggf. Vtrace auswerten). Bei Tablescans muß beachtet
+werden, daß bei DEFAULT_LRU=YES (xparam) nur 10% des Caches für
+die Zwischenspeicherung der Tabelle genutzt wird, so daß die
+Tabelle eventuell nicht komplett im Cache gehalten werden kann
+und beim nächsten Scan erneut physisch gelesen werden muß.
+
+Hohe Lese-Aktivitaet (physisch), <Anzahl> Pages/sec
+Es erfolgen sehr viele physische Lesezugriffe auf die
+Datenbank, da die von den Applikationen angeforderten Daten
+nicht im Datencache gefunden werden. Wird auf Tabellen zum
+ersten Mal zugegriffen oder wurden sie längere Zeit nicht mehr
+benutzt und daher aus dem Datencache verdrängt, so ist dieses
+Verhalten unproblematisch.
+Aktion
+Läßt sich die Leseaktivität nicht aus dem erstmaligen Zugriff
+auf Tabellen erklären, sollte die Datacache Hitrate überprüft
+und der Datencache gegebenenfalls vergrößert werden. Außerdem
+ist möglichst auszuschließen, daß die von der Anwendung
+abgesetzten SQL-Kommandos erheblich mehr Daten lesen, als
+eigentlich zur Abarbeitung  benötigt werden (Tablescans oder
+ungünstige Select-Strategien, ggf. Vtrace auswerten). Bei
+Tablescans muß beachtet werden, daß bei DEFAULT_LRU=YES
+(xparam) nur 10% des Caches für die Zwischenspeicherung der
+Tabelle genutzt wird, so daß die Tabelle eventuell nicht
+komplett im Cache gehalten werden kann und beim nächsten Scan
+erneut physisch gelesen werden muß.
+
+Hohe Schreib-Aktivitaet (physisch), <Anzahl> Pages/sec
+Es erfolgen sehr viele physische Schreibzugriffe auf die
+Datendevices, da die von den Applikationen verwendeten Daten
+nicht vollständig im Datencache gehalten werden können.
+Daraufhin findet eine Verdrängung von Pages aus dem Cache auf
+Platte statt. Bei längeren Ladeläufen (Datenimport) kommt es
+fast zwangsläufig zu Verdrängungserscheinungen, da das
+importierte Datenvolumen in der Regel die Größe des Caches weit
+übersteigt.
+In regelmäßigen Abständen (Default: 10 Min.) kommt es zudem
+beim sog. Savepoint zu einem Flush des Datencaches, bei dem
+alle geänderten Pages aus dem Cache auf Platte geschrieben
+werden, um so einen konsistenten Datenbankzustand auf den
+Devices zu erzeugen. Zu diesem Zeitpunkt steigt die I/O-
+Aktivität stark an (Plattenauslastung nahe 100%), ohne daß es
+sich dabei um einen echten Engpaß handelt. Im Normalbetrieb
+sollten außerhalb der Savepoints keine nennenswerten
+Schreibaktivitäten gemessen werden können.
+Aktion
+Werden im Normalbetrieb hohe Schreibaktivitäten beobachtet,
+sollte zunächst ausgeschlossen werden, daß während des (ggf. zu
+kurzen) Messintervalls ein Savepoint aktiv war. Ansonsten kann
+nur eine Vergrößerung des Datencaches die Notwendigkeit zu
+Cache-Verdrängungen verhindern.
+
+Hohe Lese-Rate (virtuell) <Anzahl> Pages pro Kommando
+    <Anzahl>  Virtual Reads , <Kommandozahl> Kommandos
+Die Anwendung enthält Kommandos, die zu sehr vielen logischen
+Lesezugriffen auf den Datenbankcache führen. Ob es sich dabei
+um ein Problem handelt, kann nur anhand des Anwendungsprofils
+entschieden werden. Enthält eine Anwendung z.B. zahlreiche
+Massenselects mit relativ unspezifischen Where-Bedingungen,
+kommt es schnell zu einer großen Anzahl virtueller Reads.
+Aktion
+Es sollte überprüft werden, ob die von der Anwendung
+abgesetzten SQL-Kommandos nicht erheblich mehr Daten lesen, als
+eigentlich zur Abarbeitung  benötigt werden (z.B. durch
+Tablescans oder ungünstige Select-Strategien, ggf. Vtrace
+mittels x_wizbit auswerten).
+
+Hohe Parse-Aktivitaet, <Anzahl> Prepares pro Kommando
+    <Anzahl> Kommandos (Executes), <Anzahl> Prepares
+Die Anzahl von Parsevorgängen ist bezogen auf die Gesamtzahl
+der ausgeführten Kommandos sehr hoch. Vor der erstmaligen
+Ausführung eines SQL-Kommandos muß zunächst der SQL-
+Kommandostring analysiert (geparst) werden, wobei Adabas u.a.
+die möglichen Zugriffsstrategien ermittelt und das Kommando in
+kompakter Form in der Datenbank ablegt. Bei jeder weiteren
+Ausführung wird nur noch auf diese internen Informationen
+zugegriffen und das Kommando direkt ausgeführt (executed).
+Wurde die Anwendung mittels statischem SQL und Adabas-
+Precompiler erstellt, so sorgt der Adabas-Precompiler dafür,
+daß der Parsevorgang pro Kommando nur ein einziges Mal
+stattfindet. Bei Verwendung von dynamischem SQL oder des Call-
+Interfaces ist der Entwickler selbst für die Verwaltung der
+Parse- bzw. Executeaufträge verantwortlich. Hohe Parse-
+Aktivitäten im laufenden Betrieb können daher auf die fehlende
+Implementierung eines Cursor-Caches hindeuten. Beim erstmaligen
+Start von Programmen oder Programmteilen ist eine hohe
+Parseaktivität normal.
+Aktion
+Von Datenbankseite ist keine spezifische Aktion möglich.
+
+Niedrige Hitrate bei Tablescans : <Prozentsatz>%
+    <Anzahl> Scans, <Anzahl> Rows Read, <Anzahl> Rows Qual
+Bei Tablescans ist das Verhältnis zwischen gelesenen und
+gefundenen (qualifizierten) Sätzen schlecht. Dies deutet in
+fast allen Fällen auf eine schlechte Select-Strategie hin, die
+entweder durch die Anwendung (fehlende oder unzureichende
+Indexe etc.) oder durch ein Problem bei der kostenbasierenden
+Select-Optimierung des DB-Kerns verursacht wird. Das
+Durchscannen von großen Tabellen kann die Performance des
+Gesamtsystems wegen der zahlreichen negativen Auswirkungen
+(I/O, Überschreiben des Datacaches, CPU-Belastung etc.)
+gravierend vermindern.
+Aktion
+Zunächst sollte probiert werden, ob durch einen Neuaufbau der
+internen Datenbankstatistiken der Adabas-Optimierer eine
+geeignetere Select-Strategie findet und  Tablescans dadurch
+vermieden werden. Ein Statistikupdate kann entweder mittels
+UPDATE STAT * bzw. UPDATE STAT <tablename> über xquery o.ä.
+erfolgen oder aus der Betriebssystem-Kommandozeile mit Hilfe
+des Tools updcol. Da eventuell sehr große Datenmengen
+untersucht werden müssen, können diese Kommandos sehr lange
+laufen und sollten (auch wegen möglicher Sperrkonflikte)
+möglichst nicht während aktiver Anwendungen ausgeführt werden
+(stopsap r3 - Update Statistics - startsap r3).
+Führt dies nicht zum Erfolg, sollte das Kommando gesucht
+werden, das den Tablescan auslöst. Dies geschieht entweder
+durch Einschalten geeigneter Traces (Precompiler-Trace durch
+SQLOPT=-X, SQL-Trace in R/3) und einer anschließenden Suche
+nach langlaufenden Kommandos, bei denen die vom Optimierer
+angewandte Select-Strategie mit Hilfe des EXPLAIN-Kommandos
+überprüft wird, oder durch Anwendung des Tools x_wizbit auf den
+Datenbanktrace.
+
+Niedrige Hitrate bei Zugriffen via <Optimizer-Strategie>:
+<Prozentsatz> %
+    <Anzahl> Zugriffe, <Anzahl> Rows Read, <Anzahl> Rows Qual
+Bei der Anwendung einer bestimmten Zugriffsstrategie durch den
+Adabas-Optimizer ist das Verhältnis zwischen gelesenen und
+gefundenen (qualifizierten) Sätzen schlecht. Es gilt
+prinzipiell das unter Niedrige Hitrate bei Tablescans gesagte.
+Aktion
+Zunächst sollte probiert werden, ob durch einen Neuaufbau der
+internen Datenbankstatistiken der Adabas-Optimierer eine
+geeignetere Select-Strategie findet. Ein Statistikupdate kann
+entweder mittels UPDATE STAT * bzw. UPDATE STAT <tablename>
+über xquery oder aus der Betriebssystem-Kommandozeile durch den
+Aufruf des Tools updcol erfolgen. Da eventuell sehr große
+Datenmengen untersucht werden müssen, können diese Kommandos
+sehr lange laufen und sollten (auch wegen möglicher
+Sperrkonflikte) möglichst nicht während aktiver Anwendungen
+ausgeführt werden (stopsap r3 - Update Statistics - startsap
+r3).
+Führt dies nicht zum Erfolg, sollte das Kommando gesucht
+werden, das die ungünstige Select-Strategie auslöst. Dies
+geschieht entweder durch Einschalten geeigneter Traces
+(Precompiler-Trace durch SQLOPT=-X, SQL-Trace in R/3) und einer
+anschließenden Suche nach langlaufenden Kommandos, bei denen
+die vom Optimierer angewandte Select-Strategie mit Hilfe des
+EXPLAIN-Kommandos überprüft wird, oder durch Anwendung des
+Tools x_wizbit auf den Datenbanktrace.
+
+ Niedrige Hitrate bei <Deletes/Updates>: <Prozentsatz> %
+    <Anzahl> Rows Read, <Anzahl> Rows Qual
+Bei Deletes bzw. Updates ist das Verhältnis zwischen gelesenen
+und geänderten Sätzen schlecht. Bevor bei Updates und Deletes
+Sätze geändert bzw. gelöscht werden können, müssen diese zuvor
+in der entsprechenden Tabelle lokalisiert werden. Dabei werden
+die gleichen Zugriffsstrategien wie beim Select verwendet.
+Aktion
+Zunächst sollte probiert werden, ob durch einen Neuaufbau der
+internen Datenbankstatistiken der Adabas-Optimierer eine
+geeignetere Select-Strategie findet. Ein Statistikupdate kann
+entweder mittels UPDATE STAT * bzw. UPDATE STAT <tablename>
+über xquery oder aus der Betriebssystem-Kommandozeile durch den
+Aufruf des Tools updcol erfolgen. Da eventuell sehr große
+Datenmengen untersucht werden müssen, können diese Kommandos
+sehr lange laufen und sollten (auch wegen möglicher
+Sperrkonflikte) möglichst nicht während aktiver Anwendungen
+ausgeführt werden (stopsap r3 - Update Statistics - startsap
+r3).
+Führt dies nicht zum Erfolg, sollte das Kommando gesucht
+werden, das die schlechte Hitrate auslöst. Dies geschieht
+entweder durch Einschalten geeigneter Traces (Precompiler-Trace
+durch SQLOPT=-X, SQL-Trace in R/3) und einer anschließenden
+Suche nach langlaufenden Update/Delete-Kommandos, oder durch
+Anwendung des Tools x_wizbit auf den Datenbanktrace.
+
+‘Physical Temp Page Writes’ hoch : <Pages> pro Kommando
+    Eventuell Aufbau grosser Ergebnismengen
+Beim Erzeugen temporärer Datenbankpages zum Aufbau von
+(Zwischen-)Ergebnismengen, z.B. bei Joins, ORDER BY-Kommandos
+etc. reicht der Datencache zur Aufnahme der Temp-Pages nicht
+aus, so daß eine Auslagerung auf Platte erfolgen muß. Da diese
+Pages im Rahmen der weiteren Verarbeitung des SQL-Kommandos
+wieder eingelesen werden müssen, sollte das physische Schreiben
+temporärer Pages vermieden werden. Häufig sind Probleme im
+Anwendungsdesign (fehlende Indexe etc.) oder im Adabas-
+Optimizer die Ursache für den Aufbau von Ergebnismengen. Der
+Aufbau großer Ergebnismengen kann die Performance des
+Gesamtsystems wegen der zahlreichen negativen Auswirkungen
+(I/O, Überschreiben des Datacaches, CPU-Belastung etc.)
+gravierend vermindern.
+Aktion
+Zunächst sollte probiert werden, ob durch einen Neuaufbau der
+internen Datenbankstatistiken der Adabas-Optimierer eine
+geeignetere Select-Strategie findet und der Aufbau großer
+Ergebnismengen damit vermieden wird. Ein Statistikupdate kann
+entweder mittels UPDATE STAT * bzw. UPDATE STAT <tablename>
+über xquery o.ä. oder aus der Betriebssystem-Kommandozeile mit
+Hilfe des Tools updcol erfolgen. Da eventuell sehr große
+Datenmengen durchsucht werden müssen, können diese Kommandos
+sehr lange dauern und sollten (auch wegen möglicher
+Sperrkonflikte) möglichst nicht bei laufender Anwendung
+ausgeführt werden.
+Führt dies nicht zum Erfolg, muß versucht werden, das Kommando
+zu finden, das den Ergebnismengenaufbau auslöst. Dies erfolgt
+am einfachsten durch Einschalten geeigneter Traces (Precompiler-
+Trace durch SQLOPT=-X, SQL-Trace in R/3) und einer
+anschließenden Suche nach langlaufenden Kommandos, bei denen
+die vom Optimierer angewandte Select-Strategie mit Hilfe des
+EXPLAIN-Kommandos überprüft wird (Result is copied).
+
+Hohe Kollisionsrate auf SQL-Sperren, <mittl. Anzahl> pro
+Schreibtransaktion
+    <Anzahl> Schreibtransaktionen, <Anzahl> SQL-Kollisionen
+Es kommt bei einem hohen Prozentsatz von Schreibtransaktionen6
+zu Sperren auf SQL-Objekten (Zeilen, Tabellen). Dadurch
+entsteht in der Anwendung ein Wartezustand, bis die sperrende
+Anwendungstask die Sperre mittels COMMIT freigibt. In der Regel
+liegt das Problem eher im Anwendungsdesign als in der
+Datenbank, doch kann es bei sehr hohen Sperrzahlen zu einem CPU-
+Bottleneck auf der Adabas-Lockliste kommen. Adabas versucht,
+sperrende Tasks innerhalb des Datenbankkerns mit höherer
+Priorität auszuführen, falls diese Sperren von anderen Sessions
+angefordert werden (die sich dann im Vwait befinden), um so den
+Aufbau von Warteschlangen vor SQL-Sperrobjekten zu vermeiden.
+Aktion
+Die Anwendung sollte daraufhin überprüft werden, ob sie sich
+für den Isolation Level 0 (dirty read) eignet, um so
+Lesesperren zu vermeiden (SAP R/3 läuft bereits im Isolation
+Level 0). Ferner sollte überprüft werden, ob der Zeitraum
+zwischen dem Ziehen der Sperre und dem Commit verringert werden
+kann (keine Sperren während Dialog-Sessions halten!). Treten im
+Multiuser-Betrieb häufiger hohe Kollisionsraten auf, kann in
+xparam der Parameter PRIO_TASK auf den Wert 203 (bei MAXCPU > 1
+auf 207) gesetzt werden, wodurch comittende Transaktionen
+priorisiert werden.
+Ein weiterer Engpaß kann im Log-Schreiben bestehen, da erst
+nach erfolgreichem physischem Log-I/O des Commits die SQL-
+Sperren der entsprechenden Transaktion freigegeben werden
+können. Daher ist es sinnvoll, den Log auf möglich schnelle
+Devices zu legen. Anhand der maximalen Länge der Log Queue
+(Monitoring) kann  festgestellt werden, ob es beim Schreiben
+des Logs zeitweise zu Engpässen kommt.
+Im R/3-Umfeld ist ein drastischer Anstieg der SQL-Kollisionen
+zu beobachten, wenn R/3-Applikationsserver CPU- oder Memory-
+bound werden. Insbesondere steigen in diesem Fall die
+Kollisionen auf den Tabellen NRIV und GLT0, da die Applikation
+die sperrauflösenden Commits nicht schnell genug an die
+Datenbank schickt. Bei hohen Kollisionsraten sollte daher in
+jedem Fall überprüft werden, ob R/3 nicht in einen Engpaß
+gelaufen ist (wait time mittels Transaktion /nst03 überprüfen).
+
+Hohe Wartezeiten bei SQL-Kollisionen: <Dauer> Sek pro Vwait
+(<Anzahl> Vwaits)
+Bei Kollisionen auf  SQL-Objekten ist die Wartezeit auf die
+Freigabe der SQL-Sperre sehr hoch. Eine SQL-Sperre wird von der
+sperrenden Applikation durch das Commit freigegeben. Daher
+liegt die Ursache für hohe Wartezeiten häufig in zu langen
+Transaktionen, bei denen von der Applikation eine SQL-Sperre
+über einen längeren Zeitraum gehalten wird. Daneben treten
+lange Wartezeiten auch dann auf, wenn viele Applikationen das
+gleiche Objekt sperren wollen, da es in diesem Fall zu einer
+Queue vor der entsprechenden SQL-Sperre kommen kann. Infolge
+einer Sequentialisierung wird diese Warteschlange häufig nur
+langsam abgebaut (insbesondere bei Multi-CPU-Systemen). Adabas
+versucht daher, sperrende Tasks innerhalb des Datenbankkerns
+mit höherer Priorität auszuführen, falls deren Sperren von
+anderen Sessions angefordert werden (die sich dann im Vwait
+befinden), um so den Aufbau von Warteschlangen vor SQL-
+Sperrobjekten zu vermeiden. Die aktuelle Sperrsituation kann im
+laufenden Betrieb mittels SHOW STATISTICS LOCK abgefragt
+werden.
+Aktion
+Die Anwendung sollte daraufhin überprüft werden, ob sie sich
+für den Isolation Level 0 (dirty read) eignet, um so
+Lesesperren zu vermeiden (SAP R/3 läuft bereits im Isolation
+Level 0). Ferner sollte überprüft werden, ob der Zeitraum
+zwischen dem Ziehen der Sperre und dem Commit verringert werden
+kann (keine Sperren während Dialog-Sessions halten!). Beim
+Autreten von Warteschlangen vor SQL-Objekten sollte die
+Applikation daraufhin überprüft werden, ob nicht z.B. durch
+einen Splitt von Tabellen gleichzeitige Locks auf dieselbe
+Zeile vermieden werden können. In xparam kann der Parameter
+PRIO_TASK auf den Wert 207 gesetzt werden, wodurch zusätzlich
+comittende Transaktionen priorisiert werden.
+Im R/3-Umfeld ist ein drastischer Anstieg der SQL-Kollisionen
+zu beobachten, wenn R/3-Applikationsserver CPU- oder Memory-
+bound werden. Insbesondere steigen in diesem Fall die
+Kollisionen auf den Tabellen NRIV und GLT0 an, da R/3 die
+sperrauflösenden Commits nicht schnell genug an die Datenbank
+schickt. Bei hohen Kollisionsraten sollte daher in jedem Fall
+überprüft werden, ob R/3 nicht in einen Engpaß gelaufen ist
+(Transaktion /nst03).
+
+Warteschlange bei SQL-Kollisionen: Coll/Vwait = <Verhältnis>
+    <Anzahl> Lock List Collisions, <Anzahl> Vwaits
+Es treten Warteschlangen vor SQL-Sperren auf, d.h. es wartet
+mehr als eine Task auf die Freigabe dieser Sperre. Eine SQL-
+Sperre wird von der sperrenden Applikation durch das Commit
+freigegeben. Daher liegt die Ursache für Queuebildungen häufig
+in zu langen Transaktionen, bei denen von der Applikation eine
+SQL-Sperre über einen längeren Zeitraum gehalten wird. Infolge
+von Sequentialisierungserscheinungen werden Warteschlangen
+häufig nur langsam abgebaut (insbesondere bei Multi-CPU-
+Systemen). Adabas versucht daher, sperrende Tasks innerhalb des
+Datenbankkerns mit höherer Priorität auszuführen, falls deren
+Sperren von anderen Sessions angefordert werden (die sich dann
+im Vwait befinden), um damit den Aufbau von Warteschlangen vor
+SQL-Sperrobjekten zu vermeiden. Die aktuelle Sperrsituation
+kann im laufenden Betrieb mittels SHOW STATISTICS LOCK
+abgefragt werden.
+Aktion
+Die Anwendung sollte daraufhin überprüft werden, ob sie sich
+für den Isolation Level 0 (dirty read) eignet, um so
+Lesesperren zu vermeiden (SAP R/3 läuft bereits im Isolation
+Level 0). Ferner sollte überprüft werden, ob der Zeitraum
+zwischen dem Ziehen der Sperre und dem Commit verringert werden
+kann (keine Sperren während Dialog-Sessions halten!). Die
+Anwendungslogik sollte möglichst so geändert werden, daß
+gleichzeitige Locks auf dieselbe Zeile vermieden werden. In
+xparam kann der Parameter PRIO_TASK  auf den Wert 203 (bei
+MAXCPU >1 auf 207) gesetzt werden, wodurch zusätzlich
+comittende Transaktionen priorisiert werden.
+Im R/3-Umfeld ist ein drastischer Anstieg der SQL-Kollisionen
+zu beobachten, wenn R/3-Applikationsserver CPU- oder Memory-
+bound werden. Insbesondere steigen in diesem Fall die
+Kollisionen auf den Tabellen NRIV und GLT0 an, da R/3 die
+sperrauflösenden Commits nicht schnell genug an die Datenbank
+schickt. Bei hohen Kollisionsraten sollte daher in jedem Fall
+überprüft werden, ob R/3 nicht in einen Engpaß gelaufen ist
+(Transaktion /nst03).
+
+Lock Eskalationen (<Anzahl> Tabellensperren)
+Die Anzahl von SQL-Satzsperren auf eine Tabelle durch eine
+Transaktion hat einen Schwellwert überschritten, so daß die
+Einzelsatzsperren in eine Tabellensperre umgewandelt wurden. In
+der Regel werden SQL-Sperren auf einzelne Sätze einer Tabelle
+gesetzt. Da die Verwaltung von Einzelsatzsperren mit
+zunehmender Anzahl teurer wird und nur eine beschränkte Zahl
+von Sperren in der DB-Lockliste verwaltet werden können, wird
+ab einem konfigurierbaren Schwellwert versucht, die Tabelle
+exklusiv für die entsprechende Transaktion zu sperren. Als
+Nachteil muß dabei in Kauf genommen werden, daß bis zum Commit
+andere Transaktionen in dieser Tabelle keine Sätze mehr sperren
+können.
+Aktion
+Die maximale Anzahl von Einzelsatzsperren, die von der
+Datenbank verwaltet werden können, kann über den xparam-
+Parameter MAXLOCKS konfiguriert werden. Die Eskalation wird
+versucht, wenn eine Task mehr als 0,1*MAXLOCKS
+Einzelsatzsperren auf einer Tabelle hält. Bei häufigerem
+Auftreten von unerwünschten Eskalationen sollte der
+Parameterwert erhöht werden (max. 2,3 Mio.). Ob
+Lockeskalationen zum Problem werden, hängt sehr stark von der
+jeweiligen Anwendung ab. Treten Lockeskalationen auf, sollte
+die Anwendung daraufhin untersucht werden, ob
+Änderungstransaktionen, die sehr viele Sätze sperren, nicht
+durch zwischenzeitliche Commits entzerrt werden können.
+In R/3 kann es insbesondere bei Batch Inputs zu Eskalationen
+auf den Tabellen APQD und APQI kommen.
+
+Log Queue Overflows (<Anzahl>), Parameter ‘LOG_QUEUE_PAGES’
+(<Pagezahl>) zu klein
+Die Queue zur Aufnahme von Logeinträgen ist übergelaufen. Beim
+Schreiben von Logeinträgen durch Änderungstransaktionen werden
+die Logeinträge zunächst in einer Queue zwischengespeichert,
+bevor sie vom sog. Logwriter auf das Logdevice geschrieben
+werden. In der Regel besteht diese Queue nur aus einer einzigen
+Page, doch kann es insbesondere bei Massenkommandos
+(Massendeletes, Array-Inserts etc.) vorkommen, daß kurzfristig
+wesentlich mehr Logeinträge erzeugt werden, als gleichzeitig
+physisch auf die Platte geschrieben werden können. Kommt es zum
+Überlauf der Log Queue, so können keinerlei Logaufträge mehr
+angenommen werden, was innerhalb kürzester Zeit zu zahlreichen
+DB-internen Wartesituationen (Vsuspend) führt. Da
+Transaktionen, die Logeinträge schreiben, SQL-Sperren halten,
+werden damit auch andere Transaktionen behindert.
+Aktion
+Der xparam-Parameter LOG_QUEUE_PAGES sollte erhöht werden (Max.
+200). Außerdem sollte überprüft werden, ob die Logdevices nicht
+auf schnellere Platten gelegt werden können, um damit das
+physische Log-I/O zu beschleunigen.
+
+‘Log Queue Pages’ zu klein : Total <Pages> , Max. Used <Pages>
+Die Queue zur Aufnahme von Logeinträgen ist vermutlich zu
+klein. Beim Schreiben von Logeinträgen durch
+Änderungstransaktionen werden die Logeinträge zunächst in einer
+Queue zwischengespeichert, bevor sie vom sog. Logwriter auf das
+Logdevice geschrieben werden. In der Regel besteht diese Queue
+nur aus einer einzigen Page, doch kann es insbesondere bei
+Massenkommandos (Massendeletes, Array-Inserts etc.) vorkommen,
+daß kurzfristig wesentlich mehr Logeinträge erzeugt werden, als
+gleichzeitig physisch auf die Platte geschrieben werden können.
+Kommt es zum Überlauf der Log Queue, so können keinerlei
+Logaufträge mehr angenommen werden, was innerhalb kürzester
+Zeit zu zahlreichen DB-internen Wartesituationen (Vsuspend)
+führt. Da Transaktionen, die Logeinträge schreiben, SQL-Sperren
+halten, werden damit auch andere Transaktionen behindert.
+Aktion
+Obwohl es bisher noch nicht zu Überläufen der Log-Queue
+gekommen ist, sollte mittelfristig der xparam-Parameter
+LOG_QUEUE_PAGES erhöht werden. Außerdem sollte überprüft
+werden, ob die Logdevices nicht auf schnellere Platten gelegt
+werden können, um damit das physische Log-I/O zu beschleunigen.
+
+Hohe Log-Aktivitaet, <Pages> Pages/sec
+Die Anzahl der pro Zeiteinheit geschriebenen Logpages liegt
+sehr hoch. Je nach Leistungsfähigkeit der aktuellen Logplatten
+besteht die Gefahr, daß das physische Schreiben des Logs zum
+Engpaß wird. Da zu jedem Commit auch bei nicht gefüllter 4KB-
+Logpage diese auf Platte geschrieben werden muß, kann es bei
+vielen kurzen Änderungstransaktionen vorkommen, daß eine
+Logpage mehrmals hintereinander physisch geschrieben wird. In
+einem Multiusersystem wird von Adabas versucht, die Commits
+mehrerer Anwendungstasks zu sog. Group Commits
+zusammenzufassen.
+Aktion
+Falls die gemessene I/O-Rate an der Leistungsgrenze der
+Logplatten liegt, sollte über den Wechsel des Logs auf
+schnellere Platten nachgedacht werden. Bei Anwendungsprogrammen
+mit sehr vielen kurzen parallelen Schreibtransaktionen kann
+versucht werden, die Anzahl der Group Commits über den xparam-
+Parameter DELAY_LOGWRITER=YES zu erhöhen. Wegen der relativ
+kleinen Zahl von Datenbanksessions und der besonderen Art des
+R/3-internen Dispatchings ist dies für SAP R/3 jedoch nicht
+ratsam.
+
+Lange Schreibtransaktionen: <Anzahl> Log Pages pro Transaktion
+    <Anzahl>7 Schreibtransaktionen, <Anzahl> Log Pages
+Die von der Applikation abgesetzten Schreibtransaktionen sind
+sehr lang und führen zu sehr vielen physischen Schreibvorgängen
+auf dem Log. Bei batchartigen Anwendungen ist dieses Verhalten
+unproblematisch. Lange Schreibtransaktionen können jedoch dann
+zu Engpässen werden, wenn andere Sessions auf SQL-Objekte
+(Zeilen, Tabellen) zugreifen müssen, die von der langen
+Schreibtransaktion gesperrt werden. Außerdem kann es durch sehr
+lange Transaktionen zu einer Verzögerung des sog. Checkpoints
+kommen, da zum Checkpointzeitpunkt das Commit aller offenen
+Schreibtransaktionen abgewartet werden muß. Da bis zum Ende des
+Checkpoints keine neuen Schreibtransaktionen zugelassen werden,
+führt dies fast zwangsläufig zu einem zeitweisen Stillstand des
+Datenbankbetriebs (alle Tasks im Status Vwait). Ob ein
+Checkpoint geschrieben wird, läßt sich anhand des Kommandos
+SHOW LOCK CONFIG aus xquery o.ä. feststellen (Ausgabe:
+CHECKPOINT WANTED  TRUE)
+Aktion
+Keine Einflußmöglichkeit von DB-Seite. Bei häufigeren
+Verzögerungen infolge Checkpoints sollten die Logsegmente
+vergrößert werden, da ein Checkpoint bei jedem Abschluß eines
+Logsegmentes geschrieben wird. Treten langlaufende
+Transaktionen bei Dialogapplikationen auf, so sollte untersucht
+werden, ob die lange Transaktion nicht durch zusätzliche
+Commits entzerrt werden kann.
+
+Hohe Kollisionsrate auf <Name>-Region: <Prozentsatz> %
+    <Anzahl> Zugriffe (von insges. <Anzahl>), <Anzahl>
+Kollisionen
+Die Kollisionsrate beim Zugriff auf geschützte Bereiche im
+Memory des Adabas-Kernels ist sehr hoch. Zugriffe auf kritische
+Bereiche im von mehreren Tasks gemeinsam genutzten Memory des
+Adabas-Datenbankkernels werden durch sog. Regions geschützt.
+Durch die exklusive Reservierung einer Region durch
+Datenbanktasks wird u.a. verhindert, daß gleichzeitig mehrere
+DB-Prozesse/Threads eine globale Speicherstelle manipulieren.
+Wird für Adabas nur ein Prozessor verwendet (x_param-Parameter
+MAXCPU=1), so kann es aufgrund des sog. internen Taskings
+praktisch nie zu Kollisionen auf Regions kommen (Ausnahme:
+parallele Connects, Savepoint). Kommt es im Multi-CPU-Betrieb
+zu hohen Kollisionsraten auf Regions, so besteht die Gefahr der
+Sequentialisierung des gesamten DB-Betriebs auf den
+Regionzugriffen. Die Nutzung zusätzlicher CPUs kann dann
+aufgrund der zusätzlichen Synchronisationsaufwände sogar zu
+einem Performancerückgang führen.
+Aktion
+Handlungsbedarf besteht bei Kollisionsraten von mehr als 10%.
+Generell steigt die Kollisionswahrscheinlichkeit mit wachsender
+Anzahl von UKPs (x_param-Parameter MAXCPU). Es sollte daher
+geprüft werden, ob bei Multiprozessorsystemen die Datenbank die
+Applikationsanforderungen auch mit weniger genutzten CPUs
+befriedigen kann. Im R/3-Umfeld liegt das Verhältnis des CPU-
+Verbrauchs zwischen Datenbank und R/3 bei ca. 1:4; auf einer 8-
+CPU-Maschine reichen daher i.d.R. zwei CPUs für Adabas aus.
+Entsprechende Rechnungen lassen sich auch für Client-Server
+Architekturen anstellen.
+Treten in Multiprozessor-Zentralsystemen hohe Region-
+Kollisionsraten auf, so sollte überprüft werden, ob die
+Maschine CPU-bound ist und daher die UKPs durch die Applikation
+blockiert werden. In diesem Fall sollten diejenigen UKPs, die
+Usertasks enthalten, vom Betriebssystem real time priority
+erhalten. Für HP läßt sich dies durch den x_param-Parameter
+REAL_TIME_PRIORITY=<0 ... 127> erreichen. Dabei muß jedoch
+unbedingt sichergestellt sein, daß MAXPU um mindestens eins
+kleiner als die Anzahl realer CPUs ist.
+Zusätzliche Maßnahmen:
+·   DATAn-, SPLITTn-, TREEn-Region:
+ Die Segmentierung des Datacaches kann mit den xparam-Parametern
+ DATA_CACHE_REGIONS, SPLITT_REGIONS, TREE_REGIONS erhöht werden,
+ wodurch die Kollisionswahrscheinlichkeiten sinken. Gleichzeitig
+ sollte (muß aber nicht) der Datacache (DATA_CACHE_PAGES) etwas
+ vergrößert werden, damit die Subcaches nicht zu klein werden.
+ Problematisch ist, wenn die Kollisionsrate nur auf einer
+ Subregion der DATA-, SPLITT- oder TREE-Strukturen hoch liegt.
+ In diesem Fall arbeiten mehrere Anwendungen offenbar parallel
+ auf der gleichen Page oder zumindest hochfrequent auf der
+ gleichen Tabelle (Rootpage). Hier kann nur die Änderung in der
+ Applikationslogik eine Verbesserung bringen.
+·   LOCK -Region:
+ Die Kollisionswahrscheinlichkeit auf der LOCK-Region steigt mit
+ steigender Zahl von SQL-Sperreinträgen in der Lockliste. Eine
+ Verringerung der Sperrzahl führt in der Regel zu einer
+ drastischen Reduktion der Region-Kollisionen. Mögliche
+ Maßnahmen in der Anwendung: Isolation Level 0, kurze
+ Transaktionen, Tabellen- statt Zeilensperren. Mögliche
+ Maßnahmen in xparam: Parameter PRIO_TASK=203  bei einem UKP
+ bzw. PRIO_TASK=207 bei mehreren UKPs (d.h. MAXCPU > 1).
+·   TRACE-, BUFWRTR -Region:
+ Vtrace immer nur vorübergehend zur Lokalisierung eines DB-
+ Problems einschalten.
+
+Hohe TAS-Kollisionsrate, <Anzahl> pro Regionzugriff
+    <Anzahl> TAS-Kollisionen, <Anzahl> Regionzugriffe
+Die Kollisionsrate beim Zugriff auf Adabas-interne Semaphoren
+im Umfeld von Regionzugriffen (s.o.) ist sehr hoch. Bei
+korrekter Parameterisierung ist dieses Phänomen nur bei Multi-
+CPU-Maschinen und hohen CPU- bzw. UKP-Zahlen (x_param Parameter
+MAXCPU > 4) zu beobachten.
+Aktion
+Die TAS-Kollisionswahrscheinlichkeit steigt mit wachsender
+Anzahl von UKPs (x_param-Parameter MAXCPU). Es sollte daher
+geprüft werden, ob bei Multiprozessorsystemen die Datenbank die
+Applikationsanforderungen auch mit weniger genutzten CPUs
+befriedigen kann. Im R/3-Umfeld liegt das Verhältnis des CPU-
+Verbrauchs zwischen Datenbank und R/3 bei ca. 1:4; bei einer 8-
+CPU-Maschine reichen daher i.d.R. zwei CPUs für Adabas aus.
+Entsprechende Rechnungen lassen sich auch für Client-Server
+Architekturen anstellen.
+Sollte die Datenbank auf einem reinen Datenbankserver laufen
+(Client-Server), so sollte ab vier CPUs die Anzahl der UKPs um
+mindestens 1 kleiner sein als die Anzahl der CPUs. Falls
+weiterhin TAS-Kollisionen auftreten, sollte der x_param-
+Parameter REG_DIRTY_READ auf YES gesetzt werden.
+Treten in Multiprozessor-Zentralsystemen hohe TAS-Kollisionen
+bei weniger als 4 UKPs auf, sollte überprüft werden, ob die
+Maschine CPU-bound ist und daher die UKPs durch die Applikation
+blockiert werden. In diesem Fall sollten diejenigen UKPs, die
+Usertasks enthalten, vom Betriebssystem real time priority
+erhalten. Für HP läßt sich dies durch den x_param-Parameter
+REAL_TIME_PRIORITY=<0 ... 127>  erreichen. Dabei muß jedoch
+unbedingt sichergestellt sein, daß MAXPU um mindestens eins
+kleiner als die Anzahl realer CPUs ist.
+
+Hohe Anzahl langlaufender Kommandos (> 1 Sek.): <Prozentsatz> %
+    <Anzahl> Langlaeufer, <Anzahl> Kommandos
+Eine hoher Prozentsatz von SQL-Kommandos hat Laufzeiten von
+mehr als einer Sekunde im Adabas-Kernel. Ob dies wirklich ein
+Engpaß ist, hängt von der Anwendungsstruktur ab. So führen
+Massenkommandos bei Batchverarbeitungen häufig zu hohen
+Laufzeiten. Auch kommt es bei Lock-Situationen auf SQL-Objekten
+zu Wartezeiten, die ebenfalls die Bearbeitungsdauer verlängern.
+Das Auftreten von langlaufenden Kommandos ist damit nur ein
+Warnsignal.
+Aktion
+Falls es keine weiteren Hinweise durch x_wizard gibt, sollte
+u.a. überprüft werden, ob der Datenbankserver CPU-bound ist.
+
+Hohe Kommandolaufzeit im DB-Kernel (Receive/Reply): <Dauer>
+Sek.
+Die mittlere Bearbeitungszeit der SQL-Kommandos durch den
+Adabas-Kernel liegt über 100 ms. Ob dies wirklich ein Engpaß
+ist, hängt von der Anwendungsstruktur ab. So führen
+Massenkommandos bei Batchverarbeitungen häufig zu hohen
+Laufzeiten. Daneben führen Lock-Situationen auf SQL-Objekten,
+physisches I/O, Dispatching infolge Priorisierung anderer Tasks
+etc. zu kernelinternen Wartesituationen, die ebenfalls die
+Bearbeitungsdauer verlängern.
+Aktion
+Falls es keine weiteren Hinweise durch x_wizard gibt, sollte
+u.a. überprüft werden, ob der Datenbankserver CPU-bound ist.
+
+Hohe Anzahl von Self-Suspends (Dispatches): <Anzahl> pro
+Kommando
+Die Anzahl von Adabas-internen Taskverdrängungen ist sehr hoch.
+Langlaufende Kommandos werden in ihrer Abarbeitung nach einer
+bestimmten Laufzeit (xparam-Parameter REGION_LOCK_SLICE)
+unterbrochen, damit die Datenbank nicht durch Langläufer für
+andere Sessions blockiert wird (ähnlich wie Timeslices in
+Betriebssystemen). Ob es sich bei diesem Verhalten um ein
+Problem handelt, kann nur bei Kenntnis des Anwendungsprofils
+entschieden werden. So führen z.B. aufwendige Suchen im
+Datencache fast zwangsläufig zu einer drastischen Zunahme von
+Selfsupends. Eine hohe Zahl von Self-Suspends ist in jedem Fall
+ein Indiz für einen hohen Anteil langlaufender Kommandos.
+Eine Task kann zudem ein Self-Suspend ausführen, wenn eine
+andere, höher priorierte Task vom wartenden in den lauffähigen
+Zustand übergeht (nur bei xparam DYN_DISP_QUE_SRCH=YES).
+Aktion
+Bei batchartigen Anwendungen kann die Zahl der Self-Suspends
+durch Erhöhung des xparam-Parameters
+REG_LOCK_SLICE verringert werden. Dies kann infolge einer
+Sequentialisierung der abzuarbeitenden Kommandos zu einer
+Verbesserung des Durchsatzes führen, doch werden kurzlaufende
+Kommandos damit benachteiligt (höhere Dialog-Antwortzeit).
+Falls die Analyse der DB-Anwendung keinen Hinweis auf  komplexe
+Kommandos ergibt, sollte überprüft werden, ob die SQL-Kommandos
+nicht erheblich mehr Daten lesen, als eigentlich zur
+Abarbeitung  benötigt werden (z.B. durch Tablescans oder
+ungünstige Select-Strategien, ggf. Vtrace mittels x_wizbit
+auswerten).
+
+Hohe Vsuspend-Zeiten bei User-Tasks: <Dauer> Sek. pro Vsuspend
+(<Anzahl> Vsuspends)
+Die Dauer Adabas-interner Wartezustände ist sehr hoch. Damit
+sind nicht Kollisionen auf SQL-Sperrobjekten gemeint (diese
+führen zum sog. Vwait), vielmehr Wartezustände auf
+unterschiedliche Ereignisse, wie z.B. das Schreiben eines Log-
+Eintrags, die Freigabe eines B*-Baumes nach einer
+Strukturänderung etc. .
+Aktion
+Keine. Eine genauere Analyse kann nur durch den Adabas-Support
+erfolgen.
+
+Hohe Anzahl an Vsleeps bei User Tasks: <Anzahl> pro Kommando
+    <Anzahl> Vsleeps, <Anzahl> Kommandos
+Die Häufigkeit des Adabas-internen Wartezustandes Vsleep ist
+sehr hoch.
+Aktion
+Keine. Eine genauere Analyse kann nur durch den Adabas-Support
+erfolgen.
+x_wiztrc  -  Zeitlicher Verlauf von internen Adabas-Meßwerten
+
+AUFRUF
+   x_wiztrc [-i Filename] [-P lines] -o|-c|-t|-O|-C|-g|-s|-S|-
+   l|-r|-R|-T|-d|-p
+
+BESCHREIBUNG
+   x_wiztrc wertet die durch x_wizard gesammelten Daten aus
+   und gibt sie chronologisch in Tabellenform aus8. Die
+   ausgegebenen Meßwerte beziehen sich dabei stets auf das
+   zwischen zwei Messungen liegende Zeitintervall.
+   
+VORAUSSETZUNGEN
+   -   Adabas D ab Release 6.1.19.
+   -   Vorausgegangener Start von x_wizard mit den Optionen ‘-t
+     sec -b ...’
+
+OPTIONEN
+   -i Filename    Eingabe-Datenfile mit den Meßwerten aus
+                   x_wizard (Default: x_wizard.bin).
+   
+   -P lines       Neue Überschrift nach jeweils lines Zeilen.
+   
+   -o             Overview. Wichtigste Meßdaten.
+   
+   -c             Commands. Ausgeführte Kommandos (Select,
+                   Update, Delete...).
+   
+   -t             Transactions. Ausgeführte Transaktionen
+                   (Commits, Rollbacks ...).
+   
+   -O             I/O. I/O-Aktivitäten.
+   
+   -C             Caches. Zugriffe und Hitraten der
+                   Datenbankcaches.
+   
+   -g             Log. Logging-Aktivitäten.
+   
+   -s             Strategy. Zugriffsstrategien des
+                   kostenbasierten Adabas-Optimizers (1).
+   
+   -S             Strategy. Zugriffsstrategien des
+                   kostenbasierten Adabas-Optimizers (2).
+   
+   -l             Lock. SQL-Sperren.
+   
+   -r             Regions. Zugriffe und Kollisionen auf
+                   Regions (1).
+   
+   -R             Regions. Zugriffe und Kollisionen auf
+                   Regions (2).
+   
+   -T             Temp. Aktivitäten auf Temp-Pages.
+   
+   -d             Dispatching. Übersicht der Dispatcher-
+   Aktivitäten.
+   
+   -p             Prioritization. Taskpriorisierungen im
+                   Dispatcher.
+   
+   
+BEMERKUNGEN
+Zielgruppe für x_wiztrc sind nicht Endanwender, sondern
+Mitarbeiter von Adabas-Support und -Entwicklung. Daher wird auf
+eine genaue Erklärung der ausgegebenen Parameter verzichtet.
+
+x_wiztrc-Ausgabetabellen
+
+Overview
+DaH        Datacache Hitrate [%]
+CaH        Catalogcache Hitrate [%]
+Exe        Anzahl Executes
+Wtr        Anzahl Write Transactions
+PhR        Anzahl Physical Reads
+PhW        Anzahl Physical Writes
+LgW        Anzahl Physical Log Writes
+WaC        Anzahl SQL Kollisionen (Vwait)
+WaTm       Mittl. Dauer einer SQL-Kollision [s]
+SuC        Anzahl Vsuspends
+SuTm       Mittl. Dauer eines Vsuspends [s]
+RRTm       Mittl. Kommandobearbeitungszeit im DB-Kernel [s]
+LoC        Anzahl von Kommandobearbeitungszeiten > 1 Sekunde
+Rcol       mittl. Kollisionsrate auf Regions [%]
+CSwp10     Anzahl Cache-Verdrängungen (Physical Writes)
+
+Commands
+SeA        Anzahl Selects
+SeQ        Anzahl selektierter Sätze
+SeH        Trefferrate (gefunden/gelesen) beim Select [%]
+InsA       Anzahl Inserts
+InsQ       Anzahl eingefügter Sätze
+UpdA       Anzahl Updates
+UpdQ       Anzahl geänderter Sätze
+UpdH       Trefferrate (geändert/gelesen) beim Update [%]
+DelA       Anzahl Deletes geändert
+DelQ       Anzahl gelöschter Sätze
+DelH       Trefferrate (gelöscht/gelesen) beim Delete [%]
+
+Transactions
+Sql        Anzahl SQL Kommandos
+Pre        Anzahl Prepares (Parses)
+Exe        Anzahl Executes
+WTr        Anzahl Schreibtransaktionen
+Com        Anzahl Commits
+Rol        Anzahl Rollbacks
+I/O
+PhR        Anzahl Physical Reads
+PhW        Anzahl Physical Writes
+USio       Anzahl I/O via UKP (User-Task)
+USioT      mittl. I/O-Zeit via UKP (User-Task)
+UDio       Anzahl I/O via DEV-Prozeß (User-Task)
+UDioT      mittl. I/O-Zeit via DEV-Prozeß (User-Task)
+SSio       Anzahl I/O via UKP (Server-Task)
+SSioP      Anzahl geschriebener Pages via UKP (Server-Task)
+SSioT      mittl. I/O-Zeit via UKP (Server-Task)
+SDio       Anzahl I/O via DEV-Prozeß (Server-Task)
+SDioP      Anzahl geschriebener Pages via DEV-Prozeß (Server-
+           Task)
+SDioT      mittl. I/O-Zeit via DEV-Prozeß (Server-Task)
+
+Caches
+DaA        Anzahl Zugriffe auf Datacache
+DaH        Datacache Hitrate [%]
+CaA        Anzahl Zugriffe auf Catalogcache
+CaH        Catalogcache Hitrate [%]
+CoA        Anzahl Zugiffe auf Convertercache
+CoH        Convertercache Hitrate [%]
+DnRC       Kollisionshäufigkeit auf Datacache-Regions [%]
+CoRC       Kollisionshäufigkeit auf Convertercache-Region [%]
+CSwp       Anzahl Cache-Verdrängungen (Physical Writes)
+
+Log
+LgI        Anzahl Log Queue Inserts
+Lov        Anzahl Log Queue Overflows
+LgW        Anzahl Physical Log Writes
+LgR        Anzahl Physical Log Reads
+Sio        Anzahl Logwrite-Aufträge via UKP (Self I/O)
+SioP       Anzahl geschriebener Logpages via UKP (Self I/O)
+SioT       mittl. I/O-Zeit eines Logauftrags via UKP (Self
+           I/O) [s]
+Dio        Anzahl Logwrite-Aufräge via DEV-Prozeß
+DioP       Anzahl geschriebener Logpages via DEV-Prozeß
+DioT       mittl. I/O-Zeit eines Logauftrags via DEV-Prozeß
+           [s]
+
+Strategy (1)11
+TscA       Anzahl Zugriffe über Strategie ‘Table Scan’
+TscR       Anzahl gelesener Sätze bei Strategie ‘Table Scan’
+TscQ       Anzahl  qualifizierter Sätze  bei  Strategie  ‘Table
+           Scan’
+KeyA       Anzahl Zugriffe über Strategie ‘Key’
+KeyR       Anzahl gelesener Sätze bei Strategie ‘Key’
+KeyQ       Anzahl qualifizierter Sätze bei Strategie ‘Key’
+KRaA       Anzahl Zugriffe über Strategie ‘Key Range’
+KRaR       Anzahl gelesener Sätze bei Strategie ‘Key Range’
+KRaQ       Anzahl  qualifizierter  Sätze  bei  Strategie   ‘Key
+           Range’
+IndA       Anzahl Zugriffe über Strategie ‘Index’
+IndR       Anzahl gelesener Sätze bei Strategie ‘Index’
+IndQ       Anzahl qualifizierter Sätze bei Strategie ‘Index’
+
+Strategy (2)
+IRaA       Anzahl Zugriffe über Strategie ‘Index Range’
+IRaR       Anzahl gelesener Sätze bei Strategie ‘Index Range’
+IRaQ       Anzahl  qualifizierter Sätze  bei  Strategie  ‘Index
+           Range’
+IsIA       Anzahl Zugriffe über Strategie ‘Isolated Index’
+IsIR       Anzahl   gelesener  Sätze  bei  Strategie  ‘Isolated
+           Index’
+IsIQ       Anzahl  qualifizierter Sätze bei Strategie ‘Isolated
+           Index’
+IIRA       Anzahl  Zugriffe  über  Strategie  ‘Isolated   Index
+           Range’
+IIRR       Anzahl   gelesener  Sätze  bei  Strategie  ‘Isolated
+           Index Range’
+IIRQ       Anzahl  qualifizierter Sätze bei Strategie ‘Isolated
+           Index Range’
+IISA       Anzahl  Zugriffe  über  Strategie  ‘Isolated   Index
+           Scan’
+IISR       Anzahl   gelesener  Sätze  bei  Strategie  ‘Isolated
+           Index Scan’
+IISQ       Anzahl  qualifizierter Sätze bei Strategie ‘Isolated
+           Index Scan’
+
+Lock
+LocR       Anzahl Lock List Entries (Row)
+LocT       Anzahl Lock List Entries (Table)
+LoCol      Anzahl Lock List Collisions
+WaC        Anzahl SQL-Sperrkollisionen (Vwaits)
+WaTm       mittl. Kollisionsdauer [s]
+LcRG       Anzahl Zugriffe auf Lock-Region
+LcRC       Kollisionsrate auf Lock-Region [%]
+Kb05       Anzahl KB05-Aufträge
+
+Regions (1)12
+CoRG       Anzahl Zugriffe auf CONVERT-Region
+CoRC       Kollisionsrate auf CONVERT-Region [%]
+LcRG       Anzahl Zugriffe auf LOCKRegion
+LcRC       Kollisionsrate auf LOCK-Region [%]
+DnRG       Anzahl Zugriffe auf DATAn-Regions
+DnRC       Kollisionsrate auf DATAn-Regions [%]
+TnRG       Anzahl Zugriffe auf TREEn-Regions
+TnRC       Kollisionsrate auf TREEn-Regions [%]
+SnRG       Anzahl Zugriffe auf SPLITTn-Regions
+SnRC       Kollisionsrate auf SPLITTn-Regions [%]
+
+Regions (2)
+LoRG       Anzahl Zugriffe auf LOG-Region
+LoRC       Kollisionsrate auf LOG-Region [%]
+LwRG       Anzahl Zugriffe auf LOGWRITER-Region
+LwRC       Kollisionsrate auf LOGWRITER-Region [%]
+PdRG       Anzahl Zugriffe auf PERMFDIR-Region
+PdRC       Kollisionsrate auf PERMFDIR-Region [%]
+TdRG       Anzahl Zugriffe auf TEMPFDIR-Region
+TdRC       Kollisionsrate auf TEMPFDIR-Region [%]
+TrRG       Anzahl Zugriffe auf TRACE-Region
+TrRC       Kollisionsrate auf TRACE-Region [%]
+
+Temp
+TPR        Anzahl Physical Temp Page Reads
+TPW        Anzahl Physical Temp Page Writes
+TPVR       Anzahl Virtual Temp Page Reads
+TPVW       Anzahl Virtual Temp Page Writes
+
+Dispatching13
+ToDC       Anzahl Dispatcher Calls
+ToVwa      Anzahl Vwaits
+ToSus      Anzahl Vsuspends
+ToSle      Anzahl Vsleeps
+TRegA      Anzahl Regionzugriffe
+TReCo      Anzahl Regionkollisionen
+TReWa      Anzahl Regionwaits (Sem-Queue)
+TBgTC      Anzahl TAS-Kollisionen im Vbegexcl
+TEnTC      Anzahl TAS-Kollisionen im Vendexcl
+
+Prioritization
+ToDC       Anzahl Dispatcher Calls
+ToTCo      Anzahl Kommandos
+TotPr      Anzahl Task-Priorisierungen
+TPrFO      Anzahl Task-Priorisierungen durch andere UKPs
+TPrCQ      Anzahl Task-Priorisierungen in Com-Queue
+TPrRQ      Anzahl Task-Priorisierungen in Rav-Queue
+TPrCo      Anzahl Task-Priorisierungen bei Commits
+
+x_wizbit - Suche nach Engpässen im Adabas Kerneltrace
+
+AUFRUF
+   x_wizbit [-d] [-t time] [-r rel] [-p pags] [-s] [-l lines]
+   [-L line] Vtracefile
+
+BESCHREIBUNG
+   x_wizbit sucht im Adabas Kerneltrace (dem sog. Vtrace) nach
+   SQL-Kommandos, die aufgrund ihrer Laufzeit, einer
+   ungünstigen Suchstrategie oder einer großen Anzahl
+   gelesener Datenbankpages einen Datenbank-Engpaß der
+   laufenden Anwendung verursachen können.
+   
+VORAUSSETZUNGEN
+   -   Adabas D ab Release 6.1.1
+   -   Das Datenbankmonitoring muß eingeschaltet sein14.
+   -   Der TIME-Vtrace muß eingeschaltet sein (xutil: DIAGNOSE
+     VTRACE DEFAULT TIME ON)
+-   Die Speicherung der geparsten Kommandos muß eingeschaltet
+sein (xutil: DIAGNOSE PARSEID ON)
+   -   Der Connect an die Datenbank erfolgt über den DEFAULT-Key
+     in xuser. Ist kein XUSER-File vorhanden, müssen die Connect-
+     Parameter über die Shellvariable SQLOPT übergeben werden.
+
+OPTIONEN
+   -d             Suche der kritischen Kommandos in der
+                   internen Adabas-Tabelle SYSPARSEID. Nur
+                   durch diese Option wird zu den Meßwerten
+                   das zugehörige SQL-Kommando angezeigt.
+   
+   -t time        Ausgabe aller SQL-Kommandos mit einer
+                   höheren Laufzeit als time Sekunden.
+                   Default: 1
+   
+   -r rel         Ausgabe aller SQL-Kommandos, bei denen das
+                   Verhältnis zwischen gelesenen und
+                   qualifizierten (d.h. gefundenen) Sätze
+                   höher als rel ist. Default: 10
+   
+   -p pags        Ausgabe aller SQL-Kommandos, bei denen
+                   während der Abarbeitung mehr als pags Pages
+                   virtuell oder physisch gelesen werden
+                   mußten. Default: 1000
+   
+   -s             Ausgabe aller Table Scans
+   
+   -l lines       Keine Ausgabe von Kommandos, die weniger
+                   als lines Zeilen im Vtrace geschrieben
+                   haben.
+   
+   -L line        Ausgabe des Vtraceoutputs ab Zeile line bis
+                   zum Ende des Kommandos. Die Option -L kann
+                   nicht gleichzeitig mit den übrigen Optionen
+                   verwendet werden (ggf. übersteuert sie
+   diese).
+   
+   BEMERKUNGEN
+   Zur Analyse des Vtraces mittels x_wizbit sind einige
+   Vorbereitungen erforderlich. So muß vor dem Start des
+   Applikationsprogramms (z.B. vor startsap r3) die
+   Speicherung der SQL-Kommandos in der Datenbank aktiviert
+   werden (xutil: DIAGNOSE PARSEID ON). Am Ende der Messungen
+   sollte die weitere Speicherung deaktiviert werden (DIAGNOSE
+   PARSEID OFF), da jedes gespeicherte Kommando bis zu 4
+   Kilobyte Platz in der Datenbank benötigt. Daneben muß der
+   TIME-Vtrace eingeschaltet sein. Da unter Hochlast das
+   Schreiben des Vtraces sehr kostenintensiv sein kann, sollte
+   in Produktivsystemen der Vtrace nur während der
+   erforderlichen Meßperiode aktiviert werden, ggf. auch nur
+   für eine ausgewählte Session. Der Vtracebereich (xparam-
+   Parameter KERNELTRACESIZE) sollte mindestens 1000 Pages
+   betragen. Der Vtrace wird am besten mittels kernprot -dn
+   $DBNAME akbt im Adabas-Rundirectory erzeugt und
+   ausgewertet.
+   
+   Die Optionen -t, -r,-s und -p sind additiv, d.h. es erfolgt
+   eine Ausgabe, wenn mindestens eines der Ausgabekriterien
+   erfüllt ist. Sollen dagegen nur jene Kommandos ausgegeben
+   werden, für die genau ein Kriterium erfüllt ist, so können
+   bei den übrigen Optionen Maximalwerte angegeben werden
+   (Beispiel: Zeige alle Kommandos mit einem Verhältnis Rows
+   Read / Rows Qual > 10: x_wizbit -r 10 -t 10000 -p 10000 -d
+   $DBNAME).
+   
+   Häufig kommen hohe Laufzeiten nur dadurch zustande, daß
+   Kommandos infolge interner Wartezustände auf I/O, SQL-
+   Sperren etc. unterbrochen (dispatched) wurden. Um diese
+   unkritischen Kommandos auszufiltern, kann die Option -l
+   benutzt werden. Erfahrungsgemäß verursachen Kommandos keine
+   Engpässe, die weniger als 50 Zeilen Vtrace-Output erzeugen.
+
+Gezielte Suche nach teuren SQL-Kommandos
+·   Datenbank starten und restarten
+·   xutil: DIAGNOSE VTRACE DEFAULT TIME ON
+·   xutil: DIAGNOSE PARSEID ON
+·   xquery (adabas Mode): MONITOR ON
+·   Möglichst zweites Window öffnen, dort in Adabas-
+Rundirectory wechseln
+·   Im 1. Window x_wizard -x -t 30
+·   Applikation starten
+·   Sobald die Meldung Niedrige Hitrate via <Strategie> ...
+ erscheint, im zweiten Window den Vtrace mit kernprot -dn
+ $DBNAME akbt ziehen.
+·   Vtrace auswerten mit x_wizbit -l 50 -d $DBNAME.prt >
+ wizbit.prt
+·   im File wizbit.prt die langlaufenden Kommandos
+ analysieren. Dazu mittels xquery überprüfen, ob die WHERE-
+ Qualifikation über den KEY oder einen Index abgehandelt werden
+ könnte. Eventuell Select-Strategie mittels EXPLAIN in xquery
+ überprüfen.
+
+
+_______________________________
+1 In SAP R/3 wird x_wizard ab Release 3.0 automatisch mit einem
+Meßintervall von 15 Minuten gestartet. Die Auswertung ist über
+die Transaktion st04 abrufbar (englische Meldungstexte).
+2 Mit eingeschränkter Funktionalität steht x_wizard auch für
+Adabas D Release 3.1.2 zur Verfügung.
+3 Bei SAP R/3 wird das Adabas-Monitoring automatisch
+eingeschaltet. Es sollte während des laufenden R/3-
+Produktivbetriebs nicht durch MONITOR ON neu initialisiert
+werden, da in diesem Fall die R/3-interne Statistikauswertung
+verfälscht wird.
+4 Dieser Richtwert gilt für SAP R/3. Für andere Anwendungen ist
+häufig ein wesentlich kleinerer Catalogcache ausreichend.
+5 Diese Bufwriter-Parameter befinden sich derzeit (August 95)
+in einer Erprobungsphase und können daher kurzfristig geändert
+werden oder entfallen. Typische Werte sind NUM_BUFREADER=2,
+BR_SLEEPTIME=30,  BR_IF_IOCNT_LT=300).
+6 Genaugenommen trifft die Aussage quantitativ für einen
+Isolation Level > 0 nicht zu, da nur solche Transaktionen als
+Schreibtransaktionen gezählt werden, die mindestens eine
+Schreibsperre setzen, aber auch Kollisionen auf Lesesperren
+gezählt werden. Qualitativ deutet eine hohe Kollisionsrate aber
+in jedem Fall auf Sperrprobleme hin.
+7 0 (Null) als Anzahl bedeutet, daß während des Meßintervalls
+eine Schreibtransaktion aktiv war, die noch nicht committed
+ist.
+8 In SAP R/3 können ab Release 3.0 die Tabellen über die
+Transaktion st04 ausgegeben werden.
+9 Mit eingeschränkter Funktionalität steht x_wiztrc auch für
+Adabas D Release 3.1.2 zur Verfügung.
+10 Nur bei Ausgabe über SAP R/3, Transaktion st04
+11  Bei SAP R/3, Transaktion st04 werden die Strategie-Tabellen
+in einer Ausgabe zusammengefaßt.
+12 Bei SAP R/3, Transaktion st04 werden die Region-Tabellen in
+einer Ausgabe  zusammengefaßt.
+13 Bei SAP R/3, Transaktion st04 werden die Dispatching- und
+Prioritization-Tabellen in einer Ausgabe zusammengefaßt.
+14 Bei SAP R/3 wird das Adabas-Monitoring automatisch
+eingeschaltet. Es sollte während des laufenden R/3-
+Produktivbetriebs nicht durch MONITOR ON neu initialisiert
+werden, da in diesem Fall die R/3-interne Statistikauswertung
+verfälscht wird.

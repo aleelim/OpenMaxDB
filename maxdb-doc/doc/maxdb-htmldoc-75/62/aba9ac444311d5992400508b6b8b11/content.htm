@@ -1,0 +1,1190 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:02:51 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A534AD8C8926034781F656683C94B89B">
+
+<meta name="LOIO_GUID" content="62ABA9AC444311D5992400508B6B8B11">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating the Configuration File for NetWorker (MaxDB: Connecting External Backup Tools)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoFooter {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; tab-stops:center 235.15pt right 470.3pt; font-size:10.0pt; font-family:Arial; }p.MsoCaption { margin-top:6.0pt; margin-right:0in; margin-bottom:6.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }p.TableHeading1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "62aba9ac444311d5992400508b6b8b11";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+'mso-ansi-language: EN-GB'><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Creating the Configuration File for
+
+NetWorker</span>&nbsp;<A HREF="../../62/aba9ac444311d5992400508b6b8b11/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+configure the MaxDB software with the aim of connecting the <A HREF="../../2c/724ecfbbd46f4c9fc66c887b2e6938/content.htm">MaxDB database
+tools</a> for backing up, restoring, unloading, or loading data to the
+
+external backup tool NetWorker.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+determine a parameter of the Database Manager in every line in the
+
+configuration file.</span><span lang="EN-US" style='mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>When you do this, at
+
+the beginning of each line you have to specify the keyword for the parameter
+
+and then the relevant value(s).</span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Lines that do not begin with keywords are ignored by
+
+the system.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;mso-no-proof:yes'>Syntax</span></h3>
+
+
+
+<p class="MsoFooter" style='tab-stops:.25in'><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US;mso-no-proof:yes'>&lt;key_string&gt;
+
+&lt;value_string&gt;</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext .5pt; mso-padding-alt:0in 5.4pt 0in 5.4pt;mso-border-insideh:.5pt solid windowtext; mso-border-insidev:.5pt solid windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext 1.0pt; mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-bidi-font-family: Arial'>&lt;key_string&gt;</span></span></p>
+
+</td>
+
+<td width="310" valign="top" style=
+
+'width:232.2pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .5pt;mso-border-alt: solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Keyword for a parameter; can consist of one or more
+
+words</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;mso-yfti-lastrow:yes'>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt; padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-bidi-font-family: Arial'>&lt;value_string&gt;</span></span></p>
+
+</td>
+
+<td width="310" valign="top" style=
+
+'width:232.2pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt; mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Value(s) of the parameter</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+
+
+<p class="MsoCaption"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can define the following parameters for connecting NetWorker and the Database
+
+Manager:</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext .75pt; mso-padding-alt:0in 5.4pt 0in 5.4pt;mso-border-insideh:.75pt solid windowtext; mso-border-insidev:.75pt solid windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Parameter</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Syntax</span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableHeading1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Description</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Absolute path of the directory where NetWorker is
+
+installed</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span style=
+
+'mso-bidi-font-family:Arial'>NSR_HOME
+
+&lt;absolute_path&gt;</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+NetWorker programs SAVE, MMINFO, and RECOVER are in this directory.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Name
+
+of the NetWorker server</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span style=
+
+'mso-bidi-font-family:Arial'>NSR_HOST &lt;name&gt;</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1">&nbsp;</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Name
+
+of the NetWorker tape pool</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span style=
+
+'mso-bidi-font-family:Arial'>NSR_POOL &lt;name&gt;</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+you specify a name, it overwrites the default value for the tape pool that was
+
+configured in NetWorker.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Expiration date or period of the backup</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span style=
+
+'mso-bidi-font-family:Arial'>NSR_EXPIRE &lt;value&gt;</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+value is transferred to the NetWorker program SAVE and overrides the default
+
+value for the expiry date or expiry period that was configured in
+
+NetWorker.</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>See
+
+the NetWorker documentation for the allowed entries.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifies which of the NetWorker programs SAVE and
+
+RECOVER is started with the </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>-v</span></span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> option</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>NSR_NOTVERBOSE
+
+&lt;option&gt;</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>&lt;option&gt; ::= NONE
+
+| SAVE | RECOVER | "SAVE&nbsp;AND&nbsp;RECOVER"</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+value is required in case the NetWorker programs do not support the
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>&ndash;v</span></span><span
+
+ lang="EN-US" style='mso-ansi-language: EN-US'> option.</span></p>
+
+
+
+<p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>NONE</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>: Default value<br>
+
+ SAVE and RECOVER are started <b>with</b> the </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>-v</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> option.</span></p>
+
+
+
+<p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>SAVE</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>: SAVE is started <b>without</b>
+
+and RECOVER is started <b>with</b> the </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>-v</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> option.</span></p>
+
+
+
+<p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>RECOVER</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>: SAVE is started <b>with</b>
+
+and RECOVER is started <b>without</b> the </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>-v</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> option.</span></p>
+
+
+
+<p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>"SAVE&nbsp;AND&nbsp;RECOVER"</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>: SAVE and RECOVER are started
+
+<b>without</b> the </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>-v</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> option.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:6;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifies whether the output of the NetWorker
+
+program SAVE is analyzed when backups take place</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>NSR_USEOUTPUT
+
+&lt;option&gt;</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>&lt;option&gt; ::= SAVE
+
+| NONE</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>SAVE</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>: Default value<br>
+
+ The output of SAVE is checked for error messages.</span></p>
+
+
+
+<p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>NONE</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>: The output of SAVE is not
+
+checked for error messages.</span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Only the return code of SAVE is used.</span><span
+
+lang="EN-US" style='mso-ansi-language: EN-GB'> </span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>Since SAVE can return the value </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>0</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> even if errors occur, do not use
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>NONE</span></span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:7;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Error
+
+messages of the NetWorker program SAVE that can be ignored</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span style=
+
+'mso-bidi-font-family:Arial'>NSR_IGNOREERROR
+
+&lt;error_text&gt;</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+error messages of the form </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>&lt;pipe_name&gt;:&lt;error_text&gt;</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> are ignored.</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Repeat this parameter definition for each error
+
+message that can be ignored.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:8;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifies whether the <A HREF="../../87/c9a70eff9c1c49aca4323e69e983a8/content.htm">Database Manager</a>
+
+uses (for recoveries) the backup times or the NetWorker save set
+
+identifiers</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>NSR_EBIDTYPE
+
+&lt;option&gt;</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>&lt;option&gt; ::=
+
+NSAVETIME | SSID</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>NSAVETIME</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>: Default value<br>
+
+ Backups are identified by their backup time.<br>
+
+ This is the recommended value since no particular authorization is required
+
+for the operating system user by the NetWorker program RECOVER.</span></p>
+
+
+
+<p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>SSID</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>: Backups are identified using
+
+the NetWorker Save Set Identifier.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:9;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Waiting time (in seconds) between two SAVE calls
+
+during parallel backups</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span style=
+
+'mso-bidi-font-family:Arial'>NSR_SAVEINTERVAL
+
+&lt;time&gt;</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Default value: </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>10</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:10;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Name
+
+under which you want to save the backup in NetWorker</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span style=
+
+'mso-bidi-font-family:Arial'>NSR_BACKUPNAME &lt;name&gt;</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Default value: Name of the database
+
+instance</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Any
+
+string of characters that can contain the placeholders </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>&lt;database_name&gt;</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> and/or </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>&lt;node&gt;</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>.</span><span lang="EN-US"
+
+style='mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>When backing up or restoring with NetWorker, the
+
+placeholders are replaced with the name of the database instance and/or the
+
+database computer.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:11;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Avoiding a NetWorker software error</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>NSR_AVOIDPSSIDBUG
+
+&lt;option&gt;</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>&lt;option&gt; ::= YES |
+
+NO</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+software error in the MMINFO program when using the option </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>-q
+
+pssid=0</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+(PSSID bug) is known as of NetWorker 6.0.</span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You can avoid this error by setting this
+
+parameter.</span><span lang="EN-GB" style='mso-ansi-language:EN-GB'><br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>NO</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>: Default value<br>
+
+ Calls the NetWorker MMINFO program with the option </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>-q
+
+pssid=0</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>YES</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>: Avoids the software error in
+
+the MMINFO program (only NetWorker versions as of 6.0)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:12;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>Date
+
+format that is used for analyzing the output of the NetWorker program
+
+MMINFO</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>NSR_SAVETIMEFORMAT
+
+&lt;format&gt;</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>&lt;format&gt; ::=
+
+mm/dd/yy HH:MM:SS &lt;option&gt; | mm/dd/yyyy HH:MM:SS
+
+&lt;option&gt;</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span style=
+
+'mso-bidi-font-family:Arial'>&lt;option&gt; ::= AM | PM</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Required if current default value does not
+
+correspond to NetWorker output.</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Default values are</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'><br>
+
+ mm/dd/yy HH:MM:SS AM</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>: For date output from NetWorker that is more than
+
+8 characters long</span></p>
+
+
+
+<p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>mm/dd/yyyy HH:MM:SS
+
+AM</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>: For date
+
+output from NetWorker that is more than 10 characters long</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can configure only <b>one</b> format.</span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>This can be a format that differs from the default
+
+values as long as the specified syntax elements are used.</span></p>
+
+
+
+<p class="TableText1"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>yy|yyyy</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> year, </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>mm</span></span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> month, </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>dd</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> day, </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>HH</span></span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> hour, </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>MM</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> minute, </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>SS</span></span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> second, </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>AM</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> | </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>PM</span></span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> a.m. or p.m.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:13;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Specifies how the size specification for backups
+
+transferred with the NetWorker SAVE program is to be used.</span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>NSR_SIZEROUNDUP
+
+&lt;option&gt;</span></b></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-GB" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'>&lt;option&gt; ::=
+
+NOROUNDUP | FIRSTDECIMAL | NORMAL | LASTINTEGER</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Required if the size that was transferred by SAVE
+
+for the backup is rounded off.</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+parameter can be used for the following database versions as of the specified
+
+build numbers only: 7.2.05 from build 017, 7.3.00 from build 021, 7.4.03 from
+
+build 000.</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>NOROUNDUP</span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>: Default value<b><br>
+
+</b> The size specification is used unchanged.</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>FIRSTDECIMAL</span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>: The size specification is
+
+increased by 0.1 (For example: Backup size 14 GB is used with 14.1
+
+GB).</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>NORMAL</span><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'>: The size specification is increased
+
+by 0.5.</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>LASTINTEGER</span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>: The size specification is
+
+increased by 1.</span><span lang="EN-GB" style='mso-ansi-language:EN-GB'>
+
+</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:14;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="105" valign="top" style=
+
+'width:78.75pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Character string that is used as the value for the
+
+MMINFO option </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>&ndash;t</span></span></p>
+
+</td>
+
+<td width="158" valign="top" style=
+
+'width:118.85pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput"><b style=
+
+'mso-bidi-font-weight: normal'><span style=
+
+'mso-bidi-font-family:Arial'>NSR_AVOIDTIMEBUG
+
+&lt;value&gt;</span></b></span></p>
+
+</td>
+
+<td width="356" valign="top" style=
+
+'width:266.8pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText1"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Required if MMINFO from NetWorker does not work
+
+without option </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>&ndash;t</span></span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+parameter can be used for the following database versions as of the specified
+
+build numbers only: 7.2.05 from build 018, 7.3.00 from build 022, 7.4.02 from
+
+build 004, 7.4.03 from build 000.</span></p>
+
+
+
+<p class="TableText1"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+character string must match the format expected by MMINFO.</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If the character string consists of multiple words,
+
+you have to set them in quotation marks.</span><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'><br>
+
+ </span><span lang="EN-US" style='mso-ansi-language:EN-US'>Note that backups
+
+that are not within the time span specified by the character string are
+
+regarded by MaxDB as no longer available for a restore.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'color:navy;mso-ansi-language: EN-US'>See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../62/aba9af444311d5992400508b6b8b11/content.htm">Example of a
+Configuration File</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

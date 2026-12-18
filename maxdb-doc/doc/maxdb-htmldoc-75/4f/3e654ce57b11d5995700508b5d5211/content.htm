@@ -1,0 +1,319 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:00:48 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="EFF812403DBEDD5FE10000000A155106">
+
+<meta name="LOIO_GUID" content="4F3E654CE57B11D5995700508B5D5211">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Examples: Search Conditions for Inverted Columns (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.TableText5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}span.ScreenOutput5 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "4f3e654ce57b11d5995700508b5d5211";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/examplic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Examples: Search Conditions for Inverted
+
+Columns</span>&nbsp;<A HREF="../../4f/3e654ce57b11d5995700508b5d5211/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+following examples show <A HREF="../../06/e8aed0e24911d5995300508b5d5211/content.htm">search conditions for
+inverted columns</a> of the table <A HREF="../../4f/3e654fe57b11d5995700508b5d5211/content.htm">example</a>, as well
+
+as the corresponding search strategies that are used.</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.75pt  solid  windowtext;  mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="265" valign="top" style=
+
+'width:198.9pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Excerpt from SQL Statement</span></b></p>
+
+</td>
+
+<td width="325" valign="top" style=
+
+'width:243.9pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Search Strategy</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="265" valign="top" style=
+
+'width:198.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>... WHERE firstkey &gt;=
+
+123</span></p>
+
+</td>
+
+<td width="325" valign="top" style=
+
+'width:243.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+table is searched sequentially from the row with the key
+
+&lsquo;123&rsquo;.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="265" valign="top" style=
+
+'width:198.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span class="ScreenOutput5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>... WHERE invcolumn1 = 'Miller' AND firstkey &gt;=
+
+123</span></span></p>
+
+</td>
+
+<td width="325" valign="top" style=
+
+'width:243.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+whole inversion list with the value &lsquo;Miller&rsquo; is searched from the
+
+key &lsquo;123&rsquo; to the end of the list.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="265" valign="top" style=
+
+'width:198.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>... WHERE invcolumn1 =
+
+'Miller' AND invcolumn2 &lt; 'C'</span></p>
+
+</td>
+
+<td width="325" valign="top" style=
+
+'width:243.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+system creates a logical inversion list that contains all inversion lists of
+
+invcolumn 2 that begin with a value smaller than 'C' (' ', 'A',
+
+'B').</span></p>
+
+
+
+<p class="TableText5"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+intersection of the logical inversion list and the inversion list with the
+
+value &lsquo;Miller&rsquo; is determined and the entirety of this intersection
+
+is processed.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="265" valign="top" style=
+
+'width:198.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>... WHERE invcolumn1 IN
+
+('Miller', 'Smith', 'Hawk')</span></p>
+
+</td>
+
+<td width="325" valign="top" style=
+
+'width:243.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+entirety of three inversion lists is processed.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="265" valign="top" style=
+
+'width:198.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>... WHERE invcolumn2 &gt;
+
+8965 AND firstkey = 34 AND secondkey BETWEEN 12 AND 18</span></p>
+
+</td>
+
+<td width="325" valign="top" style=
+
+'width:243.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+inversion lists of invcolumn2 whose values are greater than 8965 are
+
+processed. However, they are only considered within the key limits &lsquo;34,
+
+12&rsquo; and &lsquo;34, 18&rsquo;.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="265" valign="top" style=
+
+'width:198.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>... WHERE <br>
+
+ multinvcolumn1 = 'Düsseldorf' AND <br>
+
+ multinvcolumn2 = '40223' AND <br>
+
+ multinvcolumn3 = 10000</span></p>
+
+</td>
+
+<td width="325" valign="top" style=
+
+'width:243.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+entirety of the inversion list of the named index <A HREF="../../4f/3e6558e57b11d5995700508b5d5211/content.htm">ind</a> with the
+
+values &lsquo;Düsseldorf&rsquo;, &lsquo;40223&rsquo; and 10000 is
+
+processed.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="265" valign="top" style=
+
+'width:198.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>... WHERE <br>
+
+ multinvcolumn1 = 'Düsseldorf' AND <br>
+
+ multinvcolumn2 BETWEEN '40221' AND'40238'</span></p>
+
+</td>
+
+<td width="325" valign="top" style=
+
+'width:243.9pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText5"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+inversion lists within and including the values &lsquo;Düsseldorf&rsquo;,
+
+&lsquo;40221&rsquo; (binary zeros), and &lsquo;Düsseldorf&rsquo;,
+
+&lsquo;40238&rsquo; (binary ones) are processed.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

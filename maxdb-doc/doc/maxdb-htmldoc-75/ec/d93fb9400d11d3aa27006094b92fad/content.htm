@@ -1,0 +1,369 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:47 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A61E1A403233DD5FE10000000A155106">
+
+<meta name="LOIO_GUID" content="ECD93FB9400D11D3AA27006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>DATALOAD Command (MaxDB: Loader)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon4 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph4 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ecd93fb9400d11d3aa27006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"'><img id=
+"_x0000_i1025" src="../../images/syntaxic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>DATALOAD Command</span>&nbsp;<A HREF="../../ec/d93fb9400d11d3aa27006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>With this Loader <A HREF="../../a6/888a344e3b11d3aa33006094b92fad/content.htm">command</a>, you
+
+can control the loading of <A HREF="../../fb/936b3de666930fe10000000a114084/content.htm">application
+data</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><a name="_Hlt459018770"><b style=
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;dataload_statement&gt; ::= <br>
+DATALOAD TABLE &lt;</span></b></a><A HREF="../../ec/d94010400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt459018770'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>table_spec</span></span></a><span
+
+ style='mso-bookmark:_Hlt459018770'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt; [&lt;</span></b></span><A HREF="../../ec/d93fef400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt459018770'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>duplicates_clause</span></span></a><span
+
+ style='mso-bookmark:_Hlt459018770'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt;] &lt;</span></b></span><A HREF="../../ec/d9404c400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt459018770'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>load_column_spec_mlt</span></span></a><span
+
+ style='mso-bookmark:_Hlt459018770'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt; &lt;</span></b></span><A HREF="../../4e/f2e347fedadd4581dd012dcc5e1545/content.htm"><span style=
+'mso-bookmark:_Hlt459018770'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>instream_spec</span></span></a><span
+
+ style='mso-bookmark:_Hlt459018770'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt; [&lt;</span></b></span><A HREF="../../ec/d940a9400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt459018770'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>longfile_spec_mlt</span></span></a><span
+
+ style='mso-bookmark:_Hlt459018770'><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt;]</span></b></span></p>
+
+
+
+ 
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>You can also use the
+
+keywords LOAD DATA instead of the <A HREF="../../b6/020bf93f5e11d3aa26006094b92fad/content.htm">keyword</a>
+
+DATALOAD.</span></p>
+
+
+
+<p class="NoteIcon4"><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman"'><img
+border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph4"><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>DATALOAD TABLE sqltravel00.customer<br>
+
+&nbsp;&nbsp;cno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01-04<br>
+
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;06-16<br>
+
+&nbsp;&nbsp;zip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17-22<br>
+
+&nbsp;&nbsp;address&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;23-48<br>
+
+INSTREAM 'customer.data' FORMATTED</span></b></p>
+
+
+
+<p class="NoteIcon4"><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman"'><img
+border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph4"><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>DATALOAD TABLE edemo.products<br>
+
+&nbsp;&nbsp;productid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01-10 CHAR<br>
+
+&nbsp;&nbsp;productname&nbsp;&nbsp;&nbsp;11-51 CHAR<br>
+
+&nbsp;&nbsp;unitinstock&nbsp;&nbsp;&nbsp;52-55 INTEGER<br>
+
+&nbsp;&nbsp;unitsonorder&nbsp;&nbsp;56-59 INTEGER<br>
+
+&nbsp;&nbsp;unitprice&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;60-67 DECIMAL (2)<br>
+
+INSTREAM 'products.data' FORMATTED</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../a6/888a404e3b11d3aa33006094b92fad/content.htm">Additional
+Examples</a></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><a name="_Hlt492440897"><span lang="EN-US" style=
+'font-family: "Times New Roman";mso-ansi-language:EN-US'>Like the
+</span></a><A HREF="../../ec/d93fb6400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt492440897'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>FASTLOAD
+command</span></span></a><span style='mso-bookmark:_Hlt492440897'><span lang=
+
+"EN-US" style='font-family:"Times New Roman";mso-ansi-language:EN-US'>, the
+
+DATALOAD command reads data from a </span></span><A HREF="../../cd/e68254e9482740af7f451bb2db1ed4/content.htm"><span style=
+'mso-bookmark:_Hlt492440897'><span lang="EN-US" style=
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>data
+stream</span></span></a><span style='mso-bookmark:_Hlt492440897'><span lang=
+
+"EN-US" style='font-family:"Times New Roman";mso-ansi-language:EN-US'> and
+
+writes it to the tables of a database instance.</span></span></p>
+
+
+
+ 
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>DATALOAD
+
+commands are processed while the database is running.</span></p>
+
+
+
+<p class="NoteIcon4"><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman"'><img
+border="0" id="_x0000_i1028" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph4"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>A DATALOAD process lasts longer in total than a FASTLOAD process.</span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The writing of the log entries, in particular, can lead to a loss of
+
+performance.</span><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:"Times New Roman"'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If errors occur, you can undo DATALOAD entries, as the log entries can be
+
+evaluated.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The table
+
+exists in the database instance.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"'> </span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>Otherwise,
+
+it must be created before the DATALOAD command is executed.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Process Flow</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The Loader
+
+generates an internal mass INSERT statement from the DATALOAD command and then
+
+executes it.</span><span style='mso-bidi-font-family: "Times New Roman"'>
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>During the
+
+load operation, all of the tables modified by this DATALOAD command can also
+
+be read and changed by other users.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The data in
+
+the data stream has been loaded to the target table(s).</span><span lang=
+
+"EN-US" style='font-family:"Times New Roman";mso-ansi-language: EN-US'>All the
+
+changes made to the target table(s) as a result have also been written to the
+
+<A HREF="../../eb/b33412a8dd7d47b4eaa815fedee9f2/content.htm">log area</a>
+
+of the database instance.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Errors</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>If the load operation
+
+cannot be ended successfully, the Loader logs the last row that was inserted
+
+successfully in the table, the number of rows inserted, and the number of rows
+
+rejected in the <A HREF="../../6e/acc8a474ab11d3aa41006094b92fad/content.htm">log
+file</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,73 @@
+# py23redist.mac  redistribute python runtime
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2004-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+# Python library modules
+:redist/python/python23.zip    distrib
+# sapdb library modules
+:redist/python/optlib.py.rpy   distrib ->$INSTROOT/lib/python2.3/optlib.py
+
+# binaries
+&if $OS == WIN32
+&if $MACH == AMD64
+:redist/binpy23/AMD64_WIN64/pysapdb.exe   distrib ->$INSTROOT/pgm/py23sapdb.exe
+:redist/binpy23/AMD64_WIN64/python23.dll  distrib
+:redist/binpy23/AMD64_WIN64/_socket.pyd   distrib
+:redist/binpy23/AMD64_WIN64/_sre.pyd      distrib
+:redist/binpy23/AMD64_WIN64/pyexpat.pyd   distrib
+:redist/binpy23/AMD64_WIN64/zlib.pyd      distrib
+&elif $MACH == I386 && defined BIT64
+:redist/binpy23/IA64_WIN64/pysapdb.exe   distrib ->$INSTROOT/pgm/py23sapdb.exe
+:redist/binpy23/IA64_WIN64/python23.dll  distrib
+:redist/binpy23/IA64_WIN64/_socket.pyd   distrib
+:redist/binpy23/IA64_WIN64/_sre.pyd      distrib
+:redist/binpy23/IA64_WIN64/pyexpat.pyd   distrib
+:redist/binpy23/IA64_WIN64/zlib.pyd      distrib
+&else
+:redist/binpy23/I386_WIN32/pysapdb.exe   distrib ->$INSTROOT/pgm/py23sapdb.exe
+:redist/binpy23/I386_WIN32/python23.dll  distrib
+:redist/binpy23/I386_WIN32/_csv.pyd      distrib
+:redist/binpy23/I386_WIN32/_socket.pyd   distrib
+:redist/binpy23/I386_WIN32/_sre.pyd      distrib
+:redist/binpy23/I386_WIN32/_winreg.pyd   distrib
+:redist/binpy23/I386_WIN32/pyexpat.pyd   distrib
+:redist/binpy23/I386_WIN32/zlib.pyd      distrib
+&endif
+&else
+#########################
+&if defined BIT64
+#########################
+:redist/binpy23/${MACH}_${OSSPEC}_64/python ->$DBROOT/pgm/python23 distrib
+#########################
+&else
+#########################
+:redist/binpy23/${MACH}_${OSSPEC}_32/python ->$DBROOT/pgm/python23 distrib
+#########################
+&endif
+#########################
+&endif
+
+&if $OSSPEC == WIN32
+sql_run_static.lnk
+&else
+allsqlr
+&endif
+::SAPDB/Scripting/Resource/pythonVariants2.mac
+

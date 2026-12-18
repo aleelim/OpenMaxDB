@@ -1,0 +1,12 @@
+# Makedefs.mac
+# create Makedefs for the platform
+
+&if $OSSPEC = SVR4
+Makedefs.$MACH    # SUN & NMP
+&elif $OS = UNIX  # ignore windows
+&if $MACH in [ HP_IA64 ]
+Makedefs.$MACH
+&else
+Makedefs.$OSSPEC  
+&endif
+&endif

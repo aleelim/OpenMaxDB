@@ -1,0 +1,1418 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:08:17 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5B640F40763F1E07E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="88C290D224D9E140A9C7048FFFF0C233">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>In-Place Migration with SDBINST and Follow-Up Actions (MaxDB: Installation Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoFooter {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; tab-stops:center 235.15pt right 470.3pt; font-size:10.0pt; font-family:Arial; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon10 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph10 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}p.tabletext1 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }p.TableHeading4 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }span.ScreenOutput1 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }@list l51:level2 { margin-left:28.1pt; text-indent:-10.1pt;}-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "88c290d224d9e140a9c7048ffff0c233";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>In-Place Migration with SDBINST and Follow-Up
+
+Actions</span>&nbsp;<A HREF="../../88/c290d224d9e140a9c7048ffff0c233/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+use the program SDBINST to upgrade <A HREF="../../a6/1c02c809f92d4b8d86368712ecba3b/content.htm">database instances</a>
+
+from Version 7.3 to 7.5. First you install the new version of the database
+
+software. Then you migrate the database instance(s).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+source version of the database software is Version 7.3.00 Build 025 or higher,
+
+the target version is 7.5.00 or higher (see also <A HREF="../../a2/f3f63def83c452e10000000a114084/content.htm">Selection of the
+Upgrade Strategy</a>).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+this procedure for database systems that are not part of an SAP system,
+
+particularly if multiple database instances refer to the same installation
+
+path.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+upgrade strategy is valid for database instances of the type <A HREF="../../22/eef6258cee8f4c890e8f2e1c7913cb/content.htm">OLTP</a> only. It is
+
+valid for all supported <A HREF="../../00/67bcbbc3eea34cb5d4f11b1f9102a5/content.htm">operating system
+platforms</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database instance you want to upgrade is <b>not</b> part of an SAP
+
+system.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:  EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have a <A HREF="../../41/e7b54b9f03974191698dc2b8a57388/content.htm">backup
+medium</a> for a <A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">complete data
+backup</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="NoteIcon10"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/recommen.gif"></span></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>To guarantee the security of your data if any errors
+
+occur in the migration, we recommend that you make a complete data backup of
+
+the instance in step 6, in the <A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm">operational state</a>
+
+COLD. This causes downtime because the database instance has to be stopped.
+
+However, in the event of an error, the resulting data backup can be used to <A HREF="../../30/f7c7e95be311d4aa1500a0c9430730/content.htm">recover the
+database instance</a> in both Version 7.3 and the target version.</span></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Alternatively, you can make a complete data backup
+
+in the operational state WARM before you start the migration. However, in the
+
+event of an error, you can use this backup to recover the source version of
+
+the database instance only. Therefore, it is not equivalent to a data backup
+
+in the operational state COLD during the migration process.</span></p>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../5e/4337c692cb9249b462e90ac3c5f2d4/content.htm">Install</a> the
+
+source version of the software with SDBINST (</span><span class=
+
+"ScreenOutput1"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>zip</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> file or </span><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>tgz</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> package) in the installation path
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;dependent_path&gt;&lt;target_version&gt;</span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> <b>in parallel</b> with the
+
+installation path of Version 7.3.</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>or</span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Install the software of the target version with the
+
+Red Hat Package Manager (</span><span class="ScreenOutput1"><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>rpm</span></span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> package).</span></p>
+
+
+
+<p class="NoteIcon10"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you have installed Version 7.3 of the database
+
+software on your server with the Red Hat Package Manager, you can now perform
+
+subsequent installations with this program only. You can not use the SDBINST
+
+program for subsequent installations.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Perform the following migration steps for each of
+
+your database instances with the source version.</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+width="593" style=
+
+'width:444.6pt;margin-left:.45in;border-collapse:collapse;border:none; mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt;  mso-border-insideh:.5pt  solid  windowtext;mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Procedure</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Command</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'>...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Call
+
+the Database Manager CLI as the DBM operator and connect to the database
+
+instance that you want to migrate.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableHeading4"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>dbmcli &ndash;d &lt;database_name&gt; -u
+
+&lt;dbm_user&gt;,&lt;password&gt;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Stop
+
+the database instance correctly</span></p>
+
+
+
+<p class="NoteIcon10"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1028" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Use the command </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>db_offline</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> and not </span><b><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>db_stop</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>. This is the only way of making
+
+sure you can restart the database instance if an error occurs.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>db_offline</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Transfer the database instance to the operational
+
+state COLD.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableHeading4"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>db_cold</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Execute the command that prepares the
+
+migration.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>util_execute
+
+migrate</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Open a
+
+utility session.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>util_connect</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:6'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>6.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Make a
+
+complete data backup in the operational state COLD.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>backup_start
+
+&lt;medium&gt;</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:7'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>7.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Exit
+
+the utility session.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>util_release</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:8'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>8.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Transfer the database instance to the operational
+
+state OFFLINE.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>db_offline</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:9'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>9.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText3"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>UNIX:</span></b></p>
+
+
+
+<p class="tabletext1"><span lang="EN-US">Assign the database instance to the
+
+new software version </span><span class="ScreenOutput1"><span lang=
+
+"EN-US">&lt;target_version&gt;</span></span><span lang="EN-US">.</span></p>
+
+
+
+<p class="MsoFooter" style='tab-stops:.25in'><b><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US;mso-fareast-language: JA'>Microsoft
+
+Windows:</span></b></p>
+
+
+
+<p class="MsoFooter" style='tab-stops:.25in'><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-ansi-language:EN-US;mso-fareast-language:JA'>Delete
+
+the registration of the database instance.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>UNIX:</span></b></p>
+
+
+
+<p class="TableHeading4"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>db_reg &ndash;R &lt;dependent_path&gt;&lt;target_version&gt;</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Microsoft Windows:</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>db_drop
+
+WITHOUTFILES</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:10'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
+
+</span>10.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>Exit
+
+the Database Manager CLI.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style='mso-ansi-language:EN-US'>For
+
+</span></b><span lang="EN-US" style='mso-ansi-language:EN-US'>Microsoft
+
+Windows <b>only:</b></span></p>
+
+
+
+<p class="TableText3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Register the installation path of the new database
+
+software with the Database Manager and create a database instance of this new
+
+software version.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>exit | release | quit |
+
+bye</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&nbsp;</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli &ndash;R
+
+&lt;dependent_path&gt;&lt;target_version&gt; db_create &ndash;d
+
+&lt;database_name&gt; -u &lt;dbm_user&gt;,&lt;password&gt;</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:11'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
+
+</span>11.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>Log
+
+on to the Database Manager CLI again.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli &ndash;d
+
+&lt;database_name&gt; -u &lt;dbm_user&gt;,&lt;password&gt;</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:12'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
+
+</span>12.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>Start
+
+the migration of the database parameters.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>param_checkall</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:13'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
+
+</span>13.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText3"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+you are upgrading to database version 7.5.00 or higher on a UNIX operating
+
+system, then perform the following steps. Otherwise, proceed as described
+
+under point 14:</span></p>
+
+
+
+<p class="TableText3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>a.<span style='mso-spacerun:yes'>&nbsp; </span>Log
+
+off from the Database Manager CLI.</span></p>
+
+
+
+<p class="TableText3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>b.<span style='mso-spacerun:yes'>&nbsp; </span>Call
+
+the program </span><span class="ScreenOutput1"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>chvolperm</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>. This program changes the
+
+owner, group, and access rights to the volumes of the database instance
+
+according to the <A HREF="../../f5/79cbc15e25954690932796279eaf03/content.htm">authorization concept
+for UNIX operating systems</a>.</span></p>
+
+
+
+<p class="TableText3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>c.<span style='mso-spacerun:yes'>&nbsp; </span>Log
+
+on to the Database Manager CLI again.</span></p>
+
+
+
+<p class="TableText3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&nbsp;</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&nbsp;</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&nbsp;</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&nbsp;</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>exit | release | quit |
+
+bye</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&nbsp;</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;dependent_path&gt;/bin/chvolperm
+
+&ndash;d &lt;database_name&gt;</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&nbsp;</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&nbsp;</span></b></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli &ndash;d
+
+&lt;database_name&gt; -u &lt;dbm_user&gt;, &lt;password&gt;</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:14'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
+
+</span>14.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableText3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Transfer the database instance to the operational
+
+state ADMIN.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableHeading4"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>db_admin</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:15'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
+
+</span>15.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="tabletext1"><span lang="EN-US">Execute the migration
+
+command.</span></p>
+
+
+
+<p class="NoteIcon10"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1029" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph10"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The execution of this command may take some time,
+
+depending on the size of the database instance. Do not cancel it under any
+
+circumstances.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>util_execute migrate
+
+database</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:16'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
+
+</span>16.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="tabletext1"><span lang="EN-US">Transfer the database instance to the
+
+operational state OFFLINE.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="TableHeading4"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-ansi-language:EN-US;mso-fareast-language:JA;  mso-bidi-font-weight:bold'>db_offline</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:17'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
+
+</span>17.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="tabletext1"><span lang="EN-US">Restart the database instance. The
+
+database catalog is migrated from 7.3 to the target version.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>db_online</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:18;mso-yfti-lastrow:yes'>
+
+<td width="54" valign="top" style=
+
+'width:40.5pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt; mso-list:l51  level2  lfo85'>
+
+<span lang="EN-US" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span style=
+
+'mso-list:Ignore'><span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
+
+</span>18.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="282" valign="top" style=
+
+'width:211.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="tabletext1"><span lang="EN-US">Reload the system tables.</span></p>
+
+
+
+<p class="tabletext1"><span lang="EN-US">You see a message about the
+
+successful completion of the procedure.</span></p>
+
+</td>
+
+<td width="257" valign="top" style=
+
+'width:192.6pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>load_systab</span></b></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Result</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have migrated your database instance from software version 7.3 to the required
+
+target version.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>It is
+
+in the operational state ONLINE.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

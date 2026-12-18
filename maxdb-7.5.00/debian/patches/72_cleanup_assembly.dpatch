@@ -1,0 +1,29 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 72_cleanup_assembly.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Remove incorrect clobber descriptions that went unnoticed due to
+## DP: a gcc bug.
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_AtomicOperation.c /tmp/dpep.YNR05n/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_AtomicOperation.c
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_AtomicOperation.c	2005-04-14 14:38:15.000000000 +0200
++++ /tmp/dpep.YNR05n/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/RunTime/System/RTESys_AtomicOperation.c	2005-06-16 08:43:16.000000000 +0200
+@@ -398,7 +398,7 @@
+ 		  "m"(resultHigh),
+ 		  "m"(resultLow),
+ 		  "m"(resultHigh)
+-		: "eax", "ebx", "ecx", "edx", "memory"
++		: "eax", "ecx", "edx", "memory"
+ 	);
+     *pOldValue = (SAPDB_Int8)(resultLow | (( ((SAPDB_UInt8)resultHigh) << 32 )));
+     return ( expectedValue == (*pOldValue) );
+@@ -450,7 +450,7 @@
+ 		  "m"(resultHigh),
+ 		  "m"(resultLow),
+ 		  "m"(resultHigh)
+-		: "eax", "ebx", "ecx", "edx", "memory"
++		: "eax", "ecx", "edx", "memory"
+ 	);
+     *pOldValue = resultLow | (( ((SAPDB_UInt8)resultHigh) << 32 ));
+ #endif

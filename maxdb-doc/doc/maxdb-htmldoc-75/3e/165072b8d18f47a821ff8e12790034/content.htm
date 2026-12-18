@@ -1,0 +1,135 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:58:34 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="79AE5CA557816C4EAD55770E6C565068">
+
+<meta name="LOIO_GUID" content="3E165072B8D18F47A821FF8E12790034">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Isolation Level 2 or 20 (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "3e165072b8d18f47a821ff8e12790034";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Isolation Level 2 or 20</span>&nbsp;<A HREF="../../3e/165072b8d18f47a821ff8e12790034/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+specify the <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation level</a> 2
+
+or 20 (<i>repeatable</i>), then <A HREF="../../a1/980ba1f5028c4aae4fbbf95bdb18c6/content.htm">shared locks</a> are
+
+requested implicitly for all the tables addressed by an SQL statement <A HREF="../../0f/486f962f9611d3a98100a0c9449261/content.htm">data query</a> before
+
+processing starts.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If an
+
+SQL statement generates a result table that is not saved physically, then
+
+these locks are released only at the end of the <A HREF="../../4b/88dd266cdd8e4dae39b3a6c6045fd6/content.htm">transaction</a>, or
+
+when the result table is closed. Otherwise, the locks are released directly
+
+after the SQL statement is processed.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+table shared lock is not assigned to the transaction in the case of SQL
+
+statements in which just one table row is processed that is determined by <A HREF="../../48/0d801bb4f211d2a97100a0c9449261/content.htm">key
+specifications</a> or by </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+CURRENT OF &lt;result_table_name&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In
+
+addition, an implicit shared lock is assigned to the transaction for each row
+
+read while an <span style='text-transform:uppercase'>sql </span>statement is
+
+being processed. These locks can only be released with an <A HREF="../../5e/eba676440a11d3a98200a0c9449261/content.htm">UNLOCK statement</a>
+
+or by ending the transaction. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>When
+
+rows are inserted, updated or deleted, <A HREF="../../bb/db5eadb832e642bffc9c8a07c4b193/content.htm">exclusive locks</a>
+
+are assigned implicitly to the transaction for the rows concerned. These
+
+cannot be released until the end of the transaction. However, no locks are set
+
+for the entire table.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

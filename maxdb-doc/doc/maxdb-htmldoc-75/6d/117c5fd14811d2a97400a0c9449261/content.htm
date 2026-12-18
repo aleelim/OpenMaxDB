@@ -1,0 +1,625 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:04:17 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B3A8BD42F05E304BAAF1D8A9E561381A">
+
+<meta name="LOIO_GUID" content="6D117C5FD14811D2A97400A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Referential CONSTRAINT Definition (referential_constraint_defini (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link, span.MsoHyperlink {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph20 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText9 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }p.NoteIcon20 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "6d117c5fd14811d2a97400a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">Referential CONSTRAINT Definition
+
+(referential_constraint_definition)</span>&nbsp;<A HREF="../../6d/117c5fd14811d2a97400a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>A
+
+referential CONSTRAINT definition defines an integrity condition (restrictions
+
+for columns values, see <A HREF="../../ac/be98cea56511d2a97100a0c9449261/content.htm">data integrity</a>)
+
+that must be satisfied by all the rows in <b>two</b> tables. The resultant
+
+dependency between two tables affects changes to the rows contained in
+
+them.</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;referential_constraint_definition&gt;
+
+::=<br>
+
+FOREIGN KEY [&lt;referential_constraint_name&gt;]
+
+(&lt;referencing_column&gt;,...)<br>
+
+REFERENCES &lt;referenced_table&gt; [(&lt;referenced_column&gt;,...)]
+
+[&lt;delete_rule&gt;]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../8b/5fe537b04e11d2a97100a0c9449261/content.htm">referential_constraint_name</a>,
+
+<A HREF="../../b7/3a02376c0aa215e10000009b38f889/content.htm">delete_rule</a>
+
+</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:18.9pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="270" valign="top" style=
+
+'width:202.5pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+referenced_table</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'><br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+referenced_column</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Referenced table, referenced column (table/column
+
+that is to be addressed)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="270" valign="top" style=
+
+'width:202.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText9"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+referencing_column</span></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText9"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Referencing column (column that establishes the link
+
+to the column that is to be addressed)</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon20"><span lang="DE"><img border="0" id="_x0000_i1025" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph20"><span lang="DE">Dependency between the model tables
+
+<A HREF="../../27/d83c38ba7411d2a97100a0c9449261/content.htm">customer</a>
+
+and <A HREF="../../85/041c68bb5311d2a97100a0c9449261/content.htm">reservation</a>. The
+
+referential CONSTRAINT definition is specified when the </span><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>reservation
+
+</span></span><span lang="DE">table is defined. The </span><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>reservation</span></span><span
+
+ lang="DE"> table is assigned a foreign key that corresponds to the key in the
+
+</span><span class="ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>customer</span></span><span
+
+ lang="DE"> table.</span></p>
+
+
+
+<p class="NoteParagraph20"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+CREATE TABLE reservation (rno FIXED(4) PRIMARY KEY, cno FIXED(4), hno
+
+FIXED(4), roomtype CHAR(6), arrival DATE, departure DATE,</span></span></p>
+
+
+
+<p class="NoteParagraph20"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+FOREIGN KEY customer_reservation (cno) REFERENCES customer ON DELETE
+
+CASCADE)</span></span></p>
+
+
+
+<p class="NoteParagraph20"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The defined relationship is called </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+customer_reservation</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>. The DELETE rule </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+ON DELETE CASCADE</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> specifies that deleting rows in the customer table
+
+causes the associated rows in the reservation table to be deleted
+
+automatically.</span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">A referential CONSTRAINT definition
+
+can be used in a <A HREF="../../6d/117c14d14811d2a97400a0c9449261/content.htm">CREATE TABLE
+statement</a> or <A HREF="../../6d/117c1ad14811d2a97400a0c9449261/content.htm">ALTER TABLE
+statement</a> (<A HREF="../../d7/efa64b014c11d3a97d00a0c9449261/content.htm">ADD
+definition</a>).<span style="mso-spacerun: yes">&nbsp; </span>The table
+
+specified in the corresponding statement (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>table_name</span></span><span
+
+ lang="EN-US">) is referred to in the following sections as the referencing
+
+table.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The referencing columns are specified
+
+in the referential CONSTRAINT definition. The referencing columns must denote
+
+columns in the referencing table and must all be different. They are also
+
+called <b>foreign key columns</b>.</span></p>
+
+
+
+<h5><span lang="EN-US">Referenced columns (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>referenced_column</span></span><span
+
+ lang="EN-US">)</span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">If no referencing columns are specified, the
+
+result is the same as if the key columns in the referenced table were
+
+specified in the defined sequence.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">If referenced columns are specified that are
+
+not the key in the referencing table, the referenced table must have a <A HREF="../../6d/117c65d14811d2a97400a0c9449261/content.htm">UNIQUE
+definition</a> whose column names and sequence match those of the referenced
+
+columns.</span></p>
+
+
+
+<h5><span lang="EN-US">Relationship between referenced and referencing
+
+columns:</span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The number of referenced columns is equal to
+
+the number of referencing columns.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The nth referencing column corresponds to the
+
+nth referenced column.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The data type and the length of each
+
+referencing column must match the data type and length of the corresponding
+
+referenced column.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>The
+
+referencing table and the referenced table must be base tables, but not
+
+temporary base tables.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>The current
+
+user must have the ALTER privilege for the referencing table and the REFERENCE
+
+privilege for the referenced table.</span></p>
+
+
+
+<h5><span lang="EN-US">Name of a referential constraint (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>referential_constraint_name</span></span><span
+
+ lang="EN-US">)</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The <A HREF="../../8b/5fe537b04e11d2a97100a0c9449261/content.htm">name of a referential
+constraint</a> can be specified after the keywords </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>FOREIGN
+
+KEY</span></span><span lang="EN-US">.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">If the <b>name of a referential constraint is
+
+specified</b>, it must be different from all other names of referential
+
+constraints for the referencing table.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">If <b>no referential constraint name is
+
+specified</b>, the database system assigns a unique name (based on the
+
+referencing table).</span></p>
+
+
+
+<h5><span lang="EN-US">Inserting and modifying rows in the referenced
+
+table</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>The
+
+following restrictions apply when rows in the referencing table are added or
+
+modified:</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>Let Z be an
+
+inserted or modified row. Rows can only be inserted or modified if one of the
+
+following conditions is fulfilled for the associated referenced
+
+table:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">Z is a <span class="MsoHyperlink"><span
+
+style='text-decoration:none;text-underline:none'><A HREF="../../df/e7c0eeebfe11d2a97a00a0c9449261/content.htm">matching
+row</a></span></span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">Z contains a NULL value in one of the
+
+referencing columns.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">The referential CONSTRAINT definition defines
+
+the DELETE rule ON DEFAULT SET DEFAULT, and Z contains the DEFAULT value in
+
+each referencing column.</span></p>
+
+
+
+<h5><span lang="EN-US">Further terms</span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span lang="EN-US" style=
+
+'text-decoration:none;text-underline:none'><A HREF="../../b7/3a02376c0aa215e10000009b38f889/content.htm">DELETE
+rule</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span lang="EN-US" style=
+
+'text-decoration:none;text-underline:none'><A HREF="../../df/e7c0e8ebfe11d2a97a00a0c9449261/content.htm">CASCADE
+dependency</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span lang="EN-US" style=
+
+'text-decoration:none;text-underline:none'><A HREF="../../df/e7c0ebebfe11d2a97a00a0c9449261/content.htm">Reference
+cycle</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">A referential CONSTRAINT definition is
+
+<b>self-referencing</b> if the referenced and referencing tables are
+
+identical.<br>
+
+With self-referencing referential CONSTRAINT definitions, the order in which a
+
+DELETE statement is processed can be important.<br>
+
+<b>Specifying CASCADE</b>: all of the rows affected by the DELETE statement
+
+are first deleted irrespective of the referential CONSTRAINT conditions. All
+
+matching rows in the rows that have just been deleted are then also deleted.
+
+As a result, all of the matching rows in the previous deletion operation are
+
+deleted, etc.<br>
+
+<b>Specifying SET NULL or SET DEFAULT</b>: all of the rows affected by the
+
+DELETE statement are first deleted irrespective of the referential CONSTRAINT
+
+conditions. Following this, SET NULL or SET DEFAULT is applied to the matching
+
+row.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">When rows are deleted from a referenced
+
+table, the number of rows deleted is entered in the third SQLERRD entry in the
+
+SQLCA database.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">When an INSERT or UPDATE statement is applied
+
+to a referencing table, the database system uses a blocking behavior for the
+
+referenced table that corresponds to isolation level 1, irrespective of the <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation
+level</a> defined for the current session.<br>
+
+When a DELETE statement is applied to a referenced table, the database system
+
+uses a locking behavior that corresponds to isolation level 3.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE" style=
+
+'mso-ansi-language:DE'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

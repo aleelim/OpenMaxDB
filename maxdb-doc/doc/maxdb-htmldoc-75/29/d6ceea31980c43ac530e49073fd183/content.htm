@@ -1,0 +1,176 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:55:05 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="3948E1B480C6154F88CC2485F15B8A0E">
+
+<meta name="LOIO_GUID" content="29D6CEEA31980C43AC530E49073FD183">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Interactive Log Backup (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-family:Arial; font-style:italic; }p.NoteParagraph11 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon11 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "29d6ceea31980c43ac530e49073fd183";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 );
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Interactive Log Backup</span>&nbsp;<A HREF="../../29/d6ceea31980c43ac530e49073fd183/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use interactive <A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm">log backups</a> to
+
+back up all the pages of the <A HREF="../../eb/b33412a8dd7d47b4eaa815fedee9f2/content.htm">log area</a> that have
+
+been written since the last log backup.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+back up the log entries in <A HREF="../../25/c8094eceda1d4e9df813231e9fd85b/content.htm">version files</a>, a
+
+version file is also generated for the last log segment, which may not be
+
+full.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can perform interactive log backups in the <A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm">operational state</a>
+
+ONLINE or ADMIN.</span></p>
+
+
+
+<p class="NoteIcon11"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You cannot perform any other backup while the
+
+interactive log backup is running.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A <A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">full data
+backup</a> of the current database instance has been created at some
+
+point.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+the <A HREF="../../87/c9a70eff9c1c49aca4323e69e983a8/content.htm">Database
+Manager</a> or, in SAP systems, the DBA Planning Calendar to perform
+
+interactive log backups.</span></p>
+
+
+
+<p class="MsoNormal"><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Database Manager GUI</span></span><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'>, section <A HREF="../../30/5ada17596211d4aa83006094b92fad/content.htm">Backup
+Processes</a></span></p>
+
+
+
+<p class="MsoNormal"><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Database Manager CLI</span></span><span class=
+
+"Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal;mso-bidi-font-style:italic'>, <A HREF="../../d1/b386594dc211d4aa1100a0c9430730/content.htm">Commands for
+Backing Up and Archiving</a></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Database Administration in CCMS: MySQL
+
+MaxDB</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>, <A HREF="../../fb/3e963c98bdc358e10000000a11405a/frameset.htm" TARGET="_parent"><IMG SRC="../../images/book.gif" BORDER=0>DB Planning
+Calendar</a></span></p>
+
+
+
+<p class="MsoNormal"><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Database Administration in CCMS: SAP liveCache,
+
+</span></span><span class="Object"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-style:normal; mso-bidi-font-style:italic'><A HREF="../../fb/3e963c98bdc358e10000000a11405a/frameset.htm" TARGET="_parent"><IMG SRC="../../images/book.gif" BORDER=0>Backing Up
+liveCache</a></span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

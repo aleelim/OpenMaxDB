@@ -1,0 +1,222 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:46 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="0C80B969099B754B953251F6013D4D1B">
+
+<meta name="LOIO_GUID" content="A741EE29605911D3A98800A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Routine (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a741ee29605911d3a98800a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>Routine</span>&nbsp;<A HREF="../../a7/41ee29605911d3a98800a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+part of the <A HREF="../../a7/41ee11605911d3a98800a0c9449261/content.htm">CREATE DBPROC
+statement</a>, <A HREF="../../a7/41ee0b605911d3a98800a0c9449261/content.htm">CREATE TRIGGER
+statement</a>, or <A HREF="../../5a/962f81d1cbbb408c11829eb08051f3/content.htm">CREATE FUNCTION
+statement</a> described as the</span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+ routine</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>is
+
+the implementation of the <A HREF="../../a7/41ee1a605911d3a98800a0c9449261/content.htm">database
+procedure</a>, the <A HREF="../../a7/41ee1d605911d3a98800a0c9449261/content.htm">trigger</a>, or the <A HREF="../../5d/4c36abf64c454398d6e47e709cf0b0/content.htm">database
+function</a>. The routine comprises optional variable declarations and
+
+statements. </span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;routine&gt; ::= [&lt;local_variables&gt;]
+
+&lt;statement_list&gt;;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;local_variables&gt; ::=VAR &lt;local_variable_list&gt;;<br>
+
+&lt;local_variable_list&gt; ::= &lt;local_variable&gt; |
+
+&lt;local_variable_list&gt;; &lt;local_variable&gt;<br>
+
+&lt;local_variable&gt; ::= &lt;variable_name&gt; &lt;data_type&gt;<br>
+
+&lt;variable_name&gt; ::= &lt;identifier&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;statement_list&gt; ::= &lt;statement&gt; | &lt;statement_list&gt; ;
+
+&lt;statement&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../04/72c564a93a11d2a97100a0c9449261/content.htm">identifier</a>,
+
+<A HREF="../../d0/763898d21c11d2a97400a0c9449261/content.htm">data_type</a>,
+
+<A HREF="../../a7/41ee2c605911d3a98800a0c9449261/content.htm">statement</a></span></p>
+
+
+
+<h3><span lang="DE">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">The statements below referring to
+
+database procedures are also true for triggers and database
+
+functions.</span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>Variables</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+local variables of the database procedure must be declared explicitly by
+
+specifying a data type before they are used. Only BOOLEAN, CHAR[ACTER], DATE,
+
+FIXED, FLOAT, INT[EGER], NUMBER, REAL, SMALLINT, TIME, TIMESTAMP, and VARCHAR
+
+are permitted as data types <A HREF="../../d0/763898d21c11d2a97400a0c9449261/content.htm">data types</a>. Once
+
+they have been declared, the variables can be used in any SQL and other
+
+statements.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Every
+
+database procedure has the variables $RC, $ERRMSG, and $COUNT
+
+implicitly.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+<b>$RC variable</b> returns a numeric error code after an SQL statement has
+
+been executed. The value 0 means that the SQL statement was successfully
+
+executed. <br>
+
+In parallel with $RC, the <b>$ERRMSG variable</b> returns an explanation of
+
+the error containing a maximum of 80 characters.<br>
+
+The number of lines processed in an SQL statement is indicated by the
+
+<b>$COUNT variable</b>. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Variables can be assigned a value with the
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+assignment_statement</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> (see <A HREF="../../a7/41ee2c605911d3a98800a0c9449261/content.htm">statement</a>).</span></p>
+
+
+
+<h5><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Restrictions</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+statement list must not contain more than 255 SQL statements. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

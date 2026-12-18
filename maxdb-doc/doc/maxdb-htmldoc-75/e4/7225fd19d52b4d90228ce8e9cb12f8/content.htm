@@ -1,0 +1,691 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:20:53 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="26792640632CEC01E10000000A155106">
+
+<meta name="LOIO_GUID" content="E47225FD19D52B4D90228CE8E9CB12F8">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating or Changing XUSER Entries (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }p.NoteIcon2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableText2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}span.ScreenOutput2 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "e47225fd19d52b4d90228ce8e9cb12f8";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'><span style='mso-spacerun:yes'>&nbsp;</span>Creating
+
+or Changing XUSER Entries</span>&nbsp;<A HREF="../../e4/7225fd19d52b4d90228ce8e9cb12f8/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>You do
+
+not need to connect to the XUSER program to create new XUSER entries. You can
+
+either create new <A HREF="../../e2/6b2e99f14b1e478f666b794b38df52/content.htm">XUSER</a> entries
+
+interactively, or you can extract them from an XUSER file.</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>The
+
+predefined key name </span><span class="ScreenOutput2"><span lang="EN-GB"
+
+style='mso-ansi-language:EN-GB'>DEFAULT</span></span><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'> already exists. This key name cannot be changed. If
+
+no data is yet saved under this key name, then the <b>first</b> defined entry
+
+is always saved under </span><span class="ScreenOutput2"><span lang="EN-GB"
+
+style='mso-ansi-language:EN-GB'>DEFAULT</span></span><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>, regardless of any key name that is
+
+specified.</span></p>
+
+
+
+<p class="NoteIcon2"><img border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>If you do not specify a key name when you create an
+
+XUSER entry, then all data is saved under </span><span class=
+
+"ScreenOutput2"><span lang="EN-GB" style=
+
+'mso-ansi-language: EN-GB'>DEFAULT</span></span><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>; this means that any existing data is
+
+overwritten.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>To change
+
+XUSER entries, you must use the data of the user in the entry you want to
+
+change, or the data in the XUSER key </span><span class="ScreenOutput2"><span
+
+lang="EN-GB" style='mso-ansi-language:EN-GB'>DEFAULT</span></span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>, to connect
+
+to the XUSER program.</span><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'> </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>You
+
+change an existing XUSER entry by overwriting its data completely.</span></p>
+
+
+
+<h3><span lang="EN-GB" style='mso-ansi-language:EN-GB'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-GB" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-GB'>xuser [&lt;options&gt;]
+
+set</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>You
+
+can call the XUSER program with the following options:</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext .75pt; mso-padding-alt:0in 5.4pt 0in 5.4pt;mso-border-insideh:.75pt solid windowtext; mso-border-insidev:.75pt solid windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-h</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span style=
+
+'mso-fareast-font-family:"Times New Roman"'>Display help texts</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-V</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Display
+
+version of XUSER program</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-A
+
+ASCII8</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>XUSER
+
+data is interpreted as ASCII8</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-b
+
+&lt;file_name&gt;</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>XUSER
+
+entries are generated in the background from the data in the file </span><span
+
+class="ScreenOutput2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>&lt;file_name&gt;</span></span><span
+
+ lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-GB'>.</span></p>
+
+
+
+<p class="TableText2"><span style=
+
+'mso-fareast-font-family:"Times New Roman"'>See: <A HREF="../../a1/65b1c970859641bddf3678099b6636/content.htm">XUSER
+Files</a></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-U
+
+&lt;user_key&gt;</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Key name
+
+under which the XUSER entry is saved in the XUSER program</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Character
+
+string with a maximum of 18 characters (9 characters in UNICODE). This
+
+character string is case-sensitive.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-u
+
+&lt;user_name&gt;,&lt;password&gt;</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>User name
+
+and password</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Character
+
+strings, each with a maximum of 18 characters (9 characters in
+
+UNICODE)</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>You must
+
+place them in quotation marks if they contain lowercase letters or special
+
+characters. </span><span style=
+
+'mso-fareast-font-family:"Times New Roman"'>Otherwise lowercase letters are
+
+converted to uppercase letters.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:6;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-d
+
+&lt;database_name&gt;</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The <A HREF="../../5d/dbd5b3121fb7428f60f44451f39ef2/content.htm">name of the
+database instance</a> you want to work on.</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-US'>If the
+
+database instance has not yet been created, follow the conventions for <A HREF="../../5d/dbd5b3121fb7428f60f44451f39ef2/content.htm">database
+names</a>.</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you do
+
+not specify a </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;database_name&gt;</span></span><span
+
+ lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>, then
+
+this name is taken from the environment variable </span><span class=
+
+"ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>SERVERDB</span></span><span
+
+ lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span><span
+
+ lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If this
+
+environment variable is not set, then no database instance is assigned to the
+
+XUSER entry.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:7;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-n
+
+&lt;database_server&gt;</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The name
+
+of the server on which the database you called is running</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Character
+
+string with a maximum of 64 characters</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>This
+
+character string is case-sensitive.</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>If you do
+
+not specify a </span><span class="ScreenOutput2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&lt;database_server&gt;</span></span><span
+
+ lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-GB'>, then
+
+the local server is used.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:8;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-S
+
+&lt;SQL_mode&gt;</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../d5/1440769b9e9448b401ad6d57bb419a/content.htm">SQL
+mode</a></span></p>
+
+
+
+<p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Character
+
+string with a maximum of 8 characters</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you do
+
+not specify an </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;SQL_mode&gt;</span></span><span
+
+ lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>, then the
+
+INTERNAL SQL mode is used.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:9;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-t
+
+&lt;timeout&gt;</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../5f/04a521376fa44a910797138d4ed497/content.htm">Timeout value</a> in
+
+seconds</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Possible
+
+values: </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-US'>-1,
+
+&lt;number&gt;, 0</span></span></p>
+
+
+
+<p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-1</span></span><span
+
+ style='mso-fareast-font-family:"Times New Roman"'>: The default value of the
+
+database instance is used.</span><span lang="EN-GB" style=
+
+'font-family:SimSun; mso-fareast-font-family:"Times New Roman";mso-hansi-font-family:Arial; mso-bidi-font-family:SimSun;mso-ansi-language:EN-GB'><br>
+
+ </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family: "Times New Roman";mso-ansi-language:EN-US'>0</span></span><span
+
+ lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>: No
+
+timeout value is used.</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you do
+
+not specify a </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;timeout&gt;</span></span><span
+
+ lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>, then the
+
+value </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>&ndash;1</span></span><span
+
+ lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-US'> is
+
+used.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:10;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="222" valign="top" style=
+
+'width:166.85pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>-I
+
+&lt;isolation_level&gt;</span></span></p>
+
+</td>
+
+<td width="354" valign="top" style=
+
+'width:265.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2"><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">Isolation
+level</a></span></p>
+
+
+
+<p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>(for
+
+application programs and precompilers only)</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>If you do
+
+not specify an </span><span class="ScreenOutput"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman"; mso-bidi-font-family:Arial;mso-ansi-language:EN-GB'>&lt;isolation_level&gt;</span></span><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language: EN-GB'>, then
+
+the value </span><span class="ScreenOutput"><span lang="EN-GB" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-bidi-font-family:Arial; mso-ansi-language:EN-GB'>&ndash;1</span></span><span lang="EN-GB" style=
+
+'mso-fareast-font-family: "Times New Roman";mso-ansi-language:EN-GB'> is used.
+
+</span><span lang="EN-US" style=
+
+'mso-fareast-font-family:"Times New Roman";mso-ansi-language:EN-US'>This means
+
+that the default value of the database instance is used.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

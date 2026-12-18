@@ -1,0 +1,336 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:12:05 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="40C96E453D47A048B729C984E953045A">
+
+<meta name="LOIO_GUID" content="A2BF8164C43C82449EA6BC26FB4AB696">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Exporting Environment Variables for the External Backup Tool (MaxDB: Connecting External Backup Tools)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.screenoutput0 { }p.NoteParagraph3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "a2bf8164c43c82449ea6bc26fb4ab696";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Exporting Environment Variables for the
+
+External Backup Tool</span>&nbsp;<A HREF="../../a2/bf8164c43c82449ea6bc26fb4ab696/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If the
+
+vendor of the <A HREF="../../9f/ead18c5567db49ab61c120520b4fa5/content.htm">external backup
+tool</a> stipulates the export of environment variables, you can export them
+
+into the environment by using the <A HREF="../../14/774939e5523668e10000000a114084/content.htm">Database Manager
+CLI</a> before you call the external backup tool.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+export of environment variables is supported for the following database
+
+versions as of the specified build numbers:<br>
+
+7.2.05 from build 016, 7.3.00 from build 021, 7.4.02 from build 002, 7.4.03
+
+from build 000</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli -d
+
+&lt;database_name&gt; -n &lt;database_server&gt; -u
+
+&lt;dbm_user&gt;,&lt;password&gt; dbm_configset -raw
+
+set_variable_&lt;number&gt; &lt;variable&gt;=&lt;value&gt;</span></b></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="310" valign="top" style=
+
+'width:232.2pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="screenoutput0"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;number&gt;</span></span></p>
+
+</td>
+
+<td width="310" valign="top" style=
+
+'width:232.2pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Your
+
+choice of numbering for the variables that have to be set</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>(</span><span class="screenoutput0"><span lang=
+
+"EN-US" style='font-family:"Courier New"; mso-ansi-language:EN-US'>0&lt;=
+
+number &lt;=100</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="310" valign="top" style=
+
+'width:232.2pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="screenoutput0"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;variable&gt;</span></span></p>
+
+</td>
+
+<td width="310" valign="top" style=
+
+'width:232.2pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Environment variable</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="310" valign="top" style=
+
+'width:232.2pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span class="screenoutput0"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;value&gt;</span></span></p>
+
+</td>
+
+<td width="310" valign="top" style=
+
+'width:232.2pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Value
+
+of the environment variable</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon3"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Even if you define multiple values for one
+
+environment variable, only the smallest of these values is exported for this
+
+environment variable. <br>
+
+Example:<br>
+
+You have entered the following <A HREF="../../1b/00b5d645ba11d4aa1100a0c9430730/content.htm">DBM
+commands</a>:</span></p>
+
+
+
+<p class="NoteParagraph3"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>dbmcli ... dbm_configset
+
+-raw &lt;variable&gt; &lt;value1&gt;</span></b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>dbmcli ... dbm_configset
+
+-raw set_variable_&lt;number&gt;
+
+&lt;variable&gt;=&lt;value2&gt;</span></b></p>
+
+
+
+<p class="NoteParagraph3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+number1 &lt; number2</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, the Database Manager exports only the </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;value1&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> for the environment variable </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;variable&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>, otherwise only the value </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;value2&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteParagraph3"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If you publish one of the environment variables
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>TEMP, TMP, ADINT, ADA_OPT,
+
+NSR_ENV, NSR_POOL, NSR_EXPIRE</span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>, or </span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>BSI_ENV</span><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'> with<br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>dbmcli ... dbm_configset
+
+-raw &lt;variable&gt; &lt;value1&gt;</span></b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><br>
+
+and export it with<br>
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>dbmcli ... dbm_configset
+
+-raw set_variable_&lt;number&gt;
+
+&lt;variable&gt;=&lt;value2&gt;</span></b><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>,<br>
+
+the environment variable is exported with the value </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;value1&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> before an external backup tool is
+
+called.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

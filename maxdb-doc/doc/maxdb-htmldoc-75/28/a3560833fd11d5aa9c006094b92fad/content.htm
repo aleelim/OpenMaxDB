@@ -1,0 +1,396 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:54:49 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="468926406F2C185DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="28A3560833FD11D5AA9C006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Adding a Volume (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }p.NoteIcon12 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph12 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading12 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold; }span.ScreenOutput12 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "28a3560833fd11d5aa9c006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Adding a Volume</span>&nbsp;<A HREF="../../28/a3560833fd11d5aa9c006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'font-size:14.0pt;mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; color:navy;mso-ansi-language:EN-US'>Use</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You define
+
+additional <A HREF="../../e5/e44de96b306f429b55d11bfc7f7995/content.htm">Volumes</a></span><span
+
+ lang="EN-US" style='font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>to extend
+
+the disk space for the database instance. You can also use this command for
+
+creating additional mirror volumes, if the database is already
+
+mirrored.</span></p>
+
+
+
+<p class="NoteIcon12"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'><img border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph12"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>If the database instance is not yet mirrored, create the <b style=
+
+'mso-bidi-font-weight:normal'>first</b> mirror volume with the command
+
+</span><b style='mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>param_addvolume</span></b><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> (<A HREF="../../ea/be1432481611d4aa1100a0c9430730/content.htm">Changing
+Volume Parameters</a>).</span></p>
+
+
+
+<p class="NoteParagraph12"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Volumes of type <A HREF="../../b9/2ac8d344d56f46971dac3fc78483e7/content.htm">archive</a> cannot be
+
+added after the database has been set up.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>To mirror
+
+the log volume, see also: <A HREF="../../35/4a0087ab9fe348afc2209e04484207/content.htm">Log
+Mode</a></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You have the
+
+server authorization <A HREF="../../05/36ca0545f111d4aa1100a0c9430730/content.htm">ParamFull</a></span><span
+
+ lang="EN-US" style='font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>or <A HREF="../../05/36ca1845f111d4aa1100a0c9430730/content.htm">AccessUtility</a></span><span
+
+ lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'font-size:14.0pt;mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; color:navy;mso-ansi-language:EN-US'>Syntax</span></b></p>
+
+
+
+<p class="TableHeading12"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-bidi-font-family:"Times New Roman";mso-ansi-language:  EN-US'>db_addvolume &lt;vol_mode&gt; &lt;vol_name&gt; &lt;vol_type&gt; &lt;size&gt;
+
+</span></p>
+
+
+
+<p class="TableHeading12"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; font-family:"Courier New";mso-bidi-font-family:"Times New Roman";mso-ansi-language:  EN-US'>&nbsp;</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'border-collapse:collapse;border:none;mso-border-alt:solid windowtext  .75pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:.75pt  solid  windowtext;  mso-border-insidev:.75pt  solid  windowtext'><tr style='mso-yfti-irow:0;page-break-inside:avoid'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;vol_mode&gt;</span></b></p>
+
+</td>
+
+<td width="474" valign="top" style=
+
+'width:355.5pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Type of
+
+volume that is to be added<br>
+
+ Possible values are:<br>
+
+ </span><span class="ScreenOutput12"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>DATA </span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>(<A HREF="../../18/d2f3ab57e0194ebd0ccae55301db9d/content.htm">Data Volume</a>)<br>
+
+ </span><span class="ScreenOutput12"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>LOG </span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>(<A HREF="../../eb/b33412a8dd7d47b4eaa815fedee9f2/content.htm">Log Volume</a>)<br>
+
+ </span><span class="ScreenOutput12"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>MLOG</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> (Mirrored
+
+log volume)</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1;page-break-inside:avoid'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;vol_name&gt;</span></b></p>
+
+</td>
+
+<td width="474" valign="top" style=
+
+'width:355.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Name of
+
+device/file</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2;page-break-inside:avoid'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;vol_type&gt;</span></b></p>
+
+</td>
+
+<td width="474" valign="top" style=
+
+'width:355.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Type of
+
+device or file that is to be added.<br>
+
+ Possible values are:<br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>F</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> (File)<br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>L</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> (Link)<br>
+
+ </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>R</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> (Raw
+
+Device)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Option
+
+</span><span class="ScreenOutput12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>A </span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>(archive
+
+device) is not allowed. Archive volumes can be defined only during the
+
+database setup. The command for this is </span><span class=
+
+"ScreenOutput12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_addvolume</span></span><span lang="EN-US"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>. They
+
+cannot be added afterward.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3;mso-yfti-lastrow:yes;page-break-inside:avoid'>
+
+<td width="133" valign="top" style=
+
+'width:99.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;mso-border-alt:  solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;size&gt;</span></b></p>
+
+</td>
+
+<td width="474" valign="top" style=
+
+'width:355.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  mso-border-alt:solid  windowtext  .75pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Size of the
+
+volume to be added in <A HREF="../../0c/ef03d77728b443bec72fa80d1b7961/content.htm">pages</a></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'font-size:14.0pt;mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; color:navy;mso-ansi-language:EN-US'>Reply</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The system
+
+displays an OK message.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>In the event
+
+of errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

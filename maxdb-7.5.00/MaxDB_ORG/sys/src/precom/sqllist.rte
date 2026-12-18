@@ -1,0 +1,100 @@
+&if $OSSPEC in [ MI_ULT ]
+#!/bin/sh5
+&else                  
+&if $OSSPEC in [ SEQUENT ]
+#!/bin/sh
+&else
+:
+&endif
+&endif                 
+# @(#)sqllist.rte  6.1.2  1995-08-11
+# Libraries for RTE
+#
+
+LIB=$DBROOT/lib
+&if $OSSPEC in [ AIX, HPUX, SVR4 ]
+for i in `echo "$LNKVER"`
+do
+    case "$i" in
+    -b )
+	DYN="$i"
+	;;
+    * )
+	LNK="$i"
+	;;
+    esac
+done
+&endif
+
+# Library RTE
+&if $OSSPEC in [ AIX ]
+if [ "$DYN" = "-b" ]
+then
+    echo "$LIB/libsqlrte.o"		# shared object
+    echo "$LIB/libsqlptc.o"		# shared object
+else
+    echo "$LIB/libsqlrte.a"		# static archive
+    echo "$LIB/libsqlptc.a"		# static archive
+fi
+&elif $OSSPEC in [ HPUX ]
+if [ "$DYN" = "-b" -a "$LNK" != cobpclnk -a "$LNK" != cobpcrts ]
+then
+    echo "$LIB/libsqlrte.sl"		# shared object
+    echo "$LIB/libsqlptc.sl"		# shared object
+else
+    echo "$LIB/libsqlrte.a"		# static archive
+    echo "$LIB/libsqlptc.a"		# static archive
+fi
+&elif $OSSPEC in [ SVR4 ]
+&if $MACH in [ SUN ]
+    echo "-mt"
+&endif
+if [ "$DYN" = "-b" ]
+then
+    echo "$LIB/libsqlrte.so"		# shared object
+    echo "$LIB/libsqlptc.so"		# shared object
+else
+    echo "$LIB/libsqlrte.a"		# static archive
+    echo "$LIB/libsqlptc.a"		# static archive
+fi
+&elif $OSSPEC in [ MI_ULT, OSF1, SCO, SINIX, SUNOS, TOS, TOS41 ]
+echo "$LIB/libsqlrte.a"
+echo "$LIB/libsqlptc.a"
+&else
+echo "$LIB/libsqlrte.a"
+echo "$LIB/libpc.a"
+&endif
+
+&if $OSSPEC in [ SCO ]
+if [ -f /usr/lib/libsocket.a ]
+then
+    echo -lsocket
+else
+    echo $LIB/libnet_d.a
+fi
+&elif $OSSPEC in [ SINIX ]
+echo /usr/lib/libsocket.so
+echo /usr/lib/libnsl.so
+echo -lsocket 
+echo -lnsl
+&elif $OSSPEC in [ SVR4 ]
+echo -lsocket 
+echo -lnsl
+&elif $OSSPEC not in [ MI_ULT, OSF1, SUNOS , HPUX , AIX , TOS ]
+echo $LIB/libnet_d.a
+&endif
+
+&if $OSSPEC in [ HPUX ]
+if [ "$LNK" != cobpclnk -a "$LNK" != cobpcrts ]
+then
+    echo -lm					# either shared or static
+else
+    echo "-a"		
+    echo "archive"	
+    echo "-lm"		# static archive
+    echo "-a "		
+    echo "default"	
+fi
+&elif $MACH not in [ SUN ]
+echo -lm
+&endif

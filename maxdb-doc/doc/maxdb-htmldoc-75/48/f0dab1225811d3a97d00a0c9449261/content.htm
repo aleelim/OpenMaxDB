@@ -1,0 +1,286 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:00:12 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="683C3027ED5C9E46898A4AE21A3660AD">
+
+<meta name="LOIO_GUID" content="48F0DAB1225811D3A97D00A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>ALTER USER Statement (alter_user_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph5 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon5 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "48f0dab1225811d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">ALTER USER Statement (alter_user_statement)</span>&nbsp;<A HREF="../../48/f0dab1225811d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The ALTER USER statement alters the
+
+properties assigned to a <A HREF="../../b7/deb93a4b15cb42a14afde79c88f2d9/content.htm">user</a>.</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;alter_user_statement&gt;
+
+::= ALTER USER &lt;user_name&gt; [&lt;user_mode&gt;]<br>
+
+[TIMEOUT &lt;unsigned_integer&gt; | TIMEOUT NULL]<br>
+
+[COSTWARNING &lt;unsigned_integer&gt; | COSTWARNING NULL]<br>
+
+[COSTLIMIT &lt;unsigned_integer&gt; | COSTLIMIT NULL]<br>
+
+[DEFAULT ROLE ALL [EXCEPT &lt;role_name&gt;] | DEFAULT ROLE NONE <br>
+
+| DEFAULT ROLE &lt;role_name&gt; [IDENTIFIED BY &lt;password&gt;]]<br>
+
+[[NOT] EXCLUSIVE] [DEFAULTCODE &lt;ASCII | UNICODE&gt;]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../44/c276abb11d11d2a97100a0c9449261/content.htm">user_name</a>, <A HREF="../../6a/bfda4422ef11d3a97d00a0c9449261/content.htm">user_mode</a>, <A HREF="../../d7/fa5199a62b11d2a97100a0c9449261/content.htm">unsigned_integer</a>,
+
+<A HREF="../../fa/1e3167aa3211d2a97100a0c9449261/content.htm">role_name</a>,
+
+<A HREF="../../8b/5fe531b04e11d2a97100a0c9449261/content.htm">password</a></span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">At least one of the optional clauses
+
+must be specified.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The specified user name must identify
+
+a defined user, who is not a member of a <A HREF="../../3c/67d08a05c93d43bc4220eb3df48dfc/content.htm">user
+group</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The current user must have owner
+
+authorization over the user whose properties are to be altered.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The specified user must not be logged
+
+onto the database system when the ALTER USER statement is executed.</span></p>
+
+
+
+<h5><span lang="EN-US">Database user class (user_mode) </span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US">DBA</span></b><span lang="EN-US">:
+
+specifies that the user is to be assigned the user class <A HREF="../../48/0c160e85a546448bce36208d0256dc/content.htm">DBA</a>. This user
+
+class can only be granted by the <A HREF="../../df/ce87b70c35b441af249146c65f5776/content.htm">SYSDBA</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US">RESOURCE</span></b><span lang="EN-US">:
+
+specifies that the user is to be assigned the user class <A HREF="../../0c/7ccfd639c8df40a5b2326423ab53d2/content.htm">RESOURCE</a>. If the
+
+user was previously assigned to the user class DBA, owner authorization for
+
+all users he or she created is revoked. The SYSDBA user then becomes the new
+
+owner.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US">STANDARD</span></b><span lang="EN-US">:
+
+specifies that the user is removed from the current user class and loses the
+
+right to create base tables. All the base tables created by the user are
+
+dropped.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US">No user class</span></b><span lang=
+
+"EN-US">: if no user class is specified, the user class remains
+
+unchanged.</span></p>
+
+
+
+<h5><span lang="EN-US">NULL</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the NULL value is specified, the
+
+value defined previously is cancelled.</span></p>
+
+
+
+<h5><span lang="EN-US">DEFAULT ROLE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">DEFAULT ROLE defines which of the <A HREF="../../48/8af5b0a54f11d2a97100a0c9449261/content.htm">roles</a>
+
+assigned to the user is activated automatically when a database session is
+
+opened. </span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US">ALL</span></b><span lang="EN-US">: all the
+
+roles assigned to the user are activated when a session is opened. EXCEPT can
+
+be used to exclude specified roles from activation.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US">NONE</span></b><span lang="EN-US">: none
+
+of the roles is activated when a user database session is opened.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US">Role name specified</span></b><span lang=
+
+"EN-US">: the roles specified here must exist and be assigned to the user.
+
+They are automatically activated when a user database session is
+
+opened.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US">See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../99/2dc1c74e92cc46ab508daea62ce046/content.htm">Role
+concept</a></span></p>
+
+
+
+<p class="NoteIcon5"><span lang="DE"><img border="0" id="_x0000_i1025" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For a description of TIMEOUT, COSTWARNING,
+
+COSTLIMIT, [NOT] EXCLUSIVE, and DEFAULTCODE, see <A HREF="../../48/f0daa5225811d3a97d00a0c9449261/content.htm">CREATE USER
+statement</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

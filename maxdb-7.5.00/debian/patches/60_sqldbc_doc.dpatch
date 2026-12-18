@@ -1,0 +1,114 @@
+#! /bin/sh -e
+## 60_sqldbc_doc.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Generate documentation for libsqldbc-dev package using doxygen.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/SQLDBC.doxygen maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/SQLDBC.doxygen
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/SQLDBC.doxygen	2006-11-21 20:59:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/SQLDBC.doxygen	2006-11-21 21:00:10.000000000 +0100
+@@ -984,3 +984,6 @@
+ # used. If set to NO the values of all tags below this one will be ignored.
+ 
+ SEARCHENGINE           = NO
++
++
++SHOW_DIRECTORIES       = NO
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/doc.mac maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/doc.mac
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/doc.mac	2006-11-21 20:59:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/doc.mac	2006-11-21 21:00:10.000000000 +0100
+@@ -35,9 +35,9 @@
+ #  
+ # For other OS check if the demo world compiles.
+ #
+-::SAPDB/Interfaces/SQLDBC/demo/HelloWorld/HelloWorld-example.mac
++# ::SAPDB/Interfaces/SQLDBC/demo/HelloWorld/HelloWorld-example.mac
+ 
+-&if $OSSPEC in [ WIN32, LINUX ]  && $MACH = I386
++&if $OSSPEC in [ WIN32, LINUX ]
+ SQLDBC.h
+ SQLDBC-sqldbc_c.h
+ SQLDBC_Types.h
+@@ -46,9 +46,9 @@
+ &if $OSSPEC in [ WIN32 ]  && (!($MACH == i386 && defined BIT64 && !defined XCOMP))
+ :redist/bin/I386_WIN32/doxygen.exe
+ &endif
+-&if $OSSPEC in [ LINUX ]  && (!($MACH == i386 && defined BIT64 && !defined XCOMP))
+-:redist/bin/I386_LINUX_32/doxygen
+-&endif
++#&if $OSSPEC in [ LINUX ]  && (!($MACH == i386 && defined BIT64 && !defined XCOMP))
++#:redist/bin/I386_LINUX_32/doxygen
++#&endif
+ &endif
+ :SAPDB/Interfaces/SQLDBC/genSQLDBCdoc.pl
+ :SAPDB/Interfaces/SQLDBC/main.dxy
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/genSQLDBCdoc.pl maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/genSQLDBCdoc.pl
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/genSQLDBCdoc.pl	2006-11-21 20:59:19.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/genSQLDBCdoc.pl	2006-11-21 21:01:03.000000000 +0100
+@@ -38,13 +38,13 @@
+ use Getopt::Std;
+ use File::Copy;
+ 
+-my @doxygendirs = ("$ENV{OWN}/tool/bin/", "$ENV{TOOL}/pgm/", "");
++my @doxygendirs = ("$ENV{OWN}/tool/bin/", "$ENV{TOOL}/pgm/", "", "/usr/bin/");
+ 
+ my $dotexe=".exe" if($^O=~/.*win32.*/i);
+ my $doxygen;
+ # regular expression for the version on doxygen needed 
+ # may overwritten by option --doxyver
+-my @doxyversions= ("1.4.*", "1.3.*");
++my @doxyversions= ("1.5.*", "1.4.*", "1.3.*");
+ my $doxyverfound="unknown";
+ my $package="SQLDBC-MAN.TGZ";
+ my $doxyfile="$ENV{WRK}/fast/obj/SAPDB/Interfaces/SQLDBC/";
+@@ -62,10 +62,11 @@
+     unlink <*>;
+ }
+ 
+-if ($opt_addfiles) {
+-   @addfiles = split(',', $opt_addfiles);
+-}
++##if ($opt_addfiles) {
++##   @addfiles = split(',', $opt_addfiles);
++##}
+ 
++$doxygen="doxygen";
+ my $found=0;
+ my $versionok=0;
+ 
+@@ -129,11 +130,11 @@
+     
+ chdir("$ENV{OWN}/usr");
+     
+-my $from="HelloWorld.tgz";
+-my $to="sdk/sqldbc/doc/html/";
+-File::Copy::copy($from, $to) || die "Can't copy $from to $to : $!";
+- 
+-my $cmd = "tar -cvozf $package sdk/sqldbc/doc/* -T @addfiles";
++if (@addfiles) {
++    $cmd = "tar -cvozf $package sdk/sqldbc/doc/* -T @addfiles";
++} else {
++    $cmd = "tar -cvozf $package sdk/sqldbc/doc/*";
++}
+ print "$cmd\n";
+ if (system($cmd)) {
+     print "ERROR: '$cmd' failed. Can't pack documentation.\n";

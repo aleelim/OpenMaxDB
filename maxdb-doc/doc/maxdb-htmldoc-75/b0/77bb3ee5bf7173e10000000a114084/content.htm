@@ -1,0 +1,260 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:13:40 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="93D4174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="B077BB3EE5BF7173E10000000A114084">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>History Management (LiveCache) (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon17 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph17 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "b077bb3ee5bf7173e10000000a114084";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-bidi-font-weight:bold'><img id="_x0000_i1026" src=  "../../images/backgrou.gif"></span><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB;mso-bidi-font-weight:bold'><span style='mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US; mso-bidi-font-weight:bold'>History Management (liveCache)</span>&nbsp;<A HREF="../../b0/77bb3ee5bf7173e10000000a114084/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>History
+
+management is responsible for the storing <A HREF="../../43/77bb3ee5bf7173e10000000a114084/content.htm">undo log files</a> and
+
+later deleting them when they are no longer required.</span><span lang="EN-US"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>History
+
+management also ensures that transactions are able to <A HREF="../../10/03e23fac009915e10000000a155106/content.htm">read data consistently
+without locking</a>.</span></p>
+
+
+
+<p class="NoteIcon17"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><img border=
+"0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph17"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Only
+
+</span><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../be/35455a0962f24a87e12d8d3031015c/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>SAP&nbsp;liveCache i</span><span lang="EN-US"
+style='mso-ansi-language:EN-US'>nstances</span></a></span><span lang="EN-US"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> have a
+
+history management.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Consistent
+
+reading for <A HREF="../../22/eef6258cee8f4c890e8f2e1c7913cb/content.htm">OLTP instances</a> is
+
+achieved by selecting the appropriate <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation
+level</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Before a
+
+user task carries out a modifying SQL statement in a transaction, it writes
+
+undo log entries into an undo log file.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>
+
+</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>With OLTP
+
+database instances, undo log files are deleted at the end of the transaction.
+
+With liveCache database instances, however, the user task transfers them to
+
+history management.</span></p>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span dir="LTR"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>...</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>At the end
+
+of a transaction, the user task writes a reference to its undo log file in a
+
+<A HREF="../../dd/77bb3ee5bf7173e10000000a114084/content.htm">history
+file</a>.</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>If no more
+
+applications need to access the data, for which details of the modifications
+
+made to it have been stored in the undo log file, the garbage collector reads
+
+the storage location of the undo log file from the history file and deletes
+
+the corresponding reference.</span></span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="EN-GB" style=
+
+'mso-fareast-font-family:Arial;mso-ansi-language:EN-GB'><span style=
+
+'mso-list:Ignore'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span dir="LTR"><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>The garbage
+
+collector deletes the undo log file and any data records that the user task
+
+has marked for deletion.</span></span></p>
+
+
+
+<p class="MsoListContinue"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'><img border="0" src=  "TEMPLATE_image002.gif"></span></p>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-family:"Times New Roman";color:navy;mso-ansi-language: EN-US'>See
+
+also: </span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../b1/78bb3ee5bf7173e10000000a114084/content.htm">Using Log Entries at
+Restart or Recovery</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../10/03e23fac009915e10000000a155106/content.htm">Example: Reading Data
+Consistently Without Locking</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

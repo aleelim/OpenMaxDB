@@ -1,0 +1,354 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:04:10 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5A17703E632C7937E10000000A114084">
+
+<meta name="LOIO_GUID" content="6D117C44D14811D2A97400A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>CREATE VIEW Statement (create_view_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link, span.MsoHyperlink {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "6d117c44d14811d2a97400a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'>CREATE VIEW Statement
+
+(create_view_statement)</span>&nbsp;<A HREF="../../6d/117c44d14811d2a97400a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The CREATE VIEW
+
+statement defines a view table (see <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">Table</a>). A view
+
+table never actually exists physically. Instead, it is formed from the rows of
+
+the underlying base table(s) when this view table is specified in an SQL
+
+statement.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;create_view_statement&gt; ::= CREATE [OR REPLACE] VIEW &lt;table_name&gt;
+
+[(&lt;alias_name&gt;,...)] AS &lt;query_expression&gt; [WITH CHECK
+
+OPTION]</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm">table_name</a>, <A HREF="../../fa/1e3158aa3211d2a97100a0c9449261/content.htm">alias_name</a>,
+
+<A HREF="../../0f/486fa22f9611d3a98100a0c9449261/content.htm">query_expression</a></span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>When the CREATE
+
+VIEW statement is executed, metadata that describes the view table is stored
+
+in the catalog. </span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The view table is
+
+always identical to the table that would be obtained as the result of the
+
+QUERY expression. The QUERY expression must not contain a <A HREF="../../1b/2e97deb42a11d2a97100a0c9449261/content.htm">parameter
+specification</a>. The QUERY expression must not reference a temporary table
+
+or a <A HREF="../../8b/5fe53ab04e11d2a97100a0c9449261/content.htm">result
+table name</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The <A HREF="../../0f/486fae2f9611d3a98100a0c9449261/content.htm">table expressions</a>
+
+of the <A HREF="../../0f/486fa82f9611d3a98100a0c9449261/content.htm">QUERY
+specification</a> in the QUERY statement of the CREATE VIEW statement must not
+
+contain a QUERY expression.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If a <A HREF="../../a5/298aa13dae11d3a98200a0c9449261/content.htm">column selected</a> by
+
+the QUERY statement is of the data type LONG, the <A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm">FROM clause</a> must
+
+contain exactly one table name that is based on exactly one base
+
+table.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The user must have
+
+the SELECT privilege for all columns occurring in the view definition. The
+
+user is the owner of the view table and has at least the SELECT privilege for
+
+it. The user may grant the SELECT privilege for any columns in the view table
+
+derived from columns for which the user is authorized to grant the SELECT
+
+privilege to others. The user has the INSERT, UPDATE, or DELETE privilege when
+
+he has the corresponding privileges for the tables on which the view table is
+
+based, and when the view table is updateable. The user may only grant these
+
+privileges to others if he or she is authorized to grant the corresponding
+
+privilege for all tables on which the view table is based.</span></p>
+
+
+
+<h5><span style='mso-ansi-language:EN-US'>OR REPLACE</span></h5>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If OR REPLACE is
+
+not specified, the table name must not be identical to the name of an existing
+
+view table.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If OR REPLACE is
+
+specified, the table name may be identical to the name of an existing view
+
+table. In this case, the definition of the existing view table is replaced by
+
+the new definition. The database system then attempts to adapt privileges
+
+granted for the existing view table to the new view definition, with the
+
+result that the privileges for the view table usually remain unchanged.
+
+Privileges are only removed implicitly if conflicts occur that cannot be
+
+resolved by the database system. If there are major discrepancies between the
+
+two view definitions, the CREATE VIEW statement may fail in the following
+
+case: the CREATE VIEW statement of a view table based on the existing view
+
+table cannot be executed correctly for the new view definition.</span></p>
+
+
+
+<h5><span style='mso-ansi-language:EN-US'>Alias names (alias_name)</span></h5>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The column names of
+
+the view table must be unique. Otherwise, alias names must be specified for
+
+the result table generated by the QUERY expression. The number of alias names
+
+must be equal to the number of columns in the result table generated by the
+
+QUERY expression. If no alias names are specified, the column names of the
+
+result table generated by the QUERY expression are applied to the view table.
+
+The column descriptions for the view table are taken from the corresponding
+
+columns in the <span style='text-transform:uppercase'>query</span> expression.
+
+The FROM clause of the QUERY expression can contain one or more
+
+tables.</span></p>
+
+
+
+<h5><span style='mso-ansi-language:EN-US'>WITH CHECK OPTION</span></h5>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the <span style=
+
+'text-transform:uppercase'>create view </span>statement contains a WITH CHECK
+
+OPTION, the owner of the view table must have the INSERT, UPDATE, or DELETE
+
+privilege for the view table.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Specifying WITH
+
+CHECK OPTION has the effect that the <span style=
+
+'text-transform:uppercase'>insert</span> statement or <span style=
+
+'text-transform:uppercase'>update </span>statement issued on the view table
+
+does not create any rows that could not be selected subsequently via the view
+
+table; i.e. the <A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search condition</a>
+
+of the view table must be true for any resulting rows.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The CHECK OPTION is
+
+inherited; i.e. if a view table V was defined WITH CHECK OPTION and V occurs
+
+in the <span style='text-transform:uppercase'>from </span>clause of an
+
+updateable view table V1, only those rows that can be selected using V can be
+
+inserted or altered using V1.</span></p>
+
+
+
+<h5><span style='mso-ansi-language:EN-US'>Further terms and
+
+information</span></h5>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span style=
+
+'mso-ansi-language: EN-US;text-decoration:none;text-underline:none'><A HREF="../../c7/12ffd406ab11d3a97d00a0c9449261/content.htm">Complex View
+Table</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span style=
+
+'mso-ansi-language: EN-US;text-decoration:none;text-underline:none'><A HREF="../../c7/12ffd706ab11d3a97d00a0c9449261/content.htm">Updateable View
+Table</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span style=
+
+'mso-ansi-language: EN-US;text-decoration:none;text-underline:none'><A HREF="../../c7/12ffda06ab11d3a97d00a0c9449261/content.htm">INSERT Privilege for
+Owners of the View Table</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span style=
+
+'mso-ansi-language: EN-US;text-decoration:none;text-underline:none'><A HREF="../../c7/12ffdd06ab11d3a97d00a0c9449261/content.htm">UPDATE Privilege for
+Owner of the View Table</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span style=
+
+'mso-ansi-language: EN-US;text-decoration:none;text-underline:none'><A HREF="../../c7/12ffe006ab11d3a97d00a0c9449261/content.htm">DELETE Privilege for
+Owner of the View Table</a></span></span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="MsoHyperlink"><span style=
+
+'mso-ansi-language: EN-US;text-decoration:none;text-underline:none'><A HREF="../../c7/12ffe306ab11d3a97d00a0c9449261/content.htm">Updateable Join View
+Table</a></span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

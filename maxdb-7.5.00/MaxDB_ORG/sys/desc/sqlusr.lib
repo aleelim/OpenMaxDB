@@ -1,0 +1,146 @@
+# @(#)   desc/fast/sqlusr.lib   7.1     02/09/98
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+-BuildNrFunction=RTEBuildNumber
+-lib=shell32
+&ifvar tcp
+vos40-1.c
+&else
+&ifvar tcpNoNi
+vos40-1.c
+&else
+vos40l.c
+&endif
+&endif
+
+
+veo60k-u.c
+
+vos04u
+vos09u.c
+
+vos06-u.c
+veo07-u.c
+vos09-u.c
+vos11-u.c
+vos23-u.c
+vos33-u.c
+
+&if ! defined SAPDB_INTERNAL && $MACHINE = "IX86" && $OSSPEC == WIN32
+:SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
+&else
+&if $COMPILER != ICC
+RTESys_MemoryBarrier.s
+&endif
+&endif
+
+vos42-u.c
+vos43-u.c
+vos41-u.c
+RTESys_Time.c
+vos60-u.c
+#vsp77.c
+RTE_DiagPipe.cpp
+vos80-u.c
+sapdbntrte
+
+vos01u.c
+vos02u.c
+vos03u.c
+vos04.c
+vos05u.c
+vos06u.c
+vos08u.c
+vos10u.c
+vos12u.c
+vos13u.c
+vos14u.c
+vos17u.c
+vos18u.c
+vos21u.c
+vos24u.c
+vos40u.c
+vos69u.c
+
+veo011.c
+veo03.c
+veo06.c
+veo11.c
+#RTEConf_BuildParamFileName.c
+veo12.c
+veo13.c
+veo16.c
+veo41.cpp
+veo28.cpp
+veo420.c
+veo49.c
+veo200.cpp
+veo570.cpp
+veo572.cpp
+
+&if not defined SAPDB_INTERNAL || $NoNI = YES
+veo40-d.c
+&else
+&ifvar NoNI
+veo40-d.c
+&else
+&ifvar serv
+sapni
+&else
+&ifvar tcpNoNi
+veo40-d.c
+&else
+veo40-l.c
+veo401.c
+&endif
+&endif
+&endif
+&endif
+
+veo130.c
+veo46.c
+veo47.c
+veo601.c
+veo602.c
+
+sqltcp.dld  distrib nobind
+sqltcp1.dld distrib nobind
+sqltcp2.dld distrib nobind
+sqltcpn.dld distrib nobind
+#RTESys_Spinlock.c
+# RTE_UniqueId would produce a reference to 'CoCreateGuid' which is included in libole32.
+# If you need this module, add it separately and add libole32 in your link description.
+#RTE_UniqueId.c
+
+&if $MACHINE = "IX86"
+&if defined SAPDB_INTERNAL
+vos76a
+&else
+:os/I386_WIN32_32/vos76a.o
+&endif
+&endif
+
+SAPDBRTE.rel
+RTE_NonKernelCrash.cpp
+RTE_IniFileHandling.c
+RTESys_NTHighResTimer.cpp
+RTESys_MicroTime.c
+RTE_EnvironmentVariables.c

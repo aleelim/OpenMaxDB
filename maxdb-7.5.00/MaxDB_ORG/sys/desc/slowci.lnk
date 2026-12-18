@@ -1,0 +1,79 @@
+# @(#)   desc/slowci.lnk   7.2.0   1998-07-28
+#
+#
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+&if $OS == WIN32
+&if $MACH == I386 && not defined BIT64
+-lib=largeint
+&endif
+&if $SLOWCINIGHT
+ -lib=ptocntr
+& endif
+:Resource/slowci.rc remake
+& endif
+vta31   s
+vgg10c-diagnose
+SAPDB_RangeCodeClient.cpp
+vgg06-slowci.cpp
+vgg90.cpp
+vgg91.cpp
+vgg92.cpp
+vgg17   f
+vta02   f
+vta03	q
+vta05	q
+vta09	q
+vta12	q
+vta13	q
+vta14	q
+vta33   s
+vcn14-p.c s
+eoxlib  f
+vta320  s
+vta321.cpp
+vta340  s
+vta370  s
+vta39   s
+veo301-ta39.cpp f
+vxt03-ci q
+vxt04   q
+Log_Types-diagnose.cpp   q
+vxt05   q
+vxt07-ci q
+vxt08   q
+utlib   s
+
+# in splib only fast variants are found, so included these here....
+vsp82
+vsp91
+vsp99
+vsp101.cpp
+&if $OS == WIN32
+ sqluser74n
+ SAPDBRTE
+ RTE_NonKernelCrash.cpp
+&else
+ ClientRunTime.lib
+&endif
+splib
+SQLMan_ErrPascalWrapper.cpp
+SQLManErr_Instance.cpp

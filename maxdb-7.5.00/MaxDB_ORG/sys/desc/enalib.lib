@@ -1,0 +1,136 @@
+# @(#)   desc/enalib.lib   7.2.0   11/26/98
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2000-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+-BuildNrFunction=RTEBuildNumber
+veo011.c
+ven01.c
+ven02.c
+ven03.c
+ven04
+ven041.c
+ven042.c
+ven05.c
+veo06.c
+&if not variant(nothread)
+veo07-u.c
+&endif
+ven07.c
+ven08.c
+ven12.c
+veo12_1.c
+&if $MACH != HP9
+ven12a
+&endif
+ven13.c
+veo13.c
+ven14.c
+ven15.c
+veo16.c
+ven17.c
+ven18.c
+veo21.c
+RTESys_Time.c
+ven22.c
+ven23.c
+# CTS 1106771
+ven32-s.c
+ven33.c
+
+&if ! defined SAPDB_INTERNAL && $MACHINE = "IX86" && $OSSPEC == WIN32
+:SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
+&else
+&if $COMPILER != ICC
+RTESys_MemoryBarrier.s
+&endif
+&endif
+
+ven34.c
+ven37.c
+# CTS 1106771
+ven42-s.c
+ven43-s.c
+
+ven45-u.c
+ven69-a.c
+
+&if $MACH in [ _IBMR2, PA11, PA20W ]
+  ven49.c
+&endif
+&if $MACH in [I386, ALPHA]
+  ven76a
+&endif
+
+vsp82
+
+veo03.c
+veo12.c
+veo420.c
+veo49.c
+
+&ifvar NI
+sapni.dld nobind
+&else
+veo40-d.c
+&endif
+
+veo601.c
+veo602.c
+veo900.c
+#-----------------------------------------------------------------
+# enblib Modules
+#
+veo01.c
+veo11.c
+#RTEConf_BuildParamFileName.c
+ven11.c
+ven381.c
+ven40.c
+ven41.c
+veo44_0.c
+ven46.c
+veo46.c
+veo47.c
+ven48.c
+veo54.c
+ven541.c
+# General StackBacktrace output
+#       eo670_FillCallArray(),eo670_GetAddressInfo(), eo670_FreeAddressInfo(),
+#       eo670_GetAddressInfoProlog(), eo670_GetAddressInfoEpilog(), eo670WriteString(),
+#       eo670_CTraceStack(), eo670_CTraceContextStack(), vtracestack(),
+veo670.c
+#
+# Special support for HPUX 32Bit PA stack unwinding used in eo670_CTraceStack
+#
+&if $MACH in [ PA11 ]
+:en/ugetfram.o
+&endif
+ven904.c
+RTESys_Spinlock.c
+&if $OS not in [ WIN32 ] && $MACH not in [ _IBMR2 ] && $COMPILER != ICC
+RTESys_AsmSpinlock.s
+&endif
+RTESys_AtomicOperation.c
+RTESys_MemProtect.c
+RTE_GetDBRootOfDB.c
+RTE_UniqueId.c
+RTE_IniFileHandling.c
+RTESys_MicroTime.c
+RTE_EnvironmentVariables.c

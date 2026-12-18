@@ -1,0 +1,200 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:59:25 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="355E44CA13CE004D97018CD8EE6CC176">
+
+<meta name="LOIO_GUID" content="46B94050D95C4A6EB5B937A331659700">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Example: Compiling a MaxDB Application Program (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "46b94050d95c4a6eb5b937a331659700";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/examplic.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Example: Compiling a MaxDB Application
+
+Program</span>&nbsp;<A HREF="../../46/b94050d95c4a6eb5b937a331659700/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have written a source code file </span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>test.cpc</span><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+the command<br>
+
+<span style=
+
+'mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>cpc &ndash;d DB &ndash;u
+
+Jones,secret test</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>to
+
+generate the file </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>test.o</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>. This uses the database instance
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>DB</span></b><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'> with the user </span><b><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>Jones</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> and the password
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>secret</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'>. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+the command<br>
+
+<span style="mso-spacerun: yes">&nbsp;</span><span style=
+
+'mso-tab-count:2'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>cpclnk test</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>to
+
+link the file with the runtime library and generate an executable
+
+program.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+want a trace file to be written when the </span><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>test</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> program is executed, set the
+
+environment variable </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>SQLOPT</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> to </span><b><span lang="EN-US"
+
+style='font-family:"Courier New";mso-ansi-language:EN-US'>-X</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>. The corresponding command in a
+
+Bash shell is as follows:</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>export
+
+SQLOPT=-X</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+trace file </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>test.pct</span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> is written when the </span><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>test</span><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'> program is executed. This file is
+
+located in the same directory as the </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>test</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'> program.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

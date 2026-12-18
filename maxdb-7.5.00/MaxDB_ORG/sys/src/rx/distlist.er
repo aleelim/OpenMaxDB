@@ -1,0 +1,1334 @@
+# @(#)distlist   7.1.0  1998-03-20
+# last change by Axel
+#
+#  distriblist line format :
+#
+#  name  type  caller  [options]  [systems]
+#        |             |          |
+#        |             |          target is only for these systems OR,
+#        |             |          if beginning with '-' not for them.
+#        |             |          possible systems are: sun, alpha, aix,
+#        |             |          hp9, nmp, os2, pc_sco, ncr, lnx,
+#        |             |          nt_intel, nt_alpha, nt_ppc
+#        |             |
+#        |             cmpr :  compress file (floppy distribution only)
+#        |             strp :  strip symbol table from file
+#        |
+#        mandatory :  file must be present on installation site
+#        optional :   file offers additional features
+#        manual :     file containing machine readable manual
+#        component :  selectable component
+#        macro :      collects components for convenience
+#        include :    collects files to simplify distriblist
+#        ignore :     files that will not be distributed (pleases -C option)
+#        release :    special line: describes product short name and release
+#        Release :    special line: describes product full name and release
+#        if_cmpr :    special line: include only if compress option given
+#        if_strp :    special line: include only if strip option given
+#
+#  The character '`' can be used as pseudo blank in the "Release" line
+#
+
+SAP`AG```ADABAS`D       Release     7.1.0
+adabas                  release     7.1.0
+
+#       macros
+
+complete                            macro      total
+r3                                  component  total
+
+clients                             macro      complete
+
+analyze                             component  complete
+kernel                              component  complete
+server                              component  complete
+call                                component  complete
+allprecom                           macro      clients
+alldia                              macro      clients
+allwintool                          macro      clients
+audit                               component  complete
+demo                                component  clients
+webdb                               component  complete
+tcl				    component  complete
+
+cpc                                 component  allprecom
+cobpc                               component  allprecom
+CPC                                 component  allprecom  -nt_intel -nt_alpha -nt_ppc -os2
+ODBC                                component  allprecom
+OCI                                 component  allprecom
+
+sqlpl                               component  alldia
+easy                                component  alldia
+load                                component  alldia
+query                               component  alldia
+control                             component  complete
+
+accesspl                            component  allwintool nt_intel nt_alpha nt_ppc
+adabasic                            component  allwintool nt_intel nt_alpha nt_ppc
+domain                              component  allwintool nt_intel nt_alpha nt_ppc
+querypl                             component  allwintool nt_intel nt_alpha nt_ppc
+#uservb                              component  allwintool nt_intel nt_alpha nt_ppc
+
+#       files for all distributions
+
+#README.1ST                          mandatory  base
+README.deu                          mandatory  base
+README.eng                          mandatory  base
+readme_d.doc                        mandatory  base       nt_intel nt_alpha nt_ppc
+readme_e.doc                        mandatory  base       nt_intel nt_alpha nt_ppc
+INSTALL/aeeenv                      mandatory  base       -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_install                       mandatory  base       -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_genwin                        mandatory  base       sun hp9
+bin/x_maketi                        mandatory  base       -nt_intel -nt_alpha -nt_ppc -os2
+bin/xvttest                         optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+bin/sqlrun.dll                      mandatory  base       nt_intel nt_alpha nt_ppc
+dll/sqlrun.dll                      mandatory  base       os2
+dll/sqltcpn.dll                     mandatory  base       os2
+dll/sqltcp2.dll                     mandatory  base       os2
+dll/sqluser.dll                     mandatory  base       os2
+etc/VERSIONS                        mandatory  base
+etc/instlist                        mandatory  base
+etc/filelist                        mandatory  base
+pgm/sql_run                         mandatory  base       -nt_intel -nt_alpha -nt_ppc -os2
+pgm/maketi                          mandatory  base       -nt_intel -nt_alpha -nt_ppc -os2
+pgm/vttest                          optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+pgm/xtcpupd.ico                     mandatory  base       os2
+pgm/adabas.ico                      mandatory  base       os2
+pgm/folder.ico                      mandatory  base       os2
+pgm/hlp.ico                         mandatory  base       os2
+pgm/sqlmsg.dll                      mandatory  base       nt_intel nt_alpha nt_ppc
+pgm/sqltcp1.dll                     mandatory  base       nt_intel nt_alpha nt_ppc
+pgm/sqltcp2.dll                     mandatory  base       nt_intel nt_alpha nt_ppc
+pgm/sqltcpn.dll                     mandatory  base       nt_intel nt_alpha nt_ppc
+pgm/sqluser.dll                     mandatory  base       nt_intel nt_alpha nt_ppc
+terminfo/aixterm-m.ti               optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/aixterm.ti                 optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/ansi.ti                    optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/at386.ti                   optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/ba48.ti                    optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/ba80-08.ti                 optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/dap4x.ti                   optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/dec-xterm.ti               optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/ibm3151.ti                 optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/sni-xterm.ti               optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/sqldbsun.ti                optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/sun-cmd.ti                 optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/uslxterm.ti                optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/vt100.ti                   optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/vt100_hp.ti                optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/vt100_mbcs.ti              optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/vt220.ti                   optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/vt320.ti                   optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/chrclass/mbcs              optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/chrclass/german            optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/chrclass/ibm437            optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/chrclass/iso8859           optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/aixterm-m.hif         optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/aixterm.hif           optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/ansi.hif              optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/ansi-gra.hif          optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/ansi-col.hif          optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/at386.hif             optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/at386-gra.hif         optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/at386-col.hif         optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/ba48.hif              optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/ba80.hif              optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/dap4x.hif             optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/dap4xvt100.hif        optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/dec-xterm.hif         optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/ibm3151.hif           optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/sni-xterm.hif         optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/sqldb-ow.hif          optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/uslxterm.hif          optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/vt100.hif             optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/vt100_hp.hif          optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/vt100_mbcs.hif        optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/vt220.hif             optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+terminfo/term/vt320.hif             optional   base       -nt_intel -nt_alpha -nt_ppc -os2
+
+#       User      
+
+bin/xuser                           mandatory  base       -nt_intel -nt_alpha -nt_ppc -os2
+bin/xuser.exe                       mandatory  base       nt_intel nt_alpha nt_ppc os2
+#bin/xuser.ico                       mandatory  base       nt_intel nt_alpha nt_ppc os2
+bin/sqlrun.dll                      mandatory  base       nt_intel nt_alpha nt_ppc
+pgm/sqluser.dll                     mandatory  base       nt_intel nt_alpha nt_ppc os2
+pgm/sql_run                         mandatory  base       -nt_intel -nt_alpha -nt_ppc -os2
+pgm/userx                           mandatory  base       -nt_intel -nt_alpha -nt_ppc -os2
+pgm/uservb.exe                      mandatory  base       nt_intel nt_alpha nt_ppc os2
+pgm/xuser.ico                       mandatory  base       os2
+pgm/userx.ico                       mandatory  base       os2
+Windows/System/COMCTL32.OCX         mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/COMDLG32.OCX         mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/OLEPRO32.DLL         mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/MSRDO32.DLL          mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/SPIN32.OCX           mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/MFC40.DLL            mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/MSVCRT40.DLL         mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/MFC40LOC.DLL         mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/CCTLDE32.DLL         mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/MSRDDE32.DLL         mandatory  base       nt_intel nt_alpha nt_ppc os2
+Windows/System/VB40032.DLL          mandatory  base       nt_intel nt_alpha nt_ppc os2
+
+#       kernel
+
+base                                include    kernel
+bin/op2np                           mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+bin/op2np.bat                       mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+bin/x_clear                         mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_cons                          mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_cons.exe                      mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+bin/x_diagnose                      mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_diag.exe                      mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+bin/x_param                         mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_param.exe                     mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+bin/x_show                          mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_show.exe                      mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+bin/x_start                         mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_start.exe                     mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+bin/x_stop                          mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_stop.exe                      mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+#bin/x_vtrace                        mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+#bin/x_vtrace.exe                    mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+bin/x_dbinst                        mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+bin/xservice.exe                    mandatory  kernel     nt_intel nt_alpha nt_ppc
+bin/xtcpupd.cmd                     mandatory  kernel     os2
+bin/xtcpupd.exe                     mandatory  kernel     nt_intel nt_alpha nt_ppc
+#env/de/EASYM.de                     mandatory  kernel
+#env/de/EASY1H.de                    mandatory  kernel
+#env/de/EASY2H.de                    mandatory  kernel
+env/de/EDITH.de                     mandatory  kernel
+env/de/FORMH.de                     mandatory  kernel
+env/de/LOADH.de                     mandatory  kernel
+env/de/LOADM.de                     mandatory  kernel
+env/de/QUERYH.de                    mandatory  kernel
+env/de/QUERYM.de                    mandatory  kernel
+env/de/REPORTH.de                   mandatory  kernel
+env/de/SQLMESS.de                   mandatory  kernel
+env/de/SQLPLH.de                    mandatory  kernel
+env/de/SQLPLM.de                    mandatory  kernel
+env/de/TOOLM.de                     mandatory  kernel
+env/de/WORKBH.de                    mandatory  kernel
+#env/en/EASYM.en                     mandatory  kernel
+#env/en/EASY1H.en                    mandatory  kernel
+#env/en/EASY2H.en                    mandatory  kernel
+env/en/EDITH.en                     mandatory  kernel
+env/en/FORMH.en                     mandatory  kernel
+env/en/LOADH.en                     mandatory  kernel
+env/en/LOADM.en                     mandatory  kernel
+env/en/QUERYH.en                    mandatory  kernel
+env/en/QUERYM.en                    mandatory  kernel
+env/en/REPORTH.en                   mandatory  kernel
+env/en/SQLMESS.en                   mandatory  kernel
+env/en/SQLPLH.en                    mandatory  kernel
+env/en/SQLPLM.en                    mandatory  kernel
+env/en/TOOLM.en                     mandatory  kernel
+env/en/WORKBH.en                    mandatory  kernel
+#env/jp/EASYM.jp                     mandatory  kernel
+#env/jp/EASY1H.jp                    mandatory  kernel
+#env/jp/EASY2H.jp                    mandatory  kernel
+env/jp/EDITH.jp                     mandatory  kernel
+env/jp/FORMH.jp                     mandatory  kernel
+env/jp/LOADH.jp                     mandatory  kernel
+env/jp/LOADM.jp                     mandatory  kernel
+env/jp/QUERYH.jp                    mandatory  kernel
+env/jp/QUERYM.jp                    mandatory  kernel
+env/jp/REPORTH.jp                   mandatory  kernel
+env/jp/SQLMESS.jp                   mandatory  kernel
+env/jp/SQLPLH.jp                    mandatory  kernel
+env/jp/SQLPLM.jp                    mandatory  kernel
+env/jp/TOOLM.jp                     mandatory  kernel
+env/jp/WORKBH.jp                    mandatory  kernel
+env/ADABASIC.ins                    mandatory  kernel
+env/ADATOOLS.ins                    mandatory  kernel
+env/CNR3TAB.ins                     mandatory  kernel
+env/DBLOAD.ins                      mandatory  kernel
+env/DBS.ins                         mandatory  kernel
+#env/DESIGN.ino                      mandatory  kernel
+env/DOMAIN.ins                      mandatory  kernel
+#env/EASY.ins                        mandatory  kernel
+env/INFO.ins                        mandatory  kernel
+env/iso_1.ind                       mandatory  kernel
+env/iso_1.ino                       mandatory  kernel
+env/jp_sjis.ind                     mandatory  kernel
+env/jp_sjis.ino                     mandatory  kernel
+env/jp_euc.ind                      mandatory  kernel
+env/jp_euc.ino                      mandatory  kernel
+env/NLSLOAD.ins                     mandatory  kernel
+env/NLSDROP.ins                     mandatory  kernel
+env/nls.inf                         mandatory  kernel
+env/ODBC.ins                        mandatory  kernel
+env/ORADD.ins                       mandatory  kernel
+env/ORADDCOM.ins                    mandatory  kernel
+env/ORADDROP.ins                    mandatory  kernel
+env/ORADDSYN.ins                    mandatory  kernel
+env/ORADDV.ins                      mandatory  kernel
+env/PRECOM.ins                      mandatory  kernel
+env/QP.ins                          mandatory  kernel
+env/QP.ino                          mandatory  kernel
+env/QUERY.ins                       mandatory  kernel
+env/SHOWCMD.ins                     mandatory  kernel
+#env/SHOWQCM.ind                     mandatory  kernel
+#env/SHOWQCM.ino                     mandatory  kernel
+#env/SHOWQCM.ins                     mandatory  kernel
+#env/SPROC.ind                       mandatory  kernel
+#env/SPROC.ino                       mandatory  kernel
+#env/SPROC.ins                       mandatory  kernel
+env/SQLPL.ins                       mandatory  kernel
+env/SYSDBA.ins                      mandatory  kernel
+env/SYSSET.ins                      mandatory  kernel
+#env/SYSPROC.ind                     mandatory  kernel
+#env/SYSPROC.ino                     mandatory  kernel
+#env/SYSPROC.ins                     mandatory  kernel
+#env/SYSTRIG.ind                     mandatory  kernel
+#env/SYSTRIG.ino                     mandatory  kernel
+#env/SYSTRIG.ins                     mandatory  kernel
+env/TERMCHAR.ind                    mandatory  kernel
+#env/UCSPROC.ind                     mandatory  kernel
+#env/UCSPROC.ino                     mandatory  kernel
+#env/UCSPROC.ins                     mandatory  kernel
+#env/UCSTRIG.ind                     mandatory  kernel
+#env/UCSTRIG.ino                     mandatory  kernel
+#env/UCSTRIG.ins                     mandatory  kernel
+#env/UCXDD.ins                       mandatory  kernel
+#env/UCXDDCOM.ins                    mandatory  kernel
+env/WBAPP.ind                       mandatory  kernel
+env/WBAPP.ino                       mandatory  kernel
+env/WBAPP.ins                       mandatory  kernel
+env/XDD.ins                         mandatory  kernel
+env/XDDCOM.ins                      mandatory  kernel
+env/de.lng                          mandatory  kernel
+env/en.lng                          mandatory  kernel
+env/jp.lng                          mandatory  kernel
+env/general.use                     mandatory  kernel
+env/control.use                     mandatory  kernel
+env/lo.use                          mandatory  kernel
+env/plexp.use                       mandatory  kernel
+env/plimp.use                       mandatory  kernel
+env/plrun.use                       mandatory  kernel
+env/qu.use                          mandatory  kernel
+env/vserver.use                     mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+env/xparam.pcf                      mandatory  kernel
+env/xp.use                          mandatory  kernel
+env/xtau.use                        mandatory  kernel
+env/ye.use                          mandatory  kernel
+pgm/abc.exe                         mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/abi.exe                         mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/clr_kernel                      mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/clr_ps_ipc                      mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/console                         mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/cons.exe                        mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/cons.ico                        mandatory  kernel     os2
+pgm/x_cons.ico                      mandatory  kernel     os2
+pgm/diagnose                        mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/diagnose.exe                    mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/diagnose.ico                    mandatory  kernel     os2
+pgm/x_diag.ico                      mandatory  kernel     os2
+#pgm/vtrace                          mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+#pgm/vtrace.exe                      mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+#pgm/vtrace.ico                      mandatory  kernel     os2
+#pgm/x_vtrace.ico                    mandatory  kernel     os2
+pgm/getparam                        mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/getparam.exe                    mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/putparam                        mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/putparam.exe                    mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/renparam                        mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/renparam.exe                    mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/kernel                          mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/kernel.exe                      mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/kernel.ico                      mandatory  kernel     os2
+pgm/quickknl                        mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/quickknl.exe                    mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/slowknl                         mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/slowknl.exe                     mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/param                           mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/param.exe                       mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/param.ico                       mandatory  kernel     os2
+pgm/x_param.ico                     mandatory  kernel     os2
+pgm/start                           mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/strt.exe                        mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/strt.ico                        mandatory  kernel     os2
+pgm/x_start.ico                     mandatory  kernel     os2
+pgm/stop                            mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/stp.exe                         mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/stp.ico                         mandatory  kernel     os2
+pgm/x_stop.ico                      mandatory  kernel     os2
+pgm/show.exe                        mandatory  kernel     nt_intel nt_alpha nt_ppc os2
+pgm/show.ico                        mandatory  kernel     os2
+pgm/x_show.ico                      mandatory  kernel     os2
+pgm/sql_run                         mandatory  kernel     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/service.exe                     mandatory  kernel     nt_intel nt_alpha nt_ppc
+sqlfilter                           component  kernel     -os2
+load                                component  kernel
+
+#       remote sql server
+
+base                                include    server
+bin/x_server                        mandatory  server     -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_server.exe                    mandatory  server     nt_intel nt_alpha nt_ppc os2
+env/serv.use                        mandatory  server     nt_intel nt_alpha nt_ppc os2
+env/vserver.use                     mandatory  server     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/sql_run                         mandatory  server     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/vserver                         mandatory  server     -nt_intel -nt_alpha -nt_ppc -os2
+pgm/serv.exe                        mandatory  server     nt_intel nt_alpha nt_ppc os2
+pgm/serv.ico                        mandatory  server     os2
+pgm/servstop.ico                    mandatory  server     os2
+pgm/x_server.ico                    mandatory  server     os2
+
+#       control
+
+base                                include    control
+bin/xcontrol                        mandatory  control    -nt_intel -nt_alpha -nt_ppc -os2
+bin/xcontrol.exe                    mandatory  control    nt_intel nt_alpha nt_ppc os2
+bin/xcontrol.ico                    mandatory  control    nt_intel nt_alpha nt_ppc
+bin/xbackup                         mandatory  control    -nt_intel -nt_alpha -nt_ppc -os2
+bin/xbackup.cmd                     mandatory  control    os2
+bin/xbackup.exe                     mandatory  control    nt_intel nt_alpha nt_ppc
+bin/backrest.sh                     mandatory  control    -nt_intel -nt_alpha -nt_ppc
+bin/xrestore                        mandatory  control    -nt_intel -nt_alpha -nt_ppc -os2
+bin/xrestore.exe                    mandatory  control    nt_intel nt_alpha nt_ppc -os2
+bin/~tridel~.cmd                    mandatory  control    os2
+pgm/backrest.exe                    mandatory  control
+pgm/backup                          mandatory  control
+pgm/backup.exe                      mandatory  control    nt_intel nt_alpha nt_ppc
+pgm/control                         mandatory  control
+pgm/control.ico                     mandatory  control    os2
+pgm/xcontrol.ico                    mandatory  control    os2
+pgm/plrun                           mandatory  control    -nt_intel -nt_alpha -nt_ppc -os2
+pgm/plrun.exe                       mandatory  control    nt_intel nt_alpha nt_ppc os2
+pgm/~pstat~.cmd                     mandatory  control    os2
+pgm/~pstat~.exe                     mandatory  control    nt_intel nt_alpha nt_ppc
+pgm/~tridel~.exe                    mandatory  control    nt_intel nt_alpha nt_ppc
+pgm/sql_run                         mandatory  control    -nt_intel -nt_alpha -nt_ppc -os2
+pgm/restore.exe                     mandatory  control    nt_intel nt_alpha nt_ppc
+
+# files in sap directory are for R3 only
+
+sap/x_analys                        mandatory  r3         -pc_sco -os2 -nt_intel -nt_alpha -nt_ppc -ncr
+sap/x_analys.cmd                    mandatory  r3         nt_intel nt_alpha nt_ppc
+sap/x_wiz                           mandatory  r3         -pc_sco -os2 -nt_intel -nt_alpha -nt_ppc -ncr
+sap/x_wiz.cmd                       mandatory  r3         nt_intel nt_alpha nt_ppc
+sap/x_wizstop                       mandatory  r3         -pc_sco -os2 -nt_intel -nt_alpha -nt_ppc -ncr
+sap/x_wizstop.cmd                   mandatory  r3         nt_intel nt_alpha nt_ppc
+sap/altkey                          mandatory  r3         -pc_sco -os2 -nt_intel -nt_alpha -nt_ppc -ncr
+sap/altkey.exe                      mandatory  r3         nt_intel nt_alpha nt_ppc
+sap/restore                         mandatory  r3         -pc_sco -nt_intel -nt_alpha -nt_ppc -os2 -ncr
+sap/backup                          mandatory  r3         -pc_sco -nt_intel -nt_alpha -nt_ppc -os2 -ncr
+#sap/xbackup.cmd                     mandatory  r3         nt_intel nt_alpha nt_ppc
+#sap/sqdbsave                        mandatory  r3         nt_intel nt_alpha nt_ppc
+sap/sysmon                          mandatory  r3         -pc_sco -nt_intel -nt_alpha -nt_ppc -os2 -ncr
+sap/sysmon.exe                      mandatory  r3         nt_intel nt_alpha nt_ppc
+sap/dbparams                        mandatory  r3         -pc_sco -nt_intel -nt_alpha -nt_ppc -os2 -ncr
+sap/dbparams.cmd                    mandatory  r3         nt_intel nt_alpha nt_ppc
+sap/dbparm.sql                      mandatory  r3         -pc_sco -os2 -ncr
+sap/monion                          mandatory  r3         -pc_sco -os2 -ncr
+sap/monioff                         mandatory  r3         -pc_sco -os2 -ncr
+sap/dbtimes                         mandatory  r3         -pc_sco -nt_intel -nt_alpha -nt_ppc -os2 -ncr
+sap/dbtimes.cmd                     mandatory  r3         nt_intel nt_alpha nt_ppc
+sap/dbtimes.sql                     mandatory  r3         -pc_sco -os2 -ncr
+sap/gzip                            mandatory  r3         -pc_sco -nt_intel -nt_alpha -nt_ppc -os2 -ncr
+sap/gzip.exe                        mandatory  r3         nt_intel nt_alpha nt_ppc
+sap/updcol                          mandatory  r3         -nt_intel -nt_alpha -nt_ppc -os2
+sap/updcol.exe                      mandatory  r3         nt_intel nt_alpha nt_ppc
+
+#       utility
+
+#base                                include    utility
+#bin/xutil                           mandatory  utility    -nt_intel -nt_alpha -nt_ppc -os2
+#bin/xutil.exe                       mandatory  utility    nt_intel nt_alpha nt_ppc os2
+#pgm/utility                         mandatory  utility    -nt_intel -nt_alpha -nt_ppc -os2
+#pgm/utility.exe                     mandatory  utility    nt_intel nt_alpha nt_ppc os2
+#pgm/utility.ico                     mandatory  utility    os2
+#pgm/xutil.ico                       mandatory  utility    os2
+#pgm/sql_run                         mandatory  utility    -nt_intel -nt_alpha -nt_ppc -os2
+
+#       sqlfilter
+
+#base                                include    sqlfilter
+bin/xsql                            mandatory  sqlfilter  -nt_intel -nt_alpha -nt_ppc -os2
+bin/xsql.exe                        mandatory  sqlfilter  nt_intel nt_alpha nt_ppc
+bin/xsqlro                          mandatory  sqlfilter  -nt_intel -nt_alpha -nt_ppc -os2
+bin/xsqlro.exe                      mandatory  sqlfilter  nt_intel nt_alpha nt_ppc
+pgm/sql_run                         mandatory  sqlfilter  -nt_intel -nt_alpha -nt_ppc -os2
+pgm/sqlfilter                       mandatory  sqlfilter  -nt_intel -nt_alpha -nt_ppc -os2
+pgm/sqlfilt.exe                     mandatory  sqlfilter  nt_intel nt_alpha nt_ppc
+
+#       call interface
+
+#base                                include    call
+callib                              include    call
+bin/callpc                          mandatory  call       -nt_intel -nt_alpha -nt_ppc -os2
+incl/sqcb1da.i                      mandatory  call       -nt_intel -nt_alpha -nt_ppc -os2
+incl/sqcb2da.i                      mandatory  call       -nt_intel -nt_alpha -nt_ppc -os2
+incl/sqcbca.i                       mandatory  call       -nt_intel -nt_alpha -nt_ppc -os2
+incl/sqcbda.i                       mandatory  call       -nt_intel -nt_alpha -nt_ppc -os2
+#incl/sqcbdca.i                      mandatory  call       -nt_intel -nt_alpha -nt_ppc -os2
+#incl/sqcbdi.i                       mandatory  call       -nt_intel -nt_alpha -nt_ppc -os2
+incl/sqccdf.h                       mandatory  call
+incl/sqccfu.h                       mandatory  call
+incl/sqccty.h                       mandatory  call
+incl/sqcl.h                         mandatory  call
+
+# Callib
+
+bin/sqllist                         mandatory  callib     -nt_intel -nt_alpha -nt_ppc -os2
+bin/sqllist.rte                     mandatory  callib     -nt_intel -nt_alpha -nt_ppc -os2
+lib/shfadrs.o                       mandatory  callib     hp9
+lib/libnet_d.a                      mandatory  callib     nmp pc_sco
+lib/llib-ldb2.ln                    optional   callib     -lnx -nt_intel -nt_alpha -nt_ppc -os2
+lib/llib-lora.ln                    optional   callib     -lnx -nt_intel -nt_alpha -nt_ppc -os2
+lib/llib-lpcr.ln                    optional   callib     -lnx -nt_intel -nt_alpha -nt_ppc -os2
+lib/libsqlptc.sl                    mandatory  callib     hp9
+lib/libsqlrte.sl                    mandatory  callib     hp9
+lib/pcrlib.sl                       mandatory  callib     hp9
+lib/libsqlptc.so                    mandatory  callib     nmp alpha ncr sun pc_sco
+lib/libsqlrte.so                    mandatory  callib     nmp alpha ncr sun pc_sco
+lib/pcrlib.so                       mandatory  callib     nmp alpha ncr sun pc_sco
+lib/libsqlptc.a                     mandatory  callib     -nt_intel -nt_alpha -nt_ppc -os2
+lib/libsqlrte.a                     mandatory  callib     -nt_intel -nt_alpha -nt_ppc -os2
+#lib/pcdlib.a                        mandatory  callib     -nt_intel -nt_alpha -nt_ppc -os2
+lib/pcrlib.a                        mandatory  callib     -nt_intel -nt_alpha -nt_ppc -os2
+#lib/cpclib.lib                      mandatory  callib     nt_intel nt_alpha nt_ppc os2
+lib/sqlca.lib                       mandatory  callib     nt_intel nt_alpha nt_ppc os2
+#lib/sqlpcr.lib                      mandatory  callib     nt_intel nt_alpha nt_ppc os2
+#lib/pcrlib.lib                      mandatory  callib     nt_intel nt_alpha nt_ppc os2
+#pgm/pcrlib.dll                      mandatory  callib     nt_intel nt_alpha nt_ppc os2
+
+#       files for all precompilers
+
+#base                                include    pcbase
+bin/convert31                       mandatory  pcbase     -nt_intel -nt_alpha -nt_ppc -os2
+bin/sqllist                         mandatory  pcbase     -nt_intel -nt_alpha -nt_ppc -os2
+bin/sqllist.rte                     mandatory  pcbase     -nt_intel -nt_alpha -nt_ppc -os2
+bin/sqllist.bat                     mandatory  pcbase     nt_intel nt_alpha nt_ppc
+bin/sqlwhat.exe                     mandatory  pcbase     nt_intel nt_alpha nt_ppc
+lib/shfadrs.o                       mandatory  pcbase     hp9
+lib/libnet_d.a                      mandatory  pcbase     nmp pc_sco
+lib/libsqlptc.sl                    mandatory  pcbase     hp9
+lib/libsqlrte.sl                    mandatory  pcbase     hp9
+lib/pcrlib.sl                       mandatory  pcbase     hp9
+lib/libsqlptc.so                    mandatory  pcbase     nmp alpha ncr sun pc_sc
+lib/libsqlrte.so                    mandatory  pcbase     nmp alpha ncr sun pc_sc
+lib/pcrlib.so                       mandatory  pcbase     nmp alpha ncr sun pc_sc
+#incl/ptoc.h                         mandatory  pcbase     nt_intel nt_alpha nt_ppc
+lib/libsqlptc.a                     mandatory  pcbase     -nt_intel -nt_alpha -nt_ppc -os2
+lib/libsqlrte.a                     mandatory  pcbase     -nt_intel -nt_alpha -nt_ppc -os2
+#lib/pcd1lib.a                       mandatory  pcbase     -nt_intel -nt_alpha -nt_ppc -os2
+#lib/pcd2lib.a                       mandatory  pcbase     -nt_intel -nt_alpha -nt_ppc -os2
+#lib/pcd3lib.a                       mandatory  pcbase     -nt_intel -nt_alpha -nt_ppc -os2
+lib/pcrlib.a                        mandatory  pcbase     -nt_intel -nt_alpha -nt_ppc -os2
+#lib/ptocnt.lib                      mandatory  pcbase     nt_intel nt_alpha nt_ppc
+
+#       cobol precompiler
+
+pcbase                              include    cobpc
+bin/cobolpc                         mandatory  cobpc      -nt_intel -nt_alpha -nt_ppc -os2
+bin/cobpc                           mandatory  cobpc      -nt_intel -nt_alpha -nt_ppc -os2
+bin/cobpc.exe                       mandatory  cobpc      nt_intel nt_alpha nt_ppc os2
+bin/cobpcdrv                        mandatory  cobpc      -nt_intel -nt_alpha -nt_ppc -os2
+bin/cobpclnk                        mandatory  cobpc      -nt_intel -nt_alpha -nt_ppc -os2
+bin/cobpclnk.bat                    mandatory  cobpc      nt_intel nt_alpha nt_ppc os2
+bin/cobpclnk.cmd                    mandatory  cobpc      os2
+bin/cobpcrts                        mandatory  cobpc      -nt_intel -nt_alpha -nt_ppc -os2
+dll/pcr62mt.dll                     mandatory  cobpc      os2
+env/preccob.hlf                     mandatory  cobpc
+incl/CSQL1DA                        mandatory  cobpc
+incl/CSQL2DA                        mandatory  cobpc
+incl/CSQLADR                        mandatory  cobpc
+incl/CSQLAT                         mandatory  cobpc
+incl/CSQLCA                         mandatory  cobpc
+incl/CSQLCL                         mandatory  cobpc
+incl/CSQLCU                         mandatory  cobpc
+incl/CSQLDA                         mandatory  cobpc
+incl/CSQLDB2                        mandatory  cobpc
+incl/CSQLFA                         mandatory  cobpc
+incl/CSQLFN                         mandatory  cobpc
+incl/CSQLKA                         mandatory  cobpc
+incl/CSQLLN                         mandatory  cobpc
+incl/CSQLOCA                        mandatory  cobpc
+incl/CSQLOR                         mandatory  cobpc
+incl/CSQLOR1                        mandatory  cobpc
+incl/CSQLOR2                        mandatory  cobpc
+incl/CSQLOR3                        mandatory  cobpc
+incl/CSQLOR4                        mandatory  cobpc
+incl/CSQLPA                         mandatory  cobpc
+incl/CSQLPR                         mandatory  cobpc
+incl/CSQLSD                         mandatory  cobpc
+incl/CSQLSD1                        mandatory  cobpc
+incl/CSQLST                         mandatory  cobpc
+incl/CSQLVA1                        mandatory  cobpc
+incl/CSQLVA2                        mandatory  cobpc
+incl/CSQLVA3                        mandatory  cobpc
+incl/CSQLXA                         mandatory  cobpc
+lib/cobmain.a                       mandatory  cobpc      -nt_intel -nt_alpha -nt_ppc -os2
+lib/pcr62smt.lib                    mandatory  cobpc      nt_intel nt_alpha nt_ppc
+lib/pcr62mt.lib                     mandatory  cobpc      nt_intel nt_alpha nt_ppc
+lib/sqlca.a                         mandatory  cobpc      -nt_intel -nt_alpha -nt_ppc -os2 -aix
+lib/sqlmain.o                       mandatory  cobpc      -nt_intel -nt_alpha -nt_ppc -os2
+pgm/cobpc.ico                       mandatory  cobpc      os2
+pgm/pc4                             mandatory  cobpc      -nt_intel -nt_alpha -nt_ppc -os2
+pgm/pc4.exe                         mandatory  cobpc      nt_intel nt_alpha nt_ppc os2
+pgm/pc4.ico                         mandatory  cobpc      os2
+pgm/pcr62mt.dll                     mandatory  cobpc      nt_intel nt_alpha nt_ppc
+
+#       c precompiler
+
+pcbase                              include    cpc
+bin/cpc                             mandatory  cpc        -nt_intel -nt_alpha -nt_ppc -os2
+bin/cpc.exe                         mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+bin/cpcdrv                          mandatory  cpc        -nt_intel -nt_alpha -nt_ppc -os2
+bin/cpclint                         optional   cpc        -nt_intel -nt_alpha -nt_ppc -os2
+bin/cpclnk                          mandatory  cpc        -nt_intel -nt_alpha -nt_ppc -os2
+bin/cpclnk.exe                      mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+env/precopt.hlf                     mandatory  cpc
+lib/llib-ldb2.ln                    mandatory  cpc        -lnx -nt_intel -nt_alpha -nt_ppc -os2
+lib/llib-lora.ln                    mandatory  cpc        -lnx -nt_intel -nt_alpha -nt_ppc -os2
+lib/llib-lpcr.ln                    mandatory  cpc        -lnx -nt_intel -nt_alpha -nt_ppc -os2
+lib/sqlca.a                         mandatory  cpc        -nt_intel -nt_alpha -nt_ppc -os2
+#lib/cpclib.lib                      mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+#lib/sqlca.lib                       mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+lib/sqlcamt.lib                     mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+lib/sqlcamd.lib                     mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+lib/pcr62mt.lib                     mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+lib/pcr62md.lib                     mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+lib/pcr62smt.lib                    mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+pgm/pcr62mt.dll                     mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+pgm/pcr62md.dll                     mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+#lib/sqlpcr.lib                      mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+incl/cpc.h                          mandatory  cpc
+incl/sqlca.h                        mandatory  cpc
+incl/SQLCA.H                        mandatory  cpc        -nt_intel -nt_alpha -nt_ppc -os2
+incl/sqlda.h                        mandatory  cpc
+incl/SQLDA.H                        mandatory  cpc        -nt_intel -nt_alpha -nt_ppc -os2
+pgm/cpc.ico                         mandatory  cpc        os2
+pgm/pc3                             mandatory  cpc        -nt_intel -nt_alpha -nt_ppc -os2
+pgm/pc3.exe                         mandatory  cpc        nt_intel nt_alpha nt_ppc os2
+pgm/pc3.ico                         mandatory  cpc        os2
+
+#       C++ precompiler
+
+pcbase                              include    CPC
+bin/CPC                             mandatory  CPC
+bin/CPCLNK                          mandatory  CPC
+env/precopt.hlf                     mandatory  CPC
+#incl/sqcpoda.i                      mandatory  CPC
+lib/sqlca.a                         optional   CPC
+pgm/pc3                             mandatory  CPC
+
+#       ODBC
+
+&if $OSSPEC in [ WIN32 ]
+base                                include    ODBC       nt_intel nt_alpha nt_ppc
+&else
+callib                              include    ODBC       -nt_intel -nt_alpha -nt_ppc
+&endif
+bin/callpc                          mandatory  ODBC       -nt_intel -nt_alpha -nt_ppc
+bin/odbclnk                         mandatory  ODBC       -nt_intel -nt_alpha -nt_ppc
+incl/WINDOWS.H                      mandatory  ODBC       -nt_intel -nt_alpha -nt_ppc
+incl/sql.h                          mandatory  ODBC       -nt_intel -nt_alpha -nt_ppc
+incl/sqlext.h                       mandatory  ODBC       -nt_intel -nt_alpha -nt_ppc
+incl/sqltypes.h                     mandatory  ODBC       -nt_intel -nt_alpha -nt_ppc
+lib/odbclib.a                       mandatory  ODBC       -nt_intel -nt_alpha -nt_ppc -os2
+lib/odbclib.lib                     mandatory  ODBC       os2
+Windows/ODBCAD32.EXE                mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System/DS32GT.DLL           mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System/MSVCRT20.DLL         mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System/MSVCRT.DLL           mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System/ODBC32.DLL           mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System/ODBC32GT.DLL         mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System/ODBCCP32.CPL         mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System/ODBCCP32.DLL         mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System/ODBCCR32.DLL         mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System/ODBCINT.DLL          mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System16/DS16GT.DLL         mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System16/ODBC.DLL           mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System16/ODBC16GT.DLL       mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System16/ODBCCURS.DLL       mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System16/ODBCINST.DLL       mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System16/ODBCINST.HLP       mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System16/ODBCINST.CNT       mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/System95/CTL3D32.DLL        mandatory  ODBC       nt_intel nt_alpha nt_ppc
+Windows/SystemNT/CTL3D32.DLL        mandatory  ODBC       nt_intel nt_alpha nt_ppc
+pgm/sqlod32.dll                     mandatory  ODBC       nt_intel nt_alpha nt_ppc
+pgm/sqlsp32.dll                     mandatory  ODBC       nt_intel nt_alpha nt_ppc
+pgm/sqluser.dll                     mandatory  ODBC       nt_intel nt_alpha nt_ppc
+lib/libiodbc.sl                     mandatory  ODBC       hp9
+lib/libiodbc.so                     mandatory  ODBC       alpha ncr pc_sco sun
+iodbc/Changes.log                   mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/Config.mk                     mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/IAFA-PACKAGE                  mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/Makefile                      mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/README                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/Version.mk                    mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/autoconfig                    mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/build                         mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/catalog.c                     mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/config.h                      mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/connect.c                     mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/dlf.c                         mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/dlf.h                         mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/dlproc.c                      mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/dlproc.h                      mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/execute.c                     mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/fetch.c                       mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/hdbc.c                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/hdbc.h                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/henv.c                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/henv.ci                       mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/henv.h                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/herr.c                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/herr.ci                       mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/herr.h                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/hstmt.c                       mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/hstmt.h                       mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/info.c                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/isql.h                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/isqlext.h                     mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/itrace.c                      mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/itrace.h                      mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/main.c                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/misc.c                        mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/prepare.c                     mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/result.c                      mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+iodbc/shrsub.exp                    mandatory  ODBC       -nmp -nt_intel -nt_alpha -nt_ppc
+
+#       oracle call interface
+
+#base                                include    OCI
+cpc                                 component  OCI
+bin/ocilnk                          mandatory  OCI        -nt_intel -nt_alpha -nt_ppc -os2
+bin/ocilnk.bat                      mandatory  OCI        nt_intel nt_alpha nt_ppc -os2
+incl/ociapr.h                       mandatory  OCI        -nt_intel -nt_alpha -nt_ppc -os2
+incl/ocidfn.h                       mandatory  OCI        -nt_intel -nt_alpha -nt_ppc -os2
+incl/ocikpr.h                       mandatory  OCI        -nt_intel -nt_alpha -nt_ppc -os2
+incl/oratypes.h                     mandatory  OCI        -nt_intel -nt_alpha -nt_ppc -os2
+lib/ocilib.a                        mandatory  OCI        -nt_intel -nt_alpha -nt_ppc -os2
+lib/orant71.lib                     mandatory  OCI        nt_intel nt_alpha nt_ppc
+pgm/orant71.dll                     mandatory  OCI        nt_intel nt_alpha nt_ppc
+
+#       load
+
+base                                include    load
+bin/xload                           mandatory  load       -nt_intel -nt_alpha -nt_ppc -os2
+bin/xload.exe                       mandatory  load       nt_intel nt_alpha nt_ppc os2
+bin/xload.ico                       mandatory  load       nt_intel nt_alpha nt_ppc
+bin/xdbload                         mandatory  load       -nt_intel -nt_alpha -nt_ppc -os2
+pgm/load                            mandatory  load       -nt_intel -nt_alpha -nt_ppc -os2
+pgm/load.exe                        mandatory  load       nt_intel nt_alpha nt_ppc os2
+pgm/load.ico                        mandatory  load       os2
+pgm/xload.ico                       mandatory  load       os2
+pgm/sql_run                         mandatory  load       -nt_intel -nt_alpha -nt_ppc -os2
+
+#       query
+
+base                                include    query
+bin/xquery                          mandatory  query      -nt_intel -nt_alpha -nt_ppc -os2
+bin/xquery.exe                      mandatory  query      nt_intel nt_alpha nt_ppc os2
+bin/xquery.ico                      mandatory  query      nt_intel nt_alpha nt_ppc
+pgm/query                           mandatory  query      -nt_intel -nt_alpha -nt_ppc -os2
+pgm/query.exe                       mandatory  query      nt_intel nt_alpha nt_ppc os2
+pgm/query.ico                       mandatory  query      os2
+pgm/xquery.ico                      mandatory  query      os2
+pgm/sql_run                         mandatory  query      -nt_intel -nt_alpha -nt_ppc -os2
+
+#       easy
+
+base                                include    easy
+bin/xeasy                           mandatory  easy       -nt_intel -nt_alpha -nt_ppc -os2
+#bin/xeasy.exe                       mandatory  easy       nt_intel nt_alpha nt_ppc os2
+#bin/xeasy.ico                       mandatory  easy       nt_intel nt_alpha nt_ppc
+pgm/easy                            mandatory  easy       -nt_intel -nt_alpha -nt_ppc -os2
+#pgm/easy.exe                        mandatory  easy       nt_intel nt_alpha nt_ppc os2
+#pgm/easy.ico                        mandatory  easy       os2
+#pgm/xeasy.ico                       mandatory  easy       os2
+pgm/sql_run                         mandatory  easy       -nt_intel -nt_alpha -nt_ppc -os2
+
+#       sqlpl
+
+base                                include    sqlpl
+bin/xplrun                          mandatory  sqlpl      -nt_intel -nt_alpha -nt_ppc -os2
+bin/xplrun.exe                      mandatory  sqlpl      nt_intel nt_alpha nt_ppc os2
+bin/xtplrun                         mandatory  sqlpl      -nt_intel -nt_alpha -nt_ppc -os2
+bin/xtplrun.exe                     mandatory  sqlpl      nt_intel nt_alpha nt_ppc os2
+bin/xpl                             mandatory  sqlpl      -nt_intel -nt_alpha -nt_ppc -os2
+bin/xpl.exe                         mandatory  sqlpl      nt_intel nt_alpha nt_ppc os2
+#bin/xpl.ico                         mandatory  sqlpl      nt_intel nt_alpha nt_ppc
+pgm/plrun                           mandatory  sqlpl      -nt_intel -nt_alpha -nt_ppc -os2
+pgm/plrun.exe                       mandatory  sqlpl      nt_intel nt_alpha nt_ppc os2
+pgm/tplrun                          mandatory  sqlpl      -nt_intel -nt_alpha -nt_ppc -os2
+pgm/tplrun.exe                      mandatory  sqlpl      nt_intel nt_alpha nt_ppc os2
+pgm/sqlpl                           mandatory  sqlpl      -nt_intel -nt_alpha -nt_ppc -os2
+pgm/sqlpl.exe                       mandatory  sqlpl      nt_intel nt_alpha nt_ppc os2
+pgm/sql_run                         mandatory  sqlpl      -nt_intel -nt_alpha -nt_ppc -os2
+
+#       audit
+
+base                                include    audit
+bin/xaudit                          mandatory  audit      -nt_intel -nt_alpha -nt_ppc -os2
+bin/xaudit.exe                      mandatory  audit      nt_intel nt_alpha nt_ppc os2
+pgm/audit                           mandatory  audit      -nt_intel -nt_alpha -nt_ppc -os2
+pgm/audit.exe                       mandatory  audit      nt_intel nt_alpha nt_ppc os2
+pgm/sql_run                         mandatory  audit      -nt_intel -nt_alpha -nt_ppc -os2
+
+#       demos
+
+demo/c.m                            optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/cob.m                          optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/m.m                            optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/x_demo.exe                     optional   demo       nt_intel nt_alpha nt_ppc
+demo/Setup/deu/x_setup              optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/Setup/deu/x_setup.exe          optional   demo       nt_intel nt_alpha nt_ppc
+demo/Setup/deu/DDEMO.drp            optional   demo
+demo/Setup/deu/DDEMO.ins            optional   demo
+demo/Setup/deu/DU00.drp             optional   demo
+demo/Setup/deu/DU00.ins             optional   demo
+demo/Setup/deu/DU10.drp             optional   demo
+demo/Setup/deu/DU10.ins             optional   demo
+demo/Setup/deu/DU20.drp             optional   demo
+demo/Setup/deu/DU20.ins             optional   demo
+demo/Setup/deu/DUSER.drp            optional   demo
+demo/Setup/deu/DUSER.ins            optional   demo
+demo/Setup/deu/DUDEMO.drp           optional   demo
+demo/Setup/deu/DUDEMO.ins           optional   demo
+demo/Setup/deu/setDEMO.upd          optional   demo
+demo/Setup/deu/set.upd              optional   demo
+demo/Setup/deu/set00.upd            optional   demo
+demo/Setup/deu/set10.upd            optional   demo
+demo/Setup/deu/set20.upd            optional   demo
+demo/Setup/deu/data/ANFR.001        optional   demo
+demo/Setup/deu/data/ANFR.002        optional   demo
+demo/Setup/deu/data/ANFR.003        optional   demo
+demo/Setup/deu/data/ANFR.004        optional   demo
+demo/Setup/deu/data/ANFR.005        optional   demo
+demo/Setup/deu/data/ANFR.006        optional   demo
+demo/Setup/deu/data/ARTIKEL.DAT     optional   demo
+demo/Setup/deu/data/BDETAILS.DAT    optional   demo
+demo/Setup/deu/data/BEME.DAT        optional   demo
+demo/Setup/deu/data/BESTELLU.DAT    optional   demo
+demo/Setup/deu/data/BESC.001        optional   demo
+demo/Setup/deu/data/BESC.002        optional   demo
+demo/Setup/deu/data/BESC.003        optional   demo
+demo/Setup/deu/data/BESC.004        optional   demo
+demo/Setup/deu/data/BESC.005        optional   demo
+demo/Setup/deu/data/BESC.006        optional   demo
+demo/Setup/deu/data/BESC.007        optional   demo
+demo/Setup/deu/data/BESC.008        optional   demo
+demo/Setup/deu/data/KUNDEN.DAT      optional   demo
+demo/Setup/deu/data/LIEFERAN.DAT    optional   demo
+demo/Setup/deu/data/OBJECTS.QP      optional   demo
+demo/Setup/deu/data/OBJDESC.QP      optional   demo
+demo/Setup/deu/data/hot10.dsc       optional   demo
+demo/Setup/deu/data/hot30.dsc       optional   demo
+demo/Setup/deu/data/hot60.dsc       optional   demo
+demo/Setup/deu/data/hot90.dsc       optional   demo
+demo/Setup/eng/x_setup              optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/Setup/eng/x_setup.exe          optional   demo       nt_intel nt_alpha nt_ppc
+demo/Setup/eng/EDEMO.drp            optional   demo
+demo/Setup/eng/EDEMO.ins            optional   demo
+demo/Setup/eng/EU00.drp             optional   demo
+demo/Setup/eng/EU00.ins             optional   demo
+demo/Setup/eng/EU10.drp             optional   demo
+demo/Setup/eng/EU10.ins             optional   demo
+demo/Setup/eng/EU20.drp             optional   demo
+demo/Setup/eng/EU20.ins             optional   demo
+demo/Setup/eng/EUSER.drp            optional   demo
+demo/Setup/eng/EUSER.ins            optional   demo
+demo/Setup/eng/EUEDEMO.drp          optional   demo
+demo/Setup/eng/EUEDEMO.ins          optional   demo
+demo/Setup/eng/esetEDEMO.upd        optional   demo
+demo/Setup/eng/eset.upd             optional   demo
+demo/Setup/eng/eset00.upd           optional   demo
+demo/Setup/eng/eset10.upd           optional   demo
+demo/Setup/eng/eset20.upd           optional   demo
+demo/Setup/eng/data/CUSTOMER.DAT    optional   demo
+demo/Setup/eng/data/DESC.001        optional   demo
+demo/Setup/eng/data/DESC.002        optional   demo
+demo/Setup/eng/data/DESC.003        optional   demo
+demo/Setup/eng/data/DESC.004        optional   demo
+demo/Setup/eng/data/DESC.005        optional   demo
+demo/Setup/eng/data/DESC.006        optional   demo
+demo/Setup/eng/data/DESC.007        optional   demo
+demo/Setup/eng/data/DESC.008        optional   demo
+demo/Setup/eng/data/NOTE.DAT        optional   demo
+demo/Setup/eng/data/OBJECTS.QP      optional   demo
+demo/Setup/eng/data/OBJDESC.QP      optional   demo
+demo/Setup/eng/data/ODETAILS.DAT    optional   demo
+demo/Setup/eng/data/ORDERS.DAT      optional   demo
+demo/Setup/eng/data/PRODUCTS.DAT    optional   demo
+demo/Setup/eng/data/REQUEST.001     optional   demo
+demo/Setup/eng/data/REQUEST.002     optional   demo
+demo/Setup/eng/data/REQUEST.003     optional   demo
+demo/Setup/eng/data/REQUEST.004     optional   demo
+demo/Setup/eng/data/REQUEST.005     optional   demo
+demo/Setup/eng/data/REQUEST.006     optional   demo
+demo/Setup/eng/data/SUPPLIER.DAT    optional   demo
+demo/Setup/eng/data/ehot10.dsc      optional   demo
+demo/Setup/eng/data/ehot30.dsc      optional   demo
+demo/Setup/eng/data/ehot60.dsc      optional   demo
+demo/Setup/eng/data/ehot90.dsc      optional   demo
+demo/Setup/Pictures/PHOT01.BMP      optional   demo
+demo/Setup/Pictures/PHOT02.BMP      optional   demo
+demo/Setup/Pictures/PHOT03.BMP      optional   demo
+demo/Setup/Pictures/PHOT04.BMP      optional   demo
+demo/Setup/Pictures/PHOT05.BMP      optional   demo
+demo/Setup/Pictures/PHOT06.BMP      optional   demo
+demo/Setup/Pictures/PHOT07.BMP      optional   demo
+demo/Setup/Pictures/PHOT08.BMP      optional   demo
+demo/Setup/Pictures/PHOT09.BMP      optional   demo
+demo/Setup/Pictures/PHOT10.BMP      optional   demo
+demo/Setup/Pictures/PHOT11.BMP      optional   demo
+demo/Setup/Pictures/PHOT12.BMP      optional   demo
+demo/Setup/Pictures/PHOT13.BMP      optional   demo
+demo/Setup/Pictures/PHOT14.BMP      optional   demo
+demo/Setup/Pictures/PHOTO.DAT       optional   demo
+demo/Setup/Pictures/PIC.001         optional   demo
+demo/Setup/Pictures/PIC.002         optional   demo
+demo/Setup/Pictures/PIC.003         optional   demo
+demo/Setup/Pictures/PIC.004         optional   demo
+demo/Setup/Pictures/PIC.005         optional   demo
+demo/Setup/Pictures/PIC.006         optional   demo
+demo/Setup/Pictures/PIC.007         optional   demo
+demo/Setup/Pictures/PIC.008         optional   demo
+demo/deu/README.txt                 optional   demo       -os2
+demo/deu/README.INF                 optional   demo       os2
+demo/deu/x_demo                     optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/deu/x_demo.cmd                 optional   demo       os2
+demo/deu/Precomp/C/array.cpc        optional   demo
+demo/deu/Precomp/C/dyn1.cpc         optional   demo
+demo/deu/Precomp/C/dyn2.cpc         optional   demo
+demo/deu/Precomp/C/gener.cpc        optional   demo
+demo/deu/Precomp/C/hbl.cpc          optional   demo
+#demo/deu/Precomp/C/immed.cpc        optional   demo
+#demo/deu/Precomp/C/macro.cpc        optional   demo
+demo/deu/Precomp/C/prep.cpc         optional   demo
+demo/deu/Precomp/C/pcdemo.mak       optional   demo       nt_intel nt_alpha nt_ppc os2
+demo/deu/Precomp/COBOL/desc.cobpc   optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/deu/Precomp/COBOL/hbl.cobpc    optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/deu/Precomp/COBOL/desc.pco     optional   demo       nt_intel nt_alpha nt_ppc os2
+demo/deu/Precomp/COBOL/hbl.pco      optional   demo       nt_intel nt_alpha nt_ppc os2
+demo/deu/Precomp/COBOL/pcdemo.mak   optional   demo       nt_intel nt_alpha nt_ppc os2
+demo/deu/ODBC/Makefile              optional   demo       -nt_intel -nt_alpha -nt_ppc
+demo/deu/ODBC/sqlexamp.c            optional   demo       -nt_intel -nt_alpha -nt_ppc
+demo/deu/ODBC/sqladhoc.c            optional   demo       -nt_intel -nt_alpha -nt_ppc
+demo/deu/ODBC/Archive/ADD.FRM                   optional   demo       nt_intel
+demo/deu/ODBC/Archive/ADD.FRX                   optional   demo       nt_intel
+demo/deu/ODBC/Archive/ARCHIVE.EXE               optional   demo       nt_intel
+demo/deu/ODBC/Archive/ARCHIVE.FRM               optional   demo       nt_intel
+demo/deu/ODBC/Archive/ARCHIVE.FRX               optional   demo       nt_intel
+demo/deu/ODBC/Archive/ARCHIVE.VBP               optional   demo       nt_intel
+demo/deu/ODBC/Archive/ARCHIVES.FRM              optional   demo       nt_intel
+demo/deu/ODBC/Archive/ARCHIVES.FRX              optional   demo       nt_intel
+demo/deu/ODBC/Archive/EXTRACT.FRM               optional   demo       nt_intel
+demo/deu/ODBC/Archive/EXTRACT.FRX               optional   demo       nt_intel
+demo/deu/ODBC/Archive/FILES.FRM                 optional   demo       nt_intel
+demo/deu/ODBC/Archive/FILES.FRX                 optional   demo       nt_intel
+demo/deu/ODBC/Archive/FOLDER(CLOSE).BMP         optional   demo       nt_intel
+demo/deu/ODBC/Archive/FOLDER(CLOSE).ICO         optional   demo       nt_intel
+demo/deu/ODBC/Archive/FOLDER(OPEN).BMP          optional   demo       nt_intel
+demo/deu/ODBC/Archive/FOLDER(OPEN).ICO          optional   demo       nt_intel
+demo/deu/ODBC/Archive/FOLDERS(CLOSE).ICO        optional   demo       nt_intel
+demo/deu/ODBC/Archive/GLOBAL.BAS                optional   demo       nt_intel
+demo/deu/ODBC/Archive/INFO.FRM                  optional   demo       nt_intel
+demo/deu/ODBC/Archive/INFO.FRX                  optional   demo       nt_intel
+demo/deu/ODBC/Archive/MAIN.BAS                  optional   demo       nt_intel
+demo/deu/ODBC/Archive/MDI.FRM                   optional   demo       nt_intel
+demo/deu/ODBC/Archive/MDI.FRX                   optional   demo       nt_intel
+demo/deu/ODBC/Foto/FOTOS.EXE        optional   demo       nt_intel
+demo/deu/ODBC/Foto/FOTOS.FRM        optional   demo       nt_intel
+demo/deu/ODBC/Foto/FOTOS.FRX        optional   demo       nt_intel
+demo/deu/ODBC/Foto/FOTOS.VBP        optional   demo       nt_intel
+demo/deu/ODBC/Simple/ODBC.EXE       optional   demo       nt_intel
+demo/deu/ODBC/Simple/ODBC.FRM       optional   demo       nt_intel
+demo/deu/ODBC/Simple/ODBC.FRX       optional   demo       nt_intel
+demo/deu/ODBC/Simple/ODBC.VBP       optional   demo       nt_intel
+demo/deu/ODBC/Simple/MSSCCPRJ.SCC   optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/ANFRAGEN.FRM             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/ANFRAGEN.FRX             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/ARTIKEL.FRM              optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/ARTIKEL.FRX              optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/BESTELL.FRM              optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/BESTELL.FRX              optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/DEMO.BAS                 optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/DEMO.FRM                 optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/DEMO.FRX                 optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/DEMO.ICO                 optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/DEMO.VBP                 optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/ERGEBNIS.FRM             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/ERGEBNIS.FRX             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/KATEGORI.FRM             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/KATEGORI.FRX             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/KUNDEN.FRM               optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/KUNDEN.FRX               optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/LIEFERAN.FRM             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/LIEFERAN.FRX             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/LISTE.FRM                optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/LISTE.FRX                optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/MSSCCPRJ.SCC             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/NORDWIND.EXE             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/PERSONAL.FRM             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/PERSONAL.FRX             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/SAG16.ICO                optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/SQL.FRM                  optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/SQL.FRX                  optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/STATUS.BAS               optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/STATUS.FRM               optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/STATUS.FRX               optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/UMSATZ.FRM               optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/UMSATZ.FRX               optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/VERSANDF.FRM             optional   demo       nt_intel
+demo/deu/ODBC/Nordwind/VERSANDF.FRX             optional   demo       nt_intel
+demo/deu/Load/dload1.loa            optional   demo
+demo/deu/Load/dload2.loa            optional   demo
+demo/eng/EREADME.txt                optional   demo       -os2
+demo/eng/EREADME.INF                optional   demo       os2
+demo/eng/x_edemo                    optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/eng/x_edemo.cmd                optional   demo       os2
+demo/eng/Precomp/C/earray.cpc       optional   demo
+demo/eng/Precomp/C/edyn1.cpc        optional   demo
+demo/eng/Precomp/C/edyn2.cpc        optional   demo
+demo/eng/Precomp/C/egener.cpc       optional   demo
+demo/eng/Precomp/C/ehbl.cpc         optional   demo
+#demo/eng/Precomp/C/eimmed.cpc       optional   demo
+#demo/eng/Precomp/C/emacro.cpc       optional   demo
+demo/eng/Precomp/C/eprep.cpc        optional   demo
+demo/eng/Precomp/C/pcdemo.mak       optional   demo       nt_intel nt_alpha nt_ppc os2
+demo/eng/Precomp/COBOL/edesc.cobpc  optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/eng/Precomp/COBOL/ehbl.cobpc   optional   demo       -nt_intel -nt_alpha -nt_ppc -os2
+demo/eng/Precomp/COBOL/edesc.pco    optional   demo       nt_intel nt_alpha nt_ppc os2
+demo/eng/Precomp/COBOL/ehbl.pco     optional   demo       nt_intel nt_alpha nt_ppc os2
+demo/eng/Precomp/COBOL/pcdemo.mak   optional   demo       nt_intel nt_alpha nt_ppc os2
+demo/eng/Load/eload1.loa            optional   demo
+demo/eng/Load/eload2.loa            optional   demo
+demo/eng/ODBC/Makefile              optional   demo       -nt_intel -nt_alpha -nt_ppc
+demo/eng/ODBC/sqlexamp.c            optional   demo       -nt_intel -nt_alpha -nt_ppc
+demo/eng/ODBC/sqladhoc.c            optional   demo       -nt_intel -nt_alpha -nt_ppc
+demo/eng/ODBC/Archive/ADD.FRM                   optional   demo       nt_intel
+demo/eng/ODBC/Archive/ADD.FRX                   optional   demo       nt_intel
+demo/eng/ODBC/Archive/ARCHIVE.EXE               optional   demo       nt_intel
+demo/eng/ODBC/Archive/ARCHIVE.FRM               optional   demo       nt_intel
+demo/eng/ODBC/Archive/ARCHIVE.FRX               optional   demo       nt_intel
+demo/eng/ODBC/Archive/ARCHIVE.VBP               optional   demo       nt_intel
+demo/eng/ODBC/Archive/ARCHIVES.FRM              optional   demo       nt_intel
+demo/eng/ODBC/Archive/ARCHIVES.FRX              optional   demo       nt_intel
+demo/eng/ODBC/Archive/EXTRACT.FRM               optional   demo       nt_intel
+demo/eng/ODBC/Archive/EXTRACT.FRX               optional   demo       nt_intel
+demo/eng/ODBC/Archive/FILES.FRM                 optional   demo       nt_intel
+demo/eng/ODBC/Archive/FILES.FRX                 optional   demo       nt_intel
+demo/eng/ODBC/Archive/FOLDER(CLOSE).BMP         optional   demo       nt_intel
+demo/eng/ODBC/Archive/FOLDER(CLOSE).ICO         optional   demo       nt_intel
+demo/eng/ODBC/Archive/FOLDER(OPEN).BMP          optional   demo       nt_intel
+demo/eng/ODBC/Archive/FOLDER(OPEN).ICO          optional   demo       nt_intel
+demo/eng/ODBC/Archive/FOLDERS(CLOSE).ICO        optional   demo       nt_intel
+demo/eng/ODBC/Archive/GLOBAL.BAS                optional   demo       nt_intel
+demo/eng/ODBC/Archive/INFO.FRM                  optional   demo       nt_intel
+demo/eng/ODBC/Archive/INFO.FRX                  optional   demo       nt_intel
+demo/eng/ODBC/Archive/MAIN.BAS                  optional   demo       nt_intel
+demo/eng/ODBC/Archive/MDI.FRM                   optional   demo       nt_intel
+demo/eng/ODBC/Archive/MDI.FRX                   optional   demo       nt_intel
+demo/eng/ODBC/Photo/PHOTOS.EXE      optional   demo       nt_intel
+demo/eng/ODBC/Photo/PHOTOS.FRM      optional   demo       nt_intel
+demo/eng/ODBC/Photo/PHOTOS.FRX      optional   demo       nt_intel
+demo/eng/ODBC/Photo/PHOTOS.VBP      optional   demo       nt_intel
+demo/eng/ODBC/Simple/ODBC.EXE       optional   demo       nt_intel
+demo/eng/ODBC/Simple/ODBC.FRM       optional   demo       nt_intel
+demo/eng/ODBC/Simple/ODBC.FRX       optional   demo       nt_intel
+demo/eng/ODBC/Simple/ODBC.VBP       optional   demo       nt_intel
+demo/eng/ODBC/Simple/MSSCCPRJ.SCC   optional   demo       nt_intel
+demo/eng/ODBC/Northwind/CATEGORIES.FRM          optional   demo       nt_intel
+demo/eng/ODBC/Northwind/CATEGORIES.FRX          optional   demo       nt_intel
+demo/eng/ODBC/Northwind/CUSTOMERS.FRM           optional   demo       nt_intel
+demo/eng/ODBC/Northwind/CUSTOMERS.FRX           optional   demo       nt_intel
+demo/eng/ODBC/Northwind/DEMO.BAS                optional   demo       nt_intel
+demo/eng/ODBC/Northwind/DEMO.FRM                optional   demo       nt_intel
+demo/eng/ODBC/Northwind/DEMO.FRX                optional   demo       nt_intel
+demo/eng/ODBC/Northwind/DEMO.ICO                optional   demo       nt_intel
+demo/eng/ODBC/Northwind/DEMO.VBP                optional   demo       nt_intel
+demo/eng/ODBC/Northwind/EMPLOYEES.FRM           optional   demo       nt_intel
+demo/eng/ODBC/Northwind/EMPLOYEES.FRX           optional   demo       nt_intel
+demo/eng/ODBC/Northwind/LIST.FRM                optional   demo       nt_intel
+demo/eng/ODBC/Northwind/LIST.FRX                optional   demo       nt_intel
+demo/eng/ODBC/Northwind/MSSCCPRJ.SCC            optional   demo       nt_intel
+demo/eng/ODBC/Northwind/NORTHWIND.EXE           optional   demo       nt_intel
+demo/eng/ODBC/Northwind/ORDERS.FRM              optional   demo       nt_intel
+demo/eng/ODBC/Northwind/ORDERS.FRX              optional   demo       nt_intel
+demo/eng/ODBC/Northwind/PRODUCTS.FRM            optional   demo       nt_intel
+demo/eng/ODBC/Northwind/PRODUCTS.FRX            optional   demo       nt_intel
+demo/eng/ODBC/Northwind/REQUESTS.FRM            optional   demo       nt_intel
+demo/eng/ODBC/Northwind/REQUESTS.FRX            optional   demo       nt_intel
+demo/eng/ODBC/Northwind/RESULT.FRM              optional   demo       nt_intel
+demo/eng/ODBC/Northwind/RESULT.FRX              optional   demo       nt_intel
+demo/eng/ODBC/Northwind/SAG16.ICO               optional   demo       nt_intel
+demo/eng/ODBC/Northwind/SALES.FRM               optional   demo       nt_intel
+demo/eng/ODBC/Northwind/SALES.FRX               optional   demo       nt_intel
+demo/eng/ODBC/Northwind/SHIPPERS.FRX            optional   demo       nt_intel
+demo/eng/ODBC/Northwind/SQL.FRM                 optional   demo       nt_intel
+demo/eng/ODBC/Northwind/SQL.FRX                 optional   demo       nt_intel
+demo/eng/ODBC/Northwind/STATUS.BAS              optional   demo       nt_intel
+demo/eng/ODBC/Northwind/STATUS.FRM              optional   demo       nt_intel
+demo/eng/ODBC/Northwind/STATUS.FRX              optional   demo       nt_intel
+demo/eng/ODBC/Northwind/SUPPLIERS.FRM           optional   demo       nt_intel
+demo/eng/ODBC/Northwind/SUPPLIERS.FRX           optional   demo       nt_intel
+Windows/System/DAO3032.DLL 		        optional   demo       nt_intel
+Windows/System/DBGRID32.OCX		        optional   demo       nt_intel
+Windows/System/DBLIST32.OCX		        optional   demo       nt_intel
+Windows/System/GRAPH32.OCX 		        optional   demo       nt_intel
+Windows/System/GRDKRN32.DLL		        optional   demo       nt_intel
+Windows/System/GSW32.EXE   		        optional   demo       nt_intel
+Windows/System/GSWDLL32.DLL		        optional   demo       nt_intel
+Windows/System/MFC40.DLL   		        optional   demo       nt_intel
+Windows/System/MFC40LOC.DLL		        optional   demo       nt_intel
+Windows/System/MSJINT32.DLL		        optional   demo       nt_intel
+Windows/System/MSJT3032.DLL		        optional   demo       nt_intel
+Windows/System/MSJTER32.DLL		        optional   demo       nt_intel
+Windows/System/MSRD2X32.DLL		        optional   demo       nt_intel
+Windows/System/MSVCRT20.DLL		        optional   demo       nt_intel
+Windows/System/MSVCRT40.DLL		        optional   demo       nt_intel
+Windows/System/MSWNG300.DLL		        optional   demo       nt_intel
+Windows/System/ODBCJI32.DLL		        optional   demo       nt_intel
+Windows/System/ODBCJT32.DLL		        optional   demo       nt_intel
+Windows/System/ODBCTL32.DLL		        optional   demo       nt_intel
+Windows/System/OLEPRO32.DLL		        optional   demo       nt_intel
+Windows/System/VB40032.DLL 		        optional   demo       nt_intel
+Windows/System/VB4DE32.DLL 		        optional   demo       nt_intel
+Windows/System/VBAJET32.DLL		        optional   demo       nt_intel
+Windows/System/VBAR2232.DLL		        optional   demo       nt_intel
+Windows/System/VBDB32.DLL  		        optional   demo       nt_intel
+Windows/System/VEN2232.OLB 		        optional   demo       nt_intel
+dll/sqlrexx.dll                     optional   demo       os2
+
+#       miscellaneous (analyze tools)
+
+bin/x_look                          mandatory  analyze    -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_wizard                        mandatory  analyze    -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_wizard.exe                    mandatory  analyze    nt_intel nt_alpha nt_ppc os2
+bin/x_wiztrc                        mandatory  analyze    -nt_intel -nt_alpha -nt_ppc -os2
+bin/x_wiztrc.exe                    mandatory  analyze    nt_intel nt_alpha nt_ppc os2
+bin/kernprot                        mandatory  analyze    -nt_intel -nt_alpha -nt_ppc -os2
+#bin/kernprt.cmd                     mandatory  analyze    -nt_intel -nt_alpha -nt_ppc -os2
+misc/netvault.txt                   mandatory  analyze    nt_intel nt_alpha nt_ppc -os2
+misc/x_watch                        mandatory  analyze    -nt_intel -nt_alpha -nt_ppc -os2
+misc/x_wiz.txt                      mandatory  analyze
+misc/patchb                         mandatory  analyze    -nt_intel -nt_alpha -nt_ppc -os2
+misc/bgrep                          mandatory  analyze    -nt_intel -nt_alpha -nt_ppc -os2
+misc/updcol                         mandatory  analyze    -nt_intel -nt_alpha -nt_ppc -os2
+misc/updcol.exe                     mandatory  analyze    nt_intel nt_alpha nt_ppc
+misc/get_page                       mandatory  analyze    -nt_intel -nt_alpha -nt_ppc
+misc/get_page.exe                   mandatory  analyze    nt_intel nt_alpha nt_ppc
+
+# Tcl
+
+tcl/adasql.tcl                      mandatory  tcl        lnx
+tcl/bitmaps/bulb.xbm                mandatory  tcl        lnx
+tcl/bitmaps/light.xbm               mandatory  tcl        lnx
+tcl/bitmaps/panel.gif               mandatory  tcl        lnx
+tcl/bitmaps/ring.xbm                mandatory  tcl        lnx
+tcl/bitmaps/sag-logo.xbm            mandatory  tcl        lnx
+tcl/bitmaps/sag.xbm                 mandatory  tcl        lnx
+tcl/bitmaps/shade.xbm               mandatory  tcl        lnx
+tcl/bitmaps/shine.xbm               mandatory  tcl        lnx
+tcl/connect.tcl                     mandatory  tcl        lnx
+tcl/filesel.tcl                     mandatory  tcl        lnx
+tcl/help.tcl                        mandatory  tcl        lnx
+tcl/htmllib.tcl                     mandatory  tcl        lnx
+tcl/infoSheet.tcl                   mandatory  tcl        lnx
+tcl/manuals/adabastcl.html          mandatory  tcl        lnx
+tcl/manuals/fotos.html              mandatory  tcl        lnx
+tcl/manuals/panel.html              mandatory  tcl        lnx
+tcl/manuals/tkquery.html            mandatory  tcl        lnx
+tcl/pkgIndex.tcl                    mandatory  tcl        lnx
+tcl/sqlsh.tcl                       mandatory  tcl        lnx
+tcl/tclIndex                        mandatory  tcl        lnx
+bin/adabastclsh                     mandatory  tcl        lnx
+bin/adabaswish                      mandatory  tcl        lnx
+bin/fotos                           mandatory  tcl        lnx
+bin/panel                           mandatory  tcl        lnx
+bin/tclsh7.5                        mandatory  tcl        lnx
+bin/tkquery                         mandatory  tcl        lnx
+bin/tkuser                          mandatory  tcl        lnx
+bin/wish4.1                         mandatory  tcl        lnx
+lib/Adabastcl.so                    mandatory  tcl        lnx
+lib/libtcl7.5.a                     mandatory  tcl        lnx
+lib/libtk4.1.a                      mandatory  tcl        lnx
+lib/pkgIndex.tcl                    mandatory  tcl        lnx
+lib/tcl7.5/init.tcl                 mandatory  tcl        lnx
+lib/tcl7.5/ldAout.tcl               mandatory  tcl        lnx
+lib/tcl7.5/parray.tcl               mandatory  tcl        lnx
+lib/tcl7.5/tclAppInit.c             mandatory  tcl        lnx
+lib/tcl7.5/tclIndex                 mandatory  tcl        lnx
+lib/tk4.1/bgerror.tcl               mandatory  tcl        lnx
+lib/tk4.1/button.tcl                mandatory  tcl        lnx
+lib/tk4.1/console.tcl               mandatory  tcl        lnx
+lib/tk4.1/dialog.tcl                mandatory  tcl        lnx
+lib/tk4.1/entry.tcl                 mandatory  tcl        lnx
+lib/tk4.1/focus.tcl                 mandatory  tcl        lnx
+lib/tk4.1/listbox.tcl               mandatory  tcl        lnx
+lib/tk4.1/menu.tcl                  mandatory  tcl        lnx
+lib/tk4.1/obsolete.tcl              mandatory  tcl        lnx
+lib/tk4.1/optMenu.tcl               mandatory  tcl        lnx
+lib/tk4.1/palette.tcl               mandatory  tcl        lnx
+lib/tk4.1/prolog.ps                 mandatory  tcl        lnx
+lib/tk4.1/scale.tcl                 mandatory  tcl        lnx
+lib/tk4.1/scrlbar.tcl               mandatory  tcl        lnx
+lib/tk4.1/tclIndex                  mandatory  tcl        lnx
+lib/tk4.1/tearoff.tcl               mandatory  tcl        lnx
+lib/tk4.1/text.tcl                  mandatory  tcl        lnx
+lib/tk4.1/tk.tcl                    mandatory  tcl        lnx
+lib/tk4.1/tkAppInit.c               mandatory  tcl        lnx
+
+#       WebDB
+
+WebDB/webdb.ini                     mandatory  webdb
+WebDB/dbload.sh                     mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/dbload.bat                    mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/script.ini                    mandatory  webdb      -nt_intel -nt_alpha -nt_ppc -os2
+WebDB/install.htm                   mandatory  webdb
+WebDB/default.htm                   mandatory  webdb
+WebDB/mime.typ                      mandatory  webdb
+WebDB/load/load.sh                  mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/load/load.bat                 mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/load/deadm.ddl                mandatory  webdb
+WebDB/load/fsindb.ddl               mandatory  webdb
+WebDB/html/webdb.htm                mandatory  webdb
+WebDB/html/dea.htm                  mandatory  webdb
+WebDB/html/deacrea.htm              mandatory  webdb
+WebDB/html/deadel.htm               mandatory  webdb
+WebDB/html/genpg.htm                mandatory  webdb
+WebDB/html/genpg.txt                mandatory  webdb
+WebDB/html/icons/greensta.gif       mandatory  webdb
+WebDB/html/icons/hilp.gif           mandatory  webdb
+WebDB/html/icons/linecolo.gif       mandatory  webdb
+WebDB/html/icons/webdblog.gif       mandatory  webdb
+WebDB/html/icons/back.gif           mandatory  webdb
+WebDB/html/icons/dir.gif            mandatory  webdb
+WebDB/html/icons/dir.gif            mandatory  webdb
+WebDB/html/icons/saglogo.gif        mandatory  webdb
+WebDB/html/icons/text.gif           mandatory  webdb
+WebDB/html/icons/unknown.gif        mandatory  webdb
+WebDB/html/wque.htm                 mandatory  webdb
+WebDB/html/insertdb.hti             mandatory  webdb
+WebDB/html/insertfs.hti             mandatory  webdb
+WebDB/html/webdbdoc.htm             mandatory  webdb
+WebDB/cgi-bin/dbcat.exe             mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/dbcpin.exe            mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/dbcpout.exe           mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/dbls.exe              mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/dbmkdir.exe           mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/dbrm.exe              mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/dbrmdir.exe           mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/dbstat.exe            mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/deacrea.exe           mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/deaprop.exe           mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/deaconv.exe           mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/deadel.exe            mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/genpg.exe             mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/wque.exe              mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/indb.exe              mandatory  webdb      nt_intel nt_alpha nt_ppc
+WebDB/cgi-bin/dbcat                 mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/dbcpin                mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/dbcpout               mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/dbls                  mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/dbmkdir               mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/dbrm                  mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/dbrmdir               mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/dbstat                mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/deacrea               mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/deaprop               mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/deaconv               mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/deadel                mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/genpg                 mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/wque                  mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+WebDB/cgi-bin/indb                  mandatory  webdb      -nt_intel -nt_alpha -nt_ppc
+
+#       AdaBasic
+
+#ODBC                                component  adabasic
+AdaBasic/abcdll.dll                 mandatory  adabasic   nt_intel
+AdaBasic/abcdeu.dll                 mandatory  adabasic   nt_intel
+AdaBasic/abceng.dll                 mandatory  adabasic   nt_intel
+AdaBasic/abcaddin.dll               mandatory  adabasic   nt_intel
+AdaBasic/abcconn.dll                mandatory  adabasic   nt_intel
+AdaBasic/awb.exe                    mandatory  adabasic   nt_intel
+AdaBasic/regsvr32.exe               mandatory  adabasic   nt_intel
+Help/adabasic.hlp                   mandatory  adabasic   nt_intel
+pgm/sqluser.dll                     mandatory  adabasic   nt_intel
+
+
+#       Domain
+
+ODBC                                component  domain
+Domain/DOMAIN.EXE                   mandatory  domain    nt_intel
+Domain/MSGDEU.TAB                   mandatory  domain    nt_intel
+Domain/MSGENG.TAB                   mandatory  domain    nt_intel
+Help/DO62DEU.HLP                    mandatory  domain    nt_intel
+Help/DO62ENG.HLP                    mandatory  domain    nt_intel
+Windows/System16/CTL3DV2.DLL        mandatory  domain    nt_intel
+Windows/System16/MHRUN400.DLL       mandatory  domain    nt_intel
+Windows/System16/VBRUN300.DLL       mandatory  domain    nt_intel
+Windows/System16/CMDIALOG.VBX       mandatory  domain    nt_intel
+Windows/System16/MHCB200.VBX        mandatory  domain    nt_intel
+Windows/System16/MHSR200.VBX        mandatory  domain    nt_intel
+Windows/System16/MHIV200.VBX        mandatory  domain    nt_intel
+Windows/System16/MHGLBL.VBX         mandatory  domain    nt_intel
+Windows/System16/MHGKEY.VBX         mandatory  domain    nt_intel
+Windows/System16/MHGLBX.VBX         mandatory  domain    nt_intel
+Windows/System16/MHGMEN.VBX         mandatory  domain    nt_intel
+Windows/System16/MHGTXT.VBX         mandatory  domain    nt_intel
+Windows/System16/MHTAB.VBX          mandatory  domain    nt_intel
+Windows/System16/MHTIP.VBX          mandatory  domain    nt_intel
+Windows/System16/PICCLIP.VBX        mandatory  domain    nt_intel
+Windows/System16/SPIN.VBX           mandatory  domain    nt_intel
+Windows/System16/SPREAD20.VBX       mandatory  domain    nt_intel
+Windows/System16/SS3D2.VBX          mandatory  domain    nt_intel
+Windows/System16/THREED.VBX         mandatory  domain    nt_intel
+
+
+#       QueryPl
+
+ODBC                                component  querypl
+QueryPl/QUERYPL.EXE                 mandatory  querypl    nt_intel
+QueryPl/QUERYPL.DLL                 mandatory  querypl    nt_intel
+QueryPl/QP627DEU.LNG                mandatory  querypl    nt_intel
+QueryPl/QP627ENG.LNG                mandatory  querypl    nt_intel
+QueryPl/QP627ENU.LNG                mandatory  querypl    nt_intel
+# 2 Zeilen auskommentiert, solange VDISTRIB das mit den Blanks noch nicht kann. 
+# Die folgenden beiden Dateinamen muessen 'von Hand' in die FILELIST kopiert werden.
+#"QueryPl/Macros/ADABAS D Excel 7.0 Connectivity.xla"     mandatory  querypl    nt_intel
+#"QueryPl/Macros/ADABAS D Word 7.0 Connectivity.dot"      mandatory  querypl    nt_intel
+QueryPl/Macros/Adabas5.xla          mandatory  querypl    nt_intel
+QueryPl/Macros/Adabas6.dot          mandatory  querypl    nt_intel
+QueryPl/Macros/Samples/Adabas7x.xls mandatory  querypl    nt_intel
+QueryPl/Macros/Samples/Adabas5x.xlm mandatory  querypl    nt_intel
+QueryPl/Macros/Samples/Adabas6x.dot mandatory  querypl    nt_intel
+QueryPl/Macros/Samples/Adabas7x.dot mandatory  querypl    nt_intel
+Help/QP627DEU.HLP                   mandatory  querypl    nt_intel
+Help/QP627ENG.HLP                   mandatory  querypl    nt_intel
+Help/QP627ENU.HLP                   mandatory  querypl    nt_intel
+Windows/System16/CTL3DV2.DLL        mandatory  querypl    nt_intel
+Windows/System16/MHRUN400.DLL       mandatory  querypl    nt_intel
+Windows/System16/VBRUN300.DLL       mandatory  querypl    nt_intel
+Windows/System16/CMDIALOG.VBX       mandatory  querypl    nt_intel
+Windows/System16/MHCB200.VBX        mandatory  querypl    nt_intel
+Windows/System16/MHGCMB.VBX         mandatory  querypl    nt_intel
+Windows/System16/MHGGRP.VBX         mandatory  querypl    nt_intel
+Windows/System16/MHGLBL.VBX         mandatory  querypl    nt_intel
+Windows/System16/MHGLBX.VBX         mandatory  querypl    nt_intel
+Windows/System16/MHGMEN.VBX         mandatory  querypl    nt_intel
+Windows/System16/MHGTXT.VBX         mandatory  querypl    nt_intel
+Windows/System16/MHTAB.VBX          mandatory  querypl    nt_intel
+Windows/System16/MHTIP.VBX          mandatory  querypl    nt_intel
+Windows/System16/MHTM200.VBX        mandatory  querypl    nt_intel
+Windows/System16/SPREAD20.VBX       mandatory  querypl    nt_intel
+Windows/System16/SS3D2.VBX          mandatory  querypl    nt_intel
+Windows/System16/THREED.VBX         mandatory  querypl    nt_intel
+
+#       AccessPl
+
+ODBC                                component  accesspl
+AccessPl/LiesMich.txt               mandatory  accesspl   nt_intel nt_alpha nt_ppc 
+AccessPl/ReadMe.txt                 mandatory  accesspl   nt_intel nt_alpha nt_ppc 
+AccessPl/2.0/AccessPl.mda           mandatory  accesspl   nt_intel nt_alpha nt_ppc 
+AccessPl/7.0/AccessPl.mda           mandatory  accesspl   nt_intel nt_alpha nt_ppc 
+Help/APDEU.HLP                      mandatory  accesspl   nt_intel nt_alpha nt_ppc 
+Help/APENG.HLP                      mandatory  accesspl   nt_intel nt_alpha nt_ppc 
+
+

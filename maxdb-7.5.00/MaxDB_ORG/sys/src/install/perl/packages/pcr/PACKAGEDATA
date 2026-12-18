@@ -1,0 +1,32 @@
+INTERFACE_VERSION = "0.1"
+PACKAGE_NAME = "PCR §PACKVERS"
+PACKAGE_VERSION = "0"
+SOFTWARE_VERSION = "§RELEASE"
+MODE = "§BIT"
+MIN_VERSION = "7.4.02.00"
+TYPE = "FULL"
+&if $OS == WIN32
+&if defined BIT64
+TEST_FILE = "runtime/§PACKVERS/pgm/pgm64/libpcr.dll"
+&else
+TEST_FILE = "runtime/§PACKVERS/pgm/libpcr.dll"
+&endif
+&else
+&if $OSSPEC == LINUX && $MACH == X86_64
+TEST_FILE = "runtime/§PACKVERS/lib/lib64/libpcr§SOEXT"
+&else
+TEST_FILE = "runtime/§PACKVERS/$LIB/libpcr§SOEXT"
+&endif
+&endif
+ALLOW_SKIP = "1"
+MAGIC_MODE = "64TO32"
+DEFAULT_USER = "sdb"
+DEFAULT_GROUP = "sdba"
+PART_OF = "Client,Server,Runtime For SAP AS,APO LiveCache,Development,C Precompiler,DB Instance"
+IS_TOP_OF = "Runtime For SAP AS"
+REQUIRE = "Base >= §RELEASE"
+FILELIST = "pcr.lst"
+SCRIPT = "instpcr"
+BUILD_STRING = "<SDB_SUBST:MAJOR_VERSION>.<SDB_SUBST:MINOR_VERSION>.<SDB_SUBST:FORMATED_CORRECTION_LEVEL> Build <SDB_SUBST:BUILD_NUMBER_EX_STRING>"
+MAKE_ID = "<SDB_SUBST:MAKEID>"
+DESC = "Precompiler Runtime Package Contains runtime libraries for applications created with the C/C++ Precompiler for Embedded SQL Can exist in multiple versions in the local installation directory"

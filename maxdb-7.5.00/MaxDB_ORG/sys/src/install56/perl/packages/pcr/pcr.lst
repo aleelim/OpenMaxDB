@@ -1,0 +1,26 @@
+&if $OS == WIN32
+runtime/§PACKVERS/bin/irconf.exe
+runtime/§PACKVERS/bin/irtrace.exe
+&if not defined BIT64
+runtime/§PACKVERS/pgm/libpcr.dll
+runtime/§PACKVERS/Support/Mapfiles/libpcr.map
+&if $_MSC_VER == 13
+runtime/§PACKVERS/symbols/libpcr.pdb
+&else
+runtime/§PACKVERS/symbols/libpcr.dbg
+&endif
+&else
+runtime/§PACKVERS/pgm/pgm64/libpcr.dll
+runtime/§PACKVERS/pgm/Support/Mapfiles/libpcr.map
+runtime/§PACKVERS/pgm/symbols/libpcr.pdb
+&endif
+&endif
+&if $OS == UNIX
+runtime/§PACKVERS/bin/irconf
+runtime/§PACKVERS/bin/irtrace
+&if $OSSPEC == LINUX && $MACH == X86_64
+runtime/§PACKVERS/lib/lib64/libpcr.$SOEXT
+&else
+runtime/§PACKVERS/$LIB/libpcr.$SOEXT
+&endif
+&endif

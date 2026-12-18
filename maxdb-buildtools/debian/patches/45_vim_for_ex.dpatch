@@ -1,0 +1,40 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 45_vim_for_ex.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Explictly call vim in batch mode instead of calling ex because nvi is
+## DP: used for ex via the alternatives mechanism it can fail if TERM is not
+## DP: set properly
+
+@DPATCH@
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/base/ptoc/pcomp/fixgram /tmp/dpep-work.3ZJ9pW/maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/fixgram
+--- ./sys/src/base/ptoc/pcomp/fixgram	2005-06-06 16:05:38.000000000 +0200
++++ /tmp/dpep-work.3ZJ9pW/maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/fixgram	2005-08-09 19:43:00.000000000 +0200
+@@ -1,5 +1,5 @@
+ #
+-ex y.tab.c << 'EOF'
++vim -e -s y.tab.c << 'EOF'
+ set noignorecase
+ set wrapscan
+ /yyval
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/base/ptoc/pcomp/fixtokens /tmp/dpep-work.3ZJ9pW/maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/fixtokens
+--- ./sys/src/base/ptoc/pcomp/fixtokens	2005-06-06 16:05:38.000000000 +0200
++++ /tmp/dpep-work.3ZJ9pW/maxdb-buildtools-562049/sys/src/base/ptoc/pcomp/fixtokens	2005-08-09 19:42:54.000000000 +0200
+@@ -3,7 +3,7 @@
+ #  tokens.i
+ #
+ cp $1 tokens.i
+-ex tokens.i << \!
++vim -e -s tokens.i << \!
+ set noignorecase
+ set wrapscan
+ 1d
+@@ -21,7 +21,7 @@
+ #  tokenstrings.c
+ #
+ cp $1 tokenstrings.c
+-ex tokenstrings.c << \!
++vim -e -s tokenstrings.c << \!
+ set noignorecase
+ set wrapscan
+ 1d

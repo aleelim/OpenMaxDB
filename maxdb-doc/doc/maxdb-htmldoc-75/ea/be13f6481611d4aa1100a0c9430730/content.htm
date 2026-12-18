@@ -1,0 +1,770 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:00 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="6F320422791BAD409515927B876A854C">
+
+<meta name="LOIO_GUID" content="EABE13F6481611D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Displaying the Data for All Database Parameters (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.UNIXName { }p.NoteParagraph2 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading1 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.NoteIcon2 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }span.Object { font-style:italic;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eabe13f6481611d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif">Displaying the Data for All
+
+Database Parameters</span>&nbsp;<A HREF="../../ea/be13f6481611d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You request all <A HREF="../../bd/5a028564adcb43b4259580bca22a7e/content.htm">database
+parameters</a> from the description file and the parameter file of the
+
+database instance (see also: <A HREF="../../f6/f856c9469c11d4aa1100a0c9430730/content.htm">Configuring Database
+Instances</a>).</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the reply is
+
+successful, the name of each database parameter </span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+&lt;parameter_name&gt;</span></span><span style='mso-ansi-language:EN-US'>,
+
+its data type </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+&lt;type&gt;</span></span><span style='mso-ansi-language:EN-US'> and its
+
+current value </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+&lt;value&gt;</span></span><span style='mso-ansi-language:EN-US'> are
+
+displayed. This is the value that is copied from the parameter file at the
+
+start of the session. If the parameter is not in it, the default value from
+
+the description file is displayed.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the server
+
+authorization <A HREF="../../05/36ca0845f111d4aa1100a0c9430730/content.htm">ParamRead</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>param_extgetall
+
+[&lt;property&gt;=&lt;value&gt;]</span></b></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>&lt;property&gt; Option</span></h4>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>By specifying <A HREF="../../ea/be13e3481611d4aa1100a0c9430730/content.htm">properties</a>
+
+you can restrict what is displayed. However, each property can only be
+
+specified once. If the same property is entered more than once, the value of
+
+the last entry is used.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>A parameter must
+
+correspond to the specified value in all specified properties (AND link).
+
+Several values for one property separated by commas are treated as
+
+OR-linked.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading1"><span style=
+
+'mso-ansi-language:EN-US'>Property</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading1"><span style='mso-ansi-language:EN-US'>Possible
+
+values</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>CASESENSITIVE</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>CHANGE</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>CLEAR</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>VOLUME</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>DISPLAYNAME</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Character string (may include spaces) displayed in place of the parameter name
+
+in the D</span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+atabase Manager </span></span><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US'>
+
+GUI</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>DYNAMIC</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>GROUP</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+GENERAL | EXTENDED | SUPPORT | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>INFO</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>INSTANCES</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'><A HREF="../../40/241d99f6a06340aa7456fd0be5e3de/content.htm">Database instance
+type</a>, </span><span class="ScreenOutput"><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+for which the parameter is relevant: <b>LVC | OLTP |
+
+ARCHIVE</b></span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+No entry: Parameter is generally valid</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>INTERN</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style=
+
+'mso-ansi-language:EN-US'>MANDATORY</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>MAX</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Maximum parameter value</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>MIN</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Minimum parameter value</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>MODIFY</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>OVERRIDE</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+YES | NO | HIGHER</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="175" valign="top" style=
+
+'width:131.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>VALUESET</span></p>
+
+</td>
+
+<td width="399" valign="top" style=
+
+'width:299.25pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+Permitted parameter value set</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteIcon2"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1026" src="../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><span style='mso-ansi-language:EN-US'>Log on to the
+
+Database Manager CLI as the operator </span><span class="ScreenOutput"><span
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+DBM</span></span><span style='mso-ansi-language:EN-US'> with the password
+
+</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+DBM</span></span><span style='mso-ansi-language:EN-US'>, create a connection
+
+to the database instance </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+myDB</span></span><span style='mso-ansi-language: EN-US'>, and display all
+
+parameters that can be changed <b>and</b> which are assigned to the group
+
+<span class="Object">General - General Database Parameters</span></span></p>
+
+
+
+<p class="NoteParagraph2"><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>dbmcli &ndash;u DBM,DBM
+
+&ndash;d myDB param_getextall CHANGE=YES GROUP=GENERAL</span></b></p>
+
+
+
+<p class="NoteParagraph2"><span style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="NoteParagraph2"><span style='mso-ansi-language:EN-US'>Log on to the
+
+Database Manager CLI as the operator </span><span class="ScreenOutput"><span
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+DBM</span></span><span style='mso-ansi-language:EN-US'> with the password
+
+</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+DBM</span></span><span style='mso-ansi-language:EN-US'>, create a connection
+
+to the database instance </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+myDB</span></span><span style='mso-ansi-language: EN-US'>, and display all
+
+parameters that are assigned to the group <span class="Object">General
+
+</span><i>&ndash;</i><span class="Object"> General Database Parameters</span>
+
+or to the group <i>Extended &ndash; Special Database
+
+Parameters.</i></span></p>
+
+
+
+<p class="NoteParagraph2"><b><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>dbmcli &ndash;u DBM,DBM
+
+&ndash;d myDB param_getextall GROUP=GENERAL,EXTENDED</span></b></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="UNIXName"><span style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>OK&lt;NL&gt;<br>
+
+&lt;</span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+parameter_name</span></span><b><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&gt;</span></b><span
+
+class="UNIXName"><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;type&gt;
+
+&lt;value&gt;&lt;NL&gt;<br>
+
+&lt;</span></span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+parameter_name</span></span><b><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&gt; </span></b><span
+
+class="UNIXName"><span style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;type&gt;
+
+&lt;value&gt;&lt;NL&gt;<br>
+
+...</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>In the event of
+
+errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

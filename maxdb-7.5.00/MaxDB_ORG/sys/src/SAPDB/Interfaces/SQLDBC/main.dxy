@@ -1,0 +1,210 @@
+/** \mainpage SQL Database Connectivity (SQLDBC)
+*  \section intro SQL Database Connectivity for Application and Interface Development
+*  SQL Database Connectivity (SQLDBC) is a runtime library that enables 
+*  applications to execute SQL statements in the database, and to access 
+*  and modify data.\n The object-oriented structure of SQLDBC was developed 
+*  in a similar way to the architecture of ODBC and JDBC. 
+*  Due to their complexity, ODBC and JDBC have been considered as slow. 
+*  SQLDBC, on the other hand, has a thin layer of abstraction and a 
+*  correspondingly high level of performance.\n
+*  This makes it an ideal basis for native interfaces such as ODBC or Perl.\n 
+*  However, you can also implement SQLDBC for pure application developments.\n
+*  When the SQLDBC classes were being designed, particular attention was paid 
+*  to guaranteeing the highest possible level of downward or upward 
+*  compatibility with new developments.\n For this reason, if you implement the 
+*  SQLDBC as a shared library, you will probably not need to recompile the 
+*  application.\n\n
+*  SQLDBC supports all database versions from 7.3.00.
+*
+*<br>
+*  \section how_it_works How SQLDBC Works
+*  SQLDBC encapsulates the database communication protocol, so simplifying 
+*  direct access to the database.\n
+*  The SAP DB communication protocol (the Order Interface) uses data 
+*  structures for its communication, which are dispatched as TCP/IP packets. 
+*  The SQLDBC receives the response packets from the database, 
+*  interprets them, and converts them. 
+*  This simplifies the processing of SQL statements.\n
+*  For this reason, any applications and interfaces that are based on SQLDBC
+*  do not need to recognize the SAP DB communication protocol to be able to 
+*  use the SQLDBC classes and methods. 
+*  Also, these applications and interfaces do not need to be adjusted if 
+*  any changes are made to the communication protocol in the future.
+*
+*<br>
+*  \section architecture Architecture
+*  \image html SQLDBC_Architecture.gif "" width=10cm
+*
+*  \section schematic Schematic Representation of the SQLDBC Class Diagram
+*
+* Just like ODBC and JDBC, the SQLDBC shown above has a tree-like structure 
+* with classes of the types Environment, Connection, Statement, 
+* PreparedStatement, ResultSet, RowSet, ParameterMetaData, and ResultSetMetadata.\n
+* A separate interface for memory management is also available.\n
+* The Environment class manages the database connections. 
+* You can use the Connection class to set up connections to databases, while
+* at the same time defining various properties for the connections (such as 
+* SQLMODE, ISOLATIONLEVEL, and AUTOCOMMIT).\n 
+* Within this class, the administration structures of SQL statements are 
+* cached (in the ParseInfoCache), which significantly reduces the time needed
+* to execute the statements. 
+* The Connection class also manages the Statement and PreparedStatement 
+* objects needed for executing SQL statements.\n
+* The methods in the Statement and PreparedStatement classes can be used to
+* execute SQL statements and process the result sets of SELECTs and database
+* procedures. The application can use row sets (RowSets) to navigate within
+* the result sets (ResultSets).\n
+* You can execute SQL statements either as single commands or mass commands
+* (in JDBC: batchExecute function). Mass commands improve the runtime 
+* responses of the application and minimize the volume of data in the network.\n
+* The data converter converts the C++ program variables and data structures 
+* that are used in the application into the parameters and columns embedded
+* in the SQL statements, and also converts these parameters and columns back
+* into program variables and data structures.\n
+* The ParameterMetaData and ResultSetMetadata classes provide information 
+* about the parameters and columns of SQL statements, such as their data type and length.
+*
+*<br>
+*   \section features Features
+*
+* - Object-oriented architecture
+* - Available in both 32-bit and 64-bit variants
+* - Multithreading
+*   This allows to develop applications, which can execute SQL statements 
+*   in parallel or terminate long-running SQL statements.
+* - Synchronization within a multithreaded environment at the connection level
+*   This makes multiple database connections independent of each other.
+* - No exception errors
+*   Instead, if errors occur, return codes, error messages, and warnings 
+*   are displayed.
+* - Unlimited number of connections, and an unlimited number of SQL statements for each connection
+* - You can execute SQL statements as single commands or mass commands.
+* - You can navigate within result sets.
+* - You can modify the result sets.
+* - A wide range of SQL data types and C data types is supported (such as data types for Native C, UCS2, UTF8, ODBC, and R/3).
+* - All character data types, including LONGs and binaries, can be written and read piece by piece.
+* - Complete UNICODE compliance (UCS2/UTF8)
+* - PreparedStatements are cached internally in the ParseInfoCache to minimize the number of requests.
+* - A packet multiplexer limits the amount of copy operations.
+* - Packet optimizer
+*       - Use of several segments
+*       - Utilization of free packet space for clean-up operations (such as PARSEIDs and CLOSE cursors)
+*       - Space optimization with mixed modes (UNICODE/ASCII)
+*
+*<br>
+*  \section future Future Plans
+*
+*  Support of new (comming with 7.6) and old communication protokoll of MaxDB
+*  through the same library. The new communication will support SSL and authentication.
+*  Binary compatibility on interface level.
+*  Easy access to R/3 with multiple database connection.
+**/
+/**  \page make Application development with SQLDBC
+*  This chapter describes how to develop applications with the SQLDBC.
+*
+*  \link includefiles Include files \endlink
+*
+*  \link libraries Libraries \endlink
+*/
+/** \page includefiles Include files
+*  The main include file is "SQLDBC.h". This file includes the commonly used
+*  classes of SQLDBC.
+*  Within the SQLDBC.h the header SQLDBC_Types.h is included. 
+*  SQLDBC_Types.h contains all type definitions needed for developing applications.
+*  These definition are independent of operating system used.
+*/
+/** \page libraries    Libraries
+*  SQLDBC is shipped as a shared library.
+*  The library is located under \<indep_prog\>/lib for 32-bit applications
+*  and under \<indep_prog\>/lib/lib64 for 64-bit applications.
+*
+*  On Windows operating systems, applications must be linked with the libSQLDBC.lib.
+*  
+*  On UNIX, applications must be linked with the libSQLDBC.[so|sl|a] 
+*  depending on the OS.
+*/
+/** \page examples    Examples
+  There are two small example programs for demonstrating how to use the SQLDBC SDK and building applications. Once is written in C++ \link HelloWorld.cpp HelloWorld.cpp\endlink. The other one is written in native C \link HelloWorld.cpp HelloWorld_C.c\endlink.
+
+  The example programs \link HelloWorld.cpp HelloWorld.cpp \endlink and \link HelloWorld_C.c HelloWorld_C.c \endlink shows the following:
+  <ol>
+        <li>How to connect to the database</li>
+        <li>Execute a simple SQL statement</li>
+        <li>Retrieving the result from a query</li>
+  </ol>
+
+  You will find all files neccessary for build the helloWorld example
+        <a href="HelloWorld.tgz">here</a>.\n This and other example programs are located in 
+        your SQLDBC SDK document tree under sdk/sqldbc/doc/examples
+
+  @par Building the example program
+
+  MS Windows (32 and 64 Bit)
+      <ul>
+      <li>
+        Switch to the directory where the HelloWorld example files are located.\n
+
+        <i>cd C:\\Program Files\\sdb\\programs\\sdk\\sqldbc\\doc\\examples\\HelloWorld\n</i>
+      </li>  
+      <li>  
+        Make the example by calling 'nmake SQLDBCSDK=\<sqldbc_sdk_path> -f Makefile.nmake'\n
+
+        <i>nmake SQLDBCSDK="C:\\Program Files\\sdb\\programs" -f Makefile.nmake\n</i>
+
+      </li>
+      </ul>
+
+  UNIX
+      <ul>
+      <li>
+        Switch to the directory where the HelloWorld example files are located.\n
+        
+        <i>cd /opt/sdb/programs/sdk/sqldbc/doc/examples/HelloWorld\n</i>
+      </li>
+      <li>  
+        Make the example by calling 'make SQLDBCSDK=\<sqldbc_sdk_path\> \<os\>'.\n 
+        Dependend on your operating system you should set <os\> to one of the following value\n
+
+        \<os\> := linux | linuxIa64 | sun | hpux | hpIa64 | dec | aix
+
+        For LINUX call:
+        
+        <i>make SQLDBCSDK="/opt/sdb/programs" linux</i>\n
+      </ul>
+        
+  @par Testing the example program
+      <ul>
+        <li>Be sure that the environment variable PATH (Windows) or LD_LIBRARY_PATH (UNIX) is set to the MaxDB shared libraries.\n
+            <ul><li>
+              To set the environment variable on Windows enter the following command:\n
+              <i>set PATH="C:\\Program Files\\sdb\\programs\\pgm";\%PATH\%</i>
+            </li>
+            <li>
+              To set the environment variable on Windows enter the following command:\n
+              <i>export LD_LIBRARY_PATH=/opt/sdb/programs/lib:$LD_LIBRARY_PATH\n</i>
+            </li></ul>
+        </li>
+        <li>To run the example test program enter the following command:
+        
+         <i>HelloWorld MONA RED HOTELDB\n</i>
+        </li>
+        <li>If the test was succeesfull the example program outputs the following lines:\n
+
+            <kbd>Sucessfull connected to HOTELDB as user MONA\n
+            Hello world\n</kbd>
+
+        </li>
+      </ul>
+*/
+
+/** \page HelloWorld.cpp  HelloWorld.cpp
+@include HelloWorld.cpp
+*/
+
+/** \page HelloWorld_C.c  HelloWorld_C.c
+@include HelloWorld_C.c
+*/
+
+/** \page Makefile  HelloWorld Makefile
+@include Makefile
+*/

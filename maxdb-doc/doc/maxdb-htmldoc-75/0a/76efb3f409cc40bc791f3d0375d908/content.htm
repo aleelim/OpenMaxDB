@@ -1,0 +1,150 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:30 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B0D36F4B291A3D41B2F236BCCE1F7661">
+
+<meta name="LOIO_GUID" content="0A76EFB3F409CC40BC791F3D0375D908">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Physical reads for user task (MaxDB: Database Analyzer)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0a76efb3f409cc40bc791f3d0375d908";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Physical reads for user task</span>&nbsp;<A HREF="../../0a/76efb3f409cc40bc791f3d0375d908/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;number of&gt; physical reads for user task &lt;task_ID&gt;, &lt;number
+
+of&gt; commands, application pid &lt;pid&gt;</span></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../2e/54bc490fe509489d73d7b97c7bf9cd/content.htm">user task</a>
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;task_id&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> makes a large number of physical reads on the <A HREF="../../e5/e44de96b306f429b55d11bfc7f7995/content.htm">volumes</a> of
+
+the database instance, since the data requested by the applications was not
+
+found in the <A HREF="../../1f/347a1b07a1454593cf70b034adb38a/content.htm">data
+cache</a>.</span></p>
+
+
+
+<h3><span lang="DE">User Response</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">If a table is accessed for the first
+
+time, or if it has not been used for a long time, and was therefore displaced
+
+from the data cache, then this situation is not a problem.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">However, if this does not explain the
+
+read activity, check the hit rate for the data cache, and increase the size of
+
+the data cache, if necessary.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">Also make sure that the SQL statements
+
+specified by the application do not read significantly more data than needed
+
+for processing, because of poor <A HREF="../../06/e8aecae24911d5995300508b5d5211/content.htm">search strategies</a>,
+
+for example.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">If the <A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">special database
+parameter</a> LRU_FOR_SCAN has the value </span><span class=
+
+"ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>yes</span></span><span
+
+lang="DE">, then <A HREF="../../6e/b4fe7fe7d311d5995b00508b5d5211/content.htm">table scans</a> use
+
+only 10% of the data cache for caching the table. </span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>This means that the table cannot be held
+
+completely in the data cache, and the next scan has to read it physically
+
+again.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,740 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:21:55 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="323D26405F2C1A5DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="EABE13E6481611D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Overview of the DBM Commands for Configuring Database Instances (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph20 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eabe13e6481611d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-AU" style='mso-ansi-language:EN-AU'><img id="_x0000_i1025"
+src="../../images/syntaxic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Overview of the DBM Commands for Configuring
+
+Database Instances</span>&nbsp;<A HREF="../../ea/be13e6481611d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+width="601" style=
+
+'width:450.55pt;border-collapse:collapse;border:none;mso-border-alt: solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt;mso-border-insideh:  .5pt  solid  windowtext;mso-border-insidev:.5pt  solid  windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be13ea481611d4aa1100a0c9430730/content.htm">Terminating a
+Parameter Session</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border:solid windowtext  1.0pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;mso-border-alt:  solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_abortsession</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be140e481611d4aa1100a0c9430730/content.htm">Changing the
+Value of a Database Parameter</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_put</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1432481611d4aa1100a0c9430730/content.htm">Changing Volume
+Parameters</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_addvolume</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be13ed481611d4aa1100a0c9430730/content.htm">Displaying All
+Data for<span style='mso-spacerun:yes'>&nbsp; </span>Database
+Parameter</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_getfull</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be13f0481611d4aa1100a0c9430730/content.htm">Displaying All
+Properties of a Database Parameter</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_getproperties</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be13f3481611d4aa1100a0c9430730/content.htm">Displaying All
+Parameters of the Current Database Parameter File</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_directgetall</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:6'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be13f6481611d4aa1100a0c9430730/content.htm">Displaying the
+Data for All Database Parameters</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_extgetall</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:7'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../10/698c338a7811d5aab1006094b92fad/content.htm">Displaying the
+Data for All Volume Parameters</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_getvolsall</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:8'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../10/698c308a7811d5aab1006094b92fad/content.htm">Displaying the
+Data for Individual Volume Parameters</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>para_getvolume</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:9'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be13fc481611d4aa1100a0c9430730/content.htm">Displaying the
+Current Value of a Database Parameter</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><a name="_Hlt521906019"><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>param_getvalue</span></a></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:10'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1405481611d4aa1100a0c9430730/content.htm">Displaying the
+Data Type of a Database Parameter</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_gettype</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:11'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be13ff481611d4aa1100a0c9430730/content.htm">Displaying the
+Stored Explanatory Text</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_getexplain</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:12'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1402481611d4aa1100a0c9430730/content.htm">Displaying the
+Stored Help Text</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_gethelp</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:13'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1408481611d4aa1100a0c9430730/content.htm">Displaying the
+System Default Value</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_getdefault</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:14'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be140b481611d4aa1100a0c9430730/content.htm">Displaying a
+Value from the Database Parameter File</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_directget</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:15'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be13f9481611d4aa1100a0c9430730/content.htm">Displaying
+Individual Data for a Database Parameter</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_extget</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:16'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1411481611d4aa1100a0c9430730/content.htm">Confirming
+Changes to the Database Parameter File</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_commitsession </span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:17'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../09/cc8f28775411d4aa87006094b92fad/content.htm">Scrolling in the
+Database Parameter History</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_gethistorynext</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:18'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1414481611d4aa1100a0c9430730/content.htm">Directly Changing
+a Value in the Database Parameter File</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><a name="_Hlt491511667"><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>param_directput</span></a></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:19'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1417481611d4aa1100a0c9430730/content.htm">Opening a
+Parameter Session</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_startsession</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:20'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../28/a3560833fd11d5aa9c006094b92fad/content.htm">Adding a
+Volume</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>db_addvolume</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:21'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be141a481611d4aa1100a0c9430730/content.htm">Initializing the
+Database Parameter for a New Database Instance</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_init</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:22'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1420481611d4aa1100a0c9430730/content.htm">Copying a
+Database Parameter File</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_copy</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:23'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1423481611d4aa1100a0c9430730/content.htm">Correcting
+Database Parameters</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><a name="_Hlt521991339"><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>param_putconfirm</span></a></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:24'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1426481611d4aa1100a0c9430730/content.htm">List of Available
+Parameter Files</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_versions</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:25'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1429481611d4aa1100a0c9430730/content.htm">Deleting the
+Database Parameter File</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><a name="_Hlt491500973"><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>param_rmfile</span></a></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:26'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be142c481611d4aa1100a0c9430730/content.htm">Deleting a
+Database Parameter</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_directdel</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:27'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/77750f4d0111d4aa1100a0c9430730/content.htm">Changing Volume
+Parameters</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><a name="_Hlt522699312"><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>param_delvolume</span></a></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:28'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../09/cc8f2b775411d4aa87006094b92fad/content.htm">Opening the
+Database Parameter History</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_gethistory</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:29'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be142f481611d4aa1100a0c9430730/content.htm">Checking All
+Database Parameters</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>param_checkall </span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:30;mso-yfti-lastrow:yes'>
+
+<td width="421" valign="top" style=
+
+'width:315.9pt;border:solid windowtext  1.0pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;mso-border-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be1435481611d4aa1100a0c9430730/content.htm">Resetting the
+Parameter File to a Previous Version</a></span></p>
+
+</td>
+
+<td width="180" valign="top" style=
+
+'width:134.65pt;border-top:none;border-left: none;border-bottom:solid  windowtext  1.0pt;border-right:solid  windowtext  1.0pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  mso-border-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'><p class="MsoNormal"><a name="_Hlt521991312"><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>param_restore</span></a></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteParagraph20"><img border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></p>
+
+
+
+<p class="NoteParagraph20"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The commands of the class param_direct* access the
+
+parameter file of the database instance directly. These commands do not
+
+require a parameter session, and it is therefore <b>not</b> possible to <A HREF="../../23/5f5fd653b6f64d9bb0b468a8689838/content.htm">ROLLBACK</a>.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

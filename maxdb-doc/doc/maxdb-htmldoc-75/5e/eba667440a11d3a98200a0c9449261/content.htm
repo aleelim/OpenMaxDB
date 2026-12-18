@@ -1,0 +1,260 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:02:23 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="AF2DB2FEB625884997E7D0BD44760B6F">
+
+<meta name="LOIO_GUID" content="5EEBA667440A11D3A98200A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>CONNECT Statement (connect_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "5eeba667440a11d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">CONNECT Statement (connect_statement)</span>&nbsp;<A HREF="../../5e/eba667440a11d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">A CONNECT statement opens a <A HREF="../../b4/856a7f8b6c9c44a3d68c917e514557/content.htm">database session</a>
+
+and a <A HREF="../../4b/88dd266cdd8e4dae39b3a6c6045fd6/content.htm">transaction</a> for a
+
+<A HREF="../../b7/deb93a4b15cb42a14afde79c88f2d9/content.htm">database
+user</a>.</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;connect_statement&gt;
+
+::= <br>
+
+&nbsp;&nbsp;CONNECT &lt;parameter_name&gt; IDENTIFIED BY
+
+&lt;parameter_name&gt; [&lt;connect_option&gt;...]<br>
+
+|&nbsp;CONNECT &lt;parameter_name&gt; IDENTIFIED BY &lt;password&gt;
+
+[&lt;connect_option&gt;...]<br>
+
+|&nbsp;CONNECT &lt;user_name&gt; IDENTIFIED BY &lt;parameter_name&gt;
+
+[&lt;connect_option&gt;...]<br>
+
+|&nbsp;CONNECT &lt;user_name&gt; IDENTIFIED BY &lt;password&gt;
+
+[&lt;connect_option&gt;...]</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;connect_option&gt;
+
+::= <br>
+
+&nbsp;&nbsp;SQLMODE &lt;INTERNAL|ANSI|DB2|ORACLE&gt; <br>
+
+| ISOLATION LEVEL &lt;unsigned_integer&gt; <br>
+
+| TIMEOUT &lt;unsigned_integer&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../8b/5fe52eb04e11d2a97100a0c9449261/content.htm">parameter_name</a>, <A HREF="../../8b/5fe531b04e11d2a97100a0c9449261/content.htm">password</a>, <A HREF="../../44/c276abb11d11d2a97100a0c9449261/content.htm">user_name</a>, <A HREF="../../d7/fa5199a62b11d2a97100a0c9449261/content.htm">unsigned_integer</a>
+
+</span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the parameter name/user name and
+
+parameter name/password combination is valid, the user opens a database
+
+session and gains access to the database instance. As a result, he or she is
+
+the current user in this database session.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">A transaction is implicitly opened.
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Each <span style=
+
+'text-transform:uppercase'>connect </span>option (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>connect_option</span></span><span
+
+ lang="EN-US">) may only be specified once. </span></p>
+
+
+
+<h5><span lang="EN-US">SQLMODE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The specification </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>SQLMODE
+
+&lt;INTERNAL|ANSI|DB2|ORACLE&gt;</span></span><span lang="EN-US"> can be used
+
+to select the <A HREF="../../07/a1637ea57411d2a97100a0c9449261/content.htm">SQL mode</a>. The
+
+default SQL mode is INTERNAL. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The CONNECT option </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>SQLMODE
+
+&lt;INTERNAL|ANSI|DB2|ORACLE&gt;</span></span><span lang="EN-US"> is not
+
+allowed in programs. The appropriate precompiler option must be used to
+
+specify an SQLMODE other than INTERNAL.</span></p>
+
+
+
+<h5><span lang="EN-US">ISOLATION LEVEL</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The <A HREF="../../13/b7d14f6eb88d4193597131e4608589/content.htm">isolation level</a>
+
+specified in the <span style='text-transform:uppercase'>connect
+
+</span>statement is applied to each new transaction. This specification
+
+determines the lock operation type (<A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">Locks</a>).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The isolation level is set using an
+
+integer without a plus/minus sign after the keywords ISOLATION LEVEL. The
+
+following values are permissible: 0, 1, 2, 3, 10, 15, 20, and 30. If no
+
+isolation level is specified, isolation level 1 is used.</span></p>
+
+
+
+<h5><span lang="EN-US">TIMEOUT</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">The specified <A HREF="../../5f/04a521376fa44a910797138d4ed497/content.htm">timeout value</a> must
+
+be smaller than or equal to the database parameter SESSION_TIMEOUT, and the
+
+user-specific timeout value of the user or user group. If it is not, an error
+
+is displayed at logon.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If no timeout value is specified, the
+
+smaller of the two other values is adopted as the timeout value. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the TIMEOUT value is set to 0, the
+
+inactivity period is not monitored. This can result in a situation where
+
+database resources are not available again even though the associated
+
+application was concluded or aborted without a <A HREF="../../5e/eba679440a11d3a98200a0c9449261/content.htm">RELEASE statement</a>.
+
+</span></p>
+
+
+
+<h5><span lang="EN-US">Users with the NOT EXCLUSIVE attribute</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Users defined with the attribute NOT
+
+EXCLUSIVE can open several sessions at the same time. Whenever this is the
+
+case, or whenever two users of the same user group open a session at the same
+
+time, the sessions are considered to be distinct. This means that lock
+
+requests of the sessions involved may result in conflict. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

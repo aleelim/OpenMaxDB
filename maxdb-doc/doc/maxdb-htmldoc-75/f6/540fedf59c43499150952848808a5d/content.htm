@@ -1,0 +1,162 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:24:53 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="B6FFF86206ABF648B29BBA985EE05CB3">
+
+<meta name="LOIO_GUID" content="F6540FEDF59C43499150952848808A5D">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Working with Multiple Database Sessions (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.noteparagraph { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.noteicon { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }span.userinputlong { font-weight:bold;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "f6540fedf59c43499150952848808a5d";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Working with Multiple Database
+
+Sessions</span>&nbsp;<A HREF="../../f6/540fedf59c43499150952848808a5d/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>When you work with multiple <A HREF="../../1e/dfeefa155d464cad18c783c3417807/content.htm">database
+connections</a> in parallel, you must specify the relevant database session in
+
+your <A HREF="../../b8/ca38971c204a0eb21106120fa1cfcf/content.htm">embedded
+SQL statements</a>.<span class="userinputlong"><span style=
+
+'font-weight:normal'>To do this, specify the following in</span></span>
+
+</span><span class="userinputlong"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;session_spec&gt;</span></span><span
+
+ class="userinputlong"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-weight: normal'>:</span></span></p>
+
+
+
+<p class="MsoListBullet"><span class="userinputlong"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US;font-weight:normal'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="userinputlong"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-weight:normal'>In SQL mode INTERNAL, specify the
+
+session number </span></span><span class="userinputlong"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;session_number&gt;</span></span><span
+
+ class="userinputlong"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-weight: normal'>.</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span class="userinputlong"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-weight:normal'>In SQL mode ORACLE, specify the
+
+key word </span></span><span class="userinputlong"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>AT</span></span><span
+
+class="userinputlong"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-weight: normal'> and the session name
+
+</span></span><span class="userinputlong"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>&lt;session_name&gt;</span></span><span
+
+ class="userinputlong"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US;font-weight: normal'>.</span></span></p>
+
+
+
+<p class="noteicon"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="noteparagraph"><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+See also:</span><span lang="EN-US" style='mso-ansi-language:EN-US'> <A HREF="../../28/eb166f8725c549b425870a262027ed/content.htm">CONNECT Statement</a>
+
+and <A HREF="../../79/b7d725dd094dc1a815a3fde78526d8/content.htm">Overview
+of Precompiler Statements</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

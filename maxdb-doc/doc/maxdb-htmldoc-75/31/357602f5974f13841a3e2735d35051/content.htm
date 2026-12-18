@@ -1,0 +1,250 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:57:19 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="7FF3039F644A90469CFA6AABB7FD3C48">
+
+<meta name="LOIO_GUID" content="31357602F5974F13841A3E2735D35051">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>SQLLongDesc (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal, li.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListContinue {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph4 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon4 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l64:level1 { text-indent:-18.0pt; font-family:Symbol; }ul {margin-bottom:0cm;}-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "31357602f5974f13841a3e2735d35051";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SQLLongDesc</span>&nbsp;<A HREF="../../31/357602f5974f13841a3e2735d35051/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You can make <A HREF="../../0d/996e9f96784d7892cedae547020cce/content.htm">working with LONG
+columns</a> easier by using the <A HREF="../../76/edcaa4ea987840934fa0b7d9836824/content.htm">predefined data
+type</a> SQLLongDesc to declare <A HREF="../../e2/c98dfbcc9a3f44a571ce074979c857/content.htm">host
+variables</a>.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>In a FETCH statement, for example, this gives you
+
+information on the total length of the LONG column.</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The data type SQLLongDesc is declared as a structure
+
+in the header file </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+cpc.h</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>:</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+typedef struct sqllongdesc {<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>char *szBuf;<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>int cbColLen;<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>int cbBufLen;<br>
+
+<span style="mso-spacerun: yes">&nbsp; </span>int cbBufMax;<br>
+
+} sqllongdesc;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+typedef sqllongdesc SQLLongDesc;</span></span></p>
+
+
+
+<p class="MsoListContinue"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The components of this structure declaration have
+
+the following meaning:</span></p>
+
+
+
+<ul style='margin-top:0cm' type="disc">
+
+<li class="MsoNormal" style='mso-list:l64 level1  lfo24;tab-stops:list  36.0pt'>
+
+<span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+szBuf</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>:</span><span lang="EN-US"> </span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>Pointer to a memory area that includes
+
+the LONG data</span></li>
+
+
+
+<li class="MsoNormal" style='mso-list:l64 level1  lfo24;tab-stops:list  36.0pt'>
+
+<span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+cbColLen</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>:</span><span lang="EN-US"> </span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>Total length of the corresponding LONG
+
+column in the table</span></li>
+
+
+
+<li class="MsoNormal" style='mso-list:l64 level1  lfo24;tab-stops:list  36.0pt'>
+
+<span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+cbBufLen</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>:</span><span lang="EN-US"> </span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>Length of the data currently saved in
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+szBuf</span></span></li>
+
+
+
+<li class="MsoNormal" style='mso-list:l64 level1  lfo24;tab-stops:list  36.0pt'>
+
+<span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+cbBufMax</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>:</span><span lang="EN-US"> </span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>Size (in bytes) of the memory area to
+
+which </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+szBuf</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+points</span></li>
+
+</ul>
+
+
+
+<p class="NoteIcon4"><span style='mso-ansi-language:EN-GB'><img border="0" id=
+"_x0000_i1026" src="../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph4"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>When a FETCH or <A HREF="../../4b/138d54e598415cbbde6cba55fdc720/content.htm">GETVAL</a> statement
+
+is executed, the precompiler enters the length of the LONG column in the
+
+component </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+cbColLen</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteParagraph4"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>You must assign values to the other components
+
+before SQL statements.</span><span lang="EN-US"> </span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>See also:</span><span lang="EN-US">
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../8c/d7900cf9004912a1bafbe648e275a8/content.htm">Special Features when
+Using Data Type SQLLongDesc</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

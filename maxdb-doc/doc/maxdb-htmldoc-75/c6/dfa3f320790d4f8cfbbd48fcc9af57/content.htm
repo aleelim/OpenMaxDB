@@ -1,0 +1,181 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:15:58 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="34BE28403A97E801E10000000A155106">
+
+<meta name="LOIO_GUID" content="C6DFA3F320790D4F8CFBBD48FCC9AF57">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Overwrite Mode for the Log Area (MaxDB: Database Administration)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteIcon5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "c6dfa3f320790d4f8cfbbd48fcc9af57";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Overwrite Mode for the Log Area</span>&nbsp;<A HREF="../../c6/dfa3f320790d4f8cfbbd48fcc9af57/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use this <A HREF="../../50/fc887aead1b941b8a2b5efd6ef3ead/content.htm">log setting</a> to
+
+control whether the <A HREF="../../eb/b33412a8dd7d47b4eaa815fedee9f2/content.htm">log area</a> is
+
+overwritten cyclically without the log entries being backed up.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Normal Log
+
+Backups</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>By
+
+default, the log area can be overwritten only if the appropriate log entries
+
+have been backed up. For this reason, you must make <A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm">log backups</a> at
+
+regular intervals.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+log entries of the log area and the log backups are then available if you need
+
+to restore the database. As long as they are complete, you can use the data
+
+backup, log backups and the log entries in the log area to recover the
+
+database up to a chosen point in time.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+overwrite mode was activated and you then change back to normal log backups,
+
+you must then make a complete <A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">data
+backup</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Overwriting the Log
+
+Area Without a Log Backup</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+log area is overwritten cyclically, and you do not need to back up the log
+
+entries.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>This
+
+interrupts the log backup history. If you need to <A HREF="../../42/b81dce9b238d4a8f9e16c07ad80f4a/content.htm">recover</a> the
+
+database, only the log entries in the log area are available. This usually
+
+means that you cannot recover your database instance up to the last COMMIT
+
+before the crash, or to any other time; instead, you can restore it only to
+
+the state it had at the time of the last data backup.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can only recover the database to a time of your choice if all the log entries
+
+written after the data backup exist in the log area (which means that the log
+
+area has not been overwritten since the data backup). </span></p>
+
+
+
+<p class="NoteIcon5"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/achtung.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Only activate the overwrite mode if you are happy
+
+with only being able to recover your system to the state it had when the last
+
+available data backup was made.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use the Database Manager GUI to set the overwrite mode (see <A HREF="../../8a/7a4e3c8976933ce10000000a11405a/content.htm">Changing Log
+Settings</a>).</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

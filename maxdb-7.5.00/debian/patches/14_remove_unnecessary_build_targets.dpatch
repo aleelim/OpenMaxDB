@@ -1,0 +1,251 @@
+#! /bin/sh -e
+## 14_remove_unnecessary_build_targets.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: No description.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/allpc.mac maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/allpc.mac
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/allpc.mac	2006-11-21 21:17:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/allpc.mac	2007-02-04 11:32:51.000000000 +0100
+@@ -27,7 +27,7 @@
+ &if $RELSTAT = PROD
+ SAPDBCSDK.mac
+ &if ($OS in [ WIN32 ] && ! defined BIT64) || ($OSSPEC = LINUX && $MACH in [ I386 ])
+-::SAPDB/Interfaces/PHP/PHP
++#::SAPDB/Interfaces/PHP/PHP
+ &endif
+ &endif
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/dbm.mac maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/dbm.mac
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/dbm.mac	2007-02-04 11:32:50.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/dbm.mac	2007-02-04 11:32:51.000000000 +0100
+@@ -97,13 +97,10 @@
+ 
+ 
+ :cn/cserv.pcf   distrib        # xparam helpfile
+-grantxdb.dbm.r3  distrib        # granting xdb-Tables for 46B
+-xdb46c.dbm.r3    distrib        # granting xdb-Tables for 46B
+ 
+ backint	distrib		                                              #a Backint for MaxDB implementation using Backint for Oracle
+ ::SAPDB/DBM/Backint/Certification/DBMBackCert_SDBFill.lnk distrib #used during Backint for MaxDB certification
+ ::SAPDB/DBM/Pipe2File distrib                                     #used by backint and dbmserver
+-xbackup distrib                                                   #used by older CCMS's
+ 
+ ::cn/buildinfo/buildinfo.lnk
+ ::cn/sdbinfo/sdbinfo.lnk     # OS parameter determination tool
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/ls.mac maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/ls.mac
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/ls.mac	2006-11-21 21:17:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/ls.mac	2007-02-04 11:32:51.000000000 +0100
+@@ -49,5 +49,7 @@
+ &if $LC_STATE in [ DEV ] 
+ loadertest.mac                            # sdb loader extension module tests
+ &endif
+-py23redist.mac                            # sdb loader python scripting interface
++# we don't need a special python version for the loader in debian, so we don't
++# need the following line:
++#py23redist.mac                            # sdb loader python scripting interface
+ 
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/pyredist.mac maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/pyredist.mac
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/desc/pyredist.mac	2006-11-21 21:17:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/desc/pyredist.mac	2007-02-04 11:32:51.000000000 +0100
+@@ -21,39 +21,39 @@
+ 
+ # Python library modules
+ 
+-cmd.py.rpy               distrib
+-exceptions.py.rpy        distrib
+-fnmatch.py.rpy           distrib
+-glob.py.rpy              distrib
+-httplib.py.rpy           distrib
+-linecache.py.rpy         distrib
+-mimetools.py.rpy         distrib
+-mimetypes.py.rpy         distrib
+-ntpath.py.rpy            distrib
+-nturl2path.py.rpy        distrib
+-os.py.rpy                distrib
+-posixpath.py.rpy         distrib
+-re.py.rpy                distrib
+-regsub.py.rpy            distrib
+-rfc822.py.rpy            distrib
+-shutil.py.rpy            distrib
+-site.py.rpy              distrib
+-socket.py.rpy            distrib
+-string.py.rpy            distrib
+-StringIO.py.rpy          distrib
+-stat.py.rpy              distrib
+-tempfile.py.rpy          distrib
+-threading.py.rpy         distrib
+-traceback.py.rpy         distrib
+-types.py.rpy             distrib
+-urllib.py.rpy            distrib 
+-urlparse.py.rpy          distrib
+-UserDict.py.rpy          distrib
+-UserList.py.rpy          distrib
+-:redist/python/lib-dynload/dummy.py distrib
++#cmd.py.rpy               distrib
++#exceptions.py.rpy        distrib
++#fnmatch.py.rpy           distrib
++#glob.py.rpy              distrib
++#httplib.py.rpy           distrib
++#linecache.py.rpy         distrib
++#mimetools.py.rpy         distrib
++#mimetypes.py.rpy         distrib
++#ntpath.py.rpy            distrib
++#nturl2path.py.rpy        distrib
++#os.py.rpy                distrib
++#posixpath.py.rpy         distrib
++#re.py.rpy                distrib
++#regsub.py.rpy            distrib
++#rfc822.py.rpy            distrib
++#shutil.py.rpy            distrib
++#site.py.rpy              distrib
++#socket.py.rpy            distrib
++#string.py.rpy            distrib
++#StringIO.py.rpy          distrib
++#stat.py.rpy              distrib
++#tempfile.py.rpy          distrib
++#threading.py.rpy         distrib
++#traceback.py.rpy         distrib
++#types.py.rpy             distrib
++#urllib.py.rpy            distrib 
++#urlparse.py.rpy          distrib
++#UserDict.py.rpy          distrib
++#UserList.py.rpy          distrib
++#:redist/python/lib-dynload/dummy.py distrib
+ 
+ # xml library modules 
+-::redist/python/xml/xml.mac distrib
++#::redist/python/xml/xml.mac distrib
+ 
+ # sapdb library modules
+ optlib.py.rpy            distrib
+@@ -74,11 +74,11 @@
+ #########################
+ &if defined BIT64
+ #########################
+-:redist/bin/${MACH}_${OSSPEC}_64/python ->$DBROOT/pgm/ distrib
++#:redist/bin/${MACH}_${OSSPEC}_64/python ->$DBROOT/pgm/ distrib
+ #########################
+ &else
+ #########################
+-:redist/bin/${MACH}_${OSSPEC}_32/python ->$DBROOT/pgm/ distrib
++#:redist/bin/${MACH}_${OSSPEC}_32/python ->$DBROOT/pgm/ distrib
+ #########################
+ &endif
+ #########################
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/demo/HelloWorld/HelloWorld.mac maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/demo/HelloWorld/HelloWorld.mac
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/demo/HelloWorld/HelloWorld.mac	2006-11-21 21:17:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Interfaces/SQLDBC/demo/HelloWorld/HelloWorld.mac	2007-02-04 11:32:51.000000000 +0100
+@@ -40,27 +40,7 @@
+   nmake /A SQLDBCSDK=%OWN%\usr -f makefile.nmake && \
+   nmake clean -f makefile.nmake )
+ &else
+-!!(cd $OWN/usr/sdk/sqldbc/doc/examples/HelloWorld && \
+-  make clean && \
+-&if $MACH in [SUN]
+-  make SQLDBCSDK=$OWN/usr sun && \
+-&elif $OSSPEC = AIX
+-  make SQLDBCSDK=$OWN/usr aix && \
+-&elif $OSSPEC = HPUX
+-&if $MACH = HP_IA64
+-  make SQLDBCSDK=$OWN/usr hpIa64 && \
+-&else
+-  make SQLDBCSDK=$OWN/usr hpux && \
+-&endif
+-&elif $OSSPEC = OSF1
+-  make SQLDBCSDK=$OWN/usr dec && \
+-&elif $OSSPEC = LINUX
+-&if $MACH = SDBonPPC64
+-  make SQLDBCSDK=$OWN/usr linuxppc && \
+-&else
+-  make SQLDBCSDK=$OWN/usr linux && \
+-&endif
+-&endif
+-  make clean )
++# do not make HelloWorld during build because its makefile would use the system
++# SQLDB lib as default
+ &endif
+ &endif
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/scriptpython.mac maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/scriptpython.mac
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/scriptpython.mac	2006-11-21 21:17:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Resource/scriptpython.mac	2007-02-04 11:34:34.000000000 +0100
+@@ -32,17 +32,18 @@
+ pythonVariants-py21.mac
+ pythonVariants-py23.mac
+ &else
+-pythonVariants-py15.mac
+-pythonVariants-py20.mac
+-pythonVariants-py21.mac
+-pythonVariants-py22.mac
+-pythonVariants-py23.mac
++#pythonVariants-py15.mac
++#pythonVariants-py20.mac
++#pythonVariants-py21.mac
++#pythonVariants-py22.mac
++#pythonVariants-py23.mac
++pythonVariants-py24.mac
+ &endif
+ 
+-&if $MACH == I386 && $OSSPEC == LINUX
+-pythonVariants-py22ucs4.mac
+-pythonVariants-py23ucs4.mac
+-&endif
++#&if $MACH == I386 && $OSSPEC == LINUX
++#pythonVariants-py22ucs4.mac
++#pythonVariants-py23ucs4.mac
++#&endif
+ 
+ &else
+ 
+@@ -50,6 +51,9 @@
+ pythonVariants-py23.mac
+ &elif $OSSPEC == WIN32 && $MACH == I386 && defined BIT64
+ pythonVariants-py21.mac
++&elif $OSSPEC == LINUX
++#pythonVariants-py23.mac
++pythonVariants-py24.mac
+ &else
+ pythonVariants-py15.mac
+ &endif
+diff -urNad maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Scripting.com maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Scripting.com
+--- maxdb-7.5.00-7.5.00.34~/MaxDB_ORG/sys/src/SAPDB/Scripting/Scripting.com	2006-11-21 21:17:09.000000000 +0100
++++ maxdb-7.5.00-7.5.00.34/MaxDB_ORG/sys/src/SAPDB/Scripting/Scripting.com	2007-02-04 11:32:51.000000000 +0100
+@@ -30,13 +30,14 @@
+ regex(Script_.*Perl-c.c) -I$COREPERL_INCLUDE
+ &endif
+ 
+-regex(Script_.*Python.c) -I$PYTHON_INCLUDE
+-regex(Script_dbmPython-.*.c)    inc=hsp100.h,hcn14.h -I$TOOL/incl/extern/python/sdk%-
+-regex(Script_loaderPython-.*.c) inc=hsp100.h,hcn14.h -I$TOOL/incl/extern/python/sdk%-
++regex(Script_.*Python-py23.c) -I/usr/include/python2.3
++regex(Script_.*Python-py24.c) -I/usr/include/python2.4
++
++regex(Script_dbmPython-*.c)    inc=hsp100.h,hcn14.h
++regex(Script_loaderPython-.*.c) inc=hsp100.h,hcn14.h
+ regex(Script_sqlPython-.*.c)    inc=hsp100.h,heo02.h,\
+     heo102.h,hsp02.h,hsp30.h,hsp40.h,hsp41.h,hsp42.h,hsp77.h,\
+-    hsp78_0.h,Script_SQLPacket.h \
+-    -I$TOOL/incl/extern/python/sdk%-
++    hsp78_0.h,Script_SQLPacket.h
+ #&endif
+ 
+ #

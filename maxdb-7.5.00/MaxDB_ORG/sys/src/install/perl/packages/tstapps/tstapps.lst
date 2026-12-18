@@ -1,0 +1,41 @@
+&if $OS == WIN32
+sap/consistent.dll
+sap/lctest.dll
+sap/garbagecollector.dll 
+sap/lcsqlcpp.dll
+sap/lccontainer.dll
+sap/ttlcbasics.dll
+&if $MACH != AMD64  
+sap/OmsMut1.dll
+sap/ChainedList.dll
+sap/MutDbProcsd.dll
+&endif
+Support/Mapfiles/consistent.map
+Support/Mapfiles/lctest.map
+Support/Mapfiles/garbagecollector.map
+Support/Mapfiles/lcsqlcpp.map
+Support/Mapfiles/lccontainer.map
+Support/Mapfiles/ttlcbasics.map
+&if $_MSC_VER in [ 13, 14 ]
+symbols/consistent.pdb
+symbols/lctest.pdb
+symbols/garbagecollector.pdb
+symbols/lcsqlcpp.pdb
+symbols/lccontainer.pdb
+symbols/ttlcbasics.pdb 
+&else
+symbols/consistent.dbg
+symbols/lctest.dbg
+symbols/garbagecollector.dbg 
+symbols/lcsqlcpp.dbg
+symbols/lccontainer.dbg
+symbols/ttlcbasics.dbg  
+&endif	
+&else
+sap/consistent.$SOEXT
+sap/lctest.$SOEXT
+sap/garbagecollector.$SOEXT
+sap/lcsqlcpp.$SOEXT
+sap/lccontainer.$SOEXT
+sap/ttlcbasics.$SOEXT
+&endif

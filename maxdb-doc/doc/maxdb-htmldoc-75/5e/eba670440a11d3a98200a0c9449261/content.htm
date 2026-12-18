@@ -1,0 +1,212 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:02:24 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="9D046C21AE242F4D924E4C738D099184">
+
+<meta name="LOIO_GUID" content="5EEBA670440A11D3A98200A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>SUBTRANS Statement (subtrans_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "5eeba670440a11d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>SUBTRANS Statement
+
+(subtrans_statement)</span>&nbsp;<A HREF="../../5e/eba670440a11d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+SUBTRANS statement divides a <A HREF="../../4b/88dd266cdd8e4dae39b3a6c6045fd6/content.htm">transaction</a> into
+
+units known as <A HREF="../../ac/be98c8a56511d2a97100a0c9449261/content.htm">subtransactions</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;subtrans_statement&gt; ::= SUBTRANS BEGIN | SUBTRANS END | SUBTRANS
+
+ROLLBACK</span></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>SUBTRANS
+
+BEGIN</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+subtransaction is opened, that is, the database records the current point in
+
+the transaction. This can be followed by any sequence of SQL statements. If
+
+this sequence does not contain an additional SUBTRANS BEGIN, all database
+
+modifications performed since the SUBTRANS BEGIN can be reversed using a
+
+SUBTRANS ROLLBACK.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+sequence, however, can also contain additional SUBTRANS BEGIN statements that
+
+open additional subtransactions. This means several nested subtransactions may
+
+be open at the same time. </span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>SUBTRANS
+
+END</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE">A subtransaction is closed, that is, the
+
+database system "forgets" the point in the transaction recorded with SUBTRANS
+
+BEGIN. An open subtransaction must exist for this purpose. An open
+
+subtransaction must exist for this purpose. </span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>SUBTRANS
+
+ROLLBACK</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>SUBTRANS ROLLBACK reverses all database
+
+modifications performed within a subtransaction and then closes the
+
+subtransaction. Any database modifications performed by any subtransactions
+
+within the subtransaction are reversed, irrespective of whether they were
+
+ended with SUBTRANS END or SUBTRANS ROLLBACK. All result tables generated
+
+within the subtransaction are closed. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>An
+
+open subtransaction must exist for this purpose. If more than one open
+
+subtransaction exists, the last opened subtransaction is rolled back. The
+
+subtransaction concerned is then no longer considered open. </span></p>
+
+
+
+<h5><span lang="DE">Further Information</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE">The <span style=
+
+'text-transform:uppercase'>subtrans </span>statement does not affect <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">locks</a> assigned to
+
+the transaction. In particular, SUBTRANS END and SUBTRANS ROLLBACK do not
+
+release any locks. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The <span style=
+
+'text-transform:uppercase'>subtrans </span>statement is particularly useful in
+
+keeping the effects of subroutines or <A HREF="../../a7/41ee1a605911d3a98800a0c9449261/content.htm">database
+procedures</a> atomic; that is, it ensures that they either fulfil all their
+
+tasks or else have no effect. To this end, a SUBTRANS BEGIN is issued
+
+initially. If the subroutine succeeds in fulfilling its task, it is ended with
+
+a SUBTRANS END; in the event of an error, a SUBTRANS ROLLBACK is used to
+
+reverse all the modifications performed by the subroutine. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The <A HREF="../../5e/eba66a440a11d3a98200a0c9449261/content.htm">COMMIT statement</a>
+
+and the <A HREF="../../5e/eba66d440a11d3a98200a0c9449261/content.htm">ROLLBACK statement</a>
+
+close any open subtransactions implicitly. </span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

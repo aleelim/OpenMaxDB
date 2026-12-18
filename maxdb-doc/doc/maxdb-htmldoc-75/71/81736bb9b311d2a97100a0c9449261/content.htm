@@ -1,0 +1,200 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:05:04 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="DE248B1D5818454386926FE0714BE5D7">
+
+<meta name="LOIO_GUID" content="7181736BB9B311D2A97100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>String Function (string_function) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "7181736bb9b311d2a97100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>String Function
+
+(string_function)</span>&nbsp;<A HREF="../../71/81736bb9b311d2a97100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+string function is a <A HREF="../../48/0d801eb4f211d2a97100a0c9449261/content.htm">function</a> that
+
+supplies an alphanumeric value as a result.</span></p>
+
+
+
+<h3 style='margin:0cm;margin-bottom:.0001pt'><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;string_function&gt; ::= <br>
+
+&nbsp;&nbsp;&lt;string_spec&gt; || &lt;string_spec&gt;<br>
+
+|&nbsp;&lt;string_spec&gt; &amp; &lt;string_spec&gt;<br>
+
+|&nbsp;</span></span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>SUBSTR&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;,&lt;expression&gt;[,&lt;expression&gt;])</span><span
+
+ class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+<br>
+
+</span></span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>|&nbsp;LFILL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;,&lt;string_literal&gt;[,&lt;unsigned_integer&gt;])<br>
+
+
+
+|&nbsp;RFILL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;,&lt;string_literal&gt;[,&lt;unsigned_integer&gt;])<br>
+
+
+
+|&nbsp;LPAD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;,&lt;expression&gt;,&lt;string_literal&gt;[,&lt;unsigned_integer&gt;])<br>
+
+
+
+|&nbsp;RPAD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;,&lt;expression&gt;,&lt;string_literal&gt;[,&lt;unsigned_integer&gt;])<br>
+
+
+
+|&nbsp;TRIM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;[,&lt;string_spec&gt;])<br>
+
+
+
+|&nbsp;LTRIM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;[,&lt;string_spec&gt;])<br>
+
+
+
+|&nbsp;RTRIM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;[,&lt;string_spec&gt;])<br>
+
+
+
+|&nbsp;EXPAND&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;,&lt;unsigned_integer&gt;)<br>
+
+
+
+|&nbsp;UPPER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;)<br>
+
+|&nbsp;LOWER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;)<br>
+
+|&nbsp;INITCAP&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;)<br>
+
+|&nbsp;REPLACE&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;,&lt;string_spec&gt;[,&lt;string_spec&gt;])<br>
+
+
+
+|&nbsp;TRANSLATE&nbsp;(&lt;string_spec&gt;,&lt;string_spec&gt;,&lt;string_spec&gt;)<br>
+
+
+
+|&nbsp;MAPCHAR&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;[,&lt;unsigned_integer&gt;][,&lt;mapchar_set_name&gt;])<br>
+
+
+
+|&nbsp;ALPHA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;[,&lt;unsigned_integer&gt;])<br>
+
+
+
+|&nbsp;ASCII&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;)<br>
+
+|&nbsp;SOUNDEX&nbsp;&nbsp;&nbsp;(&lt;string_spec&gt;)<br>
+
+|&nbsp;GET_OBJECTNAME&nbsp;(&lt;string_literal&gt;)<br>
+
+|&nbsp;GET_OWNER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;string_literal&gt;)</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../fc/c87028b45511d2a97100a0c9449261/content.htm">string_spec</a>,
+
+<A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression</a>, <A HREF="../../d7/fa517ba62b11d2a97100a0c9449261/content.htm">string_literal</a>, <A HREF="../../d7/fa5199a62b11d2a97100a0c9449261/content.htm">unsigned_integer</a>,
+
+<A HREF="../../48/8f3144ba9511d2a97100a0c9449261/content.htm">mapchar_set_name</a>
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../71/81736eb9b311d2a97100a0c9449261/content.htm">Concatenation
+(x||y bzw x&amp;y)</a>, <A HREF="../../71/817371b9b311d2a97100a0c9449261/content.htm">SUBSTR(x,a,b)</a>, <A HREF="../../71/817374b9b311d2a97100a0c9449261/content.htm">LFILL(x,a,n)</a>,
+
+<A HREF="../../71/817377b9b311d2a97100a0c9449261/content.htm">RFILL(x,a,n)</a>, <A HREF="../../71/81737ab9b311d2a97100a0c9449261/content.htm">LPAD(x,a,y,n)</a>, <A HREF="../../71/81737db9b311d2a97100a0c9449261/content.htm">RPAD(x,a,y,n)</a>, <A HREF="../../71/817380b9b311d2a97100a0c9449261/content.htm">TRIM(x,y)</a>, <A HREF="../../71/817383b9b311d2a97100a0c9449261/content.htm">LTRIM(x,y)</a>,
+
+<A HREF="../../71/817386b9b311d2a97100a0c9449261/content.htm">RTRIM(x,y)</a>, <A HREF="../../71/817389b9b311d2a97100a0c9449261/content.htm">EXPAND(x,n)</a>,
+
+<A HREF="../../71/81738cb9b311d2a97100a0c9449261/content.htm">UPPER(x)/LOWER(x)</a>,
+
+<A HREF="../../71/81738fb9b311d2a97100a0c9449261/content.htm">INITCAP(x)</a>, <A HREF="../../71/817392b9b311d2a97100a0c9449261/content.htm">REPLACE(x,y,z)</a>, <A HREF="../../71/817395b9b311d2a97100a0c9449261/content.htm">TRANSLATE(x,y,z)</a>,
+
+<A HREF="../../27/d83c3eba7411d2a97100a0c9449261/content.htm">MAPCHAR(x,n,i)</a>, <A HREF="../../48/8f3147ba9511d2a97100a0c9449261/content.htm">ALPHA(x,n)</a>,
+
+<A HREF="../../5e/0a41edba9d11d2a97100a0c9449261/content.htm">ASCII(x)</a>,
+
+<A HREF="../../5e/0a41f0ba9d11d2a97100a0c9449261/content.htm">SOUNDEX(x)</a>, <A HREF="../../d4/c10f2df7f7f942ada72187ab6c89fb/content.htm">GET_OBJECTNAME(x,o)</a>,
+
+<A HREF="../../35/585d99537bbf459d6e3e2420765473/content.htm">GET_OWNER(x,o)</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

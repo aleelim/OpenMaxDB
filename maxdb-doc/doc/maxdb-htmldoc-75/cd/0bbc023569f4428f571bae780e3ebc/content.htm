@@ -1,0 +1,378 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:16:49 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="4FD4174082FE1961E10000000A155106">
+
+<meta name="LOIO_GUID" content="CD0BBC023569F4428F571BAE780E3EBC">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Example: Standby Database (MaxDB: Background Knowledge)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.noteicon0 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }span.userinput0 { font-family:"Times New Roman"; font-weight:bold;}span.screenoutput0 { font-family:"Times New Roman"; }p.NoteParagraph13 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.UserInput13 { font-family:"Courier New"; font-weight:bold;}span.screenoutput1 { font-family:"Times New Roman"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "cd0bbc023569f4428f571bae780e3ebc";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US;mso-bidi-font-weight:bold'><img id="_x0000_i1025" src=  "../../images/examplic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Example: Standby Database</span>&nbsp;<A HREF="../../cd/0bbc023569f4428f571bae780e3ebc/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>This example
+
+of an input script shows you how to use the CLI Database Manager to <A HREF="../../51/bce93985ac6b47854ec8de980a6e0e/content.htm">set up a standby
+instance</a> and <A HREF="../../21/5ca126333e71448580e9f74edc2034/content.htm">start operating it as
+an active instance</a>.</span></p>
+
+
+
+<p class="noteicon0"><span lang="EN-US" style=
+
+'mso-fareast-font-family:SimSun; mso-bidi-font-family:"Times New Roman"'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph13"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>For more
+
+detailed information on working with the CLI Database Manager administration
+
+tool, and the meaning of the DBM commands, see <A HREF="../../14/774939e5523668e10000000a114084/content.htm">Database&nbsp;Manager&nbsp;CLI</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US;mso-bidi-font-weight:bold'>Input Script</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Switch an
+
+instance to ADMIN mode:<br>
+
+</span><span class="UserInput13"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US;mso-bidi-font-weight:normal'>db_offline<br>
+
+db_admin</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Creating
+
+a</span><span lang="EN-GB" style=
+
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'> </span><span style=
+
+'mso-bidi-font-family: "Times New Roman"'><A HREF="../../41/e7b54b9f03974191698dc2b8a57388/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>backup</span><span lang="EN-GB" style=
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>medium</span></a></span><span style=
+
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'>in the
+
+standby instance for importing a</span><span lang="EN-GB" style=
+
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'> </span><span style=
+
+'mso-bidi-font-family: "Times New Roman"'><A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>complete data</span><span lang="EN-GB" style=
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>backup</span></a></span><span style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>from the
+
+original instance:</span><span lang="EN-GB" style=
+
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'><br>
+
+</span><span class="UserInput13"><span lang="EN-GB" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-GB;mso-bidi-font-weight:normal'>medium_put &lt;medium_name_data&gt; &lt;path_data&gt; &lt;medium_type&gt;
+
+DATA</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Initializing
+
+the existing standby instance and importing the data backup:<br>
+
+</span><span class="UserInput13"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US;mso-bidi-font-weight:normal'>util_connect<br>
+
+db_activate RECOVER &lt;medium_name_data&gt;<br>
+
+util_release</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Creating a
+
+backup medium in the standby instance for importing the</span><span lang=
+
+"EN-GB" style='font-family:"Times New Roman"; mso-ansi-language:EN-GB'>
+
+</span><span style='mso-bidi-font-family:"Times New Roman"'><A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>log</span><span lang="EN-GB" style=
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+"EN-GB" style='mso-ansi-language:EN-GB'>backups</span></a></span><span style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-GB'> </span><span lang=
+
+"EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'>from the
+
+original instance:</span><span lang="EN-GB" style=
+
+'font-family: "Times New Roman";mso-ansi-language:EN-GB'><br>
+
+</span><span class="userinput0"><span lang="EN-GB" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB;mso-bidi-font-weight: normal'>medium_put &lt;medium_name_log&gt; &lt;path_log&gt;\save.log FILE
+
+LOG</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>The log
+
+backups are numbered automatically and saved in the </span><span class=
+
+"screenoutput1"><span lang="EN-GB" style=
+
+'font-family: "Courier New";mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'>save.log&nbsp;&lt;nnn&gt;</span></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-GB'> file at the
+
+</span><span class="screenoutput1"><span lang="EN-GB" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&lt;path_log&gt;</span></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'> path. Type
+
+in the </span><span class="userinput0"><span lang="EN-GB" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB;mso-bidi-font-weight: normal'>db_restartinfo</span></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-GB'> command to
+
+find out which log standby has to be imported first. The </span><span class=
+
+"screenoutput1"><span lang="EN-GB" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Used Log Page </span></span><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-GB'>line shows
+
+the next log page from which log entries have to be read.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The log
+
+history in the original system shows which log pages are included in the log
+
+backup. The following commands give you access to the log history:
+
+</span><span class="userinput0"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US;mso-bidi-font-weight:normal'>backup_history_open<br>
+
+backup_history_list<br>
+
+backup_history_close</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>Importing
+
+the backup lo</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>gs:<br>
+
+<span class="userinput0"><span style=
+
+'font-family:Arial;mso-bidi-font-family: "Times New Roman";mso-bidi-font-weight:normal'>db_offline<br>
+
+db_admin<br>
+
+util_connect</span></span><br>
+
+<span class="userinput0"><span style=
+
+'font-family:Arial;mso-bidi-font-family: "Times New Roman";mso-bidi-font-weight:normal'>recover_start &lt;medium_name_log&gt; LOG 001</span></span><br>
+
+<span class="userinput0"><span style=
+
+'font-family:Arial;mso-bidi-font-family: "Times New Roman";mso-bidi-font-weight:normal'>recover_replace &lt;medium_name_log&gt; &lt;path_log&gt;\save.log
+
+002</span></span><br>
+
+<span class="userinput0"><span style=
+
+'font-family:Arial;mso-bidi-font-family: "Times New Roman";mso-bidi-font-weight:normal'>recover_replace &lt;medium_name_log&gt; &lt;path_log&gt;\save.log 003<br>
+
+...</span></span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; display:none;mso-hide:all;mso-ansi-language:EN-US'>Starting the standby instance as an active instance:</span><span lang="EN-US"
+
+style='font-family:"Times New Roman"; mso-ansi-language:EN-US'><br>
+
+</span><span class="userinput0"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US;mso-bidi-font-weight: normal'>recover_ignore</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>In this
+
+case, the standby instance does not include the changes that have not yet been
+
+imported with the log backups from the original instance.</span></p>
+
+
+
+<p class="noteicon0"><span lang="EN-US" style=
+
+'mso-fareast-font-family:SimSun; mso-bidi-font-family:"Times New Roman"'><img
+border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph13"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You can also
+
+terminate the import of the log backups without starting the standby instance
+
+in ONLINE <A HREF="../../c5/dd710a9dbc0e4c892cba1014c38978/content.htm">operational state</a>
+
+at the same time. To do this, use the command <span class="userinput0"><span
+
+style=
+
+'font-family:Arial;mso-bidi-font-family:"Times New Roman";mso-bidi-font-weight: normal'>recover_cancel</span></span>. The database instance is set to OFFLINE mode.
+
+Before you are able to run other commands, you must first use the </span><span
+
+class="userinput0"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US;mso-bidi-font-weight:normal'>db_admin</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> command to
+
+switch the operational state of the standby instance to <span class=
+
+"screenoutput0"><span style=
+
+'font-family:Arial;mso-bidi-font-family:"Times New Roman"'>ADMIN</span></span>.</span></p>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-family:"Times New Roman";color:navy;mso-ansi-language: EN-US'>See
+
+also: </span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../30/cc213e225f9a0be10000000a114084/content.htm">DBM Commands:
+Overview</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

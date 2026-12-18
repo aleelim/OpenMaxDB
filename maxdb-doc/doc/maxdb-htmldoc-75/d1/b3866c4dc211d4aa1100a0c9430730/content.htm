@@ -1,0 +1,846 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:17:26 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="068926406F2C185DE10000000A1550B0">
+
+<meta name="LOIO_GUID" content="D1B3866C4DC211D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating or Changing a Backup Medium (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.TableText2 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }span.ScreenOutput2 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "d1b3866c4dc211d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Creating or Changing a Backup
+
+Medium</span>&nbsp;<A HREF="../../d1/b3866c4dc211d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You create a
+
+new <A HREF="../../41/e7b54b9f03974191698dc2b8a57388/content.htm">backup
+medium</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>or change
+
+the data for a backup medium that already exists.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>You have the
+
+server authorization <A HREF="../../23/41401c45d711d4aa1100a0c9430730/content.htm">Backup</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput2"><b style=
+
+'mso-bidi-font-weight: normal'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>medium_put &lt;name&gt; &lt;location&gt;
+
+&lt;type&gt; &lt;backup_type&gt; &lt;size&gt; &lt;block_size&gt;
+
+&lt;overwrite&gt; &lt;autoloader&gt; &lt;os_command&gt;
+
+&lt;tool_type&gt;</span></b></span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+width="582" style=
+
+'width:436.5pt;margin-left:.9pt;border-collapse:collapse;border:none; mso-border-alt:solid windowtext .75pt;mso-padding-alt:0in 5.4pt 0in 5.4pt; mso-border-insideh:.75pt solid windowtext;mso-border-insidev:.75pt solid windowtext'><tr style='mso-yfti-irow:0'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;name&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border:solid windowtext 1.0pt; border-left:none;mso-border-left-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-GB"
+
+style='mso-ansi-language:EN-GB'>The backup medium specified in &lt;name&gt; is
+
+created or updated. </span></b><b style='mso-bidi-font-weight:normal'><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>The name of the medium may
+
+comprise a group name and a member name. These are separated by a
+
+slash.</span></b></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;name&gt; ::= [&lt;group_name&gt;/]&lt;member_name&gt;</span></p>
+
+
+
+<p class="TableText2" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../be/36599bfd870c46a216ebdce40c5242/content.htm">Groups of
+parallel backup media</a> of this type are used for parallel backups and
+
+restores. To create a group of parallel backup media, execute the command for
+
+creating one backup medium as many times as you need. Create the group by
+
+assigning each different </span><span class="ScreenOutput2"><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>&lt;member_name&gt;</span></span><span
+
+ lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> to the same </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>&lt;group_name&gt;</span></span><span
+
+ lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:1'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;location&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>The name of
+
+the device/file with which it can be addressed through operating system
+
+functions.</span></p>
+
+
+
+<p class="TableText2" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>When you change an existing backup medium with the </span><span class=
+
+"ScreenOutput2"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>&lt;backup_type&gt;</span></span><span
+
+ lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>LOG</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> and the </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>&lt;type&gt;</span></span><span
+
+ lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> <span class="ScreenOutput2">FILE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>, note that the system adds a serial number after the successful backup of the
+
+</span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>&lt;location&gt;</span></span><span
+
+ lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> originally defined. You must enter this serial number here too.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:2'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;type&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Type of the
+
+backup medium. Possible values are:</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>AUTO | TAPE | FILE | PIPE</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>The media
+
+type AUTO is the default value for the command for <A HREF="../../30/f7c7a75be311d4aa1500a0c9430730/content.htm">activating the
+automatic log backup</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>.</span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'> There can
+
+only be one backup medium of this type. If there is already a backup medium of
+
+type </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>AUTO</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>, and you
+
+create a backup medium of type </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>AUTO</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> again, the
+
+system changes the media type of the existing backup medium to </span><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>FILE</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Specify
+
+</span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>TAPE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> for backup
+
+to a non-rewindable tape, </span><span class="ScreenOutput2"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>FILE</span></span><span lang="EN-US"
+
+style='mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> for
+
+backup to a file, and </span><span class="ScreenOutput2"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>PIPE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'> for backup
+
+to a pipe.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>In Microsoft
+
+Windows: The name of a backup medium of type </span><span class=
+
+"ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>PIPE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> must adhere
+
+to the following convention: </span><span class="ScreenOutput2"><span lang=
+
+"EN-US" style=
+
+'font-family:SimSun;mso-fareast-font-family: "Times New Roman";mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>\\</span></span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.\pipe\&lt;pipe_name&gt;</span></span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>. For a
+
+backup medium of type </span><span class="ScreenOutput2"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>TAPE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>, the path
+
+must adhere to the following convention: \\.\tape&lt;running_number&gt;. If
+
+you specify a relative path for a backup medium of type </span><span class=
+
+"ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>FILE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>, the backup
+
+medium is stored in the <A HREF="../../46/2acf0c310e4b4bb919e985e8ab7028/content.htm">run directory</a> of
+
+the database instance.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>In UNIX, any
+
+path can be used for backup media of type </span><span class=
+
+"ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>FILE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> and
+
+</span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>PIPE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language: EN-US'>. If you
+
+specify relative paths, the backup media are stored in the run directory of
+
+the database instance. You must specify absolute paths for backup media of
+
+type </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>TAPE</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:3'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;backup_type&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Type of save
+
+for which the backup medium is to be used:</span></p>
+
+
+
+<p class="MsoNormal" style='margin:0in;margin-bottom:.0001pt'><span class=
+
+"ScreenOutput2"><b style='mso-ansi-font-weight:normal'><span lang="AR-SA" dir=
+
+"RTL" style=
+
+'font-size:12.0pt;mso-ansi-font-size:10.0pt;mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-bidi-font-family:"Courier New"'>DATA | PAGES | LOG</span></b></span></p>
+
+
+
+<p class="TableText2" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Specify </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-ansi-language:EN-US'>DATA</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> for a complete <span class="ScreenOutput2"><span style=
+
+'font-family:Arial;mso-bidi-font-family:"Times New Roman"'><A HREF="../../02/18891cb8e5524d8628b2c5c25a5ba4/content.htm">data backup</a><b
+
+style='mso-bidi-font-weight:normal'>,</b></span></span> </span><span class=
+
+"ScreenOutput2"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-ansi-language:EN-US'>PAGES</span></span><span
+
+lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> for an <span class="ScreenOutput2"><span style=
+
+'font-family:Arial;mso-bidi-font-family:"Times New Roman"'>incremental data
+
+backup and </span>LOG</span> for a <span class="ScreenOutput2"><span style=
+
+'font-family:Arial;mso-bidi-font-family:"Times New Roman"'><A HREF="../../42/656514209f2d44ac46ea227bb6fd11/content.htm">log
+backup</a>.</span></span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:4'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;size&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Maximum number of <A HREF="../../0c/ef03d77728b443bec72fa80d1b7961/content.htm">pages</a> that can be
+
+written to the backup medium. This entry is necessary to change the tape
+
+correctly, for example. If the backup media are of a sufficient size, you can
+
+enter a zero here.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:5'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;block_size&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="TableText2" style='margin:0in;margin-bottom:.0001pt'><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Number of pages that are transferred when accessing the medium (default:
+
+8).</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:6'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;overwrite&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>This option
+
+is only relevant for the medium type </span><b style=
+
+'mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>FILE</span></b><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style='mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>
+
+</span></b><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>and defines
+
+the behavior if the file is already present. Possible values are:</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>YES | NO</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you
+
+specify </span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>YES</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> and the file
+
+already exists, it will be overwritten with the new backup. If you specify
+
+</span><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>NO</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> and the
+
+file already exists, the backup will fail.<span style=
+
+'mso-spacerun:yes'>&nbsp; </span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:7'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;autoloader&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Details of
+
+whether the device changes the backup medium automatically</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>are only
+
+relevant in Microsoft Windows. <br>
+
+ Possible values are: </span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>YES | NO</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:8'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;os_command&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Operating
+
+system command to be executed before <A HREF="../../30/f7c7ad5be311d4aa1500a0c9430730/content.htm">backing up to a
+succeeding medium</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>or <A HREF="../../30/f7c7ec5be311d4aa1500a0c9430730/content.htm">restoring from a
+succeeding medium</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:9;mso-yfti-lastrow:yes'>
+
+<td width="132" valign="top" style=
+
+'width:99.0pt;border:solid windowtext 1.0pt; border-top:none;mso-border-top-alt:solid windowtext .75pt;mso-border-alt: solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&lt;tool_type&gt;</span></span></p>
+
+</td>
+
+<td width="450" valign="top" style=
+
+'width:337.5pt;border-top:none;border-left: none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt; mso-border-top-alt:solid windowtext .75pt;mso-border-left-alt:solid windowtext .75pt; mso-border-alt:solid windowtext .75pt;padding:0in 5.4pt 0in 5.4pt'><p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Backup tool
+
+to be used.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>Possible
+
+values are:</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>NONE | BACK | NSR | TSM</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you
+
+specify the value </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>NONE</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'> and
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;type&gt;</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> </span><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>PIPE</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>, in UNIX
+
+the pipe must already have been created before the start of the backup, and in
+
+Microsoft Windows it cannot exist yet.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>If you
+
+specify a value other than </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>NONE</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>, you must
+
+enter </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>PIPE</span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'> as the
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;type&gt;</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> and
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>0 </span><span lang="EN-US" style=
+
+'mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>as the
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&lt;size&gt;.</span><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'> The pipe
+
+cannot exist in either UNIX or Microsoft Windows before the backup
+
+starts.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../df/409bebb3ea11d4aa91006094b92fad/content.htm">Examples: Creating
+Backup Media</a></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>OK</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>In the event
+
+of errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman";mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

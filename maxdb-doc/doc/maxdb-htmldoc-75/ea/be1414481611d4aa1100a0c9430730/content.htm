@@ -1,0 +1,299 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:09 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="3DE89955559D974EB8CE58FC0CFC3CF5">
+
+<meta name="LOIO_GUID" content="EABE1414481611D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Changing a Value Directly in the Database Parameter File (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.UNIXName { }p.NoteParagraph12 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon12 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }span.UNIXName1 { }span.UNIXName2 { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eabe1414481611d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Changing a Value Directly in the Database
+
+Parameter File</span>&nbsp;<A HREF="../../ea/be1414481611d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>With
+
+this command you change the parameters of the database instance. Unlike the
+
+function <A HREF="../../ea/be140e481611d4aa1100a0c9430730/content.htm">changing the value of
+a database parameter</a>, the value </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+&lt;value&gt;</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+for the parameter identified as </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;parameter_name&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> is written straight to the parameter file. An entry
+
+is only made if the parameter is already contained in the parameter
+
+file.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+following cases the parameter change is refused:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The parameter
+
+has the value </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+NOBODY</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>for the
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+CHANGE</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ea/be13e3481611d4aa1100a0c9430730/content.htm">property</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The parameter
+
+has the value </span><span class="UNIXName"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>NO</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> for the property </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+MODIFY</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'> and
+
+the parameter file was already checked by the kernel (parameter </span><span
+
+class="UNIXName"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>__PARAM_CHANGED___</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> exists)</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You are
+
+dealing with a <A HREF="../../e5/e44de96b306f429b55d11bfc7f7995/content.htm">volume</a> parameter
+
+(property </span><span class="UNIXName1"><span lang="EN-US" style=
+
+'font-family:"Courier New";text-transform:uppercase;mso-ansi-language: EN-US'>VOLUME</span></span><span
+
+ lang="EN-US" style='text-transform:uppercase; mso-ansi-language:EN-US'>
+
+=</span><span lang="EN-US" style='mso-ansi-language: EN-US'> </span><span
+
+class="UNIXName1"><span lang="EN-US" style=
+
+'font-family:"Courier New"; text-transform:uppercase;mso-ansi-language:EN-US'>Yes)</span></span><span
+
+ class="UNIXName1"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'> </span></span><span
+
+class="UNIXName2"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-ansi-language:EN-US'>and there are
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>changed
+
+kernel parameters in the parameter file (property </span><span class=
+
+"UNIXName1"><span lang="EN-US" style=
+
+'font-family:"Courier New";text-transform:uppercase;mso-ansi-language: EN-US'>VOLUME
+
+</span></span><span class="UNIXName2"><span lang="EN-US" style=
+
+'font-family:"Courier New";text-transform:uppercase;mso-ansi-language: EN-US'>=
+
+No</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>) that have
+
+not yet been checked by the kernel<br>
+
+(Exception: You are creating a new database instance)</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The parameter
+
+is a kernel parameter and volume parameters have already been changed, but not
+
+yet checked by the kernel.</span></p>
+
+
+
+<p class="NoteIcon12"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph12"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The entered value for the parameter is not checked
+
+for consistency. Therefore unqualified changes to parameters are also possible
+
+using the command </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>param_directput</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>. These can then <b>not</b> be
+
+rejected by <A HREF="../../ea/be13ea481611d4aa1100a0c9430730/content.htm">param_abortsession</a>
+
+because the changes are written directly to the parameter file.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have the server authorization <A HREF="../../05/36ca0545f111d4aa1100a0c9430730/content.htm">ParamFull</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span lang="EN-US" style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language: EN-US'>
+
+param_directput &lt;parameter_name&gt; &lt;value&gt;</span></b></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+system displays an OK message.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+event of errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

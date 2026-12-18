@@ -1,0 +1,330 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:13:10 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A29E503E30A9D549E10000000A114084">
+
+<meta name="LOIO_GUID" content="AC738EE83F4A11D3A98200A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Correlated Subquery (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon3 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ac738ee83f4a11d3a98200a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'>Correlated Subquery</span>&nbsp;<A HREF="../../ac/738ee83f4a11d3a98200a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Certain predicates
+
+can contain subqueries. These subqueries, in turn, can contain other
+
+subqueries, etc. A <A HREF="../../60/515f3eca2a11d2a97100a0c9449261/content.htm">subquery</a> with
+
+further subqueries is the higher-level subquery of the subqueries it
+
+contains.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span style='mso-ansi-language:EN-US'>The <A HREF="../../6d/117c08d14811d2a97400a0c9449261/content.htm">search condition</a>
+
+of a subquery can contain column names that belong to tables that are
+
+contained in higher levels in the <A HREF="../../0f/486fb12f9611d3a98100a0c9449261/content.htm">FROM clause</a>. This
+
+type of subquery is called a <b>correlated subquery</b>.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span style='mso-ansi-language:EN-US'>Tables that are used in
+
+subqueries in this way are called <b>correlated tables</b>. No more than 16
+
+correlated tables are allowed within an SQL statement.</span></p>
+
+
+
+<p class="MsoListBullet"><span style=
+
+'font-family:Symbol; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span style='mso-ansi-language:EN-US'>Columns that are used in
+
+subqueries in this way are called <b>correlated columns</b>. A total of 64
+
+correlated columns can be used in an SQL statement.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the qualifying
+
+table name or reference name does not clearly identify a table at a higher
+
+level, the table at the lowest level is taken from these non-unique tables.
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If the column name
+
+is not qualified by the table name or reference name, the tables at higher
+
+levels are searched. The column name must be unique in all tables of the <span
+
+style='text-transform:uppercase'>from </span>clause to which the table found
+
+belongs. </span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If a correlated
+
+subquery is used, the values of one or more columns in a temporary result row
+
+at a higher level are included in the searchcondition of a subquery at a lower
+
+level, whereby the result of the subquery is used to uniquely qualify the
+
+higher-level temporary result row. </span></p>
+
+
+
+<p class="NoteIcon3"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1025" src="../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph3"><span style='mso-ansi-language:EN-US'>Example tables
+
+<A HREF="../../27/d83c3bba7411d2a97100a0c9449261/content.htm">hotel</a> and
+
+<A HREF="../../d2/f61990bb5e11d2a97100a0c9449261/content.htm">room</a>. <br>
+
+For every city, the names of all hotels are searched which have single room
+
+prices less than the average price of the city concerned.</span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+SELECT name, city FROM hotel X, room</span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+WHERE X.hno = room.hno AND room.roomtype = 'SINGLE' AND room.price &lt;
+
+</span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+(SELECT AVG(room.price) FROM hotel, room </span></span></p>
+
+
+
+<p class="NoteParagraph3"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+WHERE hotel.hno = room.hno AND hotel.city = X.city AND room.roomtype =
+
+'SINGLE' )</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:59.05pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .5pt;  mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph3" style='margin-left:0in'><b><span style=
+
+'mso-ansi-language: EN-US'>Name</span></b></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph3" style='margin-left:0in'><b><span style=
+
+'mso-ansi-language: EN-US'>City</span></b></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph3" style='margin-left:0in'><span style=
+
+'mso-ansi-language: EN-US'>Eight Avenue</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph3" style='margin-left:0in'><span style=
+
+'mso-ansi-language: EN-US'>Los Angeles</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph3" style='margin-left:0in'><span style=
+
+'mso-ansi-language: EN-US'>Sunshine</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph3" style='margin-left:0in'><span style=
+
+'mso-ansi-language: EN-US'>Los Angeles</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph3" style='margin-left:0in'><span style=
+
+'mso-ansi-language: EN-US'>Atlantic</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="NoteParagraph3" style='margin-left:0in'><span style=
+
+'mso-ansi-language: EN-US'>New York</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteParagraph3"><span style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

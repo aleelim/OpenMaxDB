@@ -1,0 +1,321 @@
+/*
+
+
+
+    ========== licence begin  GPL
+    Copyright (c) 2000-2005 SAP AG
+
+    This program is free software; you can redistribute it and/or
+    modify it under the terms of the GNU General Public License
+    as published by the Free Software Foundation; either version 2
+    of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+    ========== licence end
+
+
+
+
+
+*/
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+#include <memory.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <errno.h>
+#include <stdlib.h>
+
+#define  MAXMEM         300000000
+
+#ifdef DEBUG
+	FILE *fdebug ;
+#       define DBG(text,value)  {fprintf(fdebug,text,value);fflush(fdebug);}
+#else
+#       define DBG(text,value)  {}
+#endif
+
+int             file_changed = 0 ;
+int             read_only = 0 ;
+int             file_linked ;
+short           permission ;
+long            last_byte ;
+char            filename[80] ;
+char            oldstring [80] ;
+char            newstring [80] ;
+char            *mem ;
+
+FILE            *f ;
+
+main(argc , argv )
+int             argc ;
+char            **argv ;
+{
+int            strl ;
+long           adr = 0 ;
+
+if ( argc != 4 )
+	wrong_usage () ;
+
+strcpy ( oldstring , argv [1] ) ;
+strcpy ( newstring , argv [2] ) ;
+strcpy ( filename ,  argv [3] ) ;
+
+if ( ( strl = strlen ( oldstring ) ) != strlen ( newstring ) )
+{
+    fprintf (stderr , "ERROR : strings '%s' and '%s' have different length\n" , oldstring ,
+	      newstring ) ;
+    exit (-1) ;
+}
+
+#ifdef DEBUG
+open_debug () ;
+#endif
+
+if ( open_file () >= strl )
+{
+    do
+    {
+	adr = find_item_down ( adr , oldstring , strl )  ;
+	if ( adr != -1 )
+	{
+	    memcpy ( mem + adr , newstring , strl ) ;
+	    file_changed++ ;
+	    adr += strl ;
+	}
+    } while ( adr != -1 ) ;
+}
+#ifdef DEBUG
+else
+{
+    printf ("file too short\n" ) ;
+}
+#endif
+
+if ( file_changed )
+    printf ("File '%s' changed (%d changes)\n" , filename , file_changed ) ;
+else
+    printf ("File '%s' unchanged\n" , filename ) ;
+
+close_file () ;
+return (0) ;
+}
+
+/*------------------------------------------------------------------------*/
+
+open_file ()
+{
+
+struct  stat    statbuf ;
+
+if ( stat ( filename , &statbuf ) == -1 )
+{
+    perror ("stat") ;
+    exit ( errno ) ;
+}
+
+if ( ( statbuf.st_mode & S_IFMT ) != S_IFREG )
+{
+    fprintf (stderr , "%s is not a regular file\n" , filename ) ;
+    exit (1) ;
+}
+
+permission = statbuf.st_mode & 07777 ;
+
+DBG ( "open file :              perm = 0%o\n", permission ) ;
+
+file_linked = statbuf.st_nlink ;
+
+if ( ( f = fopen ( filename , "rw" ) ) == (FILE *)NULL )
+	{
+	perror (filename);
+	exit (1) ;
+	}
+
+last_byte = statbuf.st_size ;
+
+if ( last_byte > MAXMEM )
+	{
+	fprintf ( stderr , "file too big, size = %d\n" , last_byte ) ;
+	exit (1) ;
+	}
+
+DBG ( "open_file :              filesize = %d\n" , last_byte ) ;
+
+if ( ( mem = malloc ( last_byte + 100 /*?*/ ) ) == ( char *) 0 )
+	{
+	perror ( "error in malloc\n" ) ;
+	exit (1) ;
+	}
+
+
+if ( fread ( mem , last_byte , 1 , f ) == 0 )
+	{
+	perror ( "read file") ;
+	exit (1) ;
+	}
+
+fseek ( f , 0l , 2 ) ;
+last_byte = ftell (f) ;
+
+DBG ( "open_file :              last_byte = %d\n",last_byte ) ;
+
+fclose ( f ) ;
+return ( last_byte ) ;
+}
+
+/*------------------------------------------------------------------------*/
+
+close_file ()
+{
+char    nfile [80] ;
+
+if ( file_changed && ( ! read_only ) )
+	{
+	new_filename ( nfile , filename ) ;
+
+	DBG ( "close_file :             new filename = %s\n",nfile ) ;
+
+	if ( access ( nfile , 00 ) == 0 )
+		if ( unlink ( nfile ) == -1 )
+			{
+			perror ( "unlink file" ) ;
+			exit (1) ;
+			}
+
+	if ( access ( filename , 00 ) == 0 )
+		{
+		if ( link ( filename , nfile ) == -1 )
+			{
+			perror ( "link file to newfile" ) ;
+			exit (1) ;
+			}
+
+		if ( unlink ( filename ) == -1 )
+			{
+			perror ( "unlink file" ) ;
+			exit (1) ;
+			}
+		}
+
+	if ( ( f = fopen ( filename , "w" ) ) == NULL )
+		{
+		perror ("close file : open file");
+		exit (1) ;
+		}
+
+
+	if ( fwrite ( mem , last_byte , 1 , f ) == 0 )
+		{
+		perror ( "write file" ) ;
+		exit (1) ;
+		}
+	}
+
+	DBG ( "write_file :             last_byte = %d\n" , last_byte ) ;
+
+chmod ( filename , permission ) ;
+
+fclose ( f) ;
+
+}
+/*------------------------------------------------------------------------*/
+
+new_filename ( nfile , ofile )
+char    *nfile ;
+char    *ofile ;
+{
+int     len ;
+int     i ;
+
+len = strlen ( ofile ) ;
+
+DBG ( "new_filename :           ofile    = %s\n",ofile ) ;
+DBG ( "new_filename :           len      = %d\n",len      ) ;
+
+for ( i = len - 1 ; i && ( ofile [i] != '/' ) ; i-- ) ;
+
+if ( i )
+	{
+	strncpy ( nfile , ofile , i + 1 ) ;
+	strcat  ( nfile , "," ) ;
+	strcat  ( nfile , ofile + i + 1 ) ;
+	}
+else
+	{
+	strcpy  ( nfile , "," ) ;
+	strcat  ( nfile , ofile ) ;
+	}
+
+}
+
+/*------------------------------------------------------------------------*/
+
+find_item_down ( adr , item , len )
+unsigned long    adr ;
+register char    *item ;
+register int     len ;
+{
+register int     i ;
+register char    c ;
+register char   *rmem = mem ;
+register long   rlast_byte = last_byte ;
+register int    j ;
+register char   *rmem1 , *item1 ;
+
+c = *item ;
+len-- ;
+item++ ;
+
+for ( i = adr , rmem = rmem + adr ; i <= rlast_byte ; i++ )
+	{
+	if ( *(rmem++) == c )
+		{
+		if ( len )
+			{
+			rmem1 = rmem ;
+			item1 = item ;
+			for ( j = len ; j && ( *(rmem1++) == *(item1++) ) ; --j ) ;
+				if ( ! j )
+					return (i) ;
+			}
+
+		else
+			return (i) ;
+		}
+	}
+
+return ( -1 ) ;
+
+}
+
+/*------------------------------------------------------------------------*/
+
+wrong_usage ()
+{
+fprintf ( stderr , "Usage : patchb <oldstring> <newsting> filename\n" ) ;
+exit (1) ;
+}
+
+/*------------------------------------------------------------------------*/
+
+#ifdef DEBUG
+
+open_debug ()
+{
+if ( ( fdebug = fopen ( "/tmp/patch.diag","w" ) ) == NULL )
+	{
+	perror ( "open /tmp/patch.diag" ) ;
+	exit (1) ;
+	}
+}
+
+#endif

@@ -1,0 +1,141 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:05:38 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="9E10923FA5E93C17E10000000A114084">
+
+<meta name="LOIO_GUID" content="76B0ED16F56C1D41915C70C87BF44F04">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Block Diagram: Backup and Restore (MaxDB: Connecting External Backup Tools)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "76b0ed16f56c1d41915c70c87bf44f04";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1026"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Block Diagram: Backup and Restore</span>&nbsp;<A HREF="../../76/b0ed16f56c1d41915c70c87bf44f04/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+following block diagram illustrates the database software <A HREF="../../80/5b3c3cf0344e4de10000000a11402f/content.htm">components</a> that
+
+are involved when you <A HREF="../../68/662ffac1ab5c4f96e491cbcd529494/content.htm">back up</a> and <A HREF="../../42/b81dce9b238d4a8f9e16c07ad80f4a/content.htm">restore</a> data,
+
+and shows how they work together with an <A HREF="../../9f/ead18c5567db49ab61c120520b4fa5/content.htm">external backup
+tool</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" src="TEMPLATE_image002.gif"></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Description of the
+
+Backup Process</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+Database Manager client is used to send the command that saves the data; this
+
+calls the DBM Server program. If you are using a UNIX operating system, the
+
+DBM Server creates one or more pipes. If you use Microsoft Windows, the pipes
+
+are created by the database kernel. The DBM Server sends the information that
+
+starts the backup process to the database kernel. As soon as the data is
+
+written to the pipes, the DBM Server program calls the external backup tool.
+
+The backup tool reads the data from the pipes and saves it on a permanent
+
+medium. </span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Description of the
+
+Restore Process</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+Database Manager client is used to send the command that restores the data;
+
+this calls the DBM Server program. If you are using a UNIX operating system,
+
+the DBM Server creates one or more pipes. If you use Microsoft Windows, the
+
+pipes are created by the database kernel. The DBM Server sends the information
+
+that starts the restore process to the database kernel. The program then calls
+
+the external backup tool and transfers the information about which backup has
+
+to be restored. The client of the backup tool requests the specified backup
+
+medium from the backup server. The server gets the medium, reads the data of
+
+the backup, and transfers the data to the client of the backup tool. The
+
+client writes the data into the pipes. There the data is read by the database
+
+kernel and transferred to the database system.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

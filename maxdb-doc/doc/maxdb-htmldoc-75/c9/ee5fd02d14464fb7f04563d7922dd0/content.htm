@@ -1,0 +1,886 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:16:21 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="73F93D408AE01F24E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="C9EE5FD02D14464FB7F04563D7922DD0">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Authorization Concept for Database-Related Resources (MaxDB: SAP Security Guide: MySQL MaxDB)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.TableHeading5 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText51 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }span.ScreenOutput2 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "c9ee5fd02d14464fb7f04563d7922dd0";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-GB" style='mso-ansi-language:EN-GB'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Authorization Concept for Database-Related
+
+Resources</span>&nbsp;<A HREF="../../c9/ee5fd02d14464fb7f04563d7922dd0/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+access rights are automatically set during installation.</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>The authorization concept for the files and
+
+directories up to <b>database version 7.4.03</b> (inclusive) is shown in the
+
+table below:</span></p>
+
+
+
+<p class="TableHeading5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Authorization Concept for SAP System Directories and
+
+Files (up to Database Version 7.4.03)</span></p>
+
+
+
+<table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0"
+
+style=
+
+'margin-left:3.5pt;border-collapse:collapse;border:none;mso-border-top-alt: solid  gray  1.5pt;mso-border-bottom-alt:solid  gray  1.5pt;mso-padding-alt:0in  3.5pt  0in  3.5pt'><tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border-top:solid gray  1.5pt;  border-left:none;border-bottom:solid  gray  1.0pt;border-right:none;mso-border-top-alt:  solid  gray  1.5pt;mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Directories</span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border-top:solid gray  1.5pt;  border-left:none;border-bottom:solid  gray  1.0pt;border-right:none;mso-border-top-alt:  solid  gray  1.5pt;mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Privilege</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border-top:solid gray  1.5pt;  border-left:none;border-bottom:solid  gray  1.0pt;border-right:none;mso-border-top-alt:  solid  gray  1.5pt;mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Owner</span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border-top:solid gray  1.5pt;  border-left:none;border-bottom:solid  gray  1.0pt;border-right:none;mso-border-top-alt:  solid  gray  1.5pt;mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Group</span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border-top:solid gray  1.5pt;  border-left:none;border-bottom:solid  gray  1.0pt;border-right:none;mso-border-top-alt:  solid  gray  1.5pt;mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Comment</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;/sapdata</span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>750</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sapsys</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;/saplog</span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>750</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sapsys</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;/sapsys</span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>750</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sapsys</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;/dbsys</span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>750</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sapsys</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-US" style='mso-ansi-language:EN-US'>No
+
+longer applies as of 7.4</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;DB</span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>750</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sapsys</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;border-bottom: solid  gray  1.0pt;mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Files</span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;border-bottom:solid gray  1.0pt;  mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5">&nbsp;</p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;border-bottom:solid gray  1.0pt;  mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5">&nbsp;</p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;border-bottom:solid gray  1.0pt;  mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5">&nbsp;</p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;border-bottom: solid  gray  1.0pt;mso-border-bottom-alt:solid  gray  .75pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableHeading5">&nbsp;</p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;/sapdata/*</span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>660</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sapsys</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;/saplog/* </span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>660</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sapsys</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;/sapsys/*</span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>660</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sapsys</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;/dbsys/sys </span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>660</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sapsys</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-US" style='mso-ansi-language:EN-US'>No
+
+longer applies as of 7.4</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;padding:0in 3.5pt  0in  3.5pt'>
+
+<p class="TableText51"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr style='mso-yfti-irow:0;mso-yfti-lastrow:yes'>
+
+<td width="185" valign="top" style=
+
+'width:139.05pt;border:none;border-bottom: solid  gray  1.5pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableText51"><span lang="EN-US" style='mso-ansi-language:EN-US'>Raw
+
+devices for the database system</span></p>
+
+
+
+<p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></span></p>
+
+</td>
+
+<td width="66" valign="top" style=
+
+'width:49.2pt;border:none;border-bottom:solid gray  1.5pt;  padding:0in  3.5pt  0in  3.5pt'><p class="TableText51" align="center" style='text-align:center'><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>660</span></p>
+
+</td>
+
+<td width="83" valign="top" style=
+
+'width:62.05pt;border:none;border-bottom:solid gray  1.5pt;  padding:0in  3.5pt  0in  3.5pt'><p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>sqd&lt;sid&gt;</span></span></p>
+
+</td>
+
+<td width="58" valign="top" style=
+
+'width:43.65pt;border:none;border-bottom:solid gray  1.5pt;  padding:0in  3.5pt  0in  3.5pt'><p class="TableText51"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></span></p>
+
+</td>
+
+<td width="189" valign="top" style=
+
+'width:141.55pt;border:none;border-bottom: solid  gray  1.5pt;padding:0in  3.5pt  0in  3.5pt'><p class="TableText51"><span lang="EN-US" style='mso-ansi-language:EN-US'>Link
+
+to the raw devices used as data volumes or log volumes.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can change the access privileges.</span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For information about how to do this, see <A HREF="../../48/6c4608459e53429e0f1b9c30bd6e26/content.htm">Assigning Access
+Privileges for Files and Directories</a> beschrieben.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>New Developments with
+
+Database Version 7.5</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>As of
+
+the <b>database version 7.5</b>, the access privileges for the directories and
+
+files are only set during installation and, if required, by the database
+
+tools.</span><span lang="EN-US" style='mso-ansi-language:EN-GB'> </span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>The owner <b>sdb</b> and the
+
+group <b>sdba</b> are assigned.</span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For more information, see the <i>Installation
+
+Manual</i>: <A HREF="../../f5/79cbc15e25954690932796279eaf03/content.htm">Authorization Concept
+for UNIX Operating Systems</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In
+
+particular, all volumes also receive these access privileges.</span><span
+
+lang="EN-US" style='mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>This means that all members of the <b>sdba</b> group
+
+have access to the volumes.</span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If the security of your system requires it, the
+
+administrator can restrict these access privileges by assigning the volumes to
+
+instance-specific groups with a DBM command.</span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>To provide the highest level of security, the
+
+administrator can assign an empty group to a volume, so that only the database
+
+instance itself had access to the volumes.</span></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Version 7.5 and an
+
+Older Version Are Installed Together on One Server</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+may have to change the access privileges for the directory </span><span class=
+
+"ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>/sapdb/&lt;SID&gt;DB</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> of the database version below 7.5 to 755, so
+
+that the database processes of version 7.5 have unrestricted access to all
+
+directories.</span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

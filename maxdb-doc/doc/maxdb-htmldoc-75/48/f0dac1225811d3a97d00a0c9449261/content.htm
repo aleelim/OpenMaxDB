@@ -1,0 +1,155 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:00:15 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="2075CD098A4EFE4182D5C2B10550D745">
+
+<meta name="LOIO_GUID" content="48F0DAC1225811D3A97D00A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>GRANT USERGROUP Statement (grant_usergroup_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.screenoutput0 { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "48f0dac1225811d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE">GRANT USERGROUP Statement
+
+(grant_usergroup_statement)</span>&nbsp;<A HREF="../../48/f0dac1225811d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="DE">The GRANT USER statement grants another
+
+<A HREF="../../b7/deb93a4b15cb42a14afde79c88f2d9/content.htm">user</a> the
+
+owner privilege that the <A HREF="../../df/ce87b70c35b441af249146c65f5776/content.htm">database system
+administrator (SYSDBA user)</a> or a <A HREF="../../48/0c160e85a546448bce36208d0256dc/content.htm">database administrator
+(DBA user)</a> has over a <A HREF="../../3c/67d08a05c93d43bc4220eb3df48dfc/content.htm">user
+group</a>.</span></p>
+
+
+
+<h3><span lang="DE">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="screenoutput0"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;grant_usergroup_statement&gt; ::= GRANT USERGROUP
+
+&lt;granted_usergroups&gt; [FROM &lt;user_name&gt;] TO
+
+&lt;user_name&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="screenoutput0"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;granted_usergroups&gt; ::= &lt;usergroup_name&gt;,...| </span></span><span
+
+class="screenoutput0"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>*</span></span><span
+
+lang="DE"><br>
+
+<A HREF="../../44/c276abb11d11d2a97100a0c9449261/content.htm">user&nbsp;name</a>, <A HREF="../../44/c276a8b11d11d2a97100a0c9449261/content.htm">usergroup&nbsp;name</a></span></p>
+
+
+
+<h3><span lang="DE">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="DE">The current user must be a DBA user.
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The user names specified after the FROM
+
+and TO keywords must be different and must identify DBA users. If </span><span
+
+class="ScreenOutput"><span lang="DE" style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial'>FROM &lt;user
+
+name&gt;</span></span><span lang="DE"> is not specified, the current user is
+
+assumed implicitly.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The usergroup name must identify a user
+
+groups for which the FROM user has the owner privilege. An asterisk * stands
+
+for all user groups for which the FROM user has the owner
+
+privilege.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">The FROM user grants the TO user the
+
+owner authorization which the FROM user has over the specified user groups.
+
+These rights are revoked from the FROM user. In particular, the TO user is
+
+granted the right to drop any usergroup, to alter the user class and
+
+properties of this usergroup, and to drop or create group members.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

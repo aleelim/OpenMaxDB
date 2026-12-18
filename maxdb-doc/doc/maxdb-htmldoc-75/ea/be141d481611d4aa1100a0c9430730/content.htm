@@ -1,0 +1,332 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:22:11 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5F5C391C06C48B45ACA5BA4360A330D8">
+
+<meta name="LOIO_GUID" content="EABE141D481611D4AA1100A0C9430730">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Displaying the Diagnosis History (MaxDB: Database Manager CLI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph6 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon6 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "eabe141d481611d4aa1100a0c9430730";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Displaying the Diagnosis History</span>&nbsp;<A HREF="../../ea/be141d481611d4aa1100a0c9430730/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You display the
+
+available diagnosis history.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If a database
+
+instance was not properly stopped, the system backs up certain database files
+
+when <A HREF="../../48/b751df5c7f11d4aa1500a0c9430730/content.htm">restarting the
+database instance</a>. These files are required for the diagnosis of problems
+
+that occurred previously. The files are backed up by the system in a diagnosis
+
+backup and stored in the directory </span><span class="ScreenOutput"><span
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+DIAGHISTORY</span></span><span style='mso-ansi-language:EN-US'> in the <A HREF="../../46/2acf0c310e4b4bb919e985e8ab7028/content.htm">run directory</a>
+
+of the database instance (Database Manager default value).<span style=
+
+"mso-spacerun: yes">&nbsp; </span>You can define this path using the parameter
+
+<span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family: Arial'>DIAG_HISTORY_PATH</span></span>.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If you run the
+
+command without specifying the option <span class="ScreenOutput"><b><span
+
+style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial'>&lt;YYYYMMDDHHMMSS&gt;</span></b></span>,
+
+the system displays a list of all available diagnosis backups. These are
+
+listed with their time stamps and the paths under which the <A HREF="../../68/662ffac1ab5c4f96e491cbcd529494/content.htm">backups</a> are
+
+stored. This means that you can also access the diagnosis backup using
+
+operating system resources.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If you enter the
+
+command again with the option <span class="ScreenOutput"><b><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial'>&lt;YYYYMMDDHHMMSS&gt;</span></b></span>
+
+(timestamp), the system displays the file IDs of the files belonging to the
+
+diagnosis backup. Using the file ID, you can display the contents of a
+
+database file (<A HREF="../../ea/7775154d0111d4aa1100a0c9430730/content.htm">Opening a Database
+File</a>).</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You have the DBM
+
+operator authorization <A HREF="../../23/41401945d711d4aa1100a0c9430730/content.htm">DBFileRead</a>.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><b><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+diag_histlist [&lt;YYYYMMDDHHMMSS&gt;]</span></b></span></p>
+
+
+
+<p class="NoteIcon6"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1026" src="../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span style='mso-ansi-language:EN-US'>Command
+
+without option specified</span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><b><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+dbmcli -d DB -u dbm,dbmp diag_histlist</span></b></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK<br>
+
+20010706140709<span style="mso-spacerun: yes">&nbsp;
+
+</span>d:\sapdb\usr\wrk\DB\DIAGHISTORY\A74_20010706_14-07-09<br>
+
+20010706162223<span style="mso-spacerun: yes">&nbsp;
+
+</span>d:\sapdb\usr\wrk\DB\DIAGHISTORY\A74_20010706_16-22-23</span></span></p>
+
+
+
+<p class="NoteIcon6"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1027" src="../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span style='mso-ansi-language:EN-US'>Command with
+
+option specified</span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><b><span style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+dbmcli -d DB -u dbm,dbmp diag_histlist 20010706162223</span></b></span></p>
+
+
+
+<p class="NoteParagraph6"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK<br>
+
+DIAGHIST#20010706_16-22-23\knldiag<br>
+
+DIAGHIST#20010706_16-22-23\knldump<br>
+
+DIAGHIST#20010706_16-22-23\knltrace<br>
+
+DIAGHIST#20010706_16-22-23\rtedump</span></span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Reply</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The result of the
+
+request depends on whether you specify the option <span class=
+
+"ScreenOutput"><b><span style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family:Arial'>&lt;YYYYMMDDHHMMSS&gt;</span></b></span>
+
+(time stamp). </span></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>After Entering a Command Without an
+
+Option</span></h4>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If you do not
+
+specify a time stamp, the system displays a list of all available diagnosis
+
+backups.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK&lt;NL&gt;<br>
+
+&lt;YYYYMMDDHHMMSS&gt; &lt;directory&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;YYYYMMDDHHMMSS&gt; &lt;directory&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+...</span></span></p>
+
+
+
+<h4><span style='mso-ansi-language:EN-US'>After Entering a Command with an
+
+Option</span></h4>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If you specify a
+
+time stamp, the system displays a list of the files that belong to the
+
+diagnosis backup.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+OK&lt;NL&gt;<br>
+
+&lt;file_id&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'mso-ascii-font-family: Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;file_id&gt;&lt;NL&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+...</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>In the event of
+
+errors, see <A HREF="../../b0/00a8aa438511d4aa1000a0c9430730/content.htm">Reply
+Format</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

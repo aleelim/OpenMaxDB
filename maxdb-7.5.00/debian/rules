@@ -1,0 +1,218 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+# Makefile to build debianized version of MaxDB. Based on sample debian/rules
+# that uses debhelper.
+# GNU copyright 1997 to 1999 by Joey Hess, (c) 2004 Martin Kittel
+#
+# Modified to make a template file for a multi-binary package with separated
+# build-arch and build-indep targets  by Bill Allombert 2001
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+# This has to be exported to make some magic below work.
+export DH_OPTIONS
+
+INSTALL=/usr/bin/install
+
+BUILDDIR       = MaxDB_DEV/usr
+INSTALLBASEDIR = debian
+MAXDBLIBDIR    = usr/lib/maxdb
+INSTALL_PROGRAM= install -m 755
+INSTALL_SCRIPT = install
+
+MAXDBVERSION   = 7.5.00
+INDEPPATH      = programs
+
+# the following variables determine the ending of the library file names:
+ODBCVERSION    = 7.5.00
+SQLDBCVERSION  = 7.5.00
+
+PY_INTERPRETER=/usr/bin/python
+
+# determine debian package version and build id string for executables
+BUILDNUMBER=0
+DEB_PKG_VERSION=$(shell dpkg-parsechangelog | \
+	sed -n 's/^Version: [^-]*-\(.*\).*$$/\1/p')
+BUILDSTRING=$(shell printf "000-DEB-%03d" $(DEB_PKG_VERSION))
+
+export BUILDDIR
+export BUILDNUMBER
+export BUILDSTRING
+export INSTALL
+export INSTALL_PROGRAM
+export INSTALL_SCRIPT
+export INDEPPATH
+export INSTALLBASEDIR
+export MAXDBVERSION
+export MAXDBLIBDIR
+export ODBCVERSION
+export SQLDBCVERSION
+
+# do not use absolute filenames since we want to be able to use these
+# paths relative to $(INSTALLBASEDIR)
+MAXDBLIBDIR=usr/lib/maxdb
+MAXDBSHAREDIR=usr/share/maxdb
+
+DOLLAR=$
+CFLAGS = -Wall -g
+
+ifneq (,$(findstring noopt,$(DEB_BUILD_OPTIONS)))
+	CFLAGS += -O0
+else
+	CFLAGS += -O2
+endif
+ifeq (,$(findstring nostrip,$(DEB_BUILD_OPTIONS)))
+	INSTALL_PROGRAM += -s
+endif
+
+ifeq (i386,$(DEB_BUILD_ARCH))
+# disable NPTL support on i386 for now
+__HAS_NPTL=0
+export __HAS_NPTL
+endif
+
+configure: configure-stamp
+configure-stamp: patch-stamp
+	dh_testdir
+	./installsources.pl -t /usr/lib/maxdb/devtools
+
+	touch configure-stamp
+
+
+patch: patch-stamp
+patch-stamp:
+	dpatch apply-all
+	touch patch-stamp
+
+unpatch:
+	dpatch deapply-all
+	rm -rf patch-stamp debian/patched
+
+#Architecture
+build: build-arch build-indep
+
+build-arch: build-arch-stamp
+build-arch-stamp: configure-stamp build-shared-libs-stamp
+	(. ./initDev_MaxDB && ims slowknl && imf all)
+	touch build-arch-stamp
+
+build-shared-libs-stamp: configure-stamp
+#	first build all public shared libs with -fPIC
+	(export CCFLAGS="-shared -fPIC"; export CFLAGS="-shared -fPIC"; . ./initDev_MaxDB && \
+	 imf ::SAPDB/Interfaces/SQLDBC/libSQLDBC.dld && \
+	 imf libsqlod.dld && \
+	 imf libodcompr.dld && \
+	 imf ::SAPDB/Interfaces/SQLDBC/libSQLDBC_C.dld \
+	)
+#	store shared libs with -fPIC option safely before remake:
+	-mkdir shared-libs
+	mv MaxDB_DEV/usr/lib/libSQLDBC.so shared-libs
+	mv MaxDB_DEV/usr/lib/libSQLDBC_C.so shared-libs
+	mv MaxDB_DEV/usr/lib/libsqlod.so shared-libs
+	mv MaxDB_DEV/usr/lib/libodcompr.so shared-libs
+	touch build-shared-libs-stamp
+#	remove all object files to have them recompiled without -fPIC
+	-rm -rf MaxDB_DEV/sys/wrk/slow/obj
+	-rm -rf MaxDB_DEV/sys/wrk/quick/obj
+	-rm -rf MaxDB_DEV/sys/wrk/fast/obj
+	-rm -rf MaxDB_DEV/sys/wrk/obj
+
+
+build-indep: build-indep-stamp
+build-indep-stamp: configure-stamp
+	touch build-indep-stamp
+
+clean: clean-patched unpatch
+
+clean-patched:
+	dh_testdir
+	dh_testroot
+	-rm -f build-arch-stamp build-indep-stamp initDev_MaxDB configure-stamp #CONFIGURE-STAMP#
+	-rm -rf build-shared-libs-stamp shared-libs
+	-rm -rf MaxDB_DEV/*
+	dh_clean
+
+install: install-indep install-arch
+install-indep:
+#	nothing to do
+#	dh_install -i
+
+install-arch:
+	dh_testdir
+	dh_testroot
+	dh_clean -k -s
+	dh_installdirs -s
+
+	dh_install -s
+
+	$(MAKE) -f debian/maxdb-dbmcli.makefile install
+	$(MAKE) -f debian/libsqlod75.makefile install
+	$(MAKE) -f debian/libsqlod75-dev.makefile install
+	$(MAKE) -f debian/maxdb-server.makefile install
+	$(MAKE) -f debian/maxdb-server-$(MAXDBVERSION).makefile install
+	$(MAKE) -f debian/maxdb-sqlcli.makefile install
+	$(MAKE) -f debian/maxdb-loadercli.makefile install
+	$(MAKE) -f debian/maxdb-dbanalyzer.makefile install
+	$(MAKE) -f debian/libsqldbc75.makefile install
+	$(MAKE) -f debian/libsqldbc75-dev.makefile install
+	$(MAKE) -f debian/maxdb-webtools.makefile install
+
+	$(MAKE) -f debian/pythonX-maxdb.makefile \
+		PYVER=24 PYDVER=2.4 install
+	$(MAKE) -f debian/pythonX-maxdb-loader.makefile \
+		PYVER=24 PYDVER=2.4 install
+
+	: # Replace all '#!' calls to python with $(PY_INTERPRETER)
+	: # and make them executable
+	for i in `find debian -mindepth 3 -type f`; do \
+	  sed '1s,#!.*python[^ ]*\(.*\),#! $(PY_INTERPRETER)\1,' \
+		$$i > $$i.temp; \
+	  if cmp --quiet $$i $$i.temp; then \
+	    rm -f $$i.temp; \
+	  else \
+	    mv -f $$i.temp $$i; \
+	    chmod 755 $$i; \
+	    echo "fixed interpreter: $$i"; \
+	  fi; \
+	done
+
+# Must not depend on anything. This is to be called by
+# binary-arch/binary-indep
+# in another 'make' thread.
+binary-common:
+	dh_testdir
+	dh_testroot
+	dh_installchangelogs changelog
+	dh_installdocs
+	dh_installexamples
+	dh_installdebconf
+#	dh_installlogrotate
+	dh_installinit
+	dh_installman
+	dh_link
+	dh_strip -Xkernel -Xquickknl -Xslowknl
+	dh_compress
+	dh_fixperms -Xprograms/bin -Xprograms/pgm -X$(MAXDBVERSION)/bin -X$(MAXDBVERSION)/pgm
+	dh_pycentral
+	dh_python
+	dh_makeshlibs -V
+	dh_installdeb
+	dh_shlibdeps \
+		-L libsqlod$(MAXDBVERSION) \
+		-l debian/libsqlod$(MAXDBVERSION)/usr/lib
+	dh_gencontrol
+	dh_md5sums
+	dh_builddeb
+# Build architecture independant packages using the common target.
+binary-indep: build-indep install-indep
+#	currently there are no independent packages
+#	$(MAKE) -f debian/rules DH_OPTIONS=-i binary-common
+
+# Build architecture dependant packages using the common target.
+binary-arch: build-arch install-arch
+	$(MAKE) -f debian/rules DH_OPTIONS=-a binary-common
+
+binary: binary-arch binary-indep
+
+.PHONY: build clean binary-indep binary-arch binary install install-indep install-arch configure patch

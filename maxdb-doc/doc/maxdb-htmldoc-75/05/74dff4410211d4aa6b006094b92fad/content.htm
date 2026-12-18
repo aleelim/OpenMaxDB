@@ -1,0 +1,191 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:50:36 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="C496BD4B21BF5C45983466D344E699C2">
+
+<meta name="LOIO_GUID" content="0574DFF4410211D4AA6B006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Loading Binary Values (MaxDB: Loader)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph7 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon7 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0574dff4410211d4aa6b006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/procedur.gif"></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Loading Binary Values</span>&nbsp;<A HREF="../../05/74dff4410211d4aa6b006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>All
+
+numeric <A HREF="../../e2/59ce9b459211d3aa2b006094b92fad/content.htm">external data
+types</a> (INTEGER, REAL, DECIMAL, ZONED) are interpreted as <A HREF="../../6e/361ac76b5411d3aa3b006094b92fad/content.htm">binary values</a>.
+
+<br>
+
+These can be converted to any of the <A HREF="../../e2/59ce9e459211d3aa2b006094b92fad/content.htm">internal database data
+types</a></span><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'> </span><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'>(FIXED, SMALLINT, INTEGER, FLOAT) (<A HREF="../../3e/04c466589cdd4d9b481fdbc6107317/content.htm">Converting Data
+Types</a>).</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The Loader
+
+always interprets data of the data type INTEGER as signed values. You use the
+
+syntax rule <A HREF="../../ec/d940d0400d11d3aa27006094b92fad/content.htm">&lt;int_spec&gt;</a>
+
+to specify how these values are represented in the <A HREF="../../cd/e68254e9482740af7f451bb2db1ed4/content.htm">source data
+stream</a>.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ansi-language:EN-US'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Data of the
+
+data type REAL is coded in a host-specific format and cannot be transported
+
+between different operating systems and computer platforms without being
+
+converted again.</span></p>
+
+
+
+<p class="MsoNormal"><a name="_Hlt503696972"></a><a name="_Hlt503696994"><span
+style='mso-bookmark:_Hlt503696972'><span lang="EN-US" style=
+'mso-ansi-language: EN-US'>You can use the </span></span></a><A HREF="../../ec/d93fb6400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt503696994'><span style='mso-bookmark:_Hlt503696972'><span
+lang="EN-US" style='mso-ansi-language:EN-US'>FASTLOAD
+command</span></span></span></a><span style='mso-bookmark:_Hlt503696994'><span
+
+style='mso-bookmark:_Hlt503696972'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> and the </span></span></span><A HREF="../../ec/d93fb9400d11d3aa27006094b92fad/content.htm"><span style=
+'mso-bookmark:_Hlt503696994'><span style='mso-bookmark:_Hlt503696972'><span
+lang="EN-US" style='mso-ansi-language:EN-US'>DATALOAD
+command</span></span></span></a><span style='mso-bookmark:_Hlt503696994'><span
+
+style='mso-bookmark:_Hlt503696972'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> to load external binary values into database
+
+tables.</span></span></span></p>
+
+
+
+ 
+
+
+
+<p class="NoteIcon7"><span lang="DE"><img border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>DATALOAD TABLE hotel<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>hno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01-04
+
+INTEGER</b><br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;09-18<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>zip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20-25
+
+DECIMAL</b><br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;city&nbsp;&nbsp;&nbsp;&nbsp;27-36<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>price&nbsp;&nbsp;&nbsp;41-44
+
+REAL</b><br>
+
+INFILE 'hotel.data' <b>FORMATTED</b></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+must specify the source data stream in the load command with either the <A HREF="../../56/b27ee1e02911d2a97500a0c9449261/content.htm">FORMATTED</a>
+
+format or the <A HREF="../../3a/565bf4593a11d3aa34006094b92fad/content.htm">FORMATTED BINARY</a>
+
+format. The data stream must be coded in binary.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

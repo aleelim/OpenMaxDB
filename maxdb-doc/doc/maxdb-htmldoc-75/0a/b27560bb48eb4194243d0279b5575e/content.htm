@@ -1,0 +1,298 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:31 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="70DB0D40312B1E07E10000000A1550B0">
+
+<meta name="LOIO_GUID" content="0AB27560BB48EB4194243D0279B5575E">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Optimizer strategies (MaxDB: Database Analyzer)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }p.NoteIcon6 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph6 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }span.ScreenOutput6 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0ab27560bb48eb4194243d0279b5575e";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-GB" style='mso-ansi-language:EN-GB'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Optimizer strategies</span>&nbsp;<A HREF="../../0a/b27560bb48eb4194243d0279b5575e/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput6"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&lt;number of&gt;
+
+&lt;optimizer_strategy_executes&gt;, selectivity &lt;percentage&gt;%:
+
+&lt;number of&gt; rows read, &lt;number of&gt; rows
+
+qualified</span></span></p>
+
+
+
+<h3><span lang="EN-GB" style='mso-ansi-language:EN-GB'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>The
+
+ratio of read table rows to found table rows is poor when a particular access
+
+strategy (</span><span class="ScreenOutput6"><span lang="EN-GB" style=
+
+'mso-ansi-language: EN-GB'>&lt;optimizer_strategy_executes&gt;)</span></span><span
+
+ lang="EN-GB" style='mso-ansi-language:EN-GB'> is used.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>The
+
+access strategy can be one of the following strategies:</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="ScreenOutput6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Primary key accesses<br>
+
+(</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../6e/b4fe8ee7d311d5995b00508b5d5211/content.htm">EQUAL CONDITION FOR
+KEY COLUMN</a>,<br>
+
+<A HREF="../../6e/b4fe91e7d311d5995b00508b5d5211/content.htm">EQUAL
+CONDITION FOR KEY COLUMN (SUBQ)</a>,<br>
+
+<A HREF="../../6e/b4fe94e7d311d5995b00508b5d5211/content.htm">IN CONDITION
+FOR KEY COLUMN</a>)</span></p>
+
+
+
+<p class="MsoListBullet"><span class="ScreenOutput6"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family: Symbol;mso-ansi-language:EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span></span><span class="ScreenOutput6"><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>Primary key range accesses</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'><br>
+
+(<A HREF="../../6e/b4fe88e7d311d5995b00508b5d5211/content.htm">RANGE
+CONDITION FOR KEY COLUMN</a>,<br>
+
+<A HREF="../../6e/b4fe8be7d311d5995b00508b5d5211/content.htm">RANGE
+CONDITION FOR KEY COLUMN (SUBQ)</a>,<br>
+
+<A HREF="../../6e/b4fe94e7d311d5995b00508b5d5211/content.htm">IN CONDITION
+FOR KEY COLUMN</a>)</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="ScreenOutput6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Index accesses<br>
+
+(</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../6e/b4fe97e7d311d5995b00508b5d5211/content.htm">EQUAL CONDITION FOR
+INDEX</a>,<br>
+
+<A HREF="../../6e/b4fe9ae7d311d5995b00508b5d5211/content.htm">EQUAL
+CONDITION FOR INDEX (SUBQ)</a>,<br>
+
+<A HREF="../../dc/a4dc52e89811d5995600508b6b8b11/content.htm">IN CONDITION
+FOR INDEX</a>)</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="ScreenOutput6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Index range accesses<br>
+
+(</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../dc/a4dc4ce89811d5995600508b6b8b11/content.htm">RANGE CONDITION FOR
+INDEX</a>,<br>
+
+<A HREF="../../dc/a4dc4fe89811d5995600508b6b8b11/content.htm">RANGE
+CONDITION FOR INDEX (SUBQ)</a>,<br>
+
+<A HREF="../../dc/a4dc52e89811d5995600508b6b8b11/content.htm">IN CONDITION
+FOR INDEX</a>)</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="ScreenOutput6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Isolated index accesses<br>
+
+</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>see</span><span class="ScreenOutput6"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>: </span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'><A HREF="../../24/ff0788e97011d5995d00508b5d5211/content.htm">EXPLAIN Statement:
+Columns O,D,T,M</a>, column O (Only Index)<br>
+
+and </span><span class="ScreenOutput6"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Index accesses</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="ScreenOutput6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Isolated index range accesses<br>
+
+</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>see</span><span class="ScreenOutput6"><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>:</span></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'> <A HREF="../../24/ff0788e97011d5995d00508b5d5211/content.htm">EXPLAIN Statement:
+Columns O,D,T,M</a>, column O (Only Index)<br>
+
+and </span><span class="ScreenOutput6"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>Index range accesses</span></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language: EN-US'><span style='mso-list:Ignore'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>Isolated index scans<br>
+
+(</span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: Arial;mso-ansi-language:EN-US'><A HREF="../../6e/b4fe82e7d311d5995b00508b5d5211/content.htm">INDEX
+SCAN</a></span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>)</span></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>User
+
+Response</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Find
+
+the statement that causes this poor ratio of read rows to found rows, and
+
+check the access strategies for this statement.</span></p>
+
+
+
+<p class="NoteIcon6"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For information on creating optimized SQL
+
+statements, see the <A HREF="../../fb/36fe3b34334a7be10000000a114084/content.htm">SQL Optimizer</a>
+
+documentation.</span></p>
+
+
+
+<p class="NoteParagraph6"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>See also:</span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-GB'> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><A HREF="../../a1/bffe087b7b984faace49bf68e816e1/content.htm">Table
+scans</a></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

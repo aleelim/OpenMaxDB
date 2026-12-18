@@ -1,0 +1,526 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:51:59 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="D32EB761887C194D9DF22A2B32F5410A">
+
+<meta name="LOIO_GUID" content="0F486FA52F9611D3A98100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>QUERY Expression (named_query_expression) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.TableHeading7 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText7 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "0f486fa52f9611d3a98100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US">QUERY Expression (named_query_expression)</span>&nbsp;<A HREF="../../0f/486fa52f9611d3a98100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">QUERY expressions (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>named_query_expressions</span></span><span
+
+ lang="EN-US">) are required to generate an unordered result table in a <A HREF="../../40/1312122fa511d3a98100a0c9449261/content.htm">SELECT statement
+(named_select_statement)</a>.</span></p>
+
+
+
+<h3><span lang="EN-US">Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial'>&lt;named_query_expression&gt;
+
+::= &lt;named_query_term&gt; | &lt;named_query_expression&gt; UNION [ALL]
+
+&lt;query_term&gt; | &lt;named_query_expression&gt; EXCEPT [ALL]
+
+&lt;query_term&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US"><A HREF="../../a5/298a9b3dae11d3a98200a0c9449261/content.htm">named_query_term</a>,
+
+<A HREF="../../a5/298a983dae11d3a98200a0c9449261/content.htm">query_term</a></span></p>
+
+
+
+<h3><span lang="EN-US">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the QUERY expressions consists of
+
+more than one <A HREF="../../0f/486fa82f9611d3a98100a0c9449261/content.htm">QUERY specification
+(query_spec)</a> (specified in </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>named_query_term</span></span><span
+
+ lang="EN-US"> or in</span><span class="ScreenOutput"><span lang="EN-US"
+
+style='font-family:"Courier New";mso-bidi-font-family:Arial'>
+
+query_term</span></span><span lang="EN-US">), the only the first QUERY
+
+specification in the QUERY expression may be a QUERY specification
+
+(</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>named_query_spec</span></span><span
+
+ lang="EN-US">).</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If the QUERY expressions consists of
+
+only one <A HREF="../../0f/486fab2f9611d3a98100a0c9449261/content.htm">QUERY
+specification (named_query_spec)</a> (specified in </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial'>named_query_term</span></span><span
+
+ lang="EN-US">), the result of the expression is the unchanged result of the
+
+QUERY specification.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If a QUERY expression consists of more
+
+than one QUERY specification, the number of selected columns in all QUERY
+
+specifications of the QUERY expression must be the same. The respective
+
+i<sup>th</sup> selected columns of the QUERY specifications must be
+
+comparable.</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Column type (select column)</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading7">&nbsp;</p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">Numeric columns</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">Are comparable. If all i<sup>th</sup>
+
+selected columns are numeric columns, the i<sup>th</sup> column of the result
+
+table is a numeric column.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">Alphanumerical column, <A HREF="../../6e/d1df3b48c90134e10000000a114084/content.htm">code attribute</a>
+
+BYTE</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">Are comparable.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">Alphanumerical column, code attribute
+
+ASCII, UNICODE</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">Are comparable. Are also comparable
+
+with date, time, and timestamp values.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">All i<sup>th</sup> columns are <A HREF="../../06/631428a4a211d2a97100a0c9449261/content.htm">date
+values</a></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">The i<sup>th</sup> column of the
+
+result table is a date value.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">All i<sup>th</sup> columns are <A HREF="../../60/b03f38a54511d2a97100a0c9449261/content.htm">time
+values</a></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">The i<sup>th</sup> column of the
+
+result table is a time value.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">All i<sup>th</sup> columns are <A HREF="../../60/b03f3ba54511d2a97100a0c9449261/content.htm">timestamp
+values</a></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">The i<sup>th</sup> column of the
+
+result table is a timestamp value.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">Columns of the type <A HREF="../../60/b03f3ea54511d2a97100a0c9449261/content.htm">BOOLEAN</a></span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">Are comparable.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">All i<sup>th</sup> columns are of the
+
+type BOOLEAN</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">The i<sup>th</sup> column of the
+
+result table is of the type BOOLEAN.</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">Columns of any other data type (not
+
+mentioned above)</span></p>
+
+</td>
+
+<td width="295" valign="top" style=
+
+'width:221.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText7"><span lang="EN-US">The i<sup>th</sup> column of the
+
+result table is an alphanumeric column. Comparable columns with differing code
+
+attributes are converted.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>If columns
+
+are comparable but have different lengths, the corresponding column of the
+
+result table has the maximum length of the underlying columns.</span></p>
+
+
+
+<h5><span lang="EN-US">Column names in the result table</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="DE" style='mso-ansi-language:DE'>The names of
+
+the result table columns are formed from the names of the selected columns of
+
+the first QUERY specification.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">Let T1 be the left operand of UNION,
+
+EXCEPT, or INTERSECT (defined in </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial'>named_query_term</span></span><span
+
+ lang="EN-US">). Let T2 be the right operand. Let R be the result of the
+
+operation on T1 and T2.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">A row is a duplicate of another row if both
+
+have identical values in each column. <A HREF="../../18/9f92c0830811d4bb3a00508b5d5211/content.htm">NULL values</a> are
+
+assumed to be identical. <A HREF="../../5b/ebcc98b43f11d2a97100a0c9449261/content.htm">Special NULL
+values</a> are assumed to be identical.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">UNION: R contains all rows from T1 and
+
+T2.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">EXCEPT: R contains all rows from T1 which
+
+have no duplicate rows in T2.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">INTERSECT: R contains all rows from T1 which
+
+have a duplicate row in T2. A row from T2 can only be a duplicate row of
+
+exactly one row from T1. More than one row from T1 cannot have the same
+
+duplicate row in T2.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style='font-family: Symbol'>·<span
+
+style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US">DISTINCT is implicitly assumed for the <span
+
+style='text-transform:uppercase'>query </span>expressions belonging to T1 and
+
+T2 if ALL is not specified. All duplicate rows are removed from R.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">If parentheses are missing, then
+
+INTERSECT will be evaluated before UNION and EXCEPT. UNION and EXCEPT have the
+
+same precedence and will be evaluated from left to right in the case that
+
+parentheses are missing.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

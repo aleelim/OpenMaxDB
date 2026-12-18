@@ -1,0 +1,37 @@
+#! /bin/sh -e
+## 11_sqlcli_dynamic_link.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Link sqlcli dynamically to libSQLDBC.
+
+if [ $# -lt 1 ]; then
+    echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+    exit 1
+fi
+
+[ -f debian/patches/00patch-opts ] && . debian/patches/00patch-opts
+patch_opts="${patch_opts:--f --no-backup-if-mismatch} ${2:+-d $2}"
+
+case "$1" in
+    -patch) patch -p1 ${patch_opts} < $0;;
+    -unpatch) patch -R -p1 ${patch_opts} < $0;;
+    *)
+        echo "`basename $0`: script expects -patch|-unpatch as argument" >&2
+        exit 1;;
+esac
+
+exit 0
+
+@DPATCH@
+diff -urNad maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Interfaces/tools/sqlcli.lnk /tmp/dpep.CqOjHB/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Interfaces/tools/sqlcli.lnk
+--- maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Interfaces/tools/sqlcli.lnk	2005-04-20 20:28:25.000000000 +0200
++++ /tmp/dpep.CqOjHB/maxdb-7.5.00-7.5.00.26/MaxDB_ORG/sys/src/SAPDB/Interfaces/tools/sqlcli.lnk	2005-04-20 20:28:29.000000000 +0200
+@@ -44,3 +44,8 @@
+ &if $OS == WIN32
+ -lib=Ws2_32      # Windows NT TCP/IP socket library
+ &endif
++
++&if $OSSPEC = LINUX 
++ -L../../../../usr/lib
++ -lSQLDBC              # only link dynamically to SQLDBC
++&endif

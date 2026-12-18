@@ -1,0 +1,240 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:23:14 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="761E1A403233DD5FE10000000A155106">
+
+<meta name="LOIO_GUID" content="ECD94073400D11D3AA27006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>numerical_functions (MaxDB: Loader)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }span.UserInputChar { font-family:"Courier New"; font-weight:bold; }p.NoteIcon27 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }p.NoteParagraph27 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ecd94073400d11d3aa27006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"'><img id=
+"_x0000_i1025" src="../../images/syntaxic.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>numerical_functions</span>&nbsp;<A HREF="../../ec/d94073400d11d3aa27006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../ec/d94037400d11d3aa27006094b92fad/content.htm">Syntax Rules for
+Column Descriptions</a></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="UserInputChar"><span lang="EN-US" style=
+
+'mso-ansi-font-size: 10.0pt;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&lt;numerical_functions&gt; ::= &lt;</span></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../ec/d94076400d11d3aa27006094b92fad/content.htm">scale_spec</a></span><span
+
+ class="UserInputChar"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt;<br>
+
+| &lt;</span></span><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../ec/d94079400d11d3aa27006094b92fad/content.htm">round_or_trunc_spec</a></span><span
+
+ class="UserInputChar"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>&gt;<br>
+
+| &lt;scale_spec&gt; &lt;round_or_trunc_spec&gt;</span></span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman";mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'font-family:"Times New Roman"; mso-ansi-language:EN-US'>Use this syntax rule
+
+to scale, round, or shorten numeric data values when you load data from the <A HREF="../../cd/e68254e9482740af7f451bb2db1ed4/content.htm">data stream</a>
+
+to the target table or unload data from the source table to the data
+
+stream.</span></p>
+
+
+
+<p class="NoteIcon27"><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman"'><img
+border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph27"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>Note that you must always specify </span><span class="UserInputChar"><span
+
+lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>scale_spec</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'> before </span><span class="UserInputChar"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>round_or_trunc_spec</span></span><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteIcon27"><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman"'><img
+border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph27"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>DATALOAD TABLE distance<br>
+
+&nbsp;&nbsp;...</span></span><span class="ScreenOutput"><span lang="EN-GB"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:Arial;mso-ansi-language: EN-GB'><br>
+
+</span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>&nbsp;&nbsp;cm 7 </span></span><span class="UserInputChar"><span lang="EN-US"
+
+style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>SCALE 2</span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'><br>
+
+&nbsp;&nbsp;cm 7 </span></span><span class="UserInputChar"><span lang="EN-US"
+
+style=
+
+'mso-ansi-font-size:10.0pt;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>SCALE -3 ROUND 1</span></span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'><br>
+
+...</span></span><span class="ScreenOutput"><span lang="EN-GB" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:Arial;mso-ansi-language:EN-GB'><br>
+
+</span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>INSTREAM 'meter.data'</span></span></p>
+
+
+
+<p class="NoteIcon27"><span style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family: "Times New Roman"'><img
+border="0" id="_x0000_i1028" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph27"><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-size:12.0pt;mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>DATAEXTRACT * FROM distance<br>
+
+&nbsp;&nbsp;cm&nbsp;&nbsp;&nbsp;&nbsp;10-14 INTEGER </span></span><span class=
+
+"UserInputChar"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>SCALE 2</span></span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-size:12.0pt; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'><br>
+
+&nbsp;&nbsp;m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;14-17 INTEGER<br>
+
+&nbsp;&nbsp;km&nbsp;&nbsp;&nbsp;&nbsp;18-21 INTEGER </span></span><span class=
+
+"UserInputChar"><span lang="EN-US" style=
+
+'mso-ansi-font-size:10.0pt; mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>SCALE -3 TRUNC 2</span></span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'mso-bidi-font-size: 12.0pt;mso-bidi-font-family:Arial;mso-ansi-language:EN-US'><br>
+
+<span style='mso-spacerun:yes'>&nbsp;&nbsp; </span><br>
+
+OUTSTREAM 'dimensions.bin' FORMATTED</span></span></p>
+
+
+
+<p class="MsoNormal"><span style=
+
+'mso-bidi-font-family:"Times New Roman"'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

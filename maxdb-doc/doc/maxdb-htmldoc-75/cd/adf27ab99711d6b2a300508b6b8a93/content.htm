@@ -1,0 +1,401 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:16:51 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="DB89CB095E2885438E0CD68AEA263382">
+
+<meta name="LOIO_GUID" content="CDADF27AB99711D6B2A300508B6B8A93">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Creating an Index (MaxDB: SQL Studio)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListNumber {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-10.1pt; tab-stops:list 27.35pt; font-size:10.0pt; font-family:Arial; }p.MsoListNumber4 { margin-top:0in; margin-right:0in; margin-bottom:0in; margin-left:.3in; margin-bottom:.0001pt; text-indent:-.3in; font-size:1.0pt; font-family:Arial; color:white; }p.MsoListContinue {margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-style:italic;}p.NoteParagraph7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "cdadf27ab99711d6b2a300508b6b8a93";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/procedur.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Creating an Index</span>&nbsp;<A HREF="../../cd/adf27ab99711d6b2a300508b6b8a93/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use SQL Studio to create new indexes for database tables.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+have the necessary user authorizations and the user attribute NOT
+
+EXCLUSIVE.</span></p>
+
+
+
+<p class="NoteIcon7"><span lang="EN-US" style='mso-ansi-language:EN-US'><img
+id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For an explanation of user authorizations and user
+
+attributes, see the <A HREF="../../ed/4e51b0d1c97347a480ce878e624998/content.htm">User Concept</a>
+
+section of the documentation Database Administration and the <A HREF="../../48/f0daa2225811d3a97d00a0c9449261/content.htm">Authorization</a>
+
+section of the <i>Reference Manual</i>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoListNumber4" style='text-indent:-.3in;mso-text-indent-alt:-.3in'>
+
+<span lang="DE">...</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>In the <A HREF="../../ad/990072eaf111d4aa2800a0c9430730/content.htm">Catalog
+Manager</a> select the database table that you want to create an index for,
+
+and choose <i>Catalog Manager</i> </span><span class="Object"><span lang=
+
+"EN-US" style=
+
+'font-family:Symbol; mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language:EN-US; mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type: symbol;mso-symbol-font-family:Symbol'>®</span></span></span><i>
+
+<span lang="EN-US" style='mso-ansi-language:EN-US'> New </span></i><span
+
+class="Object"><span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span></span><i><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> Index
+
+Definition.</span></i></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+<i>Index Name</i> field, enter a name for the index.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>3.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>In the <span
+
+class="Object">In Index</span> field, choose <i>Yes</i> for the columns that
+
+you want to index values for.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>4.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>To sort the
+
+index values in ascending or descending order, select the option <i>ASC</i> or
+
+<i>DESC</i> in the <i>Sort</i> field.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>5.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>To change the
+
+sequence of the table columns, select a table column and use the </span><span
+
+lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>Ý</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> </span><span lang="EN-US" style=
+
+'font-family:Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>ß</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>, arrows to move it up or
+
+down.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>6.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Select the
+
+required options:</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:.25in; border-collapse:collapse;mso-table-layout-alt:fixed;border:none;mso-border-alt: solid windowtext .5pt;mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+
+<tr>
+
+<td width="199" valign="top" style=
+
+'width:148.95pt;border:solid windowtext .5pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoListContinue" style='margin-left:0in'><span class="Object"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Unique</span></span></p>
+
+</td>
+
+<td width="397" valign="top" style=
+
+'width:297.45pt;border:solid windowtext .5pt; border-left:none;mso-border-left-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoListContinue" style='margin-left:0in'><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Ensures the uniqueness of the indexed
+
+columns</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="199" valign="top" style=
+
+'width:148.95pt;border:solid windowtext .5pt; border-top:none;mso-border-top-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoListContinue" style='margin-left:0in'><span class="Object"><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>Index Name
+
+Uppercase</span></span></p>
+
+</td>
+
+<td width="397" valign="top" style=
+
+'width:297.45pt;border-top:none;border-left: none;border-bottom:solid windowtext .5pt;border-right:solid windowtext .5pt; mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt; padding:0in 5.4pt 0in 5.4pt'>
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Automatic conversion of table names and column
+
+headers into upper case.</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span class="Object"><span
+
+lang="DE" style='font-style:normal;mso-bidi-font-style:italic'><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>7.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+<span class="Object">Table Definition </span></span><span class="Object"><span
+
+lang="EN-US" style=
+
+'font-family: Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language: EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span></span><span
+
+ class="Object"><span lang="EN-US" style='mso-ansi-language:EN-US'> Create
+
+Index</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoListNumber" style=
+
+'text-indent:-28.1pt;mso-text-indent-alt:-10.1pt'><span lang="DE"><span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>8.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>To export the
+
+SQL statement for creating the index to the SQL dialog, choose <i>Index
+
+Definition</i> </span><span class="Object"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language: EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'>
+
+<span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span></span><i><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> Export to SQL
+
+Dialog</span></i><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="NoteIcon7"><span lang="DE"><img border="0" id="_x0000_i1027" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph7"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>For information on the syntax of CREATE INDEX
+
+statements, see the <A HREF="../../6d/117c4dd14811d2a97400a0c9449261/content.htm">CREATE INDEX
+Statement</a> section of the <i>Reference Manual</i>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,28 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 46_compilerflags.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Use default of -march=pentiumpro for MaxDB compilation on i386 
+
+@DPATCH@
+diff -urNad --exclude=CVS --exclude=.svn ./sys/src/tt/toolvars-tml.pl.tt /tmp/dpep-work.bodKs5/maxdb-buildtools-562049/sys/src/tt/toolvars-tml.pl.tt
+--- ./sys/src/tt/toolvars-tml.pl.tt	2005-07-06 21:15:26.000000000 +0200
++++ /tmp/dpep-work.bodKs5/maxdb-buildtools-562049/sys/src/tt/toolvars-tml.pl.tt	2005-09-17 12:09:17.000000000 +0200
+@@ -1123,7 +1123,7 @@
+ 	}
+ &elif $OSSPEC = LINUX
+ 	if ($MACH eq "I386") {
+-		@OPTIMIZE = ("-O3", "-march=pentium", "-mcpu=pentiumpro");
++		@OPTIMIZE = ("-O3", "-mtune=pentiumpro");
+ 	} elsif (($MACH eq "IA64") && ($ENV{'COMPILER'} =~ /ICC$/i)) {
+ 		@OPTIMIZE = ();
+ 	} elsif ($MACH eq "IA64" || $MACH eq "SDBonPPC64" || $MACH eq "S390X") {
+@@ -1208,7 +1208,7 @@
+ 	}
+ &elif $OSSPEC = LINUX
+ 	if ($MACH eq "I386") {
+-		@OPTIMIZE = ("-O3", "-march=pentium", "-mcpu=pentiumpro");
++		@OPTIMIZE = ("-O3", "-mtune=pentiumpro");
+ 	} 
+ 	elsif (($MACH eq "IA64") && ($ENV{'COMPILER'} =~ /ICC$/i)) {
+     @OPTIMIZE = ();

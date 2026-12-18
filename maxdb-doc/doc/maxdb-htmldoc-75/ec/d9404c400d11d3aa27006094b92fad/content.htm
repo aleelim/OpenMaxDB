@@ -1,0 +1,307 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:23:08 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="1C66AE3D47AFD652E10000000A114084">
+
+<meta name="LOIO_GUID" content="ECD9404C400D11D3AA27006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>load_column_spec_mlt (MaxDB: Loader)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h4 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:12.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}p.NoteParagraph11 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:.75in; font-size:10.0pt; font-family:Arial; }p.NoteIcon11 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:.75in; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ecd9404c400d11d3aa27006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="EN-GB" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/syntaxic.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>load_column_spec_mlt</span>&nbsp;<A HREF="../../ec/d9404c400d11d3aa27006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ec/d94037400d11d3aa27006094b92fad/content.htm">Syntax Rules for
+Column Descriptions</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><b style='mso-bidi-font-weight:normal'><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+&lt;load_column_spec_mlt&gt; ::= &lt;</span></b><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'><A HREF="../../ec/d9404f400d11d3aa27006094b92fad/content.htm">load_column_spec</a></span><b
+
+ style='mso-bidi-font-weight:normal'><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&gt; &lt;load_column_spec_mlt&gt;</span></b></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Use
+
+this syntax rule in a command for loading application data to describe the
+
+data records you want to load from a <A HREF="../../cd/e68254e9482740af7f451bb2db1ed4/content.htm">data stream</a> and
+
+their assignment to the columns of the target table.</span><span lang="DE">
+
+</span></p>
+
+
+
+<p class="NoteIcon11"><span lang="DE"><img border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Table definition:</span></p>
+
+
+
+<p class="NoteParagraph11"><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+CREATE TABLE sqltravel00.customer (cno FIXED(4,0), name CHAR(10) NOT NULL, zip
+
+CHAR(5), address CHAR(25), PRIMARY KEY (cno))</span></b></p>
+
+
+
+<p class="NoteParagraph11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Load command:</span></p>
+
+
+
+<p class="NoteParagraph11"><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+DATALOAD TABLE customer<br>
+
+&nbsp;&nbsp;cno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01-04<br>
+
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;06-16<br>
+
+&nbsp;&nbsp;zip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17-22<br>
+
+&nbsp;&nbsp;address&nbsp;&nbsp;&nbsp;23-48<br>
+
+INFILE 'customer.data' FORMATTED</span></b></p>
+
+
+
+<h4><span lang="EN-US" style='mso-ansi-language:EN-US'>Rules</span></h4>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Data
+
+must exist in the data stream for every column that you specify in the load
+
+command.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+do not specify columns in the target table in the command, the entire column
+
+is populated with the default value defined for this column during the load
+
+operation.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>The NULL value is loaded if no specific default
+
+value is defined for the column.</span></p>
+
+
+
+<p class="NoteIcon11"><span lang="DE"><img border="0" id="_x0000_i1027" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph11"><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+DATALOAD TABLE customer<br>
+
+&nbsp;&nbsp;cno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01-04<br>
+
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;06-16<br>
+
+INFILE 'customer.data' FORMATTED</span></b></p>
+
+
+
+<p class="NoteParagraph11"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+zip</span><span lang="EN-US" style='mso-ansi-language:EN-US'> and </span><span
+
+lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+address</span><span lang="EN-US" style='mso-ansi-language:EN-US'> are filled
+
+with the default value when the data is loaded</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Key
+
+columns and mandatory columns (columns that are defined as NOT NULL without a
+
+default value) must be specified in the load command.</span><span lang=
+
+"EN-US"> </span><span lang="EN-US" style='mso-ansi-language:EN-US'>Otherwise,
+
+the processing terminates with an SQL error.</span></p>
+
+
+
+<p class="NoteIcon11"><span lang="DE"><img border="0" id="_x0000_i1028" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph11"><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+DATALOAD TABLE customer<br>
+
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;06-16<br>
+
+&nbsp;&nbsp;zip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;17-22<br>
+
+&nbsp;&nbsp;address&nbsp;&nbsp;&nbsp;23-48<br>
+
+INFILE 'customer.data' FORMATTED</span></b></p>
+
+
+
+<p class="NoteParagraph11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>The command is terminated with an SQL error, as the
+
+column </span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+cno</span><span lang="EN-US" style='mso-ansi-language:EN-US'> is
+
+missing.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If you
+
+do not specify any columns for the target table in the load command, the table
+
+is loaded as if all columns in the target table were specified in the
+
+command.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If this is the case, data must exist in the data
+
+stream for all of the columns in the target table.</span></p>
+
+
+
+<p class="NoteIcon11"><span lang="DE"><img border="0" id="_x0000_i1029" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph11"><b style='mso-bidi-font-weight:normal'><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+DATALOAD TABLE customer<br>
+
+INFILE 'customer.data' FORMATTED</span></b></p>
+
+
+
+<p class="NoteParagraph11"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Data must exist in the data stream for all of the
+
+columns in the target table.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

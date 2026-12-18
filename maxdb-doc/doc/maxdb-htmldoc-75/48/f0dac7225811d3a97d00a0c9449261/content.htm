@@ -1,0 +1,213 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:00:16 PM -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A2E53B408ABE2E34E10000000A155106">
+
+<meta name="LOIO_GUID" content="48F0DAC7225811D3A97D00A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>GRANT Statement (grant_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { font-family:"Courier New"; }span.ScreenOutput2 { font-family:"Courier New"; }span.SpellE { }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "48f0dac7225811d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+<body lang="DE" link="blue" vlink="purple" style='tab-interval:.25in'>
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-GB" style='mso-ansi-language:EN-GB'>GRANT Statement (<span
+
+class="SpellE"><span class="ScreenOutput"><span style=
+
+'mso-ansi-font-size:16.0pt; font-family:Arial'>grant_statement</span></span></span>)</span>&nbsp;<A HREF="../../48/f0dac7225811d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>The
+
+GRANT statement (</span><span class="SpellE"><span class="ScreenOutput2"><span
+
+lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>grant_statement</span></span></span><span lang=
+
+"EN-GB" style='mso-ansi-language:EN-GB'>) assigns </span><A HREF="../../48/8af5a7a54f11d2a97100a0c9449261/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>privileges</span></a><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'> for tables, individual columns and roles, the
+
+SELECT privilege for a sequence, and the execution privilege for a database
+
+procedure.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>&lt;<span class="SpellE">grant_statement</span>&gt;
+
+::= GRANT &lt;<span class="SpellE">priv_spec</span>&gt;,... TO
+
+&lt;grantee&gt;,... [WITH GRANT OPTION]<br>
+
+| GRANT EXECUTE ON &lt;<span class="SpellE">dbproc_name</span>&gt;<span style=
+
+'mso-spacerun:yes'>&nbsp; </span>TO &lt;grantee&gt;,...<br>
+
+| GRANT SELECT ON &lt;<span class="SpellE">sequence_name</span>&gt; TO
+
+&lt;grantee&gt;,... [WITH GRANT OPTION]</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../a4/2938b7248811d3a97d00a0c9449261/content.htm"><span class=
+"SpellE">priv_spec</span></a>, <A HREF="../../a4/2938b4248811d3a97d00a0c9449261/content.htm">grantee</a>, <A HREF="../../a7/41ee20605911d3a98800a0c9449261/content.htm"><span class=
+"SpellE">dbproc_name</span></a>, <A HREF="../../8b/5fe53db04e11d2a97100a0c9449261/content.htm"><span class=
+"SpellE">sequence_name</span></a></span></p>
+
+
+
+<h3><span lang="EN-GB" style='mso-ansi-language:EN-GB'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>The
+
+privileges in the privilege specification are assigned to the </span><A HREF="../../b7/deb93a4b15cb42a14afde79c88f2d9/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>users</span></a><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>, </span><A HREF="../../3c/67d08a05c93d43bc4220eb3df48dfc/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>user groups</span></a><span lang="EN-GB"
+
+style='mso-ansi-language:EN-GB'>, and </span><A HREF="../../48/8af5b0a54f11d2a97100a0c9449261/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>roles</span></a><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'> (<b><span style='color:navy'>see also:
+
+</span></b></span><A HREF="../../99/2dc1c74e92cc46ab508daea62ce046/content.htm"><span lang="EN-GB"
+style='mso-ansi-language:EN-GB'>Role Concept</span></a><span lang="EN-GB"
+
+style='mso-ansi-language:EN-GB'>) specified in the grantee list.</span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>WITH GRANT
+
+OPTION</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>Users
+
+or user groups identified as grantees are allowed to pass on their privileges
+
+to other users. The current user must have the authorization to pass on these
+
+privileges.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style='mso-ansi-language:EN-GB'>The
+
+WITH GRANT OPTION cannot be specified if </span><span class=
+
+"ScreenOutput2"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>grantee</span></span><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'> identifies a role.</span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>GRANT EXECUTE
+
+ON</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>GRANT
+
+EXECUTE ON allow the user identified by </span><span class=
+
+"ScreenOutput2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>grantee</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> to execute the specified <A HREF="../../a7/41ee1a605911d3a98800a0c9449261/content.htm">database
+procedure</a>.</span><span lang="EN-US" style='mso-ansi-language:EN-GB'>
+
+</span><span lang="EN-US" style='mso-ansi-language:EN-US'>The current user
+
+must be the owner of the database procedure.</span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>GRANT SELECT
+
+ON</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>GRANT
+
+SELECT ON allows the user identified by </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>grantee</span></span><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'> to use the specified
+
+sequence.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-GB" style=
+
+'mso-ansi-language:EN-GB'>&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

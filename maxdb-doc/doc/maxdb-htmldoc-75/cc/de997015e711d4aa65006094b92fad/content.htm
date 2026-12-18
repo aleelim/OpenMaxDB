@@ -1,0 +1,284 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:16:40 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="19E45746E6AC23459BF5AAD5DD8598B0">
+
+<meta name="LOIO_GUID" content="CCDE997015E711D4AA65006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Perl: Example 5 (MaxDB: Loader)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.UserInput { font-weight:bold;}p.NoteParagraph24 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon24 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "ccde997015e711d4aa65006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="DE"><img id="_x0000_i1025" src=  "../../images/examplic.gif"></span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Perl: Example 5</span>&nbsp;<A HREF="../../cc/de997015e711d4aa65006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Example of <A HREF="../../0d/fecb59093711d4aa63006094b92fad/content.htm">Calling the Loader
+with Perl Script</a></span></p>
+
+
+
+<p class="NoteIcon24"><span lang="DE"><img border="0" id="_x0000_i1026" src=  "../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph24"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If a command is changed at runtime, for example,
+
+because user inputs are part of the command, syntax errors can easily
+
+occur.<br>
+
+The SQL method only provides SQL error codes. You need exceptions to intercept
+
+syntax errors in the <A HREF="../../ec/d93fb9400d11d3aa27006094b92fad/content.htm">DATALOAD command</a>.
+
+</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>Start
+
+a database session<br>
+
+Log on to the database instance<br>
+
+Load data to the table using Loader <A HREF="../../a6/888a344e3b11d3aa33006094b92fad/content.htm">commands</a> and
+
+intercept exceptions<br>
+
+Log off</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>An
+
+incorrect data path in the following example can lead to a syntax error or
+
+data access error.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Reference to the Perl Library<br>
+
+# -------------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+use SAP::DBTECH::loader;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Parse the call arguments<br>
+
+# --------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+$user_name = $ARGV[0]; <br>
+
+$password = $ARGV[1]; <br>
+
+$database_name = $ARGV[2]; <br>
+
+$data_path = $ARGV[3];<br>
+
+$server_node = "localhost";</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Create a database session for the Loader</span></span><span class=
+
+"UserInput"><span lang="EN-US" style=
+
+'mso-ascii-font-family:Arial;mso-hansi-font-family: Arial;mso-ansi-language:EN-US;font-weight:normal;mso-bidi-font-weight:bold'>
+
+<span style="mso-spacerun: yes">&nbsp;&nbsp; </span><br>
+
+</span></span><span class="UserInput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:normal;  mso-bidi-font-weight:bold'>
+
+# -------------------------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+$session = loader::Loader ($server_node, $database_name); </span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Log on to the database instance<br>
+
+# --------------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+$session-&gt;cmd("use user $user_name $password;");</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# Example of Exception Handling<br>
+
+# -----------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+eval{<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;$loadrc=$session-&gt;sql ("DATALOAD TABLE customer
+
+".<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"cno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1-4&nbsp;&nbsp;&nbsp;&nbsp;".<br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6-12&nbsp;&nbsp;&nbsp;".<br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"zip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;14-18&nbsp;&nbsp;".<br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"city&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20-31&nbsp;&nbsp;".<br>
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"INFILE
+
+$data_path\customer.dat" );<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;print "$loadrc\n";}<br>
+
+if ($@){<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;print "command failed: $@\n";<br>
+
+}</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US;font-weight:  normal;mso-bidi-font-weight:bold'>
+
+# End the database session<br>
+
+# ----------------------------</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+undef $session</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

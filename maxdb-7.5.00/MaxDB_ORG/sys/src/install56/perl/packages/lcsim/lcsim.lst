@@ -1,0 +1,12 @@
+&if $OS == WIN32
+pgm/libomssimul.dll
+pgm/libtestsimul_comobj.dll
+&if $_MSC_VER in [ 13, 14 ]					
+symbols/libomssimul.pdb					
+&else
+symbols/libomssimul.dbg
+&endif	
+&else
+$LIB/libomssimul.$SOEXT
+$LIB/libtestsimul_comobj.$SOEXT
+&endif

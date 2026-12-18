@@ -1,0 +1,424 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:24:41 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="5E196F3EE3C33F7CE10000000A114084">
+
+<meta name="LOIO_GUID" content="F2B1219D1B9646B0AE248A7A5A95A33E">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>INCLUDE DECLARE Statement (MaxDB: C/C++ Precompiler Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.UserInputLong { font-weight:bold;}div.Section1 {page:Section1;}/* List Definitions */@list l73:level1 { margin-left:28.1pt; text-indent:-16.6pt; font-family:Symbol; }-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "f2b1219d1b9646b0ae248a7a5a95a33e";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>INCLUDE DECLARE Statement</span>&nbsp;<A HREF="../../f2/b1219d1b9646b0ae248a7a5a95a33e/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Use</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use the INCLUDE DECLARE statement to <A HREF="../../28/a84e3d3e760645e10000000a114084/content.htm">generate structure
+definitions</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The <A HREF="../../bf/25533d32dafb0fe10000000a114084/content.htm">precompiler must
+run</a> with the <A HREF="../../f7/25533d32dafb0fe10000000a114084/content.htm">precompiler option</a>
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+check</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>, so
+
+that the application program gets the information it requires from the
+
+database instance.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The file
+
+</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;filename&gt;</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> must not exist. If it exists, an <A HREF="../../66/8bb47e10c2cc479c1497331af26e54/content.htm">INCLUDE FILE
+statement</a> is executed instead of the INCLUDE DECLARE statement.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size: 9.0pt;font-family:"Courier New";mso-ansi-language:EN-US;font-weight:normal'>
+
+EXEC SQL INCLUDE &lt;file_name&gt; &lt;declare_clause&gt;<br>
+
+[&lt;as_clause&gt;] [&lt;ind_clause&gt;];</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size: 9.0pt;font-family:"Courier New";mso-ansi-language:EN-US;font-weight:normal'>
+
+&lt;declare_clause&gt; ::= &lt;table_clause&gt; |
+
+&lt;dbproc_clause&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size: 9.0pt;font-family:"Courier New";mso-ansi-language:EN-US;font-weight:normal'>
+
+&lt;table_clause&gt;<span style="mso-spacerun: yes">&nbsp;&nbsp; </span>::=
+
+TABLE &lt;table_name&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size: 9.0pt;font-family:"Courier New";mso-ansi-language:EN-US;font-weight:normal'>
+
+&lt;dbproc_clause&gt;<span style="mso-spacerun: yes">&nbsp; </span>::= DBPROC
+
+&lt;dbproc_name&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size: 9.0pt;font-family:"Courier New";mso-ansi-language:EN-US;font-weight:normal'>
+
+&lt;as_clause&gt;<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>::= AS VAR
+
+[&lt;variable_declarator&gt;]<br>
+
+|<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>AS TYPE [&lt;type_declarator&gt;]<br>
+
+|<span style=
+
+"mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>AS STRUCT [&lt;structure_tag&gt;]</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="UserInputLong"><span lang="EN-US" style=
+
+'font-size: 9.0pt;font-family:"Courier New";mso-ansi-language:EN-US;font-weight:normal'>
+
+&lt;ind_clause&gt;<span style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span>::= IND [&lt;ind_variable_declarator&gt;]
+
+[&lt;structure_tag&gt;]</span></span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>AS VAR</span></b><span
+
+lang="EN-US" style='mso-ansi-language: EN-US'> generates a variable
+
+declaration. </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>AS TYPE</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> generates a type declaration.
+
+</span><b><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>AS STRUCT</span></b><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> generates a structure
+
+declaration.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you do not
+
+specify an AS clause, the INCLUDE DECLARE generates a variable declaration by
+
+default.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The default
+
+name of the structure definition is the name of the database table or
+
+procedure. However, you can also choose another name in the AS
+
+clause.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The names of
+
+the structure components are derived from the column names of the table. The
+
+data types of the structure components are compatible with the data types of
+
+the corresponding table columns.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You use the
+
+IND clause to generate another structure definition that you can specify as a
+
+type definition when you declare the <A HREF="../../c2/5a4f3db8fad824e10000000a114084/content.htm">indicator
+variables</a>.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If you do not
+
+specify a name in </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>&lt;structure_tag&gt;</span></b><span
+
+ lang="EN-US" style='mso-ansi-language:EN-US'>, then, by default, the name of
+
+the structure definition for the indicator variable is generated from the
+
+table name and preceded by an </span><b><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-ansi-language:EN-US'>I</span></b><span lang=
+
+"EN-US" style='mso-ansi-language: EN-US'>.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The names of
+
+the structure components for the indicator variable are, by default, derived
+
+from the table name and the column names, preceded by an </span><b><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>i</span></b><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The data
+
+types of the structure components are </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+short int</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<p class="MsoListBullet" style='mso-list:l73 level1  lfo17'><span lang="EN-US"
+
+style=
+
+'font-family:Symbol;mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If the table
+
+contains columns with the data type </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+long</span></span><span lang="EN-US" style='mso-ansi-language: EN-US'>, then
+
+the precompiler generates, as a structure component, a character string with
+
+32767 characters for each of these columns, and displays a warning on the
+
+screen. You can then redefine or modify these structure components in the
+
+source code.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

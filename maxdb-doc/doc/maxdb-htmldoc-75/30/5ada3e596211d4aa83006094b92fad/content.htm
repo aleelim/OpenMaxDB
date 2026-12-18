@@ -1,0 +1,200 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:55:50 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="AFF42640B32CE901E10000000A155106">
+
+<meta name="LOIO_GUID" content="305ADA3E596211D4AA83006094B92FAD">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Restoring a Mirrored Log Volume (MaxDB: Database Manager GUI)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions */@font-face {font-family:Wingdings; panose-1:5 0 0 0 0 0 0 0 0 0; }/* Style Definitions */p.MsoNormal, li.MsoNormal, div.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.Object { font-family:Arial; font-style:italic; }span.Object13 { font-family:Arial; font-style:italic;}span.ScreenOutput13 { font-family:"Courier New"; }div.Section1 {page:Section1;}/* List Definitions */@list l0 { }@list l26:level1 { margin-left:.25in; text-indent:-.25in;}-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "305ada3e596211d4aa83006094b92fad";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'><img id="_x0000_i1025"
+src="../../images/procedur.gif"><span style=
+
+'mso-spacerun:yes'>&nbsp;</span>Restoring a Mirrored Log Volume</span>&nbsp;<A HREF="../../30/5ada3e596211d4aa83006094b92fad/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+your <A HREF="../../eb/b33412a8dd7d47b4eaa815fedee9f2/content.htm">log
+volumes</a> are mirrored, it is possible that one of the volume mirrors may
+
+fail. If there are problems accessing the log area or the mirror log area, the
+
+affected log volume is flagged as BAD, and the database instance is
+
+transferred to the OFFLINE operational state.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>You
+
+can use the Database Manager GUI to restore a damaged mirror log volume. When
+
+you do this, the complete content of the relevant log volume is copied from
+
+the other log area to the faulty log volume. This ensures that, if disk errors
+
+destroy the content of a log volume, the database instance does not need to be
+
+restored, since the content of the log volume is mirrored.</span></p>
+
+
+
+<h3><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Prerequisites</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+database instance is in the ADMIN operational state.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Procedure</span></h3>
+
+
+
+<p class="MsoNormal" style=
+
+'margin-left:.25in;text-indent:-.25in;mso-list:l26 level1  lfo85'><span lang=
+
+"EN-US" style='mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span
+
+style='mso-list:Ignore'>1.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+</span><span class="Object13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Instance</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> </span><span lang="EN-US" style=
+
+'font-family:Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US; mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type: symbol;mso-symbol-font-family:Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> </span><span class=
+
+"Object13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Recovery</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'> </span><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:Symbol;mso-ansi-language:EN-US;mso-char-type:symbol;  mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family: Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> </span><span class=
+
+"Object13"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Volumes</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.<br>
+
+Select the </span><span class="ScreenOutput13"><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>BAD</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>volumes that you want to recover.</span></p>
+
+
+
+<p class="MsoNormal" style=
+
+'margin-left:.25in;text-indent:-.25in;mso-list:l26 level1  lfo85'><span lang=
+
+"EN-US" style='mso-fareast-font-family:Arial;mso-ansi-language:EN-US'><span
+
+style='mso-list:Ignore'>2.<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Choose
+
+<span class="Object">Actions</span> </span><span lang="EN-US" style=
+
+'font-family: Symbol;mso-ascii-font-family:Arial;mso-hansi-font-family:Arial;mso-ansi-language:  EN-US;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style=
+
+'mso-char-type:symbol;mso-symbol-font-family:Symbol'>®</span></span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'> <i>Reintegrate</i> to start
+
+copying the mirror volume.</span></p>
+
+
+
+<p class="MsoNormal"><b><span lang="EN-US" style=
+
+'color:navy;mso-ansi-language: EN-US'>See also:</span></b></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style=
+
+'mso-bidi-font-family:"Times New Roman"; mso-ansi-language:EN-US'><A HREF="../../35/4a0087ab9fe348afc2209e04484207/content.htm">Log
+Mode</a></span></p>
+
+
+
+<p class="MsoNormal">&nbsp;</p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

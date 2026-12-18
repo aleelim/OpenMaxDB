@@ -1,0 +1,226 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:02:09 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="BCD677014D1E32439274E0D2F2437B02">
+
+<meta name="LOIO_GUID" content="5C80283EEB47B40BE10000000A114084">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Collision rate (MaxDB: Database Analyzer)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph5 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.NoteIcon5 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "5c80283eeb47b40be10000000a114084";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'><img id="_x0000_i1025" src=  "../../images/backgrou.gif"><span style=
+
+"mso-spacerun: yes">&nbsp;</span>Collision rate</span>&nbsp;<A HREF="../../5c/80283eeb47b40be10000000a114084/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;region_name&gt;: collision rate (&lt;percentage&gt;%), &lt;number_of&gt;
+
+collisions, &lt;number_of&gt; accesses on region
+
+&lt;region_ID&gt;</span></span></p>
+
+
+
+<h3><span lang="DE">Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The rate of <A HREF="../../1f/3760ddc2d2984d85644a07d23a302d/content.htm">lock
+collisions</a> is high.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Tasks that run in
+
+different <A HREF="../../42/610c95ce8a644e9724155fbca502e1/content.htm">threads</a> are
+
+attempting to access a global storage area in parallel. The synchronization
+
+that is necessary for this often leads to an increased collision
+
+rate.</span></p>
+
+
+
+<p class="NoteIcon5"><span style='mso-ansi-language:EN-US'><img border="0" id=
+"_x0000_i1026" src="../../images/hinweis.gif"></span></p>
+
+
+
+<p class="NoteParagraph5"><span style='mso-ansi-language:EN-US'>One exception
+
+to this in <A HREF="../../be/35455a0962f24a87e12d8d3031015c/content.htm">liveCache</a>
+
+instances is high collision rates in the areas (</span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+&lt;region_id&gt;</span></span><span style='mso-ansi-language:EN-US'>)
+
+</span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+OMSVDIR</span></span><span style='mso-ansi-language:EN-US'> and </span><span
+
+class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+CNSTVIEW</span></span><span style='mso-ansi-language: EN-US'>. This is normal
+
+for certain actions, such as a simultaneous CIF queue transfer.</span></p>
+
+
+
+<h3><span lang="DE">User Response</span></h3>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>You need to act if
+
+the collision rate rises above 10%. Generally, the risk of collisions rises
+
+with the number of processors used (<A HREF="../../e2/26e7ec6183744eaabf88a7a3f2951e/content.htm">general database
+parameter</a> MAXCPU). In multiprocessor systems, you should therefore check
+
+whether the database system can fulfill the needs of the applications with
+
+fewer CPUs.</span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>If high collision
+
+rates occur in multiprocessor central systems (database system and application
+
+run on the same computer), check whether the computer&rsquo;s CPU is
+
+overloaded, and whether the database threads are blocked by other
+
+applications. In this case, the database threads that contain <A HREF="../../2e/54bc490fe509489d73d7b97c7bf9cd/content.htm">user tasks</a> should
+
+receive </span><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+REAL TIME PRIORITY</span></span><span style='mso-ansi-language:EN-US'> from
+
+the operating system. However, at the same time, the value of MAXCPU must be
+
+at least one lower than the number of real CPUs, to avoid operating system
+
+blocks.</span></p>
+
+
+
+<h5><span style='mso-ansi-language:EN-US'>Additional Actions</span></h5>
+
+
+
+<p class="MsoListBullet"><span style='mso-ansi-language:EN-US'>If the high
+
+collision rates occur in the areas </span><span class="ScreenOutput"><span
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+DATAn</span></span><span style='mso-ansi-language:EN-US'>, </span><span class=
+
+"ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+SPLITn</span></span><span style='mso-ansi-language: EN-US'> or </span><span
+
+class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+TREEn</span></span><span style='mso-ansi-language:EN-US'>, then increase the
+
+values of both the general database parameter CACHE_SIZE and the <A HREF="../../06/547745fe5ec0418b8838a781bbb384/content.htm">special database
+parameters</a> _DATA_CACHE_RGNS and _TREE_RGNS.</span></p>
+
+
+
+<p class="MsoListBullet"><span style='mso-ansi-language:EN-US'>If the high
+
+collision rates occur in the regions </span><span class="ScreenOutput"><span
+
+style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+TRACE</span></span><span style='mso-ansi-language:EN-US'> or </span><span
+
+class="ScreenOutput"><span style=
+
+'font-family:"Courier New";mso-bidi-font-family: Arial;mso-ansi-language:EN-US'>
+
+BUFWRTR</span></span><span style='mso-ansi-language: EN-US'>, then activate
+
+the <A HREF="../../06/891e93c4690143b2faa966a9734e9d/content.htm">database
+trace</a> temporarily for troubleshooting only.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

@@ -1,0 +1,863 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:08:59 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="0D90037E72104D4183D4AD9840C0F0A7">
+
+<meta name="LOIO_GUID" content="8CCCCE27C71C11D2A97100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>LIKE Predicate (like_predicate) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }p.NoteParagraph2 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; font-size:10.0pt; font-family:Arial; }p.TableHeading2 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText2 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }p.NoteIcon2 { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:59.05pt; page-break-after:avoid; font-size:10.0pt; font-family:Arial; }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "8cccce27c71c11d2a97100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>LIKE Predicate
+
+(like_predicate)</span>&nbsp;<A HREF="../../8c/ccce27c71c11d2a97100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A <A HREF="../../85/166658c71b11d2a97100a0c9449261/content.htm">LIKE
+predicate</a> (</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+like_predicate</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>) is used to search for <A HREF="../../06/63141fa4a211d2a97100a0c9449261/content.htm">character strings</a>
+
+that have a certain pattern.</span><span lang="EN-US"> </span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>This pattern can be a certain
+
+character string or any sequence of characters (whose length may or may not be
+
+known). </span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;like_predicate&gt; ::= &lt;expression&gt; [NOT] LIKE
+
+&lt;like_expression&gt; [ESCAPE &lt;expression&gt;]</span></span></p>
+
+
+
+<p class="MsoNormal"><a name="_Hlt458408040"><span class="ScreenOutput"><span
+lang="EN-US" style=
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+&lt;like_expression&gt; ::= &lt;expression&gt; |
+'&lt;pattern_element&gt;...'</span></span></a></p>
+
+
+
+ 
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../3b/ff4598c19011d2a97100a0c9449261/content.htm">expression</a>,
+
+<A HREF="../../3c/881168cfab11d2a97100a0c9449261/content.htm">pattern_element</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+expression in the </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+like_expression</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> must supply an alphanumeric value or a date or
+
+time value.</span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+x NOT LIKE y</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+has the same result as </span><span class="ScreenOutput"><span lang="EN-US"
+
+style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NOT(x LIKE y)</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>.</span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .75pt;mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="343" valign="top" style=
+
+'width:257.4pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading2">&nbsp;</p>
+
+</td>
+
+<td width="247" valign="top" style=
+
+'width:185.4pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableHeading2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Result of x LIKE y</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="343" valign="top" style=
+
+'width:257.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>x or
+
+y are <A HREF="../../18/9f92c0830811d4bb3a00508b5d5211/content.htm">NULL
+value</a>s</span></p>
+
+</td>
+
+<td width="247" valign="top" style=
+
+'width:185.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>x
+
+LIKE y is undefined</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="343" valign="top" style=
+
+'width:257.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>x and
+
+y are non-NULL values</span></p>
+
+</td>
+
+<td width="247" valign="top" style=
+
+'width:185.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>x
+
+LIKE y is either true or false</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="343" valign="top" style=
+
+'width:257.4pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>x can
+
+be split into substrings with the result that:</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+substring of x is a sequence of 0,1, or more contiguous characters, and each
+
+character of x belongs to exactly one substring.</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+number of substrings of x and y is identical.</span></p>
+
+
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+the nth pattern element of y is a sequence of characters and the nth substring
+
+of x is a sequence of 0 or more characters.</span></p>
+
+</td>
+
+<td width="247" valign="top" style=
+
+'width:185.4pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span lang="EN-US" style='mso-ansi-language:EN-US'>x
+
+LIKE y is true</span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>ESCAPE</span></h5>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>An
+
+escape character (</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US'>ESCAPE
+
+&lt;expression&gt;</span><span lang="EN-US" style='mso-ansi-language: EN-US'>)
+
+must be used if you want to search for an &lt;<A HREF="../../f0/969589a94d11d2a97100a0c9449261/content.htm">underscore</a>&gt;,
+
+'%', or the hexadecimal value X'1E' or X'1F' in the LIKE predicate.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>ESCAPE
+
+&lt;expression&gt;</span><span lang="EN-US" style='mso-ansi-language:EN-US'>
+
+is specified, the corresponding expression (</span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+expression</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>)
+
+must supply an alphanumeric value that consists of just one
+
+character.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If this escape character is contained in the LIKE
+
+expression (</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+like_expression</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>), the following character must be one of the
+
+special characters &lt;underscore&gt;, %, X&rsquo;1E&rsquo;, or
+
+X&rsquo;1F&rsquo;.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>This special character is then viewed as standing
+
+for itself.</span></p>
+
+
+
+<p class="NoteIcon2"><span lang="DE"><img border="0" id="_x0000_i1025" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Search for any character string with a minimum
+
+length of 1: </span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+LIKE '%_'<br>
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Search for a
+
+character string in which a fixed number of characters is known: </span><span
+
+class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+LIKE'_c_'<br>
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Search for a
+
+character string with any number of characters, whereby the character string
+
+must contain an &lt;underscore&gt;: </span><span class="ScreenOutput"><span
+
+lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+LIKE '%:_%'ESCAPE':'</span></span></p>
+
+
+
+<p class="NoteIcon2"><span lang="DE"><img border="0" id="_x0000_i1026" src=  "../../images/beispiel.gif"></span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Example table: <A HREF="../../27/d83c38ba7411d2a97100a0c9449261/content.htm">customer</a></span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Customers whose name ends with 'FT':</span></p>
+
+
+
+<p class="NoteParagraph2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+SELECT name, city FROM customer<br>
+
+WHERE name LIKE '%FT'</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:59.4pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NAME</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+CITY</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+DATASOFT</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Dallas</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteParagraph2"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Finding all customers whose names consist of six
+
+letters and begin with 'P':</span></p>
+
+
+
+<p class="NoteParagraph2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+SELECT name, firstname, city FROM customer<br>
+
+WHERE name LIKE 'P_ _ _ _ _'</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:59.4pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NAME</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+FIRSTNAME</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+CITY</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Porter</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Jenny</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+New York</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Porter</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Martin</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Los Angeles</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Peters</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Sally</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Los Angeles</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Porter</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Michael</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+New York</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Peters</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Joseph</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Los Angeles</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>&nbsp;</span></p>
+
+
+
+<p class="NoteParagraph2"><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>Customers with a 'p' in their name from the second
+
+position:</span></p>
+
+
+
+<p class="NoteParagraph2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+SELECT name, city FROM customer<br>
+
+WHERE name LIKE '_%p%'</span></span></p>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'margin-left:59.4pt; border-collapse:collapse;border:none;mso-border-alt:solid  windowtext  .75pt;  mso-padding-alt:0cm  5.4pt  0cm  5.4pt'>
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+NAME</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border:solid windowtext  .75pt;  border-left:none;mso-border-left-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2" align="center" style='text-align:center'><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+CITY</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="162" valign="top" style=
+
+'width:121.5pt;border:solid windowtext  .75pt;  border-top:none;mso-border-top-alt:solid  windowtext  .75pt;padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Randolph</span></span></p>
+
+</td>
+
+<td width="174" valign="top" style=
+
+'width:130.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .75pt;border-right:solid  windowtext  .75pt;  mso-border-top-alt:solid  windowtext  .75pt;mso-border-left-alt:solid  windowtext  .75pt;  padding:0cm  5.4pt  0cm  5.4pt'>
+
+<p class="TableText2"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+Los Angeles</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

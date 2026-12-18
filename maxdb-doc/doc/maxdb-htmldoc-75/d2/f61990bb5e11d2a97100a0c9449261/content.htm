@@ -1,0 +1,1924 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 3:17:38 PM -->
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="69E5503E50A9054BE10000000A114084">
+
+<meta name="LOIO_GUID" content="D2F61990BB5E11D2A97100A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>room (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }span.ScreenOutputLong { }p.TableHeading8 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; font-weight:bold;}p.TableText7 { margin-top:3.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in; font-size:10.0pt; font-family:Arial; layout-grid-mode:line;}div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "d2f61990bb5e11d2a97100a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span style='mso-ansi-language:EN-US'>room</span>&nbsp;<A HREF="../../d2/f61990bb5e11d2a97100a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Create the table
+
+</span><b><span style='font-family:"Courier New";mso-ansi-language:EN-US'>room
+
+</span></b><span style='mso-ansi-language:EN-US'>and fill it with the values
+
+listed below.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Table Structure</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+CREATE TABLE room<br>
+
+(hno&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FIXED(4),<br>
+
+&nbsp;roomtype&nbsp;&nbsp;CHAR(6) CONSTRAINT roomtype IN ('SINGLE', 'DOUBLE',
+
+'SUITE'),<br>
+
+&nbsp;max_free&nbsp;FIXED(3) CONSTRAINT max_free&gt;=0,<br>
+
+&nbsp;price&nbsp;&nbsp;&nbsp;&nbsp;FIXED(6,2) CONSTRAINT price BETWEEN 0.00
+
+AND 1000.00,</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&nbsp;PRIMARY KEY(hno,roomtype))</span></span></p>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>The room table is
+
+linked to the <A HREF="../../27/d83c3bba7411d2a97100a0c9449261/content.htm">hotel</a> table via
+
+the hotel number.</span></p>
+
+
+
+<h3><span style='mso-ansi-language:EN-US'>Content</span></h3>
+
+
+
+<table border="1" cellspacing="0" cellpadding="0" style=
+
+'border-collapse:collapse; border:none;mso-border-alt:solid  windowtext  .5pt;mso-padding-alt:0in  5.4pt  0in  5.4pt'>
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading8"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US;font-weight:normal'>HNO</span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading8"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US;font-weight:normal'>ROOMTYPE</span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading8"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US;font-weight:normal'>MAX_FREE</span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border:solid windowtext  .5pt;  border-left:none;mso-border-left-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableHeading8"><span style=
+
+'font-family:"Courier New";mso-ansi-language: EN-US;font-weight:normal'>PRICE</span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>10</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>45</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>200.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>10</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>20</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>135.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>20</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>13</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>100.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>20</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>10</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>70.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>30</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>15</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>80.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>30</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>12</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>45.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>40</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>35</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>140.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>40</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>20</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>85.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>50</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>230</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>180.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>50</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>50</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>105.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>50</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SUITE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>12</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>500.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>60</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>39</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>200.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>60</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>10</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>120.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>60</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SUITE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>20</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>500.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>70</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>11</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>180.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>70</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>4</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>115.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>80</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>19</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>150.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>80</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>15</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>90.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>80</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SUITE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>5</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>400.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>90</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>145</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>150.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>90</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>45</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>90.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>90</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SUITE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>60</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>300.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>100</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>24</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>100.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>100</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>11</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>60.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>110</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>10</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>130.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>110</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>2</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>70.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>120</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>78</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>140.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>120</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>34</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>80.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>120</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SUITE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>55</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>350.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>130</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>300</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>270.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>130</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>89</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>160.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>130</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SUITE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>100</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>700.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>140</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>9</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>200.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>140</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>10</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>125.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>140</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SUITE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>78</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>600.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>150</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>DOUBLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>115</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>190.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>150</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SINGLE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>44</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>100.00</span></span></p>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td width="73" valign="top" style=
+
+'width:54.9pt;border:solid windowtext  .5pt;  border-top:none;mso-border-top-alt:solid  windowtext  .5pt;padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>150</span></span></p>
+
+</td>
+
+<td width="114" valign="top" style=
+
+'width:85.5pt;border-top:none;border-left: none;border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>SUITE</span></span></p>
+
+</td>
+
+<td width="96" valign="top" style=
+
+'width:1.0in;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>6</span></span></p>
+
+</td>
+
+<td width="90" valign="top" style=
+
+'width:67.5pt;border-top:none;border-left:none; border-bottom:solid  windowtext  .5pt;border-right:solid  windowtext  .5pt;  mso-border-top-alt:solid  windowtext  .5pt;mso-border-left-alt:solid  windowtext  .5pt;  padding:0in  5.4pt  0in  5.4pt'>
+
+<p class="TableText7"><span class="ScreenOutputLong"><span style=
+
+'font-size:9.0pt; font-family:"Courier New";mso-ansi-language:EN-US'>450.00</span></span></p>
+
+</td>
+
+</tr>
+
+</table>
+
+
+
+<p class="MsoNormal"><span style='mso-ansi-language:EN-US'>Other <A HREF="../../d2/f61993bb5e11d2a97100a0c9449261/content.htm">example
+tables</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

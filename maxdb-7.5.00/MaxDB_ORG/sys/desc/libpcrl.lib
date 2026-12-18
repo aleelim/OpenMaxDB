@@ -1,0 +1,64 @@
+# @(#)libpcrl.lib	7.4		2002-09-24
+#
+# Makes libpcrl from modules (LIB, Dynamic Precompiler Loader)
+# 
+# This static Library will load the Precompiler runtime libpcr.dll
+#
+#
+#    ========== licence begin  GPL
+#    Copyright (c) 2002-2005 SAP AG
+#
+#    This program is free software; you can redistribute it and/or
+#    modify it under the terms of the GNU General Public License
+#    as published by the Free Software Foundation; either version 2
+#    of the License, or (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program; if not, write to the Free Software
+#    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+#    ========== licence end
+
+? tool option : CC
+&ifvar m
+->$SAPDBSDKLIB/libpcrm$ARCH_TYPE
+-nodefaultlib:msvcrt
+vpi01Libpcrl.c
+veo44_0.c
+vpi01GetModuleName.c
+vpr09DynaDesc.c
+vpr09Config.c
+vpr03m-m.c f
+veo02.c
+&else
+->$SAPDBSDKLIB/
+vpi01Libpcrl-d.c
+veo44_0-d.c
+vpi01GetModuleName-d.c
+vpr09DynaDesc-d.c
+vpr09Config-d.c
+vpr03m-d.c f
+veo02-m.c
+&endif
+
+&if $OS == WIN32
+-lib=shell32
+veo46.c
+veo47.c
+&ifvar m
+vos97c-i.c
+vos50-i.c
+splib
+RTE_IniFileHandling.c
+&else
+vos97c-d.c
+vos50-d.c
+RTE_IniFileHandling-d.c
+&endif
+&else
+RTE_IniFileHandling.c
+&endif

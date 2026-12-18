@@ -1,0 +1,432 @@
+<!-- Exported by SAP Html Export 70.0 at 3/18/04 2:57:41 PM -->
+<!DOCTYPE html  PUBLIC  "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<META NAME="Application" CONTENT="">
+<META NAME="Release" CONTENT="640">
+<META NAME="IndustryRelease" CONTENT="">
+<META NAME="Language" CONTENT="EN">
+<meta name="PHIO_GUID" content="A99E7815CFC9954DBC8F870F99495EE2">
+
+<meta name="LOIO_GUID" content="34EE7FB7293911D3A97D00A0C9449261">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>INSERT Statement (insert_statement) (MaxDB: Reference Manual)</title>
+
+<style type="text/css">
+
+<
+<!--/* Font Definitions *//* Style Definitions */p.MsoNormal { margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; font-size:10.0pt; font-family:Arial; }h2 { margin-top:12.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:16.0pt; font-family:Arial; color:navy; }h3 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:14.0pt; font-family:Arial; color:navy; }h5 { margin-top:6.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:0cm; page-break-after:avoid; font-size:10.0pt; font-family:Arial; color:navy; }p.MsoListBullet {margin-top:3.0pt; margin-right:0cm; margin-bottom:3.0pt; margin-left:28.1pt; text-indent:-16.6pt; tab-stops:list 28.1pt; font-size:10.0pt; font-family:Arial; }a:link {color:blue; text-decoration:underline; text-underline:single;}a:visited {color:purple; text-decoration:underline; text-underline:single;}span.ScreenOutput { }div.Section1 {page:Section1;}/* List Definitions */-->  
+
+</style>
+
+
+<LINK REL="stylesheet" TYPE="text/css" HREF="../../css/content.css" TITLE="Styles">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var loops = 10;
+function GetLoio() {
+  return "34ee7fb7293911d3a97d00a0c9449261";
+}
+function Sync() {
+  if (top.SAP_TOC && top.SAP_TOC.gMenu) {
+    top.SAP_TOC.gMenu.SelectEntry(GetLoio());
+  }
+  else if (top != self && loops-- > 0) {
+    window.setTimeout( "Sync()", 500 ); 
+  }
+}
+Sync();
+//-->
+</SCRIPT>
+</head>
+
+
+
+<BODY BGCOLOR="#ffffff">
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Entering content frame"></!--a11y-->
+<div class="Section1">
+
+<h2><span lang="EN-US" style='mso-ansi-language:EN-US'>INSERT Statement
+
+(insert_statement)</span>&nbsp;<A HREF="../../34/ee7fb7293911d3a97d00a0c9449261/frameset.htm" TARGET="_top"><IMG SRC="../../images/locate.gif" ALIGN=BASELINE BORDER=0></A></h2>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+INSERT statement creates new rows in a <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">table</a>.</span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Syntax</span></h3>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;insert_statement&gt; ::= <br>
+
+&nbsp;&nbsp;INSERT [INTO] &lt;table_name&gt; [(&lt;column_name&gt;,...)]
+
+VALUES (&lt;insert_expression&gt;,...) [&lt;duplicates_clause&gt;]<br>
+
+| INSERT [INTO] &lt;table_name&gt; [(&lt;column_name&gt;,...)]
+
+&lt;query_expression&gt; [&lt;duplicates_clause&gt;]<br>
+
+| INSERT [INTO] &lt;table_name&gt; SET &lt;set_insert_clause&gt;,...
+
+[&lt;duplicates_clause&gt;]</span></span></p>
+
+
+
+<p class="MsoNormal"><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family: "Courier New";mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+&lt;insert_expression&gt; ::= &lt;extended_expression&gt; |
+
+&lt;subquery&gt;</span></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../ef/3c89d8b11311d2a97100a0c9449261/content.htm">table_name</a>,
+
+<A HREF="../../fa/1e3161aa3211d2a97100a0c9449261/content.htm">column_name</a>, <A HREF="../../26/72cae8296c11d3a97d00a0c9449261/content.htm">extended_expression</a>,
+
+<A HREF="../../82/60cd68d21711d2a97400a0c9449261/content.htm">duplicates_clause</a>,
+
+<A HREF="../../60/515f3eca2a11d2a97100a0c9449261/content.htm">subquery</a>,
+
+<A HREF="../../0f/486fa22f9611d3a98100a0c9449261/content.htm">query_expression</a>,
+
+<A HREF="../../26/72caeb296c11d3a97d00a0c9449261/content.htm">set_insert_clause</a></span></p>
+
+
+
+<h3><span lang="EN-US" style='mso-ansi-language:EN-US'>Explanation</span></h3>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+table name must denote an existing base table, view table (see <A HREF="../../60/b03f44a54511d2a97100a0c9449261/content.htm">Table</a>), or a <A HREF="../../48/8af5a1a54f11d2a97100a0c9449261/content.htm">synonym</a>.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+column names or a SET INSERT clause are specified, all of the specified column
+
+names must be columns in the table.</span><span lang="EN-US"> </span><span
+
+lang="EN-US" style='mso-ansi-language:EN-US'>If the table was defined without
+
+a key (that is, if the SYSKEY column is created internally by the database),
+
+the SYSKEY column must not occur in the sequence of column names or in a SET
+
+INSERT clause.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>A column must not occur more than once in a
+
+sequence of column names or in more than one SET INSERT clause.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+user must have the INSERT privilege for the table identified by the table
+
+name.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>If the table name identifies a view table, even the
+
+owner of the view table may not have the INSERT privilege because the view
+
+table cannot be changed.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>A
+
+specified column (identified by </span><span class="ScreenOutput"><span lang=
+
+"EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+column&nbsp;name</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'> or the column name in the </span><span class=
+
+"ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial; mso-ansi-language:EN-US'>
+
+set_insert_clause</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>) is a <b>target column</b>.</span><span lang=
+
+"EN-US"> </span><span lang="EN-US" style='mso-ansi-language:EN-US'>Target
+
+columns can be specified in any order.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If a column
+
+name and SET INSERT clause are not specified, the result is the same as if a
+
+sequence of columns were specified that contains all of the columns in the
+
+table in the order specified in the <A HREF="../../6d/117c14d14811d2a97400a0c9449261/content.htm">CREATE TABLE
+statement</a> or <A HREF="../../6d/117c44d14811d2a97400a0c9449261/content.htm">CREATE VIEW
+statement</a>.</span><span lang="EN-US"> </span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>In this case, every table column defined by the user
+
+is a target column.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The number of
+
+expressions (</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-bidi-font-family:Arial;mso-ansi-language: EN-US'>
+
+insert_expression</span></span><span lang="EN-US" style=
+
+'mso-ansi-language: EN-US'>) must be equal to the number of target
+
+columns.</span><span lang="EN-US" style='mso-ansi-language:EN-US'>The
+
+i<sup>th</sup> expression is assigned to the i<sup>th</sup> column
+
+name.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>Expressions
+
+(</span><span class="ScreenOutput"><span lang="EN-US" style=
+
+'font-family:"Courier New"; mso-bidi-font-family:Arial;mso-ansi-language:EN-US'>
+
+extended_expression</span></span><span lang="EN-US" style=
+
+'mso-ansi-language:EN-US'>) and subqueries (</span><span lang="EN-US" style=
+
+'font-family:"Courier New";mso-ansi-language:EN-US'>subquery</span><span lang=
+
+"EN-US" style='mso-ansi-language:EN-US'>) can be specified
+
+simultaneously.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>You can
+
+specify one or more subqueries.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The specified
+
+subqueries must only return a single result line.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>The number of
+
+<A HREF="../../a5/298aa13dae11d3a98200a0c9449261/content.htm">selected
+columns</a> specified in the QUERY expression must be identical to the number
+
+of target columns.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>All mandatory
+
+columns of the table identified by table name must be target
+
+columns.</span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'>If the table
+
+name identifies a view table, rows are inserted the base table(s) on which the
+
+view table is based.</span><span lang="EN-US"> </span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>In this case, the target columns of the
+
+specified table name correspond to columns of the base tables, on which the
+
+view table is based.</span><span lang="EN-US"> </span><span lang="EN-US"
+
+style='mso-ansi-language:EN-US'>In the following, the term <i>target
+
+column</i> always refers to the corresponding column in the base
+
+table.</span></p>
+
+
+
+<h5><span lang="EN-US" style='mso-ansi-language:EN-US'>Further
+
+Information</span></h5>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../a0/8fa5e82d2e11d3a98100a0c9449261/content.htm">Data type of the
+target column and data type of the value to be inserted</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../92/4f687cdcc911d5994600508b6b8b11/content.htm">Join view table in
+INSERT statement</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../92/4f687fdcc911d5994600508b6b8b11/content.htm">QUERY expression in
+INSERT statement</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="EN-US" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US'>
+
+·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../82/60cd68d21711d2a97400a0c9449261/content.htm">DUPLICATES
+clause</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../92/4f6882dcc911d5994600508b6b8b11/content.htm">Constraint definition
+in INSERT statement</a></span></p>
+
+
+
+<p class="MsoListBullet"><span lang="DE" style=
+
+'font-family: Symbol;mso-bidi-font-family:"Times New Roman"'>·<span style=
+
+'font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</span></span><span lang="EN-US" style='mso-ansi-language:EN-US'><A HREF="../../92/4f6885dcc911d5994600508b6b8b11/content.htm">Trigger in INSERT
+statement</a></span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>In the
+
+case of the INSERT statement, the third entry of SQLERRD in the SQLCA is set
+
+to the number of inserted rows.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="EN-US" style='mso-ansi-language:EN-US'>If
+
+errors occur when rows are inserted, the INSERT statement fails, and the table
+
+remains unmodified.</span></p>
+
+
+
+<p class="MsoNormal"><span lang="DE">&nbsp;</span></p>
+
+</div>
+
+ <!--a11y--><IMG SRC="../../images/1x1.gif" TABINDEX=0 ALT="Leaving content frame"><!--a11y--></body>
+
+</html>
+
+
+

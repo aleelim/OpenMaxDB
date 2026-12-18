@@ -1,0 +1,19 @@
+#! /bin/sh /usr/share/dpatch/dpatch-run
+## 43_no_java.dpatch by  <debian@martin-kittel.de>
+##
+## All lines beginning with `## DP:' are a description of the patch.
+## DP: Do not 'build' external java schema validator
+
+@DPATCH@
+diff -urNad maxdb-buildtools-562049/sys/desc/alltools.mac /tmp/dpep.4S3aJk/maxdb-buildtools-562049/sys/desc/alltools.mac
+--- maxdb-buildtools-562049/sys/desc/alltools.mac	2005-06-12 12:41:51.000000000 +0200
++++ /tmp/dpep.4S3aJk/maxdb-buildtools-562049/sys/desc/alltools.mac	2005-06-12 12:42:13.000000000 +0200
+@@ -56,7 +56,7 @@
+ ::MakeTools/Batchscripts/Batchscripts.mac
+ 
+ # java xml schema validator
+-::extern/java/XMLValidator/XMLValidator.mac
++#::extern/java/XMLValidator/XMLValidator.mac
+ 
+ # Robocopy batch scripts for Windows to correct return codes:
+ &if $OS in [ WIN32 ]

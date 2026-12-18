@@ -1,0 +1,153 @@
+WebDBM-Database-Creation-Walkthrough
+------------------------------------
+
+This document contains step-by-step instructions of how to set up a
+new database instance using WebDBM.
+
+1 ) Make sure you have a user who is member of the sdba group on the
+    machine you want to install your database instance on and that this
+    user is allowed to login to that machine.
+
+2 ) Make sure you have the maxdb-webtools package installed and the
+    webserver running ('wahttp' should show up in your process list).
+
+3 ) Make sure you have JavaScript enabled in your browser.
+
+4 ) Use your browser to connect to the URL
+    'http://your-machine-name-here:9999/webdbm'. If you have changed
+    the default port where the webserver is listening on replace 9999
+    by your port setting.
+    You should now the WebDBM login screen.
+
+5 ) Press the 'New Database' button.
+
+6 ) Enter the name of your new database instance in the 'Install
+    database instance' part.
+    Enter the name of the server you want to install the new database
+    instance on in 'Install database instance on server', 'Name' field
+    (you can install database instances on servers different from the
+    one where WebDBM is running on). If you leave this field empty, the
+    server WebDBM is running on.
+    Enter the name of the operating system user who is the sdba group
+    and his password in fields 'User Name' and 'Password'.
+
+7 ) Press 'Next'.
+
+
+8 ) In this dialog you select which database kernel should be used for
+    the new instance in case there are several different kernel
+    versions installed. Usually you will only find only one option
+    here.
+    Select the database kernel version you would like to use and press
+    'Next'.
+
+9 ) Select user names and passwords for your database manager and
+    database administrator. The database manager is the user who does
+    all administrative tasks like starting/shutting down of databases,
+    backups, recoveries, parameter tuning, and adding of data and log
+    volumes. He/she cannot log in to the database but only to tools
+    like the WebDBM or dbmcli.
+    The database administrator is the one responsible for
+    creating/dropping users that can access the database and granting
+    privileges.
+    Check the manual in the maxdb-doc package for more information
+    about these users.
+    Enter your chosen user names and passwords (typical (and therefore
+    very bad) defaults) are 'dbm' with password 'dbm' and 'dba' with
+    password 'dba'.
+    Press 'Next'.
+
+10) In 'Parameter initialisation', choose 'Initialize parameters with
+    default values'.
+    For 'Instance Type', choose 'OLTP' (the parameter 'Instance Type'
+    does not really have any meaning any more).
+    Press 'Next'.
+
+11) Now you are presented with a selection of runtime parameters for
+    your database instance with their default values and short
+    description. We'll discuss only the most important here. For more
+    detailed information, check the manual.
+
+    'MAXLOGVOLUMES': It is a good idea to set this higher than one for
+    a real life database. Setting it higher does not force you to have
+    that many log volumes, but allows you to define more than one
+    (even adding them while the database is running).
+
+    'MAXDATAVOLUMES': The same as for MAXLOGVOLUMES.
+
+    'MAXCPU': The maximum number of CPUs the database kernel should
+    use at the same time. Only of interest on SMP systems where you
+    might want to set this higher.
+
+    'MAXUSERTASKS': The maximum number of concurrent users. The
+    default of '50' is maybe a bit high for a simple test database as
+    there is memory reserved for every possible user. Do not set this
+    to '1' though as sending commands via WebDBM or dbmcli needs a
+    user connection as well. A value of '5' or '6' should be ok for
+    simple tests.
+
+    'CACHE_SIZE': One of the most important parameters for database
+    performance. It is the number of pages that are used for the
+    memory cache of your data pages. Rule of thumb: the more the
+    better (as long as you have enough main memory). On bigger system
+    the default value of 10000 pages is way too low, but for a test
+    database it should be enough.
+
+    '_UNICODE': You will find this parameter in the 'Extended'
+    tab. Setting it to 'YES' will create a database that is able to
+    store characters in both ASCII and UCS-2 encoding. You cannot
+    change this parameter once the database instance is created.
+
+12) Once you have finished editing parameters (or are satisfied with
+    the default values), press 'Next'.
+
+13) Now you must define your data and log volumes. Data volumes will
+    hold the actual data of your database. Log volumes will hold the
+    log that is needed to redo committed transaction.
+
+    Select 'DATA0001', enter the number of pages you would like to
+    reserve for your first data volume in the following dialog (1 page
+    = 8192 bytes). And press 'Ok'. You must enter a value of at least
+    2500 pages, otherwise the database kernel will refuse to start
+    later on.
+
+    Select the 'Log' tab and do the same for 'LOG001'.
+
+14) Press 'Next'.
+
+15) Choose 'Install instance' and press 'Next'.
+
+16) You are now ready to initialize your new database instance. Press
+    'Install' to continue.
+
+If everything worked fine you should now have working new database
+instance and you can login with WebDBM to start it and continue doing
+administrative work.
+Once you started the instance you can connect to
+'http://your-machine-name-here:9999/webqsl' and login with your
+database administrator user to do some SQL and create users with the
+'Create user' SQL statement (remember: you cannot create SQL users
+from within WebDBM!).
+
+
+Troubleshooting:
+----------------
+
+If you run into problems there are a number of files whose contents
+may point you in the right direction. Even if not, for serious
+problems they will be usually requested on the mailing list
+
+below /var/lib/maxdb/data/wrk/YOURDBNAME:
+  - knldiag: contains all output of the
+    database kernel itself; if your database crashes or won't start,
+    this is the place to look
+
+  - dbm.prt: logs all dbm commands issued for YOURDBNAME
+
+- /var/lib/maxdb/data/wrk/dbmsrv.prt: logs all dbmserver commands that
+  are not specific to a database
+
+- /var/lib/maxdb/data/wrk/loader.prt: contains all commands processed
+  by the loader server; this might help you as well if you have
+  trouble during loading of the system tables
+
