@@ -31,14 +31,21 @@ def locate(name):
     return None
 
 def desc_includes(name):
-    # parse "name inc=a,b dep=..." from module desc files
+    # parse "name inc=a,b dep=..." from module desc files (handle '\' continuations)
     for f in os.listdir(DESC):
         if not f.endswith('.com'):
             continue
-        for line in open(os.path.join(DESC, f), errors='ignore'):
+        lines = open(os.path.join(DESC, f), errors='ignore').read().split('\n')
+        joined = []
+        for line in lines:
+            if joined and joined[-1].rstrip().endswith('\\'):
+                joined[-1] = joined[-1].rstrip()[:-1] + ' ' + line
+            else:
+                joined.append(line)
+        for line in joined:
             m = re.match(r'^%s\s+inc=([^ \t]*)' % re.escape(name), line)
             if m:
-                incs = [i for i in m.group(1).split(',') if i and not i.startswith(':')]
+                incs = [i.lstrip('+-') for i in m.group(1).split(',') if i and not i.startswith(':')]
                 return incs
     return []
 

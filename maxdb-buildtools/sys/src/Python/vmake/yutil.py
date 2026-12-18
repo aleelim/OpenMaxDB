@@ -106,7 +106,7 @@ def openFile (fname, defaultPath = None, startlevel = 1):
     """Opens the first available fname in the VMAKE_PATH"""
     expanded = findFile (fname, defaultPath, startlevel)
     # this works only on NT; otherwise, access to vmake server required
-    result = open (expanded, "r")
+    result = open (expanded, "r", encoding="latin-1", errors="replace")
     return result
 
 _iviewCmd = '%(TOOLSHELL)s %(TOOL)s/bin/iview%(TOOLEXT)s -e 0 ' % os.environ

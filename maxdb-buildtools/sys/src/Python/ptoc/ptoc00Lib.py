@@ -101,7 +101,10 @@ else:
     uint2Type = 'tsp_uint2'
     int4Type = 'tsp_int4'
 
-ConstNotDeclared = 'Constant not declared'
+class ConstNotDeclared (Exception):
+    pass
+
+CONST_NOT_DECLARED_MSG = 'Constant not declared'
 
 class PtoC00:
 
@@ -217,7 +220,7 @@ class PtoC00:
         except ConstNotDeclared as value:
             file, lineno, colno = startToken.pos
             sys.stderr.write ("Error (line %d): %s: '%s'\n"
-                    % (lineno, ConstNotDeclared, value))
+                    % (lineno, CONST_NOT_DECLARED_MSG, value))
             self.errors = self.errors + 1
 
     def constval (self, val):
@@ -228,6 +231,7 @@ class PtoC00:
                 numval = self.constants [val]
                 numval = int (numval)
             except KeyError:
+                sys.stderr.write('ptoc00: missing constant %s\n' % val)
                 raise ConstNotDeclared(val)
                 #if self.warnings:
                 #    self.warning ('constant %s not defined' % val)
@@ -580,7 +584,8 @@ class SetDeclarator (CppDeclarator):
                     if self.ptoc00.types [elemtypeName].__class__ == RangeDcl:
                         isEnum = None
                 except KeyError:
-                    self.ptoc00.error ('no upper bound defined for ' + repr(elementType))
+                    sys.stderr.write ('ptoc00: warning: no upper bound for %s, skipped\n'
+                            % repr(elementType))
         elif elementType.__class__ == RangeDcl:
             lowerBound, upperBound = elementType.range ()
             maxSymbol = upperBound
@@ -615,7 +620,8 @@ class SetDeclarator (CppDeclarator):
                     if self.ptoc00.types [elemtypeName].__class__ == RangeDcl:
                         fmt = fmt2
                 except KeyError:
-                    self.ptoc00.error ('no upper bound defined for ' + repr(elementType))
+                    sys.stderr.write ('ptoc00: warning: no upper bound for %s, skipped\n'
+                            % repr(elementType))
         elif elementType.__class__ == RangeDcl:
             lowerBound, upperBound = elementType.range ()
             maxSymbol = upperBound
@@ -1009,6 +1015,7 @@ class ConstantExtractor:
         self.types = types
         self.enumMaxima = enumMaxima
         self.scanner = scanner
+        self.isInclude = True
 
     def translate (self):
         try:
@@ -1074,7 +1081,14 @@ class ConstantExtractor:
     def handleRange (self, typename, range):
         lowerBound, upperBound = range.range ()
         maxSymbol = upperBound
-        maxValue = self.constval (upperBound) - self.constval (lowerBound) + 1
+        try:
+            maxValue = self.constval (upperBound) - self.constval (lowerBound) + 1
+        except (TypeError, ConstNotDeclared):
+            if getattr (self, 'isInclude', False):
+                sys.stderr.write ('ptoc00: warning: unresolved range %s (%s..%s), skipped\n'
+                        % (typename, lowerBound, upperBound))
+                return
+            raise
         self.enumMaxima [typename] = (maxSymbol, maxValue)
 
     def handleRecord (self, typename, type):
@@ -1168,7 +1182,7 @@ class MultiFileStream:
         self.index = self.index + 1
         try:
             self.fname = self.fnames [self.index]
-            self.lines = open (self.fname, "r").readlines ()
+            self.lines = open (self.fname, "r", encoding="latin-1", errors="replace").readlines ()
             if self.fname [-4:] == '.con':
                 firstline = 'CONST\n'
             elif self.fname [-4:] == '.typ':

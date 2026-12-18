@@ -33,7 +33,10 @@ from .SyntaxNode import SyntaxNode
 class PtocError(Exception):
     pass
 
-InvalidCharacter = 'pascalScanner.InvalidCharacter'
+class InvalidCharacter (Exception):
+    pass
+
+INVALID_CHAR_MSG = 'pascalScanner.InvalidCharacter'
 
 _wsRE = regex.compile ('[' + whitespace + ']+')
 _wsCommentRE = regex.compile ('[' + whitespace + ']*(\*')
@@ -118,7 +121,7 @@ class Scanner:
                     colno = colno + oplen
                     break
             else:
-                raise InvalidCharacter(c)
+                raise InvalidCharacter(INVALID_CHAR_MSG if isinstance(INVALID_CHAR_MSG, str) else INVALID_CHAR_MSG)
         token.pos = pos
         if self.keepComments:
             if comment:
