@@ -2,7 +2,7 @@
 # legacycompile.py — B5 driver: systematic scan of legacy kernel TUs
 # (two-letter dirs outside SAPDB/). Classifies each TU: clean / windows-only /
 # missing-generated-header / real error. C files via gcc -std=gnu89 (2006 era).
-import os, re, subprocess, sys, json, collections
+import os, re, subprocess, sys, json, collections, fnmatch
 
 SRC = '/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src'
 OBJ = '/tmp/opencode/legacy_obj'
@@ -21,7 +21,115 @@ for src_rel, shadow_rel in (('sp/gsp100.h', 'gsp100.h'),
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, 'w').write(PLACEHOLDER_RE.sub('0', open(f, errors='ignore').read()))
 
-incdirs = ['-I' + SHADOW, '-I' + SRC, '-I' + os.path.join(SRC, 'SAPDB')]
+# --- minimal concom emulation: strip vmake `&if/&elsif/&else/&endif/&set` ---
+CC_VARS = {'OS': 'UNIX', 'OSSPEC': 'LINUX', 'MACH': 'Intel', 'BIT64': 'YES'}
+CC_DIR = '/tmp/opencode/cc_shadow'
+
+def cc_eval(expr):
+    e = expr.strip()
+    m = re.match(r'^(\$\w+)\s+not\s+in\s+\[(.*?)\]$', e)
+    if m:
+        v = CC_VARS.get(m.group(1)[1:], '')
+        return v not in [x.strip() for x in m.group(2).split()] if v else False
+    m = re.match(r'^(\$\w+)\s+in\s+\[(.*?)\]$', e)
+    if m:
+        v = CC_VARS.get(m.group(1)[1:], '')
+        return v in [x.strip() for x in m.group(2).split()]
+    m = re.match(r'^(\$\w+)\s*(=|!=)\s*(\S+)$', e)
+    if m:
+        v = CC_VARS.get(m.group(1)[1:], '')
+        return (v == m.group(3)) if m.group(2) == '=' else (v != m.group(3))
+    m = re.match(r'^\$(\w+)$', e)
+    if m:
+        return bool(CC_VARS.get(m.group(1)))
+    return False
+
+def concom_text(text):
+    out, stack, taken = [], [True], [False]
+    for line in text.splitlines(True):
+        st = line.lstrip()
+        if st.startswith('&'):
+            ctrl = st[1:].strip()
+            if ctrl.startswith('if'):
+                act = stack[-1] and cc_eval(ctrl[2:])
+                stack.append(act); taken.append(act)
+                continue
+            if ctrl.startswith('elsif'):
+                if taken[-1]:
+                    stack[-1] = False
+                elif stack[-2]:
+                    stack[-1] = taken[-1] = cc_eval(ctrl[5:])
+                continue
+            if ctrl.startswith('else'):
+                if stack[-2]:
+                    stack[-1] = not taken[-1]; taken[-1] = True
+                continue
+            if ctrl.startswith('endif'):
+                stack.pop(); taken.pop()
+                continue
+            if ctrl.startswith('set') and stack[-1]:
+                m = re.match(r'set\s+(\w+)\s*=\s*(\S+)', ctrl)
+                if m:
+                    CC_VARS[m.group(1)] = m.group(2)
+                continue
+        if all(stack):
+            out.append(line)
+    return ''.join(out)
+
+CC_CTRL_RE = re.compile(r'^[ \t]*&(if|elsif|else|endif|set)\b', re.M)
+
+def concom_file(path):
+    """Return path to concom-processed copy if the file has vmake control lines."""
+    text = open(path, errors='ignore').read()
+    if not CC_CTRL_RE.search(text):
+        return path
+    dst = os.path.join(CC_DIR, os.path.relpath(path, SRC))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    open(dst, 'w').write(concom_text(text))
+    return dst
+
+# full shadow mirror of the legacy tree: plain files become symlinks, files
+# carrying concom control lines become processed copies. Compiling from the
+# mirror makes every include (even dir-relative ones) resolve to the
+# concom-processed version, matching what the real build did in-place.
+for root, dirs, files in os.walk(SRC):
+    dirs[:] = [d for d in dirs if d not in ('MaxDB_DEV',)]
+    rel_root = os.path.relpath(root, SRC)
+    dst_root = CC_DIR if rel_root == '.' else os.path.join(CC_DIR, rel_root)
+    os.makedirs(dst_root, exist_ok=True)
+    for f in files:
+        if not f.endswith(('.h', '.hpp', '.c', '.cpp')):
+            continue
+        srcf = os.path.join(root, f)
+        dst = os.path.join(dst_root, f)
+        text = open(srcf, errors='ignore').read()
+        if CC_CTRL_RE.search(text):
+            processed = concom_text(text)
+            open(dst, 'w').write(processed)
+            # basename layout too: bare `#include "x.h"` from other dirs must
+            # hit the processed copy (CC_DIR is first in -I order)
+            bdst = os.path.join(CC_DIR, f)
+            if bdst != dst and not os.path.lexists(bdst):
+                os.makedirs(CC_DIR, exist_ok=True)
+                open(bdst, 'w').write(processed)
+        elif os.path.lexists(dst):
+            pass
+        else:
+            # real copy, not symlink: gcc re-anchors quoted includes at the
+            # symlink's resolved target, which would escape the shadow tree
+            open(dst, 'w').write(text)
+
+# every mirror subdir as -I (before the originals) so bare-name includes
+# resolve to mirrored copies and dir-relative chains stay inside the mirror
+mir_dirs = []
+for root, dirs, files in os.walk(CC_DIR):
+    mir_dirs.append(root)
+incdirs = ['-I' + CC_DIR, '-I' + SHADOW] + ['-I' + d for d in sorted(mir_dirs)] + \
+    ['-I' + SRC, '-I' + os.path.join(SRC, 'SAPDB')]
+for sub in sorted(os.listdir(os.path.join(SRC, 'SAPDB'))):
+    p = os.path.join(SRC, 'SAPDB', sub)
+    if os.path.isdir(p):
+        incdirs.append('-I' + p)
 for d in sorted(os.listdir(SRC)):
     p = os.path.join(SRC, d)
     if os.path.isdir(p) and len(d) <= 3 and d.islower():
@@ -33,15 +141,16 @@ BASE_CPP = ['g++', '-std=c++03', '-fpermissive', '-w', '-c', '-O0'] + incdirs + 
 BASE_C = ['gcc', '-std=gnu89', '-w', '-c', '-O0'] + incdirs + DEFS
 
 # cut per REVIVAL.md §3: webdbm/WebDAV (wd), liveCache (livecache, lctools),
-# plus the already-green SAPDB layer and build output
+# precompiler + its runtime (pc, pr — application-dev tool, deferred: not part
+# of the kernel target), plus the already-green SAPDB layer and build output
 SKIP_DIRS = {'SAPDB', 'MaxDB_DEV', 'livecache', 'lctools', 'wd', 'instdist',
-             'fastout', 'tools', 'Iconfig'}
+             'fastout', 'tools', 'Iconfig', 'pc', 'pr'}
 WIN_MARKERS = ('windows.h', 'WINDOWS.H', 'afx.h', 'afxwin.h', 'afxdisp.h', 'oaidl.h',
                'winerror.h', 'wtypes.h', 'objbase.h', 'comdef.h', 'comutil.h',
                'sapdbwa_define.h', 'io.h', 'conio.h', 'direct.h', 'psapi.h',
                "unknown type name 'LONG'", "unknown type name 'DWORD'",
                "unknown type name 'PHANDLE'", "unknown type name 'HANDLE'",
-               "'BOOL'", 'WINAPI', '_bstr_t', 'lcbasetypes.h')
+               "'BOOL'", 'WINAPI', '_bstr_t', 'lcbasetypes.h', 'ilivecachesink')
 
 tus = []
 for root, dirs, files in os.walk(SRC):
@@ -52,8 +161,88 @@ for root, dirs, files in os.walk(SRC):
 tus.sort()
 print('legacy TU count:', len(tus))
 
+# --- emulate vmake desc `inc=`: global `* inc=` + per-module `inc=` + -D flags ---
+DESC = SRC.replace('/src', '/desc')
+findex = {}
+for root, dirs, files in os.walk(SRC):
+    dirs[:] = [d for d in dirs if d not in ('MaxDB_DEV',)]
+    for f in files:
+        findex.setdefault(f, os.path.join(root, f))
+DISABLED, INC_MAP, DEF_MAP, WILD = set(), {}, {}, []
+
+def parse_com(path):
+    raws, buf = [], ''
+    for line in open(path, errors='ignore'):
+        s = line.rstrip('\n')
+        if s.endswith('\\'):
+            buf += s[:-1] + ' '
+            continue
+        raws.append(buf + s)
+        buf = ''
+    ginc, gdef, entries = [], [], []
+    for s in raws:
+        st = s.strip()
+        if not st or st.startswith('#') or st.startswith('*-') or st.startswith('&') \
+           or st.startswith('regex(') or st.startswith('.'):
+            continue
+        m = re.match(r'^\*\s+inc=(\S+)\s*(.*)$', st)
+        if m:
+            ginc = [x for x in m.group(1).split(',') if x]
+            gdef = re.findall(r'-D\S+', m.group(2))
+            continue
+        m = re.match(r'^([\w*.\-]+)\s+(.*)$', st)
+        if not m:
+            continue
+        pat, rest = m.group(1), m.group(2)
+        if not (re.match(r'^[vhgsp]?[a-z]{1,4}\d', pat) or '*' in pat
+                or pat.endswith(('.c', '.cpp', '.h'))):
+            continue
+        incs = re.search(r'inc=(\S+)', rest)
+        ilist = [x for x in incs.group(1).split(',') if x] if incs else []
+        defs = re.findall(r'-D\S+', rest)
+        entries.append((pat, ilist, defs, '-NO' in rest.split()))
+    return ginc, gdef, entries
+
+for f in sorted(os.listdir(DESC)):
+    if not f.endswith('.com'):
+        continue
+    ginc, gdef, entries = parse_com(os.path.join(DESC, f))
+    for pat, ilist, defs, disabled in entries:
+        bare = re.sub(r'\.(c|cpp|h)$', '', pat)
+        if disabled:
+            DISABLED.add(bare)
+            continue
+        # only TU-file lines (or bare module names) drive TU compilation;
+        # .h lines belong to header-units and would hijack same-named TUs
+        if not pat.endswith(('.c', '.cpp')):
+            continue
+        if bare in INC_MAP:
+            continue
+        INC_MAP[bare] = ginc + ilist
+        DEF_MAP[bare] = gdef + defs
+        if '*' in bare:
+            WILD.append((bare, INC_MAP[bare], DEF_MAP[bare]))
+
+def resolve_inc(name):
+    if not name.endswith('.h'):
+        name += '.h'
+    p = findex.get(name) or findex.get(os.path.basename(name))
+    if p is None and '/' in name:
+        p2 = os.path.join(SRC, name)
+        p = p2 if os.path.isfile(p2) else None
+    if p:
+        rel = os.path.relpath(p, SRC)
+        m = os.path.join(CC_DIR, rel)
+        if os.path.lexists(m):
+            return m
+    return p
+
 os.makedirs(OBJ, exist_ok=True)
 limit = int(sys.argv[1]) if len(sys.argv) > 1 else len(tus)
+if os.environ.get('LEGACY_DEBUG'):
+    for m in os.environ['LEGACY_DEBUG'].split(','):
+        print('DEBUG', m, 'INC:', INC_MAP.get(m), 'DEF:', DEF_MAP.get(m), 'disabled:', m in DISABLED)
+    sys.exit(0)
 clean, errs = [], collections.OrderedDict()
 
 def classify(stderr):
@@ -62,6 +251,8 @@ def classify(stderr):
             return 'windows-only (cut per REVIVAL §3)'
     if re.search(r'unknown type name ‘(LONG|DWORD|PHANDLE|HANDLE|BOOL|WINAPI)’', stderr):
         return 'windows-only (cut per REVIVAL §3)'
+    if 'This Module is NMP' in stderr:
+        return 'platform-excluded (NMP/Reliant Unix only)'
     for g in ('livecachetypes.h', 'sqlcatype.h', 'hsp02.h', 'gsp02.h'):
         if g in stderr:
             return 'missing generated header'
@@ -72,9 +263,30 @@ def classify(stderr):
     return 'other (non-zero rc)'
 
 for path in tus[:limit]:
+    mod = os.path.basename(path)[:-4]
+    if mod in DISABLED:
+        errs.setdefault('disabled in desc (-NO)', []).append(path)
+        continue
     comp = BASE_CPP if path.endswith('.cpp') else BASE_C
+    base_len = len(comp)
+    inc_list, def_list = INC_MAP.get(mod), DEF_MAP.get(mod)
+    if inc_list is None:
+        for pat, il, dl in WILD:
+            if fnmatch.fnmatch(mod, pat):
+                inc_list, def_list = il, dl
+                break
+    for d in (def_list or []):
+        comp.append(d)
+    extra = []
+    for h in (inc_list or []):
+        p = resolve_inc(h)
+        if p:
+            extra += ['-include', p]
+    src_path = os.path.join(CC_DIR, os.path.relpath(path, SRC))
+    if not os.path.lexists(src_path):
+        src_path = concom_file(path)  # fallback: process TU in place of mirror
     obj = os.path.join(OBJ, os.path.relpath(path, SRC).replace('/', '_')[:-4] + '.o')
-    r = subprocess.run(comp + [path, '-o', obj], capture_output=True, text=True,
+    r = subprocess.run(comp + extra + [src_path, '-o', obj], capture_output=True, text=True,
                        errors='ignore')
     if r.returncode == 0 and not r.stderr.count('error:'):
         clean.append(path)
