@@ -72,121 +72,6 @@
 ;
 &endif
 
-&if $OSSPEC = LINUX AND $MACH = I386
-        .file  "RTESys_AsmSpinlock.s"
-        .data
-	    .globl  RTESys_i386CPUType
-		.globl  RTESys_i386VendorID
-		.globl  RTESys_i386CPUSignature
-	    .globl  RTESys_i386FeaturesEDX
-	    .align  4
-RTESys_i386VendorID:     .byte '-','-','-','-','-','-','-','-','-','-','-','-',0
-RTESys_i386CPUType:      .byte 0
-		.align  4
-RTESys_i386CPUSignature: .int 0
-RTESys_i386FeaturesEDX:  .int 0
-
-	    .text
-		.globl  _GetCPUType
-	    .align  4
-_GetCPUType:
-# Execute CPUID instruction to determine vendor, family,
-# model, stepping and features. For the purpose of this
-# code, only the initial set of CPUID information is saved.
-
-	     push   %ebx    ################ save registers
-
-		 mov    $0,%eax         # set up for CPUID instruction
-	     cpuid                  # get and save vendor ID
-		 mov    %ebx,RTESys_i386VendorID
-	     mov    %edx,RTESys_i386VendorID+4
-		 mov    %ecx,RTESys_i386VendorID+8
-	     cmpl   $1,%eax         # make sure 1 is valid input for CPUID
-		 jl     _end_cpuid_type # if not, jump to end
-
-	     mov    $1,%eax
-		 cpuid                  # get family/model/stepping/features
-		 mov    %eax,RTESys_i386CPUSignature
-		 mov    %edx,RTESys_i386FeaturesEDX
-		 shrl   $8,%eax         # isolate family
-		 and    $0x0f,%eax
-		 mov    %al,RTESys_i386CPUType # set RTESys_CPUType with family
-
-_end_cpuid_type:
-
-	     pop    %ebx  ################### restore registers
-		 ret
-
-        .globl  RTESys_AsmTestAndLock
-        .align  4
-		.type   RTESys_AsmTestAndLock,@function
-RTESys_AsmTestAndLock:
-        movl    4(%esp),%edx            # get (* addr)
-        movl    (%edx), %eax            # get the current lock value
-        movl    $1, %ecx                # set the intended lock value
-
-_lock_again:
-        lock
-        cmpxchg %ecx,(%edx)
-		jne     _lock_again
-
-		ret
-
-#-------------------------------------------
-#
-# Old implementation not using memory barrier
-# 
-#        .globl  RTESys_AsmUnlock
-#        .align  4
-#		.type   RTESys_AsmUnlock,@function
-#RTESys_AsmUnlock:
-#        movl    4(%esp),%edx            # get (* addr)
-#        movl    (%edx), %eax            # get the current lock value
-#        xorl    %ecx,%ecx               # set the intended unlock value
-#
-#_unlock_again:
-#        lock
-#        cmpxchg %ecx,(%edx)
-#		jne     _unlock_again			# loop until no collision detected
-#
-#		ret
-#-------------------------------------------
-#
-# Alternative implementation using memory barrier
-# 
-        .globl  RTESys_AsmUnlock
-        .align  4
-		.type   RTESys_AsmUnlock,@function
-RTESys_AsmUnlock:
-        testb   $0xff,RTESys_i386CPUType   # get RTESys_i386CPUType with family
-        jne     _got_cpu_type_unlock # GetCPUType already called?
-        call    _GetCPUType
-_got_cpu_type_unlock:
-
-        mov     RTESys_i386FeaturesEDX,%edx
-        bt      $25,%edx                # Feature Flags Bit 25 is SSE support
-        jc      _memory_barrier_supported_unlock  # jump if SSE is supported
-#
-# Cannot use memory barrier, fallback to lock cmpxchg
-#
-        movl    4(%esp),%edx            # get (* addr)
-        movl    (%edx), %eax            # get the current lock value
-        xorl    %ecx,%ecx               # set the intended unlock value
-_unlock_again:
-        lock
-        cmpxchg %ecx,(%edx)
-		jne     _unlock_again			# loop until no collision detected
-		ret
-#
-# Using write memory barrier
-#
-_memory_barrier_supported_unlock:
-        movl    4(%esp),%edx            # get (* addr)
-		sfence							# write memory barrier
-        movl    $0, (%edx)              # set the intended lock value
-        ret
-&endif
-
 &if $OSSPEC = LINUX AND $MACH = X86_64
         .file  "RTESys_AsmSpinlock.s"
         .text
@@ -209,6 +94,7 @@ RTESys_AsmUnlock:
          sfence							# write memory barrier
          mov    %eax, (%rdi)            # at (* addr)
          ret
+.section        .note.GNU-stack,"",@progbits 
 &endif
 
 &if $OSSPEC = LINUX AND $MACH = IA64

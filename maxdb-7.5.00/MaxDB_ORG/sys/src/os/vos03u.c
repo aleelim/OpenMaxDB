@@ -669,7 +669,15 @@ externC tsp01_CommErr_Enum  SqlAPing (   char*                          pszServe
       }
       else
       {
-          commError = os23XServerPing( pszServerNode, szServerVersion, pErrText ) ;
+          if (strlen (pszServerNode) >= sizeof (SQL_NODEIDC))
+          {
+              eo46BuildErrorStringRC ( pErrText, ERRMSG_COM_SERVER_NODE_NAME_TOO_LONG, 0 );
+              commError = commErrNotOk_esp01;
+          }
+          else
+          {
+              commError = os23XServerPing( pszServerNode, szServerVersion, pErrText ) ;
+          }
       }
     }
   }
@@ -879,6 +887,26 @@ VOID sql03u_xconnect (PSZ               pszServerNode,
   ULONG                     ulMaxReplyDataLen;
 
   DBGIN;
+  if (strlen (pszServerDB) >= sizeof (SQL_DBNAMEC))
+  {
+      eo46BuildErrorStringRC ( pErrText, ERRMSG_COM_SERVERDB_NAME_TOO_LONG, 0 );
+      *pRC = commErrNotOk_esp01;
+      return;
+  }
+
+  if (strlen (pszServerDBRoot) >= sizeof (tsp00_Pathc))
+  {
+      eo46BuildErrorStringRC ( pErrText, ERRMSG_COM_SERVERDBROOT_NAME_TOO_LONG, 0 );
+      *pRC = commErrNotOk_esp01;
+      return;
+  }
+
+  if (strlen (pszServerPgm) >= sizeof (tsp00_Pathc))
+  {
+      eo46BuildErrorStringRC ( pErrText, ERRMSG_COM_SERVERPGM_NAME_TOO_LONG, 0 );
+      *pRC = commErrNotOk_esp01;
+      return;
+  }
 
   *pRC = sql03u_connect (pszServerNode,
                           pszServerDB,

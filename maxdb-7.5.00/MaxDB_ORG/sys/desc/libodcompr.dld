@@ -27,6 +27,10 @@
 odbc.mac	nobind	distrib
 
 # ODBC
+&if $OSSPEC in [ LINUX ]
+-Wl,-fPIC,-soname=libodcompr.so.7.5.00
+&else
 -lsqlod
+&endif
 
 odcompr.rel

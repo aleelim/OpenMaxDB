@@ -141,7 +141,11 @@ SAPDB_Bool DBMWeb_DBMWeb :: tuningStat( sapdbwa_WebAgent    & wa,
 
     if( !sOwner.IsEmpty( ) ) {
       if( sOwner != "*" ) {
-        sWhere += " \"Owner\" LIKE '";
+        if( m_Database->NodeInfo().Version().GetNumber() < 0x7060000 ) {
+          sWhere += " \"Owner\" LIKE '";
+        } else {
+          sWhere += " \"Schema Name\" LIKE '";
+        }
         sWhere += sOwner;
         sWhere += "'";
       }
@@ -299,7 +303,11 @@ SAPDB_Bool DBMWeb_DBMWeb :: tuningIndexes( sapdbwa_WebAgent    & wa,
 
     if( !sOwner.IsEmpty( ) ) {
       if( sOwner != "*" ) {
-        sWhere += " \"Owner\" LIKE '";
+        if( m_Database->NodeInfo().Version().GetNumber() < 0x7060000 ) {
+          sWhere += " \"Owner\" LIKE '";
+        } else {
+          sWhere += " \"Schema Name\" LIKE '";
+        }
         sWhere += sOwner;
         sWhere += "'";
       }

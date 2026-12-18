@@ -64,7 +64,11 @@ RTE_Speed.cpp q
 :SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
 &else
 &if $COMPILER != ICC
+&if $OSSPEC in [ LINUX ]
+RTESys_MemoryBarrier.c
+&else
 RTESys_MemoryBarrier.s
+&endif
 &endif
 &endif
 RTESys_Time.c

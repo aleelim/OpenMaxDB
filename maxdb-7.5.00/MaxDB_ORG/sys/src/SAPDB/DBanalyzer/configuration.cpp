@@ -49,6 +49,7 @@ extern DBA_error gError;
 
 #define DBA_CONFIG_FILE_NAME "dbanalyzer"
 #define DBA_CONFIG_FILE_EXT  ".cfg"
+#define CONFDIR              "/etc/maxdb/"
 
 const char * const DBA_config_Version::MaxVersion = "999.9.9.9";
 const char * const DBA_config_Version::MinVersion = "0.0.0.0";
@@ -182,6 +183,45 @@ DBA_bool DBA_configuration::Open
                              .Append(DBA_CONFIG_FILE_NAME)
                              .Append(DBA_CONFIG_FILE_EXT);
                   m_hFile = fopen(m_sFilename.CharPtr(), "r");
+                  if (m_hFile == NULL) {
+                      sDir = CONFDIR;
+
+                     // 9. <CONFDIR>dbanalyzer<major><minor><level><build>.cfg
+                    m_sFilename.Assign(sDir)
+                               .Append(DBA_CONFIG_FILE_NAME)
+                               .Append(sMajor)
+                               .Append(sMinor)
+                               .Append(sLevel)
+                               .Append(sBuild)
+                               .Append(DBA_CONFIG_FILE_EXT);
+                    m_hFile = fopen(m_sFilename.CharPtr(), "r");
+                    if (m_hFile == NULL) {
+                      // 10. <CONFDIR>dbanalyzer<major><minor><level>.cfg
+                      m_sFilename.Assign(sDir)
+                                 .Append(DBA_CONFIG_FILE_NAME)
+                                 .Append(sMajor)
+                                 .Append(sMinor)
+                                 .Append(sLevel)
+                                 .Append(DBA_CONFIG_FILE_EXT);
+                      m_hFile = fopen(m_sFilename.CharPtr(), "r");
+                      if (m_hFile == NULL) {
+                        // 11. <CONFDIRR>dbanalyzer<major><minor>.cfg
+                        m_sFilename.Assign(sDir)
+                                   .Append(DBA_CONFIG_FILE_NAME)
+                                   .Append(sMajor)
+                                   .Append(sMinor)
+                                   .Append(DBA_CONFIG_FILE_EXT);
+                        m_hFile = fopen(m_sFilename.CharPtr(), "r");
+                        if (m_hFile == NULL) {
+                          // 12. <CONFDIR>dbanalyzer.cfg
+                          m_sFilename.Assign(sDir)
+                                     .Append(DBA_CONFIG_FILE_NAME)
+                                     .Append(DBA_CONFIG_FILE_EXT);
+                          m_hFile = fopen(m_sFilename.CharPtr(), "r");
+                        } // end if
+                      } // end if
+                    } // end if
+                  } // end if
                 } // end if
               } // end if
             } // end if

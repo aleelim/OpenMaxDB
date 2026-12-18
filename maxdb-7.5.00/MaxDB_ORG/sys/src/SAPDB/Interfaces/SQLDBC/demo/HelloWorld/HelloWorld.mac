@@ -40,27 +40,7 @@ Makefile-nmake ascii concom=yes distrib
   nmake /A SQLDBCSDK=%OWN%\usr -f makefile.nmake && \
   nmake clean -f makefile.nmake )
 &else
-!!(cd $OWN/usr/sdk/sqldbc/doc/examples/HelloWorld && \
-  make clean && \
-&if $MACH in [SUN]
-  make SQLDBCSDK=$OWN/usr sun && \
-&elif $OSSPEC = AIX
-  make SQLDBCSDK=$OWN/usr aix && \
-&elif $OSSPEC = HPUX
-&if $MACH = HP_IA64
-  make SQLDBCSDK=$OWN/usr hpIa64 && \
-&else
-  make SQLDBCSDK=$OWN/usr hpux && \
-&endif
-&elif $OSSPEC = OSF1
-  make SQLDBCSDK=$OWN/usr dec && \
-&elif $OSSPEC = LINUX
-&if $MACH = SDBonPPC64
-  make SQLDBCSDK=$OWN/usr linuxppc && \
-&else
-  make SQLDBCSDK=$OWN/usr linux && \
-&endif
-&endif
-  make clean )
+# do not make HelloWorld during build because its makefile would use the system
+# SQLDB lib as default
 &endif
 &endif

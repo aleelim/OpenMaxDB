@@ -38,13 +38,13 @@ use Getopt::Long;
 use Getopt::Std;
 use File::Copy;
 
-my @doxygendirs = ("$ENV{OWN}/tool/bin/", "$ENV{TOOL}/pgm/", "");
+my @doxygendirs = ("$ENV{OWN}/tool/bin/", "$ENV{TOOL}/pgm/", "", "/usr/bin/");
 
 my $dotexe=".exe" if($^O=~/.*win32.*/i);
 my $doxygen;
 # regular expression for the version on doxygen needed 
 # may overwritten by option --doxyver
-my @doxyversions= ("1.4.*", "1.3.*");
+my @doxyversions= ("1.5.*", "1.4.*", "1.3.*");
 my $doxyverfound="unknown";
 my $package="SQLDBC-MAN.TGZ";
 my $doxyfile="$ENV{WRK}/fast/obj/SAPDB/Interfaces/SQLDBC/";
@@ -62,10 +62,11 @@ if (-d "$opt_dir") {
     unlink <*>;
 }
 
-if ($opt_addfiles) {
-   @addfiles = split(',', $opt_addfiles);
-}
+##if ($opt_addfiles) {
+##   @addfiles = split(',', $opt_addfiles);
+##}
 
+$doxygen="doxygen";
 my $found=0;
 my $versionok=0;
 
@@ -129,11 +130,11 @@ else {
     
 chdir("$ENV{OWN}/usr");
     
-my $from="HelloWorld.tgz";
-my $to="sdk/sqldbc/doc/html/";
-File::Copy::copy($from, $to) || die "Can't copy $from to $to : $!";
- 
-my $cmd = "tar -cvozf $package sdk/sqldbc/doc/* -T @addfiles";
+if (@addfiles) {
+    $cmd = "tar -cvozf $package sdk/sqldbc/doc/* -T @addfiles";
+} else {
+    $cmd = "tar -cvozf $package sdk/sqldbc/doc/*";
+}
 print "$cmd\n";
 if (system($cmd)) {
     print "ERROR: '$cmd' failed. Can't pack documentation.\n";

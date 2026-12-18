@@ -85,7 +85,7 @@ sqlusr-tcp.lib
 sqlusr.lib
 &endif
 &else
-libsqlrte.rel
+libsqlrte.lib
 libsqlptc.rel
 &endif
 
@@ -96,6 +96,7 @@ vpa09mc
 
 &if $OSSPEC = LINUX
 -lm
+-Wl,-fPIC,-soname=libpcr.so.7.5.00
 &endif
 &if $OS != WIN32
 &if not variant(nothread)

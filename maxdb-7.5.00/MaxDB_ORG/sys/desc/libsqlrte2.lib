@@ -18,7 +18,9 @@
 #    along with this program; if not, write to the Free Software
 #    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #    ========== licence end
+#
 
+#
 vsp02.c f
 vsp03   f
 vsp20   f
@@ -66,33 +68,23 @@ SAPDB_PascalMoveClient.c
     vsp31c  f
     vsp32   f
     vsp32c  f
-&if $MACH in [ I386 ] and $OSSPEC in [ LINUX ]
-# only for sp30lenl which is coded directly in assembler for Linux/i386
-    vsp32a  f
-&endif
 &endif
 
 vsp102.c    f
 
-&if ! defined SAPDB_INTERNAL && $MACHINE = "IX86" && $OSSPEC == WIN32
-:SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
-&else
-&if $COMPILER != ICC
-RTESys_MemoryBarrier.s
-&endif
-&endif
+RTESys_MemoryBarrier.c
 
 &ifvar nouniqueid
 #
 # variant without UniqueId modules for
-# targets which use also SAPDBRTE.rel
+# targets which use also SAPDBRTE.lib
 #
 &else
 #
 # RTE_UniqueId generation
 #
     RTESys_Spinlock.c
-&if $OS not in [ WIN32 ] && $MACH not in [ _IBMR2 ] && $COMPILER != ICC
+&if $OS not in [ WIN32 ] && $MACH not in [ I386, _IBMR2 ]
     RTESys_AsmSpinlock.s
 &endif
     RTESys_AtomicOperation.c
@@ -105,7 +97,7 @@ RTESys_MemoryBarrier.s
 ? parentlinkoption: -lperfstat
 &   endif 
 &   if $MACH in [ SUN ] 
-? parentlinkoption: -append=-lkstat
+? parentlinkoption: -lkstat
 &   endif 
     RTESys_MemProtect.c
     RTE_UniqueId.c

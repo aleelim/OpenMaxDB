@@ -290,7 +290,7 @@ void DBMCli_Parameter :: AssignProp ( const DBMCli_String & sProp,
                                       const DBMCli_String & sVal )
 {
   if( sProp == PROP_CHANGE ) {
-    AssignBool( sVal, &m_bChange );
+    m_bChange = (sVal != DBMCLI_VAL_NO);
   } else if( sProp == PROP_INTERN ) {
     AssignBool( sVal, &m_bIntern);
   } else if( sProp == PROP_MANDATORY ) {

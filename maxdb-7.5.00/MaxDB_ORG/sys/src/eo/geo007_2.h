@@ -153,6 +153,8 @@
 #define WRNMSG_COM_NODE_PL_DBNAME_TOO_LONG  "SERVERNODE + SERVERDB too long"
 #define ERRMSG_COM_SERVER_NODE_NAME_TOO_LONG "server node name too long"
 #define ERRMSG_COM_SERVERDB_NAME_TOO_LONG   "serverDB name too long"
+#define ERRMSG_COM_SERVERDBROOT_NAME_TOO_LONG "serverDB root name too long"
+#define ERRMSG_COM_SERVERPGM_NAME_TOO_LONG  "server program name too long"
 
 #define ERRMSG_ILL_SWAP_TYPE                  "illegal swap type"
 #define ERRMSG_COM_ILL_MAXSEGMENTSIZE         "illegal max. segment size"

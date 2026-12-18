@@ -149,6 +149,128 @@ static SAPDB_Int4 LockLoopCount = MULTI_PROCESS_HOT_LOCK_LOOP_COUNT;
 /*LINUX && SDBonPPC64*/ }
 #endif /* LINUX && SDBonPPC64*/
 
+
+#if defined(LINUX) && defined(I386)
+/*LINUX && I386*/ unsigned char RTESys_i386CPUType     = 0;
+/*LINUX && I386*/ int           RTESys_i386FeaturesEDX = 0;
+/*LINUX && I386*/ 
+/*LINUX && I386*/ static char RTESys_i386VendorID[]    = "------------";
+/*LINUX && I386*/ static int  RTESys_i386CPUSignature  = 0;
+/*LINUX && I386*/ 
+/*LINUX && I386*/ /*LINUX && I386*/ void _GetCPUType (void)
+/*LINUX && I386*/ {
+/*LINUX && I386*/ /* Execute CPUID instruction to determine vendor, family,  */
+/*LINUX && I386*/ /* model, stepping and features. For the purpose of this   */
+/*LINUX && I386*/ /* code, only the initial set of CPUID information is      */
+/*LINUX && I386*/ /* saved.                                                  */
+/*LINUX && I386*/     int _eax, _ebx, _ecx, _edx, cputype;
+/*LINUX && I386*/     int *p;
+/*LINUX && I386*/ 
+/*LINUX && I386*/     asm volatile (
+/*LINUX && I386*/         "push   %%ebx\n\t"
+/*LINUX && I386*/         "push   %%ecx\n\t"
+/*LINUX && I386*/         "push   %%edx\n\t"
+/*LINUX && I386*/         "cpuid\n\t"
+/*LINUX && I386*/         "mov %%ebx,%1\n\t"
+/*LINUX && I386*/         "mov %%ecx,%2\n\t"
+/*LINUX && I386*/         "mov %%edx,%3\n\t"
+/*LINUX && I386*/         "pop    %%edx\n\t"
+/*LINUX && I386*/         "pop    %%ecx\n\t"
+/*LINUX && I386*/         "pop    %%ebx\n\t"
+/*LINUX && I386*/          :
+/*LINUX && I386*/         "=a" (_eax),
+/*LINUX && I386*/          "=m" (_ebx),
+/*LINUX && I386*/          "=m" (_ecx),
+/*LINUX && I386*/          "=m" (_edx)
+/*LINUX && I386*/         :
+/*LINUX && I386*/         "0" (0)
+/*LINUX && I386*/         );
+/*LINUX && I386*/ 
+/*LINUX && I386*/     p = (int*) RTESys_i386VendorID;
+/*LINUX && I386*/     *p++ = _ebx;
+/*LINUX && I386*/     *p++ = _edx;
+/*LINUX && I386*/     *p++ = _ecx;
+/*LINUX && I386*/ 
+/*LINUX && I386*/     if (_eax == 1)
+/*LINUX && I386*/     {
+/*LINUX && I386*/         asm (
+/*LINUX && I386*/         "push   %%ebx\n\t"
+/*LINUX && I386*/         "push   %%ecx\n\t"
+/*LINUX && I386*/         "push   %%edx\n\t"
+/*LINUX && I386*/         "cpuid\n\t"
+/*LINUX && I386*/         "mov    %%eax,%0\n\t"
+/*LINUX && I386*/         "mov    %%edx,%1\n\t"
+/*LINUX && I386*/         "shrl   $8,%%eax         # isolate family\n\t"
+/*LINUX && I386*/         "and    $0x0f,%%eax\n\t"
+/*LINUX && I386*/         "mov    %%al,%2 # set RTESys_CPUType with family\n\t"
+/*LINUX && I386*/         "pop    %%edx\n\t"
+/*LINUX && I386*/         "pop    %%ecx\n\t"
+/*LINUX && I386*/         "pop    %%ebx\n\t"
+/*LINUX && I386*/         :
+/*LINUX && I386*/         "=m" (_eax),
+/*LINUX && I386*/         "=m" (_edx),
+/*LINUX && I386*/         "=m" (cputype)
+/*LINUX && I386*/         :
+/*LINUX && I386*/         "a" (1)
+/*LINUX && I386*/         );
+/*LINUX && I386*/ 
+/*LINUX && I386*/         RTESys_i386CPUType      = cputype;
+/*LINUX && I386*/         RTESys_i386CPUSignature = _eax;
+/*LINUX && I386*/         RTESys_i386FeaturesEDX  = _edx;
+/*LINUX && I386*/     }
+/*LINUX && I386*/ }
+/*LINUX && I386*/ 
+/*LINUX && I386*/ SAPDB_Bool RTESys_CTestAndLock( RTE_Lock * lock )
+/*LINUX && I386*/ {
+/*LINUX && I386*/     int oldval;
+/*LINUX && I386*/ 
+/*LINUX && I386*/     asm volatile (
+/*LINUX && I386*/         "movl    (%1), %%eax\n\t"
+/*LINUX && I386*/         "movl    $1, %%ecx\n\t"
+/*LINUX && I386*/         "1:\n\t"
+/*LINUX && I386*/         "lock\n\t"
+/*LINUX && I386*/         "cmpxchg %%ecx,(%%edx)\n\t"
+/*LINUX && I386*/         "jne     1b\n\t"
+/*LINUX && I386*/         : "=&a" (oldval)
+/*LINUX && I386*/         : "d" (lock)
+/*LINUX && I386*/         : "%ecx", "memory");
+/*LINUX && I386*/     return oldval == 1;
+/*LINUX && I386*/ }
+/*LINUX && I386*/ 
+/*LINUX && I386*/ void RTESys_CUnlock( RTE_Lock *lock )
+/*LINUX && I386*/ {
+/*LINUX && I386*/     if (RTESys_i386CPUType == 0)
+/*LINUX && I386*/         _GetCPUType();
+/*LINUX && I386*/ 
+/*LINUX && I386*/     int cpuFeatures;
+/*LINUX && I386*/     cpuFeatures = RTESys_i386FeaturesEDX;
+/*LINUX && I386*/ 
+/*LINUX && I386*/     asm volatile (
+/*LINUX && I386*/         "mov     %1,%%eax\n\t"
+/*LINUX && I386*/         "bt      $25,%%eax    # Feature Flags Bit 25 is SSE support\n\t"
+/*LINUX && I386*/         "jc      3f           # jump if SSE is supported\n\t"
+/*LINUX && I386*/         "#\n\t"
+/*LINUX && I386*/         "# Cannot use memory barrier, fallback to lock cmpxchg\n\t"
+/*LINUX && I386*/         "#\n\t"
+/*LINUX && I386*/         "movl    %0, %%edx            # get the current lock value\n\t"
+/*LINUX && I386*/         "xorl    %%ecx,%%ecx               # set the intended unlock value\n\t"
+/*LINUX && I386*/         "2:\n\t"
+/*LINUX && I386*/         "lock\n\t"
+/*LINUX && I386*/         "cmpxchg %%ecx,(%%edx)\n\t"
+/*LINUX && I386*/         "jne     2b                   # loop until no collision detected\n\t"
+/*LINUX && I386*/         "jmp 4f\n\t"
+/*LINUX && I386*/         "#\n\t"
+/*LINUX && I386*/         "# Using write memory barrier \n\t"
+/*LINUX && I386*/         "#\n\t"
+/*LINUX && I386*/         "3:      sfence               # write memory barrier\n\t"
+/*LINUX && I386*/         "movl    $0, (%0)              # set the intended lock value\n\t"
+/*LINUX && I386*/         "4:\n\t"
+/*LINUX && I386*/         :
+/*LINUX && I386*/         : "r" (lock), "r" (cpuFeatures)
+/*LINUX && I386*/         : "%eax", "%ecx", "%edx", "memory");
+/*LINUX && I386*/ }
+#endif
+
 /*!--------------------------------------------------------------------
    @description    Lock a given spinlock
 

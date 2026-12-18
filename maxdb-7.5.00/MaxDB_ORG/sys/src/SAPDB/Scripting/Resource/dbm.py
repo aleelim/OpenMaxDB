@@ -18,19 +18,5 @@
 #    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #    ========== licence end
 
-try:
-    from pythondef.dbm import *
-    from pythondef.dbm import _buildInfo
-except ImportError:
-    def importVersionSpecific ():
-        import sys
-        pythonVersion = sys.version [:3]
-        shortVersion = pythonVersion [0] + pythonVersion [2]
-        subpackage = 'python-py%s' % shortVersion
-        if hasattr (sys, 'maxunicode') and (sys.maxunicode > 65535):
-            subpackage = subpackage + 'ucs4'
-        module = __import__ (subpackage + '.dbm', globals (), locals (), ['*'])
-        globals ().update (module.__dict__)
-    importVersionSpecific ()
-    del importVersionSpecific
-
+from pythondef.dbm import *
+from pythondef.dbm import _buildInfo

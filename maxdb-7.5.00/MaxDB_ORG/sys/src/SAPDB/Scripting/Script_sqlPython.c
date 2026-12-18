@@ -4807,7 +4807,9 @@ packet2result (
     if (i28findpart (session, sp1pk_serial)) {
         setSerialEntries (session, result);
     }
-    if (i28findpart (session, sp1pk_resulttablename)) {
+    if (i28findpart (session, sp1pk_resulttablename)
+        && (session->segment->variant.C_4.sp1r_function_code_F != csp1_create_procedure_fc))
+    {
         createResultSetFromReply (session, result);
     }
     if (i28findpart (session, sp1pk_data)) {

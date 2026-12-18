@@ -30,13 +30,14 @@ regex(Script_.*Perl-c.c) -I$COREPERL_INCLUDE -DWIN32 -DMSWIN32 -DWIN32IO_IS_STDI
 regex(Script_.*Perl-c.c) -I$COREPERL_INCLUDE
 &endif
 
-regex(Script_.*Python.c) -I$PYTHON_INCLUDE
-regex(Script_dbmPython-.*.c)    inc=hsp100.h,hcn14.h -I$TOOL/incl/extern/python/sdk%-
-regex(Script_loaderPython-.*.c) inc=hsp100.h,hcn14.h -I$TOOL/incl/extern/python/sdk%-
+regex(Script_.*Python-py23.c) -I/usr/include/python2.3
+regex(Script_.*Python-py24.c) -I/usr/include/python2.4
+
+regex(Script_dbmPython-*.c)    inc=hsp100.h,hcn14.h
+regex(Script_loaderPython-.*.c) inc=hsp100.h,hcn14.h
 regex(Script_sqlPython-.*.c)    inc=hsp100.h,heo02.h,\
     heo102.h,hsp02.h,hsp30.h,hsp40.h,hsp41.h,hsp42.h,hsp77.h,\
-    hsp78_0.h,Script_SQLPacket.h \
-    -I$TOOL/incl/extern/python/sdk%-
+    hsp78_0.h,Script_SQLPacket.h
 #&endif
 
 #

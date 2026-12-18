@@ -398,7 +398,7 @@ SAPDB_Bool RTESys_CmpxchgInt8( SAPDB_Int8 *memoryPosition,
 		  "m"(resultHigh),
 		  "m"(resultLow),
 		  "m"(resultHigh)
-		: "eax", "ebx", "ecx", "edx", "memory"
+		: "eax", "ecx", "edx", "memory"
 	);
     *pOldValue = (SAPDB_Int8)(resultLow | (( ((SAPDB_UInt8)resultHigh) << 32 )));
     return ( expectedValue == (*pOldValue) );
@@ -450,7 +450,7 @@ SAPDB_Bool RTESys_CmpxchgUInt8( SAPDB_UInt8 *memoryPosition,
 		  "m"(resultHigh),
 		  "m"(resultLow),
 		  "m"(resultHigh)
-		: "eax", "ebx", "ecx", "edx", "memory"
+		: "eax", "ecx", "edx", "memory"
 	);
     *pOldValue = resultLow | (( ((SAPDB_UInt8)resultHigh) << 32 ));
 #endif

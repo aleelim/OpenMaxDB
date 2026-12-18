@@ -40,6 +40,9 @@
 #include "SAPDB/WebAgent/HTTP/WAHTTP_Log.h"
 #include "SAPDB/WebAgent/HTTP/WAHTTP_IniPar.h"
 
+// alternate path to ini-file
+#define DEBIANCONFFILE "/etc/maxdb/WebAgent75.ini"
+
 void PrintHelp();
 
 /****************************************************************************
@@ -216,6 +219,13 @@ int main(int argc, char *argv[])
             SetDispatchTable();
         }
 #else
+        // use debian location for ini-file if no other location has
+        // been specified
+        if ( !strlen (alternateSettings.iniFile) ) {
+            strncpy( alternateSettings.iniFile, DEBIANCONFFILE,
+                     MAX_FILENAME_LEN );
+        }
+
         if (!Start( execDir, debug, &alternateSettings, errorText )) {
             printf("\n");
             printf(errorText);

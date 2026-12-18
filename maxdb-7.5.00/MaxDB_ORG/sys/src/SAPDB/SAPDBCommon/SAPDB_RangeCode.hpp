@@ -178,8 +178,8 @@ inline void SAPDB_RangeUnicodeFill( SAPDB_Char const *moduleIdentifier
                                              , SAPDB_ToString((const void *)destination)
                                              , SAPDB_ToString(destination_position)
                                              , SAPDB_ToString(lengthInBytes)
-                                             , (fillBytes ? SAPDB_ToString(fillBytes[0]) : "null fillbytes")
-                                             , (fillBytes ? SAPDB_ToString(fillBytes[1]) : "") ) );
+                                             , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString(fillBytes[0]) : "null fillbytes")
+                                             , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString(fillBytes[1]) : "") ) );
             SAPDB_HandleMoveErrorMessageList(errList);
 
             errorCode = e_move_error;

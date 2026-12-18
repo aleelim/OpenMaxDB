@@ -124,3 +124,4 @@ RTESys_GlobalNameSpace.c inc=gos00.h,RTE_Types.h
 
 RTESys_MemoryBarrier.s   inc=
 RTESys_MemoryBarrier.h   inc=RTE_CompilerFeatures.h
+RTESys_MemoryBarrier.c   inc=RTESys_Spinlock.h

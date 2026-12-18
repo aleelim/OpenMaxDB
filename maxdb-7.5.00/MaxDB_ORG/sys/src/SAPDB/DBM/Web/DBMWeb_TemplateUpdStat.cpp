@@ -145,11 +145,15 @@ SAPDB_Int2 DBMWeb_TemplateUpdStat :: askForWriteCount  ( const Tools_DynamicUTF8
           m_oRow.GetField( sDate, "|\n" );
           m_oRow.GetField( sTime, "|\n" );
 
-          sDate.Trim( );
-          sTime.Trim( );
+		  sDate.Trim( );
+		  sTime.Trim( );
 
-          oDateTime.Set( sDate, DBMCLI_DT_NUM_DATE_FMT, sTime, DBMCLI_DT_NUM_TIME_FMT );
-          m_sDate = oDateTime.Get( DBMCLI_DT_INT_DATETIME_FMT );
+		  if( sDate != "(null)" && sTime != "(null)") {
+			oDateTime.Set( sDate, DBMCLI_DT_NUM_DATE_FMT, sTime, DBMCLI_DT_NUM_TIME_FMT );
+			m_sDate = oDateTime.Get( DBMCLI_DT_INT_DATETIME_FMT );
+		  } else {
+            m_sDate = " ";
+		  }
         } else {
           m_oRow.GetField( m_sColumn, "|\n" );
           m_sColumn.Trim( );

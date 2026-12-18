@@ -44,3 +44,8 @@ splib.lib
 &if $OS == WIN32
 -lib=Ws2_32      # Windows NT TCP/IP socket library
 &endif
+
+&if $OSSPEC = LINUX 
+ -L../../../../usr/lib
+ -lSQLDBC              # only link dynamically to SQLDBC
+&endif

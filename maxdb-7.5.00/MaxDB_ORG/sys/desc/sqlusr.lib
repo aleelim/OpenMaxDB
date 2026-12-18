@@ -48,7 +48,11 @@ vos33-u.c
 :SAPDB/RunTime/System/I386_WIN32_32/MemoryBarrier.o
 &else
 &if $COMPILER != ICC
+&if $OSSPEC in [ LINUX ]
+RTESys_MemoryBarrier.c
+&else
 RTESys_MemoryBarrier.s
+&endif
 &endif
 &endif
 
@@ -138,7 +142,7 @@ vos76a
 &endif
 &endif
 
-SAPDBRTE.rel
+SAPDBRTE.lib
 RTE_NonKernelCrash.cpp
 RTE_IniFileHandling.c
 RTESys_NTHighResTimer.cpp

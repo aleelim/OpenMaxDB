@@ -1,6 +1,6 @@
 #
 # dbapi.py An implementation of the Python database API 2.0 for MaxDB
-#     contact: maxdb@lists.mysql.com.com
+#     contact: maxdb@lists.mysql.com
 #
 #
 #    ========== licence begin  GPL
@@ -43,7 +43,7 @@ except ImportError:
 
     _connectionLock = _PseudoLock ()
 
-import sapdb.sql
+import sdb.sql
 
 apilevel = '2.0'
 
@@ -56,9 +56,9 @@ def wrapCall (call, *args):
         # print call, args
         result = apply (call, args)
         # print '==>', result
-    except sapdb.sql.SQLError, err:
+    except sdb.sql.SQLError, err:
         raise ProgrammingError (err)
-    except sapdb.sql.CommunicationError, err:
+    except sdb.sql.CommunicationError, err:
         raise OperationalError (err)
     return result
 
@@ -105,8 +105,10 @@ class Connection:
         configString = string.join (['genericResults=true'] + configList, '&')
         try:
             _connectionLock.acquire ()
-            self.__connection = wrapCall (sapdb.sql.connect, user, password,
+            self.__connection = wrapCall (sdb.sql.connect, user, password,
                 database, host, configString)
+            wrapCall (self.__connection.sql, 'SET FORMAT INTERNAL')
+
         finally:
             _connectionLock.release ()
         if host:

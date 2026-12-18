@@ -566,7 +566,7 @@ template LIVECACHE_KEYEDOBJECT_TMPLPAR(class Obj, class Key, ClassID guid)
 inline
 void OmsKeyedObject LIVECACHE_KEYEDOBJECT_TMPLPAR(Obj, Key, guid)::omsGetKey( OmsHandle&ah, Key& k ) const
 { 
-  omsKey ( ah, REINTERPRET_CAST(unsigned char*, &k) );
+  this->omsKey ( ah, REINTERPRET_CAST(unsigned char*, &k) );
 }
 
 #endif  // __OMS_OBJECT_HPP

@@ -49,10 +49,10 @@
 #define SAPDB_OLD_GLOBAL_COMMON_CONFIG_FILE "SAP_DBTech.ini"
 
 /*! the name of the directory containing the global config file on UNIX */
-#define SAPDB_GLOBAL_CONFIG_DIRECTORY   "/etc/opt"
+#define SAPDB_GLOBAL_CONFIG_DIRECTORY   "/etc/maxdb"
 
 /*! the name of the global configuration file on UNIX */
-#define SAPDB_GLOBAL_CONFIG_FILE        SAPDB_GLOBAL_CONFIG_DIRECTORY "/sdb"
+#define SAPDB_GLOBAL_CONFIG_FILE        SAPDB_GLOBAL_CONFIG_DIRECTORY "/maxdb.conf"
 
 /*! the name of the global database registration file on UNIX */
 #define SAPDB_DATABASES_INI_FILE        "Databases.ini"
@@ -155,7 +155,7 @@
 #define SAPDB_CONFIG_SUBPATH            "config"
 
 /*! the subdirectory name containing INI files etc. in $HOME */
-#define SAPDB_HOME_SUBDIRECTORY        ".sdb"
+#define SAPDB_HOME_SUBDIRECTORY        ".maxdb"
 
 /*---------- Environmentvariables---------------------------------*/
 /*! the name of the environment variable to overrule $HOME/.sdb */

@@ -21,7 +21,13 @@
 
 ? tool option : CC
 
-libsqlod.rel
+&if $OSSPEC in [ LINUX ]
+  -Wl,--allow-multiple-definition
+  "-Wl,--whole-archive ../obj/libsqlod.a -Wl,--no-whole-archive"
+  libsqlod.lib
+&else
+  libsqlod.lib
+&endif
 
 -BuildNrFunction=SQLOD_DummyBuildNumber
 
@@ -29,16 +35,31 @@ libsqlod.rel
 
 # >>>>> copied from libsqlrte.dld
 # >>>>>
-libsqlrte.rel
-libsqlptc.rel
-libsqlthread.rel
+&if $OSSPEC in [ LINUX ]
+  -Wl,-zmuldefs
+  "-Wl,--whole-archive ../obj/libsqlrte.a -Wl,--no-whole-archive"
+  libsqlrte.lib
+&else
+  libsqlrte.lib
+&endif
+
+libsqlptc.lib
+
+&if $OSSPEC in [ LINUX ]
+  -Wl,--allow-multiple-definition
+  "-Wl,--whole-archive ../obj/libsqlthread.a -Wl,--no-whole-archive"
+  libsqlthread.lib
+&else
+  libsqlthread.lib
+&endif
 
 &if $OSSPEC in [ LINUX ]
  -lm
  -lpthread
+ -Wl,-fPIC,-soname=libsqlod.so.7.5.00
+&else
+
 &endif
-&if $OSSPEC in [ OSF1 ]
- -lpthread
-&endif
+
 # <<<<<<
 # <<<<<< end copied from libsqlrte.dld

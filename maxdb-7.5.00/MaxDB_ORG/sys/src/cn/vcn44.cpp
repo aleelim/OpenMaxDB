@@ -48,7 +48,7 @@
 #define NEED_SNPRINTF NEED_SNPRINTF
 #endif
 
-#if (defined __osf__ || defined linux)
+#if defined __osf__
 #define USE_SYS_ERRLIST USE_SYS_ERRLIST
 #else
 #undef USE_SYS_ERRLIST

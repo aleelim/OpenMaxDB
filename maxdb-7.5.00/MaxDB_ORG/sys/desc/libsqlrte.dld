@@ -26,13 +26,29 @@
 ->$SAPDBSDKLIB/libsqlrte*
 &endif
 -BuildNrFunction=RTE_DummyBuildNumber
+
 &ifvar nouniqueid
+
 RTE_saveUNIXcalls.c
 SAPDBErr_MessageOutput.c
-libsqlrte-nouniqueid.rel
+
+&if $OSSPEC in [ LINUX ]
+  "-Wl,--allow-multiple-definition -Wl,--whole-archive ../obj/libsqlrte-nouniqueid.a -Wl,--no-whole-archive"
+  libsqlrte-nouniqueid.lib
 &else
-libsqlrte.rel
+libsqlrte-nouniqueid.lib
 &endif
+
+&else
+&if $OSSPEC in [ LINUX ]
+  "-Wl,--allow-multiple-definition -Wl,--whole-archive ../obj/libsqlrte.a -Wl,--no-whole-archive"
+  libsqlrte.lib
+&else
+libsqlrte.lib
+&endif
+
+&endif
+
 &if $OSSPEC in [ LINUX ]
  -lpthread
 libsqlptc.rel

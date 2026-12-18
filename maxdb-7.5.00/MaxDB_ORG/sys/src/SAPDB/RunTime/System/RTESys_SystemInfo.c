@@ -229,8 +229,6 @@ typedef struct myswaptable {
  *===========================================================================*/
 
 #if defined(WIN32)
-
-#if defined(WIN32)
 static SYSTEM_INFO *getSystemInfo();
 static SAPDB_UInt4 getNumOfLogicalProcessors();
 #endif /* WIN32 */
@@ -238,8 +236,6 @@ static SAPDB_UInt4 getNumOfLogicalProcessors();
 #if defined(WIN32) || defined(LINUX)
 static SAPDB_UInt4 getNumOfPhysicalProcessors();
 #endif
-
-#endif /* WIN32 */
 
 #if defined(AIX)
 /* unfortunately, there is no headerfile for swapqry() */

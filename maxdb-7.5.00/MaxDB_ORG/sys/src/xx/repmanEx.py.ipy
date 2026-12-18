@@ -22,7 +22,7 @@
 import sys
 import string
 
-import loader
+import sapdb.loader
 
 class Error:
     def __init__ (self, msg):
@@ -82,7 +82,7 @@ class LoaderSession:
 
     def openByArgs (self, host, dbname, user, pwd):
         self.checkArgs (dbname, user, pwd)
-        session = loader.Loader (host, dbname)
+        session = sapdb.loader.Loader (host, dbname)
         cmdString = 'use user %(user)s %(pwd)s serverdb %(dbname)s ' % locals ()
         if host:
             cmdString = cmdString + 'on ' + host
@@ -106,9 +106,9 @@ class LoaderSession:
         try:
             result = self.session.cmd (cmdstr)
             self.log (cmdstr, '=> OK', result)
-        except loader.LoaderError, err:
+        except sapdb.loader.LoaderError, err:
             self.log (cmdstr, '=> ERR', str (err))
-            raise loader.LoaderError, err, sys.exc_traceback
+            raise sapdb.loader.LoaderError, err, sys.exc_traceback
         except:
             kind, val, traceback = sys.exc_info()
             self.log (cmdstr, '=> unexpected exception', str (kind), str (val))
@@ -125,7 +125,7 @@ class LoaderSession:
         try:
             self.cmd(cmdstr)
             rc = 0
-        except loader.LoaderError, err:
+        except sapdb.loader.LoaderError, err:
             if type (allowedRCs) == type (0):
                 allowedRCs = [allowedRCs, 0]
             else:

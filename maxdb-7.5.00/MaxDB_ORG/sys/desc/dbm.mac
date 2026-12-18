@@ -97,13 +97,10 @@ dbmrfc         distrib
 
 
 :cn/cserv.pcf   distrib        # xparam helpfile
-grantxdb.dbm.r3  distrib        # granting xdb-Tables for 46B
-xdb46c.dbm.r3    distrib        # granting xdb-Tables for 46B
 
 backint	distrib		                                              #a Backint for MaxDB implementation using Backint for Oracle
 ::SAPDB/DBM/Backint/Certification/DBMBackCert_SDBFill.lnk distrib #used during Backint for MaxDB certification
 ::SAPDB/DBM/Pipe2File distrib                                     #used by backint and dbmserver
-xbackup distrib                                                   #used by older CCMS's
 
 ::cn/buildinfo/buildinfo.lnk
 ::cn/sdbinfo/sdbinfo.lnk     # OS parameter determination tool
@@ -116,7 +113,7 @@ xbackup distrib                                                   #used by older
 !!+%INSTROOT%\bin\dbmsrvctl start
 !!+dbmcli -R %INSTROOT% inst_reg -k %INSTROOT%
 &else
-!!+$INSTROOT/bin/dbmsrvctl start
-!!+dbmcli -R $INSTROOT inst_reg -k $INSTROOT
+#!!+$INSTROOT/bin/dbmsrvctl start
+#!!+dbmcli -R $INSTROOT inst_reg -k $INSTROOT
 &endif 
 &endif 

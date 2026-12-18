@@ -394,10 +394,10 @@ const Kernel_Version::CompactVersionString * Kernel_Version::GetCompactVersion()
 void Kernel_Version::WriteIncompatibleMessage(const SAPDB_Char * componentName) const
 {
     RTE_Message (Kernel_Exception(__CONTEXT__, KERNEL_INCOMPATIBLE_VERSION,
-                        MajorVersion().IsValid()    ? SAPDB_ToString(MajorVersion())    : "-",
-                        MinorVersion().IsValid()    ? SAPDB_ToString(MinorVersion())    : "-",
-                        CorrectionLevel().IsValid() ? SAPDB_ToString(CorrectionLevel()) : "-",
-                        BuildNo().IsValid()         ? SAPDB_ToString(BuildNo())         : "-",
+                        MajorVersion().IsValid()    ? (SAPDB_Char const *) SAPDB_ToString(MajorVersion())    : "-",
+                        MinorVersion().IsValid()    ? (SAPDB_Char const *) SAPDB_ToString(MinorVersion())    : "-",
+                        CorrectionLevel().IsValid() ? (SAPDB_Char const *) SAPDB_ToString(CorrectionLevel()) : "-",
+                        BuildNo().IsValid()         ? (SAPDB_Char const *) SAPDB_ToString(BuildNo())         : "-",
                         componentName) );
 }
 /* --------------------------------------------------------------------------- */

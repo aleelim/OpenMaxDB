@@ -512,7 +512,7 @@ externC int en81_kernel_main ( int argc , char *argv[] , char *envp[] )
 		rc = e74_create_big_comsegs ();
     }
 
-    KGS->ulStartupOptions = 0;
+    KGS->ulStartupOptions = startupOptions;
 
     if ( rc == 0 )
     {

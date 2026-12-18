@@ -631,7 +631,8 @@ public:
     {
         if ( title != 0 )
             Kernel_VTrace() << title;
-        Kernel_VTrace() << "Data_Chain: mode: " << m_RootId.PageRecoveryMode()
+        Kernel_VTrace()
+            // << "Data_Chain: mode: " << m_RootId.PageRecoveryMode()
                         << ", root: "           << m_RootId.PageNo()
                         << ", last: "           << m_LastPageNo;
     }

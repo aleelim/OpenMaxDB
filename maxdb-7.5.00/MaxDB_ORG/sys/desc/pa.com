@@ -94,7 +94,8 @@ vpa04tc  inc=vpa00global.h,hpa05num.h,vpa04tc -ansi
 vpa04fc  -DSQLODBC -DDLL inc=vpa00global.h,hpa05num.h,vpa04fc -ansi
 vpa06c   -DSQLODBC -DDLL inc=vpa00global.h,vpa50Env.h,vpa40DBC.h,vpa60Stmt.h,gpr03.h,vpa06.h,vpa09.h,vpa06c -ansi
 #    vpa00odstream.h,:precom/lcstream.h,
-vpa07wc*  -DSQLODBC -DDLL inc=vpa00global.h,vpa08msc,vpa09tc,vpa30wc,hpa90info.h -ansi
+vpa07wc*  -DSQLODBC -DDLL inc=vpa00global.h,vpa08msc,vpa09tc,vpa30wc,\
+        hpa90info.h,RTE_IniFileHandling.h,SAPDB_Names.h -ansi
 vpa07wc-unicode  -D_UNICODE_ODBC
 
 vpa08msc -DSQLODBC inc=vpa00global.h,vpa40DBC.h,vpa08msc check=no -ansi

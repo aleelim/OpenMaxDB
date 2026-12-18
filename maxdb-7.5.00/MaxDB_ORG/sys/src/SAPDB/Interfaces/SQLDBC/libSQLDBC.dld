@@ -43,7 +43,7 @@ ClientRunTime-tcpNoNi.lib
 &if $OSSPEC = LINUX 
 veo40-d.c
 &endif
-libsqlthread.rel
+libsqlthread.lib
 splib.lib
 
 #Ptoc
@@ -84,6 +84,7 @@ libsqlptc.lib
 
 &if $OSSPEC = LINUX 
  -lpthread
+ -Wl,-fPIC,-soname=libSQLDBC.so.7.5.00
 &endif
 
 &if ($OSSPEC = HPUX) && ($MACH = IA64) 

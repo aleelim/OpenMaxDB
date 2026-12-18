@@ -35,9 +35,9 @@
 #  
 # For other OS check if the demo world compiles.
 #
-::SAPDB/Interfaces/SQLDBC/demo/HelloWorld/HelloWorld-example.mac
+# ::SAPDB/Interfaces/SQLDBC/demo/HelloWorld/HelloWorld-example.mac
 
-&if $OSSPEC in [ WIN32, LINUX ]  && $MACH = I386
+&if $OSSPEC in [ WIN32, LINUX ]
 SQLDBC.h
 SQLDBC-sqldbc_c.h
 SQLDBC_Types.h
@@ -46,9 +46,9 @@ SQLDBC_IRuntime.h
 &if $OSSPEC in [ WIN32 ]  && (!($MACH == i386 && defined BIT64 && !defined XCOMP))
 :redist/bin/I386_WIN32/doxygen.exe
 &endif
-&if $OSSPEC in [ LINUX ]  && (!($MACH == i386 && defined BIT64 && !defined XCOMP))
-:redist/bin/I386_LINUX_32/doxygen
-&endif
+#&if $OSSPEC in [ LINUX ]  && (!($MACH == i386 && defined BIT64 && !defined XCOMP))
+#:redist/bin/I386_LINUX_32/doxygen
+#&endif
 &endif
 :SAPDB/Interfaces/SQLDBC/genSQLDBCdoc.pl
 :SAPDB/Interfaces/SQLDBC/main.dxy

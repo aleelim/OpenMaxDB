@@ -261,8 +261,8 @@ extern "C" void SAPDB_PascalUnicodeFill( tsp00_C6 & moduleIdentifier
                                              , SAPDB_ToString((const void *)destination)
                                              , SAPDB_ToString(destination_position)
                                              , SAPDB_ToString(lengthInBytes)
-                                             , (fillBytes ? SAPDB_ToString((SAPDB_UInt1)fillBytes[0], _T_x) : "null fillbytes")
-                                             , (fillBytes ? SAPDB_ToString((SAPDB_UInt1)fillBytes[1], _T_x) : "") ) );
+                                             , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString((SAPDB_UInt1)fillBytes[0], _T_x) : "null fillbytes")
+                                             , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString((SAPDB_UInt1)fillBytes[1], _T_x) : "") ) );
             SAPDB_HandleMoveErrorMessageList(errList);
 
             errorCode = e_move_error;
@@ -322,8 +322,8 @@ extern "C" void SAPDB_PascalForcedUnicodeFill( SAPDB_Int4 destination_upperBound
                                        , SAPDB_ToString((const void *)destination)
                                        , SAPDB_ToString(destination_position)
                                        , SAPDB_ToString(lengthInBytes)
-                                       , (fillBytes ? SAPDB_ToString((SAPDB_UInt1)fillBytes[0], _T_x) : "null fillbytes")
-                                       , (fillBytes ? SAPDB_ToString((SAPDB_UInt1)fillBytes[1], _T_x) : "") ) );
+                                       , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString((SAPDB_UInt1)fillBytes[0], _T_x) : "null fillbytes")
+                                       , (fillBytes ? (SAPDB_Char const *)SAPDB_ToString((SAPDB_UInt1)fillBytes[1], _T_x) : "") ) );
     }
     else
     {

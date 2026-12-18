@@ -29,9 +29,9 @@
 
 package SAPDB::Sources::Install;
 
+use Getopt::Long;
 use Cwd;
 
-$tool;
 $curDir=cwd();
 
 sub jmpDir{
@@ -77,6 +77,9 @@ sub main{
 	print "\t\t******************************\n\n";
 	my @ARGV=@_;
 	my $ready=1;
+        my $opt_toolPath;
+        Getopt::Long::GetOptions(
+            "t=s" => \$opt_toolPath) or die "Invalid arguments";
 	my $errtext="\nMaxDB sources not correctly installed\n";
 	SAPDB::Sources::Install::Registry::read() or "cannot find devtool path\n";
 	jmpDir($curDir);
@@ -84,7 +87,11 @@ sub main{
 	testSubDirs("$curDir/MaxDB_ORG") or $ready=0;
 	die $errtext unless $ready;
 	print "your sources are in \"$curDir\"\n";
-	$tool=$SAPDB::Sources::Install::Registry::values{'ToolPath'};
+        if ( $opt_toolPath ) {
+            $tool = $opt_toolPath;
+        } else {
+            $tool=$SAPDB::Sources::Install::Registry::values{'ToolPath'};
+        }
 	-d $tool or print "DevTools not found \n" and $ready=0;
 	unless($ready){
 		$ready=getTool();
@@ -100,7 +107,8 @@ sub main{
 		'§MIN' => $SAPDB::Sources::Install::Version::MINOR,
 		'§COR' => $SAPDB::Sources::Install::Version::CORRECTION_LEVEL,
 		'§BLDPRFX' => $SAPDB::Sources::Install::Version::BUILDPRAEFIX,
-		'§DEV' => "$curDir/MaxDB_DEV",
+                '§DEVTOOL' => "$tool",
+ 		'§DEV ' => "$curDir/MaxDB_DEV ",
 		'§ORG' => "$curDir/MaxDB_ORG",
                 '§LCSTATE' => 'RAMP'
 	);
@@ -123,7 +131,6 @@ package SAPDB::Sources::Install::Registry;
 #use Win32API::Registry 0.13 qw( :ALL );
 $ini_file="/usr/spool/sql/ini/SAP_DBDev.ini";
 $ini_key='software\SAP\SAP DBDev';
-%values;
 
 sub readWin{
 	require Win32API::Registry;
@@ -195,11 +202,6 @@ sub readUX{
 
 package SAPDB::Sources::Install::Version;
 use FileHandle;
-$RELVER;
-$MAJOR;
-$MINOR;
-$CORRECTION_LEVEL;
-$BUILDPRAEFIX;
 
 sub validEntries {
     foreach my $entry (@_) {
@@ -310,7 +312,6 @@ package SAPDB::Sources::Install::GoScript;
 $skeleton_file='iprofile.tmp';
 $ext = $^O =~ /^mswin/i ? '.bat' : '';
 $goscript="initDev_MaxDB$ext";
-@filebuf;
 
 sub readSkeleton{
 	$skeleton_file="$SAPDB::Sources::Install::tool/$skeleton_file";

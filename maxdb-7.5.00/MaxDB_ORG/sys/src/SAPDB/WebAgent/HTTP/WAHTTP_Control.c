@@ -69,7 +69,7 @@
  ****************************************************************************/
 
 /* http://pts:1080/webpts?wptsdetail=yes&ErrorType=1&ErrorID=1121656 */
-#define PID_DIR_1   "/var/spool/sql/pid/serverpids"
+#define PID_DIR_1   "/var/run"
 #define PID_DIR_2   "/usr/spool/sql/pid/serverpids"
 
 /****************************************************************************

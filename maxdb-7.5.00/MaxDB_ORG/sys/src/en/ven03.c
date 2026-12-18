@@ -411,8 +411,16 @@ SqlAPing ( char                  *pszServerNode,     /* '\0' terminated node or 
         }
         else
         {
-            /* PTS 1109405 */
-            commError = en42pingRequest(pszServerNode, szServerVersion, pErrText);
+            if (strlen (pszServerNode) >= sizeof (SQL_NODEIDC))
+            {
+                eo46BuildErrorStringRC ( pErrText, ERRMSG_COM_SERVER_NODE_NAME_TOO_LONG, 0 );
+                commError = commErrNotOk_esp01;
+            }
+            else
+            {
+            	/* PTS 1109405 */
+            	commError = en42pingRequest(pszServerNode, szServerVersion, pErrText);
+            }
         }
     }
 
@@ -444,19 +452,30 @@ SqlAConnect ( char                  *szServerNode,      /* '\0' terminated node 
     DBG3 (( MF__, "pszServerNode '%s'", szServerNode ));
     DBG3 (( MF__, "pszServerDB   '%s'", szServerDB ));
 
-    commError = (tsp01_CommErr_Enum) sql03_connect ( szServerNode,
-                szServerDB,
-                (int) service,
-                (int) packet_cnt,
-                reference,
-                &max_reply_packet_size,
-                sql_packet_size,
-                sql_packet_list,
-                NULL, NULL, NULL, szErrText);
-
+   if (strlen (szServerDB) >= sizeof (SQL_DBNAMEC))
+   {
+       eo46BuildErrorStringRC (szErrText, ERRMSG_COM_SERVERDB_NAME_TOO_LONG, 0);
+       commError = commErrNotOk_esp01;
+   }
+   else
+   {
+       commError = (tsp01_CommErr_Enum) sql03_connect ( szServerNode,
+           szServerDB,
+           (int) service,
+           (int) packet_cnt,
+           reference,
+           &max_reply_packet_size,
+           sql_packet_size,
+           sql_packet_list,
+           NULL, NULL, NULL, szErrText);
+   }
     DBGOUT
     return (commError);
 }
+
+/*
+ * =========================================================================== 
+ */
 
 externC tsp01_CommErr_Enum
 SqlDBConnect ( char                  *szServerNode,      /* '\0' terminated node or saprouterstring */
@@ -478,15 +497,23 @@ SqlDBConnect ( char                  *szServerNode,      /* '\0' terminated node
     DBG3 (( MF__, "pszServerNode '%s'", szServerNode ));
     DBG3 (( MF__, "pszServerDB   '%s'", szServerDB ));
 
-    commError = (tsp01_CommErr_Enum) sql03_connect ( szServerNode,
-                szServerDB,
-                (int) service,
-                (int) packet_cnt,
-                reference,
-                max_reply_packet_size,
-                sql_packet_size,
-                sql_packet_list,
-                NULL, NULL, NULL, szErrText);
+   if (strlen (szServerDB) >= sizeof (SQL_DBNAMEC))
+   {
+       eo46BuildErrorStringRC (szErrText, ERRMSG_COM_SERVERDB_NAME_TOO_LONG, 0);
+       commError = commErrNotOk_esp01;
+   }
+   else
+   {
+       commError = (tsp01_CommErr_Enum) sql03_connect ( szServerNode,
+           szServerDB,
+           (int) service,
+           (int) packet_cnt,
+           reference,
+           max_reply_packet_size,
+           sql_packet_size,
+           sql_packet_list,
+           NULL, NULL, NULL, szErrText);
+   }
 
     DBGOUT
     return (commError);
@@ -696,6 +723,30 @@ void    sql03_xconnect (
 
     DBG3 (( MF__,"node '%.10s' db '%.8s' srv %d \n",
             servernode , serverdb , (int) srvControl_esp01 ));
+
+    if (strlen (serverdb) >= sizeof (SQL_DBNAMEC))
+    {
+        eo46BuildErrorStringRC (pErrText, ERRMSG_COM_SERVERDB_NAME_TOO_LONG, 0);
+        eo46CtoP ( errtext, pErrText, sizeof(tsp00_ErrText) );
+        *returncode = (tsp1_comm_error) commErrNotOk_esp01;
+        return;
+    }
+
+    if (strlen (dbroot) >= sizeof (tsp00_Pathc))
+    {
+        eo46BuildErrorStringRC (pErrText, ERRMSG_COM_SERVERDBROOT_NAME_TOO_LONG, 0);
+        eo46CtoP ( errtext, pErrText, sizeof(tsp00_ErrText) );
+        *returncode = (tsp1_comm_error) commErrNotOk_esp01;
+        return;
+    }
+
+    if (strlen (serverpgm) >= sizeof (tsp00_Pathc))
+    {
+        eo46BuildErrorStringRC (pErrText, ERRMSG_COM_SERVERPGM_NAME_TOO_LONG, 0);
+        eo46CtoP ( errtext, pErrText, sizeof(tsp00_ErrText) );
+        *returncode = (tsp1_comm_error) commErrNotOk_esp01;
+        return;
+    }
 
     *returncode = (tsp1_comm_error) sql03_connect ( servernode,
                   serverdb,
@@ -1844,7 +1895,7 @@ global  void    sql03_split_dbname (
 
     #undef MF__
     #define MF__ MOD__"sql03_get_protocol"
-static  int    sql03_get_protocol ( char                   *Node,  /* or parouter string */
+static  int    sql03_get_protocol ( char                   *Node,  /* or SAPRouter string */
                                     connection_info        *cip,
                                     tsp00_ErrTextc          pErrText)
 {
@@ -1880,8 +1931,14 @@ static  int    sql03_get_protocol ( char                   *Node,  /* or paroute
 
         if (!IsSaprouterString )
         {
+            if (strlen (Node) >= sizeof (SQL_NODEIDC))
+            {
+                eo46BuildErrorStringRC ( pErrText, ERRMSG_COM_SERVER_NODE_NAME_TOO_LONG, 0 );
+                DBGOUT;
+                return (-1);
+            }
             if ( sql43_is_inet_addr(Node) == TRUE )
-        strncpy ( cip->ci_peer_node , Node, sizeof(cip->ci_peer_node) );
+                strcpy ( cip->ci_peer_node , Node);
             else
             {
                 rc = sql43_get_official_node_name ( Node,
@@ -1893,7 +1950,7 @@ static  int    sql03_get_protocol ( char                   *Node,  /* or paroute
                            sizeof(cip->ci_peer_node) );
                 }
                 else
-          strncpy ( cip->ci_peer_node, Node, sizeof(cip->ci_peer_node) );
+                    strcpy ( cip->ci_peer_node, Node);
 
                 lnod = strlen ( (const char *)cip->ci_peer_node );
             }

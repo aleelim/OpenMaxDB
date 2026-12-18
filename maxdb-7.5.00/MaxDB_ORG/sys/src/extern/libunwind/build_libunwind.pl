@@ -29,6 +29,8 @@ $LIBUNWINDTAR=$LIBUNWINDVERSION.".tar.gz";
 $EXTERNDIR=$ENV{WRK}."/extern";
 $EXTERNINCLUDEDIR=$ENV{WRK}."/incl/extern";
 $LIBUNWINDMAKEDIR=$EXTERNDIR."/".$LIBUNWINDVERSION;
+print "clearing CFLAGS\n";
+$ENV{CFLAGS}="";
 print "build_libunwind called extracting sources\n";
 system("cd $EXTERNDIR;        tar -xzf $LIBUNWINDTAR")          && die "Extracting $LIBUNWINDTAR failed";
 print "configure --prefix=$EXTERNDIR called\n";

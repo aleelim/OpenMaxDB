@@ -188,6 +188,13 @@ externC bool RTESys_CTestAndLock( RTE_Lock * lock );
 externC bool RTESys_CTestAndLock( RTE_Lock * lock );
 #define RTESys_TestAndLock(lock_) RTESys_CTestAndLock((RTE_Lock *)lock_)
 
+#elif defined(LINUX) && defined(I386)
+extern unsigned char RTESys_i386CPUType;
+extern int           RTESys_i386FeaturesEDX;
+externC void _GetCPUType (void);
+externC SAPDB_Bool RTESys_CTestAndLock (RTE_Lock * lock);
+#define RTESys_TestAndLock(lock_) RTESys_CTestAndLock((RTE_Lock *)lock_)
+
 #elif defined(WIN32)
 #define RTESys_TestAndLock(lock_) (InterlockedExchange(lock_, 1)!=0)
 
@@ -265,6 +272,10 @@ externC void RTESys_CUnlock(RTE_Lock *lock);
 #define RTESys_Unlock(lock_) RTESys_CUnlock((RTE_Lock *)lock_)
 
 #elif defined(LINUX) && defined(SDBonPPC64)
+externC void RTESys_CUnlock(RTE_Lock *lock);
+#define RTESys_Unlock(lock_) RTESys_CUnlock((RTE_Lock *)lock_)
+
+#elif defined(LINUX) && defined(I386)
 externC void RTESys_CUnlock(RTE_Lock *lock);
 #define RTESys_Unlock(lock_) RTESys_CUnlock((RTE_Lock *)lock_)
 

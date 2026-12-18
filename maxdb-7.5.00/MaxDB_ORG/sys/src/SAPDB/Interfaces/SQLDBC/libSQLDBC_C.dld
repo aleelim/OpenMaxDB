@@ -22,14 +22,7 @@
 #  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #
 SQLDBC_C.cpp
-SQLDBC.cpp
 
-#SQLDBC_ClientRuntime
-:SAPDB/Interfaces/SQLDBC/SQLDBC_ClientRuntime.cpp
-IFRUtil_DefaultRawAllocator.cpp
-IFRUtil_Tls.cpp
-IFRUtil_Time.cpp
-IFRUtil_Configuration.cpp
 &ifvar notrace
 ::SAPDB/Interfaces/sapdbifr-notrace.lib
 &else
@@ -44,7 +37,7 @@ ClientRunTime-tcpNoNi.lib
 &if $OSSPEC = LINUX 
 veo40-d.c
 &endif
-libsqlthread.rel
+libsqlthread.lib
 splib.lib
 
 #Ptoc
@@ -84,7 +77,10 @@ libsqlptc.lib
 &endif
 
 &if $OSSPEC = LINUX 
+ -L../../../../usr/lib                # libSQDBC is in MaxDB_DEV/usr/lib
  -lpthread
+ -lSQLDBC
+ -Wl,-fPIC,-soname=libSQLDBC_C.so.7.5.00
 &endif
 
 &endif

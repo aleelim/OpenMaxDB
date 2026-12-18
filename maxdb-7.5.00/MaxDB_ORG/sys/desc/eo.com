@@ -429,25 +429,9 @@ veo670-s.c -DSERVER_LZU					     inc=gsp00,hsp77.h,heo670.h,geo60.h,RTESys_Spinl
 # glibc now has a working backtrace() for x86_64 while libunwind sometimes produces a core dump for x86_64 ...
 #&if $OSSPEC in [ LINUX ] && $MACH in [ X86_64, IA64 ] && $__HAS_NPTL == 1
 #
-# currently active: Only LINUX_IA64 !
-&if $OSSPEC in [ LINUX ] && $MACH in [ IA64 ] && $__HAS_NPTL == 1
+&if $OSSPEC == LINUX && $MACH == IA64
 #
-# 'Linux native' libunwind packet used
-#
-veo670*.c -DHAS_EXTERN_LIBUNWIND \
-	dep=+:extern/libunwind/build_libunwind.pl \
-	parentlinkoption=-append=$WRK/extern/lib/libunwind.a
-
-&if $MACH in [ X86_64 ]
-veo670*.c   parentlinkoption=-append=$WRK/extern/lib/libunwind-x86_64.a
-&elif $MACH in [ IA64 ]
-veo670*.c   parentlinkoption=-append=$WRK/extern/lib/libunwind-ia64.a
-&elif $MACH in [ I386 ]
-veo670*.c   parentlinkoption=-append=$WRK/extern/lib/libunwind-x86.a
-&endif
-veo670*.c   parentlinkoption=-append=-lgcc_eh
-#
-&elif $OSSPEC == LINUX && $MACH == IA64
+# debian ia64 has libunwind package we can use
 #
 # SLES8 for IA64 needs own stripped version of libunwind...
 #
@@ -470,16 +454,16 @@ veo670*.c   parentlinkoption=-append=-lgcc_eh
 #
 v_libunwinddynamic_h				     ascii \
 concom=no unpack=no noversion \
-<-$TOOL/extern/libunwind_0.96/include/libunwind-dynamic.h ->$WRK/incl/libunwind-dynamic.h
+<-/usr/include/libunwind-dynamic.h ->$WRK/incl/libunwind-dynamic.h
 v_libunwindcommon_h				     ascii \
 concom=no unpack=no noversion dep=:eo/v_libunwinddynamic_h \
-<-$TOOL/extern/libunwind_0.96/include/libunwind-common.h  ->$WRK/incl/libunwind-common.h
+<-/usr/include/libunwind-common.h  ->$WRK/incl/libunwind-common.h
 v_libunwind_h                         ascii \
 concom=no unpack=no noversion dep=:eo/v_libunwindcommon_h  \
-<-$TOOL/extern/libunwind_0.96/include/libunwind.h         ->$WRK/incl/libunwind.h
-v_libunwindia64.a                     binary \
-<-$TOOL/extern/libunwind_0.96/lib/libunwind-ia64.a ->$INSTLIB/libunwind-ia64.a
-veo670*.c dep=+:eo/v_libunwind_h,:eo/v_libunwindia64.a parentlinkoption=-append=$INSTLIB/libunwind-ia64.a
+<-/usr/include/libunwind.h         ->$WRK/incl/libunwind.h
+v_libunwind.a                     binary \
+<-/usr/lib/libunwind.a ->$INSTLIB/libunwind.a
+veo670*.c dep=+:eo/v_libunwind_h,:eo/v_libunwind.a parentlinkoption=-append=$INSTLIB/libunwind.a
 &endif
 #
 # end of veo670 the 'stack back trace module....

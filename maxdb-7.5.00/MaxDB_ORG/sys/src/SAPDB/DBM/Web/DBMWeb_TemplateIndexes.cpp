@@ -171,8 +171,12 @@ SAPDB_Int2 DBMWeb_TemplateIndexes :: askForWriteCount  ( const Tools_DynamicUTF8
           sDate.Trim( );
           sTime.Trim( );
 
-          oDateTime.Set( sDate, DBMCLI_DT_NUM_DATE_FMT, sTime, DBMCLI_DT_NUM_TIME_FMT );
-          m_sDate = oDateTime.Get( DBMCLI_DT_INT_DATETIME_FMT );
+		  if( sDate != "(null)" && sTime != "(null)") {
+	        oDateTime.Set( sDate, DBMCLI_DT_NUM_DATE_FMT, sTime, DBMCLI_DT_NUM_TIME_FMT );
+		    m_sDate = oDateTime.Get( DBMCLI_DT_INT_DATETIME_FMT );
+		  } else {
+			m_sDate = " ";
+		  }
 
           m_oRow.GetField( m_sUsed, "|\n" );
           m_sUsed.Trim( );

@@ -425,7 +425,9 @@ static t_lpIFunc LVC_DispatcherVTableCompute(int dispid,
 #elif defined(LINUX) && defined(I386) && __GNUC__ == 3 && __GNUC_MINOR__ >= 2
   /* gcc 3.2 on i386 */
   lp_IFunc = (t_lpIFunc) lpVTable[dispid];
-#elif defined(LINUX) && defined(IA64) && __GNUC__ == 3 && __GNUC_MINOR__ >= 1
+#elif defined(LINUX) && defined(IA64) \
+  && ((__GNUC__ == 3 && __GNUC_MINOR__ >= 1) \
+      || (__GNUC__ == 4))
   /* new ia64-c++-abi with '-fno-rtti', default with gcc 3.1 */
   lp_IFunc = (t_lpIFunc) &lpVTable[2 * dispid];
 #elif defined(LINUX) && defined(S390X) && __GNUC__ == 3 && __GNUC_MINOR__ >= 2
@@ -436,6 +438,9 @@ static t_lpIFunc LVC_DispatcherVTableCompute(int dispid,
   lp_IFunc = (t_lpIFunc) lpVTable[dispid];
 #elif defined(LINUX) && defined(SDBonPPC64) && __GNUC__ == 3 && __GNUC_MINOR__ >= 2
   /* gcc 3.2 on POWERPC */
+  lp_IFunc = (t_lpIFunc) lpVTable[dispid];
+#elif defined(LINUX) && __GNUC__ >= 4
+  /* gcc 4.0 */
   lp_IFunc = (t_lpIFunc) lpVTable[dispid];
 #elif defined(_WIN32) 
   lp_IFunc = (t_lpIFunc) lpVTable[dispid];
