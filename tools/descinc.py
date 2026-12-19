@@ -20,7 +20,7 @@ DEFS = DEFS_BASE + KERNEL_EXTRA  # legacy kernel-profile scan (batchcompile pari
 
 # --- concom emulation: vmake &if/&elsif/&else/&endif/&set control lines ---
 CC_VARS = {'OS': 'UNIX', 'OSSPEC': 'LINUX', 'MACH': 'Intel', 'BIT64': 'YES'}
-CC_CTRL_RE = re.compile(r'^[ \t]*&(if|elsif|elif|else|endif|set)\b', re.M)
+CC_CTRL_RE = re.compile(r'^[ \t]*&\s*(if|elsif|elif|else|endif|set)\b', re.M | re.I)
 
 def cc_eval(expr):
     e = expr.strip()
@@ -47,25 +47,26 @@ def concom_text(text):
         st = line.lstrip()
         if st.startswith('&'):
             ctrl = st[1:].strip()
-            if ctrl.startswith('if'):
+            low = ctrl.lower()
+            if low.startswith('if'):
                 act = stack[-1] and cc_eval(ctrl[2:].strip())
                 stack.append(act); taken.append(act)
                 continue
-            if ctrl.startswith(('elsif', 'elif')):
+            if low.startswith(('elsif', 'elif')):
                 if taken[-1]:
                     stack[-1] = False
                 elif stack[-2]:
                     stack[-1] = taken[-1] = cc_eval(ctrl[5:].strip())
                 continue
-            if ctrl.startswith('else'):
+            if low.startswith('else'):
                 if stack[-2]:
                     stack[-1] = not taken[-1]; taken[-1] = True
                 continue
-            if ctrl.startswith('endif'):
+            if low.startswith('endif'):
                 stack.pop(); taken.pop()
                 continue
-            if ctrl.startswith('set') and stack[-1]:
-                m = re.match(r'set\s+(\w+)\s*=\s*(\S+)', ctrl)
+            if low.startswith('set') and stack[-1]:
+                m = re.match(r'set\s+(\w+)\s*=\s*(\S+)', ctrl, re.I)
                 if m:
                     CC_VARS[m.group(1)] = m.group(2)
                 continue

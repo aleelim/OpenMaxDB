@@ -85,7 +85,8 @@ def parse_spec(path, state, group):
         if not s or s.startswith('#'):
             continue
         if s.startswith(('->', '?', '!', '-lib=', '-realname', '-stack', '-keep_symbols',
-                         'distribute', '-BuildNrFunction')):
+                         'distribute', '-BuildNrFunction', '-Wl,', '-p', '-fixed:', '-stack=',
+                         '-entry:', '-subsystem', '-q', '-C')):
             continue
         if s.startswith('-l'):
             state['syslibs'].add(s)
@@ -130,16 +131,27 @@ def expand_group(state, ref, parent_group=None):
             parse_spec(cand, state, name)
             return
     # generated archive: walk the matching source dir — only for explicit
-    # .rel/.lib references, and never into cut subsystems (REVIVAL §3)
+    # .rel/.lib references WITH a path, and never into cut subsystems
     WALK_SKIP = {'pc', 'pr', 'livecache', 'lctest', 'lvcbench', 'wd'}
-    for d in (rel[:-4], os.path.dirname(rel[:-4])):
-        src_dir = os.path.join(SRC, d)
-        if os.path.isdir(src_dir):
-            for root, dirs, files in os.walk(src_dir):
-                dirs[:] = [x for x in dirs if x not in WALK_SKIP]
-                for f in sorted(files):
-                    if f.endswith(('.cpp', '.c')):
-                        add_module(state, name, f)
+    if ('/' in rel or ref.endswith(('.lib', '.rel'))) and rel[:-4]:
+        for d in (rel[:-4], os.path.dirname(rel[:-4])):
+            if not d:
+                continue
+            src_dir = os.path.join(SRC, d)
+            if os.path.isdir(src_dir):
+                for root, dirs, files in os.walk(src_dir):
+                    dirs[:] = [x for x in dirs if x not in WALK_SKIP]
+                    for f in sorted(files):
+                        if f.endswith(('.cpp', '.c')):
+                            add_module(state, name, f)
+                return
+    # '<name>lib' archives are generated from the matching .com group:
+    # kblib -> kb.com, bdlib -> bd.com ...
+    m = re.match(r'^([a-z]+)lib$', name)
+    if m:
+        comf = os.path.join(DESC, m.group(1) + '.com')
+        if os.path.isfile(comf):
+            parse_spec(comf, state, name)
             return
     state['unknown'].add(ref)
 
