@@ -161,10 +161,11 @@ def resolve_src(tok, info):
     name = tok.split('/')[-1]
     p = findex.get(name)
     if p is None:
-        # variant module: 'vcn10-cli.cpp' compiles vcn10.cpp
-        vm = re.match(r'^(v?[a-z]+\d+)(-\w+)?\.c(pp)?$', name)
+        # variant module: 'vcn10-cli.cpp'/'OMS_DbpError-k.cpp' compiles the
+        # base source with the variant's defines
+        vm = re.match(r'^(.+?)-(\w+)\.(c|cpp)$', name)
         if vm:
-            p = findex.get(vm.group(1) + '.c' + (vm.group(3) or ''))
+            p = findex.get(vm.group(1) + '.' + vm.group(3))
     if p is None and 'spec_path' in info:
         p2 = os.path.join(SRC, info['spec_path'])
         p = p2 if os.path.isfile(p2) else None
