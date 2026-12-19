@@ -66,7 +66,8 @@ static wchar_t *localFgetws(wchar_t *WString, int Number, FILE *Stream);
 #define fgetws localFgetws
 #endif
 /* PTS 1109894 */
-#if defined(LINUX) || defined(HPUX)
+/* OpenMaxDB: modern glibc provides wprintf; the static fallback conflicts */
+#if defined(HPUX)
 static int      wprintf(const wchar_t *format, ...);
 #endif
 
@@ -1137,7 +1138,7 @@ static void clearSingleEntry(tsp4_xuserkey  key,
   }
   else
   {
-      sqlclearuser(accountName);/*Löscht den Key mit*/
+      sqlclearuser(accountName);/*Lï¿½scht den Key mit*/
 
       sqlxuopenuser( accountName, errText, &ok );
       if ( !ok )

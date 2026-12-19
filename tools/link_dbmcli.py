@@ -80,10 +80,17 @@ def chase_candidates(symbol):
         grep_args = ['-rlF', cls]
     r = subprocess.run(['grep'] + grep_args + [descinc.SRC, '--include=*.cpp',
                         '--include=*.c'], capture_output=True, text=True, errors='ignore')
+# dbmsrv/kernel-startup modules never belong in a client target; pa/ is the
+# precompiler/ODBC layer (DWORD/WINDOWS types) — same for the others
     CUT = ('/Oms/', '/LVCSimulator/', '/CppSQL/', '/liveCache/', '/pc/', '/pr/',
-           '/wd/', '/Studio/')
+           '/wd/', '/Studio/', '/WebDAV/', '/Scripting/', '/DBanalyzer/',
+           '/ContentStorage/', '/ls/', '/pa/', 'NTService', 'NTAWE', '/bw/',
+           'livecachetypes.h', 'ilivecachesink')
+    SKIP_BASE = descinc.CHASE_SKIP_BASENAMES | {'veo42_0', 'veo42_1', 'veo44_0'}
     hits = [h for h in r.stdout.splitlines()
-            if not any(c in h for c in CUT) and 'Test' not in os.path.basename(h)]
+            if not any(c in h for c in CUT)
+            and not any(b in os.path.basename(h) for b in SKIP_BASE)
+            and 'Test' not in os.path.basename(h)]
 
     def rank(h):
         base = os.path.basename(h).rsplit('.', 1)[0]
@@ -140,6 +147,13 @@ def main():
             for cand in chase_candidates(sym):
                 rel = os.path.relpath(cand, descinc.SRC)
                 if rel in compiled:
+                    tried += 1
+                    continue
+                # kernel-only TU (desc marks USE_KGS): cannot link in a client
+                # target — its kgs/UKT dependencies don't exist client-side
+                _, dl = descinc.tu_inc_def(rel)
+                if any('USE_KGS' in d for d in dl):
+                    compiled[rel] = (None, 'kernel-only (USE_KGS)')
                     tried += 1
                     continue
                 o = compile_and_store(rel)

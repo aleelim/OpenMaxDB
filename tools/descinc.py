@@ -217,8 +217,13 @@ TU_PREPEND_INCLUDES = {
     'cn/vcn52.cpp': ['gsp05.h', 'geo47.h'],
     'cn/vcn80.cpp': ['gsp09.h'],
     'cn/vcn90.cpp': ['gsp09.h'],
+    'eo/veo950.c': ['heo95.h'],
+    'gg/vgg999.cpp': ['SAPDB/Logging/Log_Types.hpp'],
     'SAPDB/DBM/Srv/Backup/Label/DBMSrvBLabel_Label.cpp': ['ggg00.h', 'gkb00.h'],
 }
+
+# dbmsrv-only modules that must never be pulled into client targets
+CHASE_SKIP_BASENAMES = {'vcn12dbm'}
 
 def resolve_inc(name):
     if not name.endswith('.h'):

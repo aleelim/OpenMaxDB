@@ -378,7 +378,7 @@ static	int	maketi_session ( )
 
     DBGIN;
 
-#if A_COLOR && !defined(A_BGCOLOR)
+#if defined(A_COLOR) && !defined(A_BGCOLOR)
     (void) init_pair ( 1 , COLOR_WHITE , COLOR_BLUE  );
     (void) init_pair ( 2 , COLOR_BLUE  , COLOR_WHITE );
     (void) init_pair ( 3 , COLOR_WHITE , COLOR_RED   );
@@ -564,7 +564,7 @@ static	int	open_session ( )
     /*
      *  Initialize the color feature.
      */
-#if A_COLOR && !defined(A_BGCOLOR)
+#if defined(A_COLOR) && !defined(A_BGCOLOR)
     (void) start_color ();
 #endif /*A_COLOR*/
 
@@ -719,7 +719,7 @@ static	void	write_header ( )
     (void) clear ();
     set_attrib ( ATTR_NORMAL );
 
-#if A_COLOR && !defined(A_BGCOLOR)
+#if defined(A_COLOR) && !defined(A_BGCOLOR)
     /*
      *  Fill the complete screen with the background color.
      */
@@ -3006,7 +3006,7 @@ int			attribute ;
     {
     default :
     case ATTR_NORMAL :
-#if A_COLOR && !defined(A_BGCOLOR)
+#if defined(A_COLOR) && !defined(A_BGCOLOR)
 	if ( has_colors() )
 	    (void) attrset ( COLOR_PAIR(1) );
 	else
@@ -3015,7 +3015,7 @@ int			attribute ;
 	break ;
 
     case ATTR_REVERSE :
-#if A_COLOR && !defined(A_BGCOLOR)
+#if defined(A_COLOR) && !defined(A_BGCOLOR)
 	if ( has_colors() )
 	    (void) attron ( COLOR_PAIR(2) );
 	else
@@ -3024,7 +3024,7 @@ int			attribute ;
 	break ;
 
     case ATTR_MESSAGE :
-#if A_COLOR && !defined(A_BGCOLOR)
+#if defined(A_COLOR) && !defined(A_BGCOLOR)
 	if ( has_colors() )
 	    (void) attron ( COLOR_PAIR(3) );
 #endif

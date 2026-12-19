@@ -272,6 +272,9 @@ class tsp00_Enum      /* @see http://p26326/Entwicklung/C-Style/commonDeclaratio
     static TSP00_ENUM   fromInt (int i);
     static TSP00_ENUM   fromConst (EnumType enumVal);
     TSP00_ENUM         &becomes (EnumType enumVal);
+    /*OpenMaxDB: assignment from the enum value — modern C++ needs the
+      explicit operator= (the 2006 compilers accepted conversion tricks) */
+    TSP00_ENUM         &operator= (EnumType enumVal) { return becomes (enumVal); }
     bool                invariant () const;
     operator            EnumType () const;
 };
