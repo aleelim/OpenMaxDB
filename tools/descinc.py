@@ -87,20 +87,31 @@ for root, dirs, files in os.walk(SRC):
         findex.setdefault(f, os.path.join(root, f))
 
 # --- shadow mirror: concom-processed copies for templated files, real copies
-#     for the rest (symlinks would re-anchor relative includes via realpath) ---
-if not os.path.isdir(CC_DIR):
-    for root, dirs, files in os.walk(SRC):
-        dirs[:] = [d for d in dirs if d not in ('MaxDB_DEV',)]
-        rel_root = os.path.relpath(root, SRC)
-        dst_root = CC_DIR if rel_root == '.' else os.path.join(CC_DIR, rel_root)
+#     for the rest (symlinks would re-anchor relative includes via realpath).
+#     Per-file stat: refresh only when the source is newer than the copy. ---
+PLACEHOLDER_RE = re.compile(r'<(?:PERSINFO:[^>]+|MAJOR_VERSION|MINOR_VERSION|CORRECTION_LEVEL|LC_STATE|RELSTAT|BUILD_STATE|BUILD_PREFIX|PATCHNO|PATCH_DATE|COMPANY_NAME|COPYRIGHT_RESOURCE_STRING|COPYRIGHT_STRING|PRODUCT_NAME|SAPDB_PURPOSE)>')
+for root, dirs, files in os.walk(SRC):
+    dirs[:] = [d for d in dirs if d not in ('MaxDB_DEV',)]
+    rel_root = os.path.relpath(root, SRC)
+    dst_root = CC_DIR if rel_root == '.' else os.path.join(CC_DIR, rel_root)
+    if not os.path.isdir(dst_root):
         os.makedirs(dst_root, exist_ok=True)
-        for f in files:
-            if not f.endswith(('.h', '.hpp', '.c', '.cpp')):
-                continue
-            srcf = os.path.join(root, f)
-            dst = os.path.join(dst_root, f)
-            text = open(srcf, errors='ignore').read()
-            open(dst, 'w').write(concom_text(text) if CC_CTRL_RE.search(text) else text)
+    for f in files:
+        if not f.endswith(('.h', '.hpp', '.c', '.cpp')):
+            continue
+        srcf = os.path.join(root, f)
+        dst = os.path.join(dst_root, f)
+        try:
+            if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(srcf):
+                continue  # copy up to date, skip read+process entirely
+        except OSError:
+            pass
+        text = open(srcf, errors='ignore').read()
+        if CC_CTRL_RE.search(text):
+            text = concom_text(text)
+        if PLACEHOLDER_RE.search(text):
+            text = PLACEHOLDER_RE.sub('0', text)  # setbuildinfo.pl emu
+        open(dst, 'w').write(text)
 
 # every mirror subdir as -I, originals as fallback
 MIR_DIRS = []
@@ -184,6 +195,26 @@ def tu_inc_def(relpath):
 
 import fnmatch  # noqa: E402
 
+# B4-verified pascal base set; auto-retry prepend when a TU fails to compile
+PASCAL_BASE = ['ggg00.h', 'ggg04.h', 'gak00.h', 'vsp001.h']
+PREPEND_CACHE_FILE = '/tmp/opencode/tu_prepend.json'
+try:
+    PREPEND_CACHE = json.load(open(PREPEND_CACHE_FILE))
+except Exception:
+    PREPEND_CACHE = {}
+
+# desc include context that cn.com's wildcard lines don't provide (verified
+# empirically per TU; gsp09.h defines _VSP009C_ overloads + tsp9_rte_xerror)
+TU_PREPEND_INCLUDES = {
+    'cn/vcn10.cpp': ['gsp09.h'],
+    'cn/vcn10-cli.cpp': ['gsp09.h'],
+    'cn/vcn31.cpp': ['ggg00.h', 'gkb00.h'],
+    'cn/vcn41.cpp': ['gsp09.h'],
+    'cn/vcn80.cpp': ['gsp09.h'],
+    'cn/vcn90.cpp': ['gsp09.h'],
+    'SAPDB/DBM/Srv/Backup/Label/DBMSrvBLabel_Label.cpp': ['ggg00.h', 'gkb00.h'],
+}
+
 def resolve_inc(name):
     if not name.endswith('.h'):
         name += '.h'
@@ -198,24 +229,44 @@ def resolve_inc(name):
     return p
 
 def compile_tu(relpath, extra_defines=None):
-    """Compile one TU with desc inc=/-D emulation. Returns (obj|None, stderr)."""
+    """Compile one TU with desc inc=/-D emulation. On failure retries once with
+    the pascal base headers forced first (B4 pattern), caching what worked.
+    Returns (obj|None, stderr)."""
+    import json as _json
     src = os.path.join(CC_DIR, relpath)
     if not os.path.isfile(src):
-        src = concom_file(os.path.join(SRC, relpath))
-    comp = (['g++', '-std=c++03', '-fpermissive', '-w', '-c', '-O0']
-            if relpath.endswith('.cpp')
-            else ['gcc', '-std=gnu89', '-w', '-c', '-O0']) + incdirs + DEFS
+        # variant source fallback: 'vcn10-cli.cpp' compiles vcn10.cpp content
+        base = re.sub(r'-[a-z]+(\.c(pp)?)$', r'\1', relpath)
+        src = os.path.join(CC_DIR, base) if os.path.isfile(os.path.join(CC_DIR, base)) \
+            else concom_file(os.path.join(SRC, relpath))
+    comp0 = (['g++', '-std=c++03', '-fpermissive', '-w', '-c', '-O0']
+             if relpath.endswith('.cpp')
+             else ['gcc', '-std=gnu89', '-w', '-c', '-O0']) + incdirs + DEFS
     ilist, defs = tu_inc_def(relpath)
-    comp += (defs or []) + (extra_defines or [])
-    extra = []
-    for h in ilist:
-        p = resolve_inc(h)
-        if p:
-            extra += ['-include', p]
+    comp0 += (defs or []) + (extra_defines or [])
+
+    def _includes(prepend):
+        extra = []
+        for h in prepend + ilist:
+            p = resolve_inc(h)
+            if p:
+                extra += ['-include', p]
+        return extra
+
     os.makedirs(OBJ_NEW, exist_ok=True)
     obj = os.path.join(OBJ_NEW, relpath.replace('/', '_')[:-4] + '.o')
-    r = subprocess.run(comp + extra + [src, '-o', obj],
+
+    prepend = TU_PREPEND_INCLUDES.get(relpath, PREPEND_CACHE.get(relpath, []))
+    r = subprocess.run(comp0 + _includes(prepend) + [src, '-o', obj],
                        capture_output=True, text=True, errors='ignore')
     if r.returncode == 0 and os.path.isfile(obj):
         return obj, r.stderr
+    if not prepend:
+        # auto-heal: retry with the pascal base forced first
+        r = subprocess.run(comp0 + _includes(PASCAL_BASE) + [src, '-o', obj],
+                           capture_output=True, text=True, errors='ignore')
+        if r.returncode == 0 and os.path.isfile(obj):
+            PREPEND_CACHE[relpath] = PASCAL_BASE
+            _json.dump(PREPEND_CACHE, open(PREPEND_CACHE_FILE, 'w'))
+            return obj, r.stderr
     return None, r.stderr

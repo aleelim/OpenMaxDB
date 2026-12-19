@@ -164,7 +164,7 @@ extern	char			*sqlerrs ();
  *  On some systems the colors are incorrectly defined.
  *  (RED (1) and BLUE (4) exchanged, YELLOW (3) and CYAN (6) exchanged)
  */
-#if A_COLOR
+#ifdef A_COLOR
 #undef  COLOR_BLACK
 #undef  COLOR_RED
 #undef  COLOR_GREEN

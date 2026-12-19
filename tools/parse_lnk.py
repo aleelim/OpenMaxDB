@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-# parse_lnk.py — resolve vmake link specs (.lnk/.lib/.shm) into module lists
-# + system libs. Handles &if/&else/&endif concom conditionals (Linux env),
-# :path and ::rel references, -l system libs, recursive library groups.
+# parse_lnk.py — resolve vmake link specs (.lnk/.lib/.rel/.shm) into ordered
+# groups: direct objects + named archive groups (-> .a per group) + syslibs.
 import os, re, sys, json
 
 SRC = '/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src'
@@ -33,24 +32,18 @@ def cc_eval(expr):
     m = re.match(r'^\$(\w+)$', e)
     if m:
         return bool(CC_VARS.get(m.group(1)))
-    m = re.match(r'^(not\s+)?defined\s+(\w+)$', e)
-    if m:
-        d = m.group(2) in CC_VARS
-        return (not d) if m.group(1) else d
-    m = re.match(r'^\$\w+\s*not\s+in\s*\[', e)  # covered above
     return False
 
 def cc_lines(path):
-    """Process &if/&elsif/&else/&endif/&ifvar blocks, return active lines."""
     out, stack, taken = [], [True], [False]
     for line in open(path, errors='ignore'):
         st = line.strip()
         if st.startswith('&'):
             ctrl = st[1:].strip()
             if ctrl.startswith('ifvar'):
-                stack.append(False); taken.append(False)  # &ifvar clu etc: off
+                stack.append(False); taken.append(False)
                 continue
-            if ctrl.startswith('elif') or ctrl.startswith('elsif'):
+            if ctrl.startswith(('elsif', 'elif')):
                 if taken[-1]:
                     stack[-1] = False
                 elif stack[-2]:
@@ -71,107 +64,130 @@ def cc_lines(path):
             out.append(line.rstrip('\n'))
     return out
 
-def parse_spec(path, seen_libs, acc):
-    """Parse .lnk/.lib/.shm: collect modules, system libs, lib groups."""
+def add_module(state, group, tok, defines=()):
+    if tok in state['seen_mod']:
+        state['seen_mod'][tok]['defines'] += [d for d in defines
+                                              if d not in state['seen_mod'][tok]['defines']]
+    else:
+        info = {'defines': list(defines), 'group': group}
+        if tok.endswith(('.cpp', '.c')):
+            p = findex.get(tok)
+            if p:
+                info['src'] = os.path.relpath(p, SRC)
+        state['seen_mod'][tok] = info
+        state['order'].append(tok)
+    state['groups'].setdefault(group, []).append(tok)
+
+def parse_spec(path, state, group):
+    seen_libs = state['seen_libs']
     for line in cc_lines(path):
         s = line.strip()
         if not s or s.startswith('#'):
             continue
-        if s.startswith(('->', '?', '!', '-lib=', '-realname', '-stack', '? output', '-keep_symbols', 'distribute', '-BuildNrFunction')):
+        if s.startswith(('->', '?', '!', '-lib=', '-realname', '-stack', '-keep_symbols',
+                         'distribute', '-BuildNrFunction')):
             continue
         if s.startswith('-l'):
-            acc['syslibs'].add(s)
+            state['syslibs'].add(s)
             continue
         if s.startswith(':'):
             rel = s.lstrip(':')
             if rel.endswith(('.lib', '.rel')):
-                base = rel.split('/')[-1]
-                libf = os.path.join(DESC, base)
-                if base not in seen_libs and os.path.isfile(libf):
-                    seen_libs.add(base)
-                    parse_spec(libf, seen_libs, acc)
+                expand_group(state, rel, group)
             else:
-                acc['modules'][rel] = {'defines': [], 'spec_path': rel}
+                add_module(state, group, rel)
             continue
-        if s.startswith('::'):
-            continue  # .rel cross-refs handled via lib expansion below
         tok = s.split()[0]
         rest = s[len(tok):].strip()
-        if tok.endswith('.lib') or tok.endswith('.rel'):
-            lib = tok[:-4]
-            if lib not in seen_libs:
-                seen_libs.add(lib)
-                libf = os.path.join(DESC, tok)
-                if os.path.isfile(libf):
-                    parse_spec(libf, seen_libs, acc)
+        if tok.endswith(('.lib', '.rel')):
+            expand_group(state, tok, group)
             continue
         if tok.endswith(('.cpp', '.c')):
-            mods = acc['modules'].setdefault(tok, {'defines': []})
-            mods['defines'] += re.findall(r'-D\S+', rest)
+            add_module(state, group, tok, re.findall(r'-D\S+', rest))
             continue
-        # bare module name (no extension, e.g. `ven04`, `vsp03 f`)
         if re.match(r'^[vhgsp]?[a-z]{1,4}\d+[a-z]?$', tok):
             for ext in ('.c', '.cpp'):
                 if findex.get(tok + ext):
-                    mods = acc['modules'].setdefault(tok + ext, {'defines': []})
-                    mods['defines'] += re.findall(r'-D\S+', rest)
+                    add_module(state, group, tok + ext, re.findall(r'-D\S+', rest))
                     break
             else:
-                pass  # header-only unit (ven04.h etc.): no object, skip
+                pass  # header unit: no object
             continue
-        # bare library-group name (e.g. eoxlib) -> expand <name>.lib/.rel
-        for ext in ('.lib', '.rel'):
-            libf = os.path.join(DESC, tok + ext)
-            if os.path.isfile(libf) and tok not in seen_libs:
-                seen_libs.add(tok)
-                parse_spec(libf, seen_libs, acc)
-                break
-        else:
-            acc['unknown'].add(s)
+        expand_group(state, tok, group)  # last resort: bare group name
 
-def resolve(name):
-    """module token -> existing source path under SRC (SAPDB or legacy)."""
-    cands = []
-    for root, dirs, files in os.walk(SRC):
-        dirs[:] = [d for d in dirs if d not in ('MaxDB_DEV',)]
-        if name in files:
-            cands.append(os.path.join(root, name))
-    return cands
+def expand_group(state, ref, parent_group=None):
+    """ref: 'name.lib'/'name.rel' or ':path/name.ext'. Expands into a new group
+    named after the archive; falls back to walking the matching source dir."""
+    rel = ref.lstrip(':')
+    base = rel.split('/')[-1]
+    name = base.rsplit('.', 1)[0]
+    if name in state['seen_libs']:
+        return
+    state['seen_libs'].add(name)
+    for cand in (os.path.join(DESC, base), os.path.join(DESC, rel),
+                 os.path.join(DESC, 'SAPDB', base)):
+        if os.path.isfile(cand):
+            parse_spec(cand, state, name)
+            return
+    # generated archive: walk the matching source dir — only for explicit
+    # .rel/.lib references, and never into cut subsystems (REVIVAL §3)
+    WALK_SKIP = {'pc', 'pr', 'livecache', 'lctest', 'lvcbench', 'wd'}
+    for d in (rel[:-4], os.path.dirname(rel[:-4])):
+        src_dir = os.path.join(SRC, d)
+        if os.path.isdir(src_dir):
+            for root, dirs, files in os.walk(src_dir):
+                dirs[:] = [x for x in dirs if x not in WALK_SKIP]
+                for f in sorted(files):
+                    if f.endswith(('.cpp', '.c')):
+                        add_module(state, name, f)
+            return
+    state['unknown'].add(ref)
+
+def resolve_src(tok, info):
+    if 'src' in info:
+        return info['src']
+    name = tok.split('/')[-1]
+    p = findex.get(name)
+    if p is None:
+        # variant module: 'vcn10-cli.cpp' compiles vcn10.cpp
+        vm = re.match(r'^(v?[a-z]+\d+)(-\w+)?\.c(pp)?$', name)
+        if vm:
+            p = findex.get(vm.group(1) + '.c' + (vm.group(3) or ''))
+    if p is None and 'spec_path' in info:
+        p2 = os.path.join(SRC, info['spec_path'])
+        p = p2 if os.path.isfile(p2) else None
+    return os.path.relpath(p, SRC) if p else None
+
+def resolve_spec(spec_name):
+    state = {'groups': {}, 'order': [], 'modules': {}, 'seen_mod': {},
+             'seen_libs': set(), 'syslibs': set(), 'unknown': set()}
+    parse_spec(os.path.join(DESC, spec_name), state, 'direct')
+    have, miss = {}, []
+    for tok in state['order']:
+        info = state['seen_mod'][tok]
+        src = resolve_src(tok, info)
+        if src:
+            have[tok] = {'src': src, 'defines': info['defines'], 'group': info['group']}
+        else:
+            miss.append(tok)
+    return {'have': have, 'miss': miss, 'groups': {g: [t for t in toks if t in have]
+            for g, toks in state['groups'].items()},
+            'group_order': [g for g in state['groups']
+                            if any(t in have for t in state['groups'][g])],
+            'direct': [t for t in state['groups'].get('direct', []) if t in have],
+            'syslibs': sorted(state['syslibs']), 'unknown': sorted(state['unknown'])}
 
 if __name__ == '__main__':
-    spec = sys.argv[1] if len(sys.argv) > 1 else 'dbmcli.lnk'
-    acc = {'modules': {}, 'syslibs': set(), 'unknown': set()}
-    seen = set()
-    parse_spec(os.path.join(DESC, spec), seen, acc)
-    findex = {}
-    for root, dirs, files in os.walk(SRC):
-        dirs[:] = [d for d in dirs if d not in ('MaxDB_DEV',)]
-        for f in files:
-            findex.setdefault(f, os.path.join(root, f))
-    have, miss = {}, {}
-    for m, info in sorted(acc['modules'].items()):
-        name = m.split('/')[-1]
-        p = findex.get(name)
-        if p is None and 'spec_path' in info:
-            p2 = os.path.join(SRC, info['spec_path'])
-            p = p2 if os.path.isfile(p2) else None
-        if p is None:
-            # variant module: 'ven32-s.c' -> source ven32.c with variant defines
-            vm = re.match(r'^(v?[a-z]+\d+)(-\w+)?\.(c|cpp)$', name)
-            if vm and findex.get(vm.group(1) + '.' + vm.group(3)):
-                info['defines'] += ['-%sVARIANT' % vm.group(2)[1:].upper()] if vm.group(2) else []
-                p = findex[vm.group(1) + '.' + vm.group(3)]
-        if p:
-            have[m] = {'src': os.path.relpath(p, SRC), 'defines': info['defines']}
-        else:
-            miss[m] = '?'
-    print(f'== {spec}: modules={len(acc["modules"])} have_src={len(have)} no_src={len(miss)}')
-    print('syslibs:', sorted(acc['syslibs']))
-    if acc['unknown']:
-        print('unknown tokens:', sorted(acc['unknown'])[:12])
-    print('--- missing source ---')
-    for m in miss:
-        print('  ', m)
-    json.dump({'modules': have, 'syslibs': sorted(acc['syslibs']),
-               'missing_src': list(miss)},
-              open('/tmp/opencode/%s_resolved.json' % spec.split('.')[0], 'w'), indent=1)
+    spec_name = sys.argv[1] if len(sys.argv) > 1 else 'dbmcli.lnk'
+    res = resolve_spec(spec_name)
+    n = len(res['have'])
+    print(f'== {spec_name}: modules={n} no_src={len(res["miss"])}')
+    print('syslibs:', res['syslibs'])
+    print('groups:', {g: len(t) for g, t in res['groups'].items() if t})
+    if res['miss']:
+        print('--- missing source ---')
+        for m in res['miss']:
+            print('  ', m)
+    if res['unknown']:
+        print('unknown:', res['unknown'][:12])
+    json.dump(res, open('/tmp/opencode/%s_resolved.json' % spec_name.split('.')[0], 'w'), indent=1)

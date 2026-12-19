@@ -43,7 +43,11 @@
 #include <new>
 
 #if defined(KERNEL)
+/* liveCache cut (REVIVAL §3): OMS error types need IDL-generated
+   livecachetypes.h; enable only when building with liveCache support */
+#if defined(SAPDB_LIVECACHE)
 #include "Oms/OMS_DbpError.hpp"
+#endif
 #include "SAPDBCommon/ErrorsAndMessages/SAPDBErr_Assertions.hpp"
 #include "SAPDBCommon/MemoryManagement/SAPDBMem_Exceptions.hpp"
 #include "SAPDBCommon/Tracing/SAPDBTrace_Topic.hpp"
@@ -2227,7 +2231,7 @@ INLINE void SAPDBMem_RawAllocator::Assert(bool condition)
 #else
   if (!condition) 
   {
-#if defined(KERNEL)
+#if defined(KERNEL) && defined(SAPDB_LIVECACHE)
     Kernel_OpError (csp3_no_more_memory, csp3_n_memory) << "Bad Dealloc Exception thrown in " << (char*) this->GetIdentifier();
     eo670_CTraceStack();
     throw DbpError (e_invalid_deallocate, "bad deallocation");

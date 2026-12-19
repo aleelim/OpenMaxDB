@@ -491,7 +491,7 @@ boolean			*c_ok )
     /*
      *  Initialize the color feature.
      */
-#if A_COLOR
+#ifdef A_COLOR
 #ifndef A_BGCOLOR
     (void) start_color ();
 #endif /*A_BGCOLOR*/
@@ -1782,7 +1782,7 @@ register char  *colors_array ;
     for ( idx = VTC_WHITE ; idx < VTC_LAST ; idx ++ )
 	colors_array[idx] = FALSE ;
 
-#if A_COLOR
+#ifdef A_COLOR
 #ifdef A_BGCOLOR
 
     if ( bg_color0 && fg_color0 ) colors_array [ VTC_BLACK      ] = TRUE ;
@@ -1897,7 +1897,7 @@ enum1   		bg ;
 	return ( color_attr );
     }
 
-#if A_COLOR
+#ifdef A_COLOR
 #ifdef A_BGCOLOR
 
     switch ( bg )
