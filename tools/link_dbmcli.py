@@ -17,9 +17,9 @@ def obj_for(relpath):
     return cand if os.path.isfile(cand) else None
 
 def build_archives(spec, have_obj, extras):
-    """Archive per group. Kernel-only members (desc defines USE_KGS) are
-    excluded from client targets like dbmcli — pulling them drags in the
-    kernel global section (kgs) which only exists in the kernel build."""
+    """Archive per group. Members whose object references `kgs` (the kernel
+    global section, only defined in the kernel build) are excluded from
+    client targets like dbmcli — precise via nm, not by flag."""
     os.makedirs(ARCH, exist_ok=True)
     archives, direct, skipped = [], [], []
     for g in spec['group_order']:
@@ -28,10 +28,11 @@ def build_archives(spec, have_obj, extras):
             o = have_obj.get(t)
             if not o:
                 continue
-            info = spec['have'].get(t, {})
-            if g != 'direct' and any('USE_KGS' in d for d in info.get('defines', [])):
-                skipped.append(t)
-                continue
+            if g != 'direct':
+                nm = subprocess.run(['nm', o], capture_output=True, text=True, errors='ignore')
+                if re.search(r'^\s*U kgs\s*$', nm.stdout, re.M):
+                    skipped.append(t)
+                    continue
             objs.append(o)
         if g == 'direct':
             direct = objs
@@ -50,7 +51,7 @@ def build_archives(spec, have_obj, extras):
         subprocess.run(['ar', 'rcs', a] + extras, capture_output=True)
         archives.append(a)
     if skipped:
-        print('kernel-only members excluded:', len(skipped))
+        print('kgs-referencing members excluded:', len(skipped))
     return direct, archives
 
 def link(direct, archives, syslibs):
@@ -86,38 +87,49 @@ def chase_candidates(symbol):
 
     def rank(h):
         base = os.path.basename(h).rsplit('.', 1)[0]
-        return 0 if base == cls else 1
+        if base == cls:
+            return 0
+        # SAP naming: eo49*/en41* functions live in ven49/ven41x modules —
+        # matching module number is a strong definition signal
+        digits = re.findall(r'\d+', cls)
+        if digits and any(d in base for d in digits if len(d) >= 2):
+            return 1
+        return 2
     hits.sort(key=rank)
     return hits[:4]
 
 def main():
     spec = json.load(open('/tmp/opencode/dbmcli_resolved.json'))
-    have_obj = {}
-    src2tok = {}
-    for tok, info in spec['have'].items():
-        src2tok[info['src']] = tok
-        o = obj_for(info['src'])
+    src2tok = {info['src']: tok for tok, info in spec['have'].items()}
+    have_obj = {}   # token -> obj (spec members, lazily compiled)
+    extras = []     # chased objects outside the spec
+    compiled = {}   # relpath -> (obj|None, stderr)
+
+    def compile_and_store(rel):
+        if rel in compiled:
+            return compiled[rel][0]
+        o, err = descinc.compile_tu(rel, kernel_profile=False)
+        compiled[rel] = (o, err)
         if o:
-            have_obj[tok] = o
-    # direct modules must exist as objects: compile any missing ones
+            tok = src2tok.get(rel)
+            if tok:
+                have_obj[tok] = o
+            else:
+                extras.append(o)
+        return o
+
+    # direct modules first (they anchor the link)
     for tok in spec['groups'].get('direct', []):
-        if tok in have_obj:
-            continue
         info = spec['have'].get(tok)
-        if not info:
-            continue
-        o, err = descinc.compile_tu(info['src'])
-        if o:
-            have_obj[tok] = o
-        else:
-            print('DIRECT FAIL', info['src'])
-    extras = []
+        if info:
+            o = compile_and_store(info['src'])
+            if not o:
+                print('DIRECT FAIL', info['src'])
     direct, archives = build_archives(spec, have_obj, extras)
-    print(f'pool: {len(have_obj)} objects, {len(archives)} archives')
+    print('pool start: %d direct objects, %d archives' % (len(have_obj), len(archives)))
     r, undef = link(direct, archives, spec['syslibs'])
     print('link round 0: rc=%d undefined=%d' % (r.returncode, len(undef)))
-    compiled_for_chase = {}
-    for round_i in range(1, 25):
+    for round_i in range(1, 40):
         if not undef:
             break
         added = 0
@@ -127,26 +139,14 @@ def main():
             tried = 0
             for cand in chase_candidates(sym):
                 rel = os.path.relpath(cand, descinc.SRC)
-                if rel in compiled_for_chase:
+                if rel in compiled:
                     tried += 1
                     continue
-                # skip kernel-only modules (USE_KGS): their deps (kgs) only
-                # resolve inside the kernel target
-                _, dl = descinc.tu_inc_def(rel)
-                if any('USE_KGS' in d for d in dl):
-                    tried += 1
-                    continue
-                o, err = descinc.compile_tu(rel)
-                compiled_for_chase[rel] = (o, err)
+                o = compile_and_store(rel)
                 tried += 1
                 if o:
-                    tok = src2tok.get(rel)
-                    if tok:
-                        have_obj[tok] = o
-                    else:
-                        extras.append(o)
                     added += 1
-                if tried >= 3:
+                if tried >= 4:
                     break
         if not added:
             break
@@ -157,7 +157,8 @@ def main():
     print('FINAL: rc=%d undefined=%d' % (r.returncode, len(undef)))
     for u in undef[:40]:
         print('  ', u)
-    json.dump({'undefined': undef, 'chase': {k: bool(v[0]) for k, v in compiled_for_chase.items()}},
+    json.dump({'undefined': undef,
+               'compile_fail': sorted(k for k, v in compiled.items() if not v[0])},
               open('/tmp/opencode/dbmcli_link_report.json', 'w'), indent=1)
     if os.path.isfile(OUT):
         print('EXECUTABLE:', OUT, os.path.getsize(OUT))

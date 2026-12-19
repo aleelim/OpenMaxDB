@@ -1,3 +1,6 @@
+/* OpenMaxDB: _GNU_SOURCE must precede any system include on modern glibc,
+   otherwise REG_RAX & friends are not declared for the x86_64 stack dump */
+#define _GNU_SOURCE 1
 /*!
   @file           veo670.c
   @author         JoergM, RaymondR

@@ -11,8 +11,12 @@ OBJ_SAPDB = '/tmp/opencode/obj'
 OBJ_LEGACY = '/tmp/opencode/legacy_obj'
 OBJ_NEW = '/tmp/opencode/linkobj'
 
-DEFS = ['-DREL30', '-DLINUX', '-DX86_64', '-DSAG', '-DBIT64', '-DSAPDB_FAST',
-        '-DASSERTION_FAST_CODE', '-DKERNEL', '-DSOCKETS', '-DUSE_KGS']
+DEFS_BASE = ['-DREL30', '-DLINUX', '-DX86_64', '-DSAG', '-DBIT64', '-DSAPDB_FAST',
+             '-DASSERTION_FAST_CODE']
+# kernel-target-only flags: applying them to client TUs activates kernel-only
+# code paths (kgs references etc.) that cannot link in client executables
+KERNEL_EXTRA = ['-DKERNEL', '-DUSE_KGS', '-DSOCKETS']
+DEFS = DEFS_BASE + KERNEL_EXTRA  # legacy kernel-profile scan (batchcompile parity)
 
 # --- concom emulation: vmake &if/&elsif/&else/&endif/&set control lines ---
 CC_VARS = {'OS': 'UNIX', 'OSSPEC': 'LINUX', 'MACH': 'Intel', 'BIT64': 'YES'}
@@ -210,6 +214,7 @@ TU_PREPEND_INCLUDES = {
     'cn/vcn10-cli.cpp': ['gsp09.h'],
     'cn/vcn31.cpp': ['ggg00.h', 'gkb00.h'],
     'cn/vcn41.cpp': ['gsp09.h'],
+    'cn/vcn52.cpp': ['gsp05.h', 'geo47.h'],
     'cn/vcn80.cpp': ['gsp09.h'],
     'cn/vcn90.cpp': ['gsp09.h'],
     'SAPDB/DBM/Srv/Backup/Label/DBMSrvBLabel_Label.cpp': ['ggg00.h', 'gkb00.h'],
@@ -228,10 +233,11 @@ def resolve_inc(name):
             return m
     return p
 
-def compile_tu(relpath, extra_defines=None):
-    """Compile one TU with desc inc=/-D emulation. On failure retries once with
-    the pascal base headers forced first (B4 pattern), caching what worked.
-    Returns (obj|None, stderr)."""
+def compile_tu(relpath, extra_defines=None, kernel_profile=True):
+    """Compile one TU. kernel_profile=True adds the kernel-only flags (KERNEL,
+    USE_KGS, SOCKETS) — use False for client targets like dbmcli.
+    On failure retries once with the pascal base headers forced first (B4
+    pattern), caching what worked. Returns (obj|None, stderr)."""
     import json as _json
     src = os.path.join(CC_DIR, relpath)
     if not os.path.isfile(src):
@@ -241,9 +247,17 @@ def compile_tu(relpath, extra_defines=None):
             else concom_file(os.path.join(SRC, relpath))
     comp0 = (['g++', '-std=c++03', '-fpermissive', '-w', '-c', '-O0']
              if relpath.endswith('.cpp')
-             else ['gcc', '-std=gnu89', '-w', '-c', '-O0']) + incdirs + DEFS
+             else ['gcc', '-std=gnu89', '-w', '-c', '-O0']) + incdirs
+    comp0 += DEFS_BASE + (KERNEL_EXTRA if kernel_profile else [])
     ilist, defs = tu_inc_def(relpath)
     comp0 += (defs or []) + (extra_defines or [])
+    # fix object name: [:-4] corrupted .c files (stripped 2 extra chars)
+    objname = relpath.replace('/', '_')
+    objname = objname[:-4] if objname.endswith('.cpp') else objname[:-2]
+    os.makedirs(OBJ_NEW, exist_ok=True)
+    obj = os.path.join(OBJ_NEW, objname + '.o')
+
+    prepend = TU_PREPEND_INCLUDES.get(relpath, PREPEND_CACHE.get(relpath, []))
 
     def _includes(prepend):
         extra = []
@@ -253,10 +267,6 @@ def compile_tu(relpath, extra_defines=None):
                 extra += ['-include', p]
         return extra
 
-    os.makedirs(OBJ_NEW, exist_ok=True)
-    obj = os.path.join(OBJ_NEW, relpath.replace('/', '_')[:-4] + '.o')
-
-    prepend = TU_PREPEND_INCLUDES.get(relpath, PREPEND_CACHE.get(relpath, []))
     r = subprocess.run(comp0 + _includes(prepend) + [src, '-o', obj],
                        capture_output=True, text=True, errors='ignore')
     if r.returncode == 0 and os.path.isfile(obj):
