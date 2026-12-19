@@ -47,6 +47,9 @@ def build_archives(spec, have_obj, extras):
             os.remove(a)
         subprocess.run(['ar', 'rcs', a] + extras, capture_output=True)
         archives.append(a)
+    # NOTE: the SAP ptoc test .org.c translations are NOT integrated for now —
+    # their test objects reference ak-family functions (a05*/a06*) whose VDN
+    # generation is pending, net-negative for the link. See integrate_orgc.py.
     return direct, archives
 
 def link(direct, archives, syslibs):
