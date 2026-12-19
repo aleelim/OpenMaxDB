@@ -24,6 +24,10 @@ CC_CTRL_RE = re.compile(r'^[ \t]*&\s*(if|elsif|elif|else|endif|set)\b', re.M | r
 
 def cc_eval(expr):
     e = expr.strip()
+    m = re.match(r'^(n?def)\s+(\w+)$', e)
+    if m:
+        d = m.group(2) in CC_VARS
+        return d if m.group(1) == 'def' else (not d)
     m = re.match(r'^(\$\w+)\s+not\s+in\s+\[(.*?)\]$', e)
     if m:
         v = CC_VARS.get(m.group(1)[1:], '')
@@ -116,7 +120,11 @@ for root, dirs, files in os.walk(SRC):
             text = concom_text(text)
         if PLACEHOLDER_RE.search(text):
             text = PLACEHOLDER_RE.sub('0', text)  # setbuildinfo.pl emu
-        open(dst, 'w').write(text)
+        # atomic write: concurrent descinc imports could interleave writes and
+        # leave truncated copies behind (mtime check would then skip forever)
+        tmp = dst + ('.%d.tmp' % os.getpid())
+        open(tmp, 'w').write(text)
+        os.replace(tmp, dst)
 
 # every mirror subdir as -I, originals as fallback
 MIR_DIRS = []
@@ -281,9 +289,13 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
                     ('g++', ['-std=c++03', '-fpermissive'], prepend),
                     ('g++', ['-std=c++03', '-fpermissive'], PASCAL_BASE)]
     if relpath in COMP_CACHE:
-        cc, cp = COMP_CACHE[relpath]
-        attempts = [(cc, ['-std=c++03', '-fpermissive'] if cc == 'g++' else ['-std=gnu89'], cp)] + \
-                   [(c, p) for c, p in attempts if (c, tuple(p)) != (cc, tuple(cp))]
+        try:
+            cached = COMP_CACHE[relpath]
+            cc, cp = cached[0], list(cached[1]) if isinstance(cached[1], (list, tuple)) else []
+            attempts = [(cc, ['-std=c++03', '-fpermissive'] if cc == 'g++' else ['-std=gnu89'], cp)] + \
+                       [(c, p) for c, p in attempts if (c, tuple(p)) != (cc, tuple(cp))]
+        except Exception:
+            pass
     last_err = None
     for comp_name, std_flags, prep in attempts:
         comp = [comp_name] + std_flags + ['-w', '-c', '-O0'] + comp0_base
