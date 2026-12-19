@@ -119,7 +119,10 @@ def gen_c(name, base_includes=(), kernel=False, ptoc_opts=()):
     # own: use-declarations + forward decls + implementation
     d, u, c = acc[name]
     pieces += [u, d, c]
+    # NUL placeholder: pgenc's constant evaluator chokes on '\00' (C-string
+    # NUL truncation) — substitute printable '~' before, restore '\000' after
     full = concom('\n'.join(pieces), vmode)
+    full = full.replace('\\00', '~')
     pf = os.path.join(OUT, name + '_full.p')
     open(pf, 'w').write(full)
     cf = os.path.join(OUT, name + '.c')
@@ -130,6 +133,12 @@ def gen_c(name, base_includes=(), kernel=False, ptoc_opts=()):
     r = subprocess.run([PTOC32] + list(ptoc_opts) + [os.path.basename(pf)],
                        capture_output=True, text=True, errors='ignore',
                        stdin=subprocess.DEVNULL, timeout=300, cwd=OUT)
+    if os.path.isfile(cf):
+        t = open(cf, errors='ignore').read()
+        # restore NUL bytes: '~' inside the generated C string literals
+        open(cf, 'w').write(t.replace('~', '\\000'))
+        return cf, r.stderr[-500:]
+    return None, r.stderr[-800:]
     if os.path.isfile(cf):
         return cf, log + [r.stderr[-500:]]
     return None, log + [r.stderr[-800:]]
