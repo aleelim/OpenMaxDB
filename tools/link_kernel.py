@@ -126,7 +126,31 @@ def main():
         if info:
             o = compile_and_store(info['src'])
             if not o:
-                print('DIRECT FAIL', info['src'])
+                print('DIRECT FAIL (skipped):', info['src'])
+    # pre-compile ALL spec members in parallel before the first link —
+    # chasing from an empty pool oscillates (each object exposes more refs)
+    from concurrent.futures import ThreadPoolExecutor
+    remaining = [info['src'] for info in spec['have'].values()
+                 if info['src'] not in compiled]
+    print('pre-compiling %d modules (8 workers)...' % len(remaining))
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for rel, (o, err) in zip(remaining, ex.map(lambda r: descinc.compile_tu(r, kernel_profile=True), remaining)):
+            compiled[rel] = (o, err)
+    # publish pre-compiled objects into the pool (compile_tu doesn't do it)
+    for rel, (o, err) in compiled.items():
+        if not o:
+            continue
+        tok = src2tok.get(rel)
+        if tok:
+            have_obj[tok] = o
+        elif o not in extras:
+            extras.append(o)
+    nfail = sum(1 for o, e in compiled.values() if not o)
+    print('pre-compile done: ok=%d fail=%d' % (len(compiled) - nfail, nfail))
+    for rel, (o, err) in sorted(compiled.items()):
+        if not o:
+            e1 = re.search(r'error: (.+)', err)
+            print('   FAIL', rel, ':', (e1.group(1)[:70] if e1 else 'rc!=0'))
     direct, archives = build_archives(spec, have_obj, extras)
     print('pool start: %d direct objects, %d archives' % (len(have_obj), len(archives)))
     r, undef = link(direct, archives, spec['syslibs'])

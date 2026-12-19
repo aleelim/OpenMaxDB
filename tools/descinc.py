@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # descinc.py — shared vmake-desc machinery: concom emulation, shadow mirror,
 # inc=/-D maps, TU compile helper. Imported by legacycompile.py / link drivers.
-import os, re, subprocess
+import os, re, subprocess, json
 
 SRC = '/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src'
 DESC = SRC.replace('/src', '/desc')
@@ -203,10 +203,9 @@ import fnmatch  # noqa: E402
 # B4-verified pascal base set; auto-retry prepend when a TU fails to compile
 PASCAL_BASE = ['ggg00.h', 'ggg04.h', 'gak00.h', 'vsp001.h']
 PREPEND_CACHE_FILE = '/tmp/opencode/tu_prepend.json'
-try:
-    PREPEND_CACHE = json.load(open(PREPEND_CACHE_FILE))
-except Exception:
-    PREPEND_CACHE = {}
+PREPEND_CACHE = json.load(open(PREPEND_CACHE_FILE)) if os.path.isfile(PREPEND_CACHE_FILE) else {}
+COMP_CACHE_FILE = '/tmp/opencode/tu_compiler.json'
+COMP_CACHE = json.load(open(COMP_CACHE_FILE)) if os.path.isfile(COMP_CACHE_FILE) else {}
 
 # desc include context that cn.com's wildcard lines don't provide (verified
 # empirically per TU; gsp09.h defines _VSP009C_ overloads + tsp9_rte_xerror)
@@ -251,12 +250,10 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
         base = re.sub(r'-[a-z]+(\.c(pp)?)$', r'\1', relpath)
         src = os.path.join(CC_DIR, base) if os.path.isfile(os.path.join(CC_DIR, base)) \
             else concom_file(os.path.join(SRC, relpath))
-    comp0 = (['g++', '-std=c++03', '-fpermissive', '-w', '-c', '-O0']
-             if relpath.endswith('.cpp')
-             else ['gcc', '-std=gnu89', '-w', '-c', '-O0']) + incdirs
-    comp0 += DEFS_BASE + (KERNEL_EXTRA if kernel_profile else [])
+    comp0_base = incdirs
+    comp0_base += DEFS_BASE + (KERNEL_EXTRA if kernel_profile else [])
     ilist, defs = tu_inc_def(relpath)
-    comp0 += (defs or []) + (extra_defines or [])
+    comp0_base += (defs or []) + (extra_defines or [])
     # fix object name: [:-4] corrupted .c files (stripped 2 extra chars)
     objname = relpath.replace('/', '_')
     objname = objname[:-4] if objname.endswith('.cpp') else objname[:-2]
@@ -273,16 +270,29 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
                 extra += ['-include', p]
         return extra
 
-    r = subprocess.run(comp0 + _includes(prepend) + [src, '-o', obj],
-                       capture_output=True, text=True, errors='ignore')
-    if r.returncode == 0 and os.path.isfile(obj):
-        return obj, r.stderr
-    if not prepend:
-        # auto-heal: retry with the pascal base forced first
-        r = subprocess.run(comp0 + _includes(PASCAL_BASE) + [src, '-o', obj],
+    # compile attempts: .c files may actually be C++ (SAP era: 'class' in .c);
+    # each attempt = (compiler, prepend-list); cached winning combo first
+    if relpath.endswith('.cpp'):
+        attempts = [('g++', ['-std=c++03', '-fpermissive'], prepend),
+                    ('g++', ['-std=c++03', '-fpermissive'], PASCAL_BASE)]
+    else:
+        attempts = [('gcc', ['-std=gnu89'], prepend),
+                    ('gcc', ['-std=gnu89'], PASCAL_BASE),
+                    ('g++', ['-std=c++03', '-fpermissive'], prepend),
+                    ('g++', ['-std=c++03', '-fpermissive'], PASCAL_BASE)]
+    if relpath in COMP_CACHE:
+        cc, cp = COMP_CACHE[relpath]
+        attempts = [(cc, ['-std=c++03', '-fpermissive'] if cc == 'g++' else ['-std=gnu89'], cp)] + \
+                   [(c, p) for c, p in attempts if (c, tuple(p)) != (cc, tuple(cp))]
+    last_err = None
+    for comp_name, std_flags, prep in attempts:
+        comp = [comp_name] + std_flags + ['-w', '-c', '-O0'] + comp0_base
+        r = subprocess.run(comp + _includes(prep) + [src, '-o', obj],
                            capture_output=True, text=True, errors='ignore')
+        last_err = r.stderr
         if r.returncode == 0 and os.path.isfile(obj):
-            PREPEND_CACHE[relpath] = PASCAL_BASE
-            _json.dump(PREPEND_CACHE, open(PREPEND_CACHE_FILE, 'w'))
+            if (comp_name, tuple(prep)) != (attempts[0][0], tuple(attempts[0][2])):
+                COMP_CACHE[relpath] = (comp_name, prep)
+                json.dump(COMP_CACHE, open(COMP_CACHE_FILE, 'w'))
             return obj, r.stderr
-    return None, r.stderr
+    return None, last_err
