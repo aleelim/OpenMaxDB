@@ -17,14 +17,22 @@ def obj_for(relpath):
     return cand if os.path.isfile(cand) else None
 
 def build_archives(spec, have_obj, extras):
+    """Archive per group. Kernel-only members (desc defines USE_KGS) are
+    excluded from client targets like dbmcli — pulling them drags in the
+    kernel global section (kgs) which only exists in the kernel build."""
     os.makedirs(ARCH, exist_ok=True)
-    archives, direct = [], []
+    archives, direct, skipped = [], [], []
     for g in spec['group_order']:
         objs = []
         for t in spec['groups'].get(g, []):
             o = have_obj.get(t)
-            if o:
-                objs.append(o)
+            if not o:
+                continue
+            info = spec['have'].get(t, {})
+            if g != 'direct' and any('USE_KGS' in d for d in info.get('defines', [])):
+                skipped.append(t)
+                continue
+            objs.append(o)
         if g == 'direct':
             direct = objs
             continue
@@ -41,6 +49,8 @@ def build_archives(spec, have_obj, extras):
             os.remove(a)
         subprocess.run(['ar', 'rcs', a] + extras, capture_output=True)
         archives.append(a)
+    if skipped:
+        print('kernel-only members excluded:', len(skipped))
     return direct, archives
 
 def link(direct, archives, syslibs):
@@ -118,6 +128,12 @@ def main():
             for cand in chase_candidates(sym):
                 rel = os.path.relpath(cand, descinc.SRC)
                 if rel in compiled_for_chase:
+                    tried += 1
+                    continue
+                # skip kernel-only modules (USE_KGS): their deps (kgs) only
+                # resolve inside the kernel target
+                _, dl = descinc.tu_inc_def(rel)
+                if any('USE_KGS' in d for d in dl):
                     tried += 1
                     continue
                 o, err = descinc.compile_tu(rel)

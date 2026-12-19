@@ -921,11 +921,23 @@ class ConcomCopy:
         else:
             raise PtocError('Invalid Concom expression: %s' % (parmstring,))
 class TokenBoundConcom:
+    def __init__ (self):
+        # OpenMaxDB fix: VPath calls openPart('code') before attachScanner,
+        # so concom lines seen during openPart must be buffered and replayed
+        self.pending = []
+        self.scanner = None
+
     def attachScanner (self, scanner):
         self.scanner = scanner
+        for line in self.pending:
+            self.scanner.concomLine.append (line)
+        self.pending = []
 
     def handleLine (self, line, stream):
-        self.scanner.concomLine.append (line)
+        if self.scanner:
+            self.scanner.concomLine.append (line)
+        else:
+            self.pending.append (line)
 
 # chapter convert tokens to string representations for C
 

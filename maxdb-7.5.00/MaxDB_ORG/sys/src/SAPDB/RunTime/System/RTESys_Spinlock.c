@@ -96,6 +96,23 @@ static SAPDB_Int4 LockLoopCount = MULTI_PROCESS_HOT_LOCK_LOOP_COUNT;
  *  METHODS                                                                  *
  *===========================================================================*/
 
+#if defined(LINUX) && defined(X86_64)
+/*OpenMaxDB: x86_64 spinlocks via gcc atomic builtins (the original
+  RTESys_Spinlock.s was not part of the open source drop).
+  Semantics: RTESys_CTestAndLock returns true if the lock WAS ALREADY set
+  (acquire failed), false on successful acquire - same as the .s versions. */
+bool RTESys_CTestAndLock( RTE_Lock * lock )
+{
+    /* true = lock was ALREADY set (acquire failed); LOCKED=1, UNLOCKED=0 */
+    return ! __sync_bool_compare_and_swap((SAPDB_Int4*)lock, 0, 1);
+}
+
+void RTESys_CUnlock( RTE_Lock * lock )
+{
+    __sync_lock_release((SAPDB_Int4*)lock);
+}
+#endif /* LINUX && X86_64*/
+
 /* If it would not be a routine, the compilers optimizer would have a chance to garble the coding... */
 #if defined(HPUX) && !defined(HP_IA64)
 /*HPUX && HP_IA64*/ void RTESys_CUnlock(RTE_Lock *lock_) 
