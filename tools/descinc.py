@@ -186,10 +186,12 @@ for f in sorted(os.listdir(DESC)):
                 DISABLED.add(bare)
                 continue
             if not pat.endswith(('.c', '.cpp')):
-                continue
+                # VDN 裸名行 (vak10 inc=...) 也收进 INC_MAP, 供翻译器注入 include
+                if not re.fullmatch(r'[vhgsp]?[a-z]{1,4}\d+', bare):
+                    continue
             if bare in INC_MAP:
                 continue
-            INC_MAP[bare] = ginc + ilist
+            INC_MAP[bare] = [x.lstrip('+') for x in ginc + ilist]
             DEF_MAP[bare] = gdef + defs
             if '*' in bare:
                 WILD.append((bare, INC_MAP[bare], DEF_MAP[bare]))

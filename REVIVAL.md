@@ -52,7 +52,19 @@ not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
   - SAP 串字面量实参 → 块级临时 `{ tsp00_C50 _strtmp0; _strtmp0.rawAssign("..."); sp26abort(_strtmp0, ...); }`（OldPascalString 无 char* 构造器，rawAssign 是唯一入口）
   - 下标表达式 `_fix_idx`：`[finish_part.sp1p_segm_offset + 1]` 内的成员也走 `_member`
   - 验证：`genvdnc.gen_c('vsp26')` → g++ -std=c++03 -fpermissive **0 错误**；nm 符号（c++filt）：s26find_part/s26packet_len/s26finish_part/s26next_segment/sp26init_segment 等 13 个，VAR 参数正确映射为 `&` 引用 / `*&` 指针
-- [ ] B5（续下）：**批量推广**——对 ~110 个 VDN 模块跑 gen_c + 编译，统计每类新错误模式；逐类修复直到收敛；然后接入 link_kernel.py（翻译产出的 .o 替换 chase 阶段的 .cod 直编）
+- [x] **B5 迭代 4（2026-12-20）**：批量推广探针 + 头链修复。**工具**：/tmp/opencode/batch_gen.py（批量 gen_c+编译，错误按模块归档 /tmp/opencode/batch_errors/）。**成果**：
+  - CASE 语句支持（switch+case+break；多标签逗号列表；ELSE/OTHERS→default）；CASE 子界标签 `lo..hi`→token 级折叠 `lo...hi`（GNU case range）——`_fold_ranges` 全局折叠 `'..'`（Pascal 中仅子界用途）
+  - `read_type`：子界类型声明 `v : lo..hi` → 基类型 Int4（参数+局部变量两处）
+  - **descinc INC_MAP 纳入 VDN 裸名行**（`vak10 inc=+gsp03,...` 此前被 `.c/.cpp` 过滤丢弃）；gen_c 按 inc= 注入类型头 include；extern 注入改到全部 include 之后（此前插在类型头前导致 tak/ggg 类型未声明级联， vak10 1852→993）
+  - **mfspl 生成头 C++ 兼容化**：genhdr/gsp00_2.h 的 tsp00_OldPascalString 加 `const char*` 构造器（C 头 `tsp00_C8 x="AK CACHE"` 初始化需要）；删除 `typedef struct X X;` 仅当 X 已是基础头 typedef-name（**不能全删**——大量合法前置 typedef，误删曾致 ggg00.h 崩溃，已按 shadow 源行级恢复 36 行+精删 1 行）。验证：t5/t7 全头链 0 错误
+  - 探针数字（v bd/ak 内核层）：vsp78 588→320、vak10 1852→833、vbd18 351→323、vbd61 183→176、vak261 214→209、vkb57 384→257
+- [ ] B5（续下）已知缺口（按探针证据）：
+  1. **TYPE 段未翻译**（vak10 的 tak10_used_blocks 等模块内类型缺失→172× not declared）——mfspl 产出 .typ 被 gen_c 丢弃；需 RECORD→struct、`(e1,e2)`→enum、`ARRAY[lo..hi] OF T`→C 数组（**注意 1-based 语义**：SAP ptoc 生成 C 数组+访问 [i-1]，现有生成代码未做偏移——数组语义是下一个大坑）
+  2. GOTO 标签（`999:;` → `L999:`）与 GOTO 语句
+  3. `IN` 集合测试（`sp6dfm_iso in modif` → `modif.includes(x)`）与集合运算 `s + [x]`→`s.addElement(x)`（语句级）
+  4. `^T` 指针类型声明（`table_ptr : ^tsp00_Ctable` → `tsp00_Ctable *table_ptr`）
+  5. char 比较字面量（`curr == "I"`——OldPascalString 无 == const char* 运算符）
+  6. 非 inline accessor（ACC 扫描只抓 inline `{ return }` 风格）
 
 ### 线 C：可运行验证（+1 个月）
 - [ ] 建实例 → dbmcli/sqlcli 走通 → CRUD → 崩溃重启不丢数据

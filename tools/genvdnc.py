@@ -121,6 +121,18 @@ def gen_c(name, base_includes=(), kernel=False):
         d, u, c = parts
         concat = d + '\n' + c
         cpp = vdnpas.translate_module(concat, mod)
+        # desc inc= 列表 → 类型头 include 注入 (tak/ggg 等类型来源)
+        try:
+            import descinc
+            incs, _defs = descinc.tu_inc_def(mod + '.cpp')
+        except Exception:
+            incs = []
+        if incs:
+            inc_lines = '\n'.join('#include "%s"'
+                                  % (x if x.endswith(('.h', '.hpp')) else x + '.h')
+                                  for x in incs)
+            cpp = cpp.replace('#include "gsp00.h"',
+                              '#include "gsp00.h"\n' + inc_lines, 1)
         cpp_path = os.path.join(OUT, mod + '.cpp')
         open(cpp_path, 'w').write(cpp)
         cpps.append(cpp_path)
@@ -133,8 +145,12 @@ def gen_c(name, base_includes=(), kernel=False):
     main_cpp = os.path.join(OUT, name + '.cpp')
     t = open(main_cpp, errors='ignore').read()
     if externs:
-        t = t.replace('#include "gsp00.h"', '#include "gsp00.h"\n' + '\n'.join(externs), 1)
-        open(main_cpp, 'w').write(t)
+        # extern 声明必须位于所有 include (含 inc= 注入的类型头) 之后,
+        # 否则签名里的 tak/ggg 类型未声明
+        lines = t.split('\n')
+        last_inc = max(i for i, l in enumerate(lines) if l.startswith('#include'))
+        lines[last_inc + 1:last_inc + 1] = [''] + externs
+        open(main_cpp, 'w').write('\n'.join(lines))
     return cpps, externs, log
 
 if __name__ == '__main__':

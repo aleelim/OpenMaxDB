@@ -150,7 +150,7 @@ class P:
             if depth == 0:
                 if k == 'id' and (v in self.EXPR_STOP_EXTRA or v in stops):
                     break
-                if k == 'sym' and v in (';', ',', ')') and stops:
+                if k == 'sym' and v in (';', ',', ')', ':') and stops:
                     if ')' in stops or ';' in stops or ',' in stops:
                         if v in (stops or ()):
                             break
@@ -348,7 +348,7 @@ class P:
         if v == 'CONST':
             self.skip_consts(); return
         if v == 'CASE':
-            raise NotImplementedError('CASE not yet supported')
+            self.st_case(stops); return
         # 赋值或调用
         self.assign_or_call(stops)
 
@@ -420,6 +420,79 @@ class P:
         self.accept('UNTIL')
         cond = self.expr(stops={';'} | set(stops))
         self.w(f'}} while (!({cond}));')
+
+    def _expr_str(self, text):
+        """独立字符串求值 (CASE 子界标签用)."""
+        q = P()
+        q.toks = tokenize(text)
+        q.pos = 0
+        return q.expr()
+
+    def _case_labels(self):
+        """收集 CASE 标签列表. 子界已在 token 层折叠为 'lo...hi' 单 token."""
+        labels = []
+        while True:
+            labels.append('case ' + self.expr(stops={',', ':'}) + ':')
+            if not self.accept(','):
+                break
+        return labels, self.tk()[1]
+
+    def read_type(self, p):
+        """读类型名; 子界 lo..hi → 基类型 (C 无子界, 用 Int4)."""
+        typ = p.tk()[1]
+        p.pos += 1
+        if p.tk()[1] == '..':
+            p.pos += 2  # 跳过 .. 和上界
+            typ = 'tsp00_Int4'
+        return typ
+
+    def _fold_ranges(self):
+        """X .. Y → 'X...Y' 单 token (CASE 子界; '..' 仅此用途)."""
+        toks, out, i = self.toks, [], 0
+        while i < len(toks):
+            if (i + 2 < len(toks) and toks[i][0] == 'id'
+                    and toks[i + 1][1] == '..' and toks[i + 2][0] == 'id'):
+                out.append(('id', toks[i][1] + '...' + toks[i + 2][1]))
+                i += 3
+            else:
+                out.append(toks[i])
+                i += 1
+        self.toks = out
+
+    def st_case(self, stops):
+        """CASE x OF l1,l2: stmt; ... ELSE stmt END → switch + case + break."""
+        self.pos += 1
+        e = self.expr(stops={'OF'})
+        self.accept('OF')
+        self.w('switch (' + e + ') {')
+        self.indent += 1
+        while True:
+            k, v = self.tk()
+            if k == 'eof' or v == 'END':
+                break
+            if v in ('ELSE', 'OTHERS'):
+                self.pos += 1
+                while True:
+                    self.statement({'END', ';'} | set(stops))
+                    self.w('break;')
+                    if self.tk()[1] == ';':
+                        self.pos += 1
+                        continue
+                    break
+                continue
+            labels, sep = self._case_labels()
+            if sep != ':':
+                break  # 语法异常, 防死循环
+            self.pos += 1
+            for lab in labels:
+                self.w(lab)
+            self.statement({';', 'END'} | set(stops))
+            self.w('break;')
+            if self.tk()[1] == ';':
+                self.pos += 1
+        self.indent -= 1
+        self.accept('END')
+        self.w('}')
 
     def st_with(self, stops):
         self.pos += 1
@@ -548,6 +621,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
     """mfspl .cod (CONST/PROCEDURE sections) → C++ text."""
     p = P(type_sizes)
     p.toks = tokenize(text)
+    p._fold_ranges()
     p.pos = 0
     consts, funcs, forwards = {}, [], []
     while p.pos < len(p.toks):
@@ -589,7 +663,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                         nxt = p.tk(1)[1]
                         if nxt == ':':
                             cur_names.append(v); p.pos += 2
-                            typ = p.tk()[1]; p.pos += 1
+                            typ = p.read_type(p)
                             for cn in cur_names:
                                 if cur_var:
                                     params.append(f'{typ} &{cn}')
@@ -624,7 +698,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                         nxt = p.tk(1)[1]
                         if nxt == ':':
                             cur_names.append(v); p.pos += 2
-                            typ = p.tk()[1]; p.pos += 1
+                            typ = p.read_type(p)
                             for cn in cur_names:
                                 locals_.append(f'{typ} {cn}')
                                 p.var_types[0][cn] = typ
