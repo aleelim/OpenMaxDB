@@ -136,16 +136,14 @@ def _is_ptr(t):
             or tl.endswith('pointer') or tl.endswith('_p'))
 
 def _deref_class(t):
-    """指针类型 → 所指类 (typedef 目标优先, X_ptr→X 惯例兜底)."""
+    """指针类型 → 所指类 (typedef 目标优先). 剥不出已知类则原样返回."""
     mem = _load_sap_members()
-    tt = mem[8]
+    tt, ft = mem[8], mem[7]
     t = _norm_type(t).rstrip('*').strip()
     if t in tt:
         return tt[t]
-    if t.lower().endswith('_ptr'):
-        base = t[:-4]
-        if base in tt:
-            return tt[base]
+    base = re.sub(r'_ptr$', '', t, flags=re.I)
+    if base != t and (base in ft or base in tt):
         return base
     return t
 
