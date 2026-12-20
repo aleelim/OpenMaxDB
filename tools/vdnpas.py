@@ -447,7 +447,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
     p = P(type_sizes)
     p.toks = tokenize(text)
     p.pos = 0
-    consts, funcs = {}, []
+    consts, funcs, forwards = {}, [], []
     while p.pos < len(p.toks):
         k, v = p.tk()
         if v == 'CONST':
@@ -499,6 +499,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                 p.accept(')')
             while p.accept(';'):
                 pass
+            is_forward = False
             if p.accept('VAR'):
                 cur_names = []
                 while True:
@@ -523,13 +524,19 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                             p.pos += 1
                         continue
                     p.pos += 1
-            p.expect('BEGIN')
+            params_s = ', '.join(params) if params else 'void'
+            if not p.accept('BEGIN'):
+                is_forward = True  # 无体声明 (.def 前向声明)
+            if is_forward:
+                forwards.append((fname, params_s))
+                p.out = []
+                p.indent = 0
+                continue
             p.out = []
             p.indent = 1
             p.block({'END'})
             body = '\n'.join(p.out)
             p.accept('END')
-            params_s = ', '.join(params) if params else 'void'
             funcs.append((fname, params_s, locals_, body))
             # 重置作用域
             p.var_types = [{}]
@@ -546,8 +553,14 @@ def translate_module(text, name, type_sizes=None, kernel=False):
         break
     for cn, cv in consts.items():
         out.append(f'#define {cn} {cv}' if not cv.startswith('"') else f'#define {cn} {cv}')
+    seen_names = set()
     for fname, params_s, locals_, body in funcs:
         out.append(f'static void {fname}({params_s});')
+        seen_names.add(fname)
+    for fname, params_s in forwards:
+        if fname not in seen_names:
+            out.append(f'static void {fname}({params_s});')
+            seen_names.add(fname)
     for fname, params_s, locals_, body in funcs:
         out.append(f'static void {fname}({params_s}) {{')
         for l in locals_:
