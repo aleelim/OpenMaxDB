@@ -29,7 +29,8 @@ def _load_sap_members():
         return _SAP_MEMBERS
     import glob, os
     acc, flds, enumc = set(), set(), set()
-    defines = set()
+    defines = {}
+    defines_str = {}
     typedefs = set()
     class_map = {}
     acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
@@ -49,7 +50,7 @@ def _load_sap_members():
         # per-class 成员映射 (WITH 嵌套时按字段归属选宿主)
         for m in re.finditer(r'(?:typedef\s+)?(?:struct|class)\s+(\w+)[^;{()]*\{', txt):
             cname = m.group(1)
-            i, depth, members, line = m.end() - 1, 0, set(), []
+            i, depth, members, lbuf = m.end() - 1, 0, set(), []
             while i < len(txt):
                 c = txt[i]
                 if c == '{':
@@ -59,7 +60,7 @@ def _load_sap_members():
                     if depth == 0:
                         break
                 if c == '\n' and depth >= 1:
-                    seg = ''.join(line).strip()
+                    seg = ''.join(lbuf).strip()
                     lm = re.search(r'(\w+)\s*\(\s*\)\s*(?:const\s*)?\{$', seg)
                     if lm:
                         members.add(lm.group(1))
@@ -67,9 +68,9 @@ def _load_sap_members():
                         lm = re.search(r'(\w+)\s*;\s*$', seg)
                         if lm and '(' not in seg.split(lm.group(1))[-1]:
                             members.add(lm.group(1))
-                    line = []
+                    lbuf = []
                 elif depth >= 1:
-                    line.append(c)
+                    lbuf.append(c)
                 i += 1
             if members:
                 class_map.setdefault(cname, set()).update(members)
@@ -81,13 +82,17 @@ def _load_sap_members():
                 m = enum_re.match(line)
                 if m:
                     enumc.add(m.group(1))
+            m = re.match(r'^\s*#define\s+(\w+)\s+(".*")\s*$', line)
+            if m:
+                defines_str[m.group(1)] = m.group(2)
+                continue
             m = def_re.match(line)
             if m:
-                defines.add(m.group(1))
+                defines[m.group(1)] = line
             m = re.match(r'^\s*typedef\s+[\w:<>,\s]+?\s(\w+)\s*;', line)
             if m:
                 typedefs.add(m.group(1))
-    _SAP_MEMBERS = (acc, flds, enumc, defines, class_map, typedefs)
+    _SAP_MEMBERS = (acc, flds, enumc, defines_str, class_map, typedefs, defines)
     return _SAP_MEMBERS
 
 def _member(name):
@@ -272,6 +277,37 @@ class P:
             else:
                 parts.append(v)
             self.pos += 1
+        return self._str_compare(parts)
+
+    def _str_compare(self, parts):
+        """SAP 串与字面量比较 → rawEqual/rawCompare (== != < > <= >=)."""
+        CMP = {'==', '!=', '<', '>', '<=', '>='}
+        for _ in range(6):
+            for i, op in enumerate(parts):
+                if op in CMP and 0 < i < len(parts) - 1 \
+                        and (re.match(r'^".*"$', parts[i + 1])
+                             or parts[i + 1] in _load_sap_members()[3]):
+                    lhs = parts[i - 1]
+                    call = ('(%s).rawEqual(%s)' % (lhs, parts[i + 1])
+                            if op == '==' else
+                            '(%s).rawCompare(%s) %s 0' % (lhs, parts[i + 1], op))
+                    parts[i - 1:i + 2] = [call]
+                    break
+                if op in CMP and 0 < i < len(parts) - 1 \
+                        and (re.match(r'^".*"$', parts[i - 1])
+                             or parts[i - 1] in _load_sap_members()[3]):
+                    rhs2 = parts[i + 1]
+                    call = ('(%s).rawEqual(%s)' % (rhs2, parts[i - 1])
+                            if op == '==' else
+                            '(%s).rawCompare(%s) %s 0' % (rhs2, parts[i - 1],
+                                                          {'<' : '>',
+                                                           '>' : '<',
+                                                           '<=': '>=',
+                                                           '>=': '<='}.get(op, op)))
+                    parts[i - 1:i + 2] = [call]
+                    break
+            else:
+                break
         return ' '.join(p for p in parts if p)
 
     def _fix_idx(self, toks):
@@ -297,12 +333,13 @@ class P:
                 ptr = scope[v]
                 is_local = True
                 break
-        base = v
+        base = self._rename(v) if is_local else v
         nxt = self.toks[i + 1][1] if i + 1 < len(self.toks) else None
         if not is_local and v != 'sizeof':
-            _, _, enumc, defines, class_map, typedefs = _load_sap_members()
+            _, _, enumc, defines_str, class_map, typedefs, defines = _load_sap_members()
+            all_defines = defines_str.keys() | defines.keys()
             if v.lower() in ('true', 'false', 'nil') or v in self.consts \
-                    or v in enumc or v in defines or v in typedefs \
+                    or v in enumc or v in all_defines or v in typedefs \
                     or v in class_map or nxt == '(':
                 base = v  # 字面量/常量/枚举值/过程调用: 不加 WITH 前缀
             else:
@@ -571,6 +608,14 @@ class P:
             typ = 'tsp00_Int4'
         return typ
 
+    _CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short',
+               'signed', 'unsigned', 'void', 'union', 'enum', 'new', 'delete',
+               'operator', 'template', 'class', 'struct', 'const', 'static'}
+
+    def _rename(self, v):
+        """C++ 保留字变量名 → v_p (声明与引用统一)."""
+        return v + '_p' if v in self._CPP_KW else v
+
     def _fold_ranges(self):
         """X .. Y → 'X...Y' 单 token (CASE 子界; '..' 仅此用途)."""
         toks, out, i = self.toks, [], 0
@@ -717,6 +762,15 @@ class P:
             elems = [e.strip() for e in m.group(3).split(',') if e.strip()]
             op = '.addElement(' if m.group(2) == '+' else '.delElement('
             return lhs + ''.join(op + e + ')' for e in elems)
+        rhs_b = rhs.strip()
+        macro_val = _load_sap_members()[3].get(rhs_b) if re.fullmatch(r'\w+', rhs_b) else None
+        if macro_val is not None:
+            n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', macro_val[1:-1]))
+            return f'memcpy({lhs}, {rhs_b}, {n})'
+        m_str = re.fullmatch(r'("(?:[^"\\]|\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.)+")', rhs.strip())
+        if m_str:
+            n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', m_str.group(1)[1:-1]))
+            return f'memcpy({lhs}, {rhs}, {n})'
         if re.fullmatch(r'\[\s*.*?\s*\]', rhs.strip()):
             elems = [e.strip() for e in rhs.strip()[1:-1].split(',') if e.strip()]
             return lhs + '.clear()' + ''.join(f'.addElement({e})' for e in elems)
@@ -804,12 +858,13 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                             cur_names.append(v); p.pos += 2
                             typ = p.read_type(p)
                             for cn in cur_names:
+                                cn = p._rename(cn)
                                 if cur_var:
                                     params.append(f'{typ} &{cn}')
                                 else:
                                     params.append(f'{typ} {cn}')
                                 p.var_types[0][cn] = typ
-                                p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}') and not typ.rstrip().endswith('}')
+                                p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
                                 sig_types.append(typ)
                             cur_names, cur_var = [], False
                         elif nxt == ',':
@@ -839,9 +894,10 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                             cur_names.append(v); p.pos += 2
                             typ = p.read_type(p)
                             for cn in cur_names:
+                                cn = p._rename(cn)
                                 locals_.append(f'{typ} {cn}')
                                 p.var_types[0][cn] = typ
-                                p.var_ptr[0][cn] = 'ptr' in typ.lower()
+                                p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
                             cur_names = []
                         elif nxt == ',':
                             cur_names.append(v); p.pos += 2

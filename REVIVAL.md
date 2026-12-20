@@ -58,7 +58,8 @@ not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
   - **descinc INC_MAP 纳入 VDN 裸名行**（`vak10 inc=+gsp03,...` 此前被 `.c/.cpp` 过滤丢弃）；gen_c 按 inc= 注入类型头 include；extern 注入改到全部 include 之后（此前插在类型头前导致 tak/ggg 类型未声明级联， vak10 1852→993）
   - **mfspl 生成头 C++ 兼容化**：genhdr/gsp00_2.h 的 tsp00_OldPascalString 加 `const char*` 构造器（C 头 `tsp00_C8 x="AK CACHE"` 初始化需要）；删除 `typedef struct X X;` 仅当 X 已是基础头 typedef-name（**不能全删**——大量合法前置 typedef，误删曾致 ggg00.h 崩溃，已按 shadow 源行级恢复 36 行+精删 1 行）。验证：t5/t7 全头链 0 错误
   - **迭代 5（同日）**：`x in [a,b]`→`==` 链（ptoc 同构）、`x in s`→includes、集合运算 `s+[x]`→addElement、per-class 成员映射（WITH 嵌套按字段归属选宿主，行级扫描 accessor+字段）、匿名变体记录→union（含参数处 ptr 误判修正）、`ord()`→`(int)`、**多对象 WITH**（`WITH a, b DO`）、typedef/类型名豁免 WITH 前缀、**desc 全局 inc 行兜底**（`* inc=gsp00,ggg00,gbd00`——无 desc 条目模块按所在目录 .com 全局行取 include，vbd18 302→116）
-  - 探针数字（bd/ak 内核层）：vak10 1852→735、vsp78 588→284、vbd18 351→116、vbd61 183→165、vak261 214→209、vkb57 384→247
+  - **迭代 6（同日）**：字符串宏赋值（`x = cak_ereskey`→memcpy 宏值字节长）、字符串比较→rawEqual/rawCompare、`.use` VAR 段→`extern` 全局变量、C++ 保留字参数改名（`int`→`int_p`，pascal_params_to_c 同步）。**关键修复**：`_load_sap_members` 元组缺普通宏 defines——chain 的宏豁免只查了字符串宏（3311 条），普通宏（NIL_PAGE_NO_GG00 等 15607 条）全漏 → WITH 把宏名当前缀字段（`curr_trans->NIL_PAGE_NO_GG00()`）。7 元组 + 豁免并集后大降
+  - 探针数字（bd/ak 内核层）：vak10 1852→**697**、vbd30 388→**385**、vbd18 351→**122**、vsp78 588→**297**、vbd61 183→165、vak261 214→209、vkb57 384→247
 - [ ] B5（续下）已知缺口（按探针证据）：
   0. **解析失步**：生成的 .cpp 里有原始 Pascal 直出（vak10.cpp 的 case 分支区出现 `cak_ctriggerparsinfo ] THEN ... PROCEDURE a10mark_release ( VAR acv ...`）——parser 在某语句处失去同步后把 token 原样输出，污染后续（"expected ';' before 'p'" / duplicate label 'p' 类错误的来源）。**优先排查**：statement 解析的 stops 传递与失步点定位
   0b. **ptoc00 只翻译了 .typ 前半**：genhdr/vak10.h 缺 tak10_used_blocks（`ARRAY[1..10000] OF RECORD` 翻译失败/跳过）——模块内 TYPE 段需 vdnpas 自己支持（mfspl 的 .def/.cod 不含 TYPE；genheader.py 的 mfcod→typ→ptoc00 链对复杂类型不完整）

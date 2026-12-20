@@ -89,6 +89,10 @@ def collect(name, acc, depth=0, vars_extra=None):
     for dep in use_modules(u):
         collect(dep, acc, depth + 1, vars_extra)
 
+_CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short',
+           'signed', 'unsigned', 'void', 'union', 'enum', 'new', 'delete',
+           'operator', 'template', 'class', 'struct', 'const', 'static'}
+
 def pascal_params_to_c(params_text):
     """'val : tsp00_Int4; VAR dest : tsp00_C4' → 'tsp00_Int4 val, tsp00_C4 &dest'"""
     out = []
@@ -100,6 +104,8 @@ def pascal_params_to_c(params_text):
         if m:
             is_var = bool(m.group(1))
             pname = m.group(2)
+            if pname in _CPP_KW:
+                pname += '_p'
             ptype = m.group(3).strip()
             if is_var:
                 out.append(f'{ptype} &{pname}')
@@ -158,6 +164,14 @@ def gen_c(name, base_includes=(), kernel=False):
                 params = m.group(3) or ''
                 params_c = pascal_params_to_c(params)
                 externs.append(f'void {fname}({params_c});')
+            # .use VAR 段 → 外部全局变量声明
+            for seg in re.split(r'-{5,}|PROCEDURE', u):
+                iv = seg.find('VAR')
+                if iv < 0:
+                    continue
+                varseg = seg[iv:]
+                for em in re.finditer(r'(\w+)\s*:\s*([\w<>,\s]+?)\s*;', varseg):
+                    externs.append('extern %s %s;' % (em.group(2).strip(), em.group(1)))
     main_cpp = os.path.join(OUT, name + '.cpp')
     t = open(main_cpp, errors='ignore').read()
     if externs:
