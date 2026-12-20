@@ -458,6 +458,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
         if v in ('PROCEDURE', 'FUNCTION'):
             p.pos += 1
             fname = p.tk()[1]; p.pos += 1
+            ret_type = 'void'
             params, locals_ = [], []
             if p.accept('('):
                 cur_names, cur_var = [], False
@@ -518,20 +519,31 @@ def translate_module(text, name, type_sizes=None, kernel=False):
             if not p.accept('BEGIN'):
                 is_forward = True  # 无体声明 (.def 前向声明)
             if is_forward:
-                forwards.append((fname, params_s))
+                forwards.append((fname, params_s, ret_type))
                 p.out = []
                 p.indent = 0
                 continue
             p.out = []
             p.indent = 1
+            result_var = None
+            if ret_type != 'void':
+                result_var = fname + '_result'
+                locals_.insert(0, f'{ret_type} {result_var}')
+                p.var_types[0][fname] = ret_type
+                p.var_ptr[0][fname] = False
+            p.func_result = (fname, result_var) if result_var else None
             p.block({'END'})
             body = '\n'.join(p.out)
             p.accept('END')
-            funcs.append((fname, params_s, locals_, body))
+            p.func_result = None
+            if result_var:
+                body += f'\n  return {result_var};'
+            funcs.append((fname, params_s, locals_, body, ret_type, result_var))
             # 重置作用域
             p.var_types = [{}]
             p.var_ptr = [{}]
             p.with_stack = []
+            p.func_result = None
             continue
         p.pos += 1
     # ---- C 发射 ----
@@ -544,15 +556,15 @@ def translate_module(text, name, type_sizes=None, kernel=False):
     for cn, cv in consts.items():
         out.append(f'#define {cn} {cv}' if not cv.startswith('"') else f'#define {cn} {cv}')
     seen_names = set()
-    for fname, params_s, locals_, body in funcs:
-        out.append(f'static void {fname}({params_s});')
+    for fname, params_s, locals_, body, ret_type, result_var in funcs:
+        out.append(f'static {ret_type} {fname}({params_s});')
         seen_names.add(fname)
-    for fname, params_s in forwards:
+    for fname, params_s, ret_type in forwards:
         if fname not in seen_names:
-            out.append(f'static void {fname}({params_s});')
+            out.append(f'static {ret_type} {fname}({params_s});')
             seen_names.add(fname)
-    for fname, params_s, locals_, body in funcs:
-        out.append(f'static void {fname}({params_s}) {{')
+    for fname, params_s, locals_, body, ret_type, result_var in funcs:
+        out.append(f'static {ret_type} {fname}({params_s}) {{')
         for l in locals_:
             out.append('  ' + l + ';')
         out.append(body)
