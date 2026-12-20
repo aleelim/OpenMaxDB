@@ -42,7 +42,17 @@ not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
 - [x] **B4 主体完成（2026-12-18）**：**171/269 desc TUs 编译干净（现存文件 86%）**。修复链：25 个 Debian dpatch 实际是构建期补丁（dpkg-source 不含）→ 全部应用；ptoc00 前向声明机制修复（类型注册移到 emit 后）；-J 提取专用 include 选项断开循环；concom not-in 支持；剩余 ~9 个真实尾部问题
 - [x] **B4 尾部完成（2026-12-18）**：在册 TU 173/173 语法干净，0 错误。决策与修复：① 18+2 个 liveCache/CppSQL Windows COM 接口文件维持排除（无使用场景、依赖 IDL 链、COM 绑定，REVIVAL.md §3 已定）；② RegUpd_Main 排除（依赖被砍 wd 模块的生成头 sapdbwa_define.h）；③ vak001.h 非法重复 typedef 修复（现代 C++，权威类型在 vsp001.h 数组 typedef）；④ 4 个 TU 补 pascal 基础头显式 include（ggg00/ggg04/gak00/gkb00/vsp001，替代 vmake 的 desc 隐式顺序）；⑤ 构建期占位符用影子 include 目录模拟 setbuildinfo.pl；⑥ 编译剖面补 `-DSAPDB_FAST`（55 个文件引用变体宏，补齐后 Kernel_Version 的缺陷代码不再触发）
 - [x] **B5 里程碑 1（2026-12-18）**：`tools/realcompile.py` 真编译驱动（-c -O0）；SAPDB 现代 C++ 层 **173/173 TU 全部产出 x86-64 ELF .o**（13MB），一次通过、零新错误。范围提醒：当前只覆盖 desc/SAPDB/*.com（现代层）；旧内核层（desc 根目录 *.com/*.lib/*.lnk + 两字母目录）尚未纳入，是 desc→CMake 迁移与链接阶段的主体
-- [ ] B5（续）：**语义层迭代 3（2026-12-20）**：.use extern 修复 ✅（无参过程正则 + pascal_params_to_c 转换——sqlabort 等外部声明生效）。61→60 错误。**剩余 60 个 = SAP 类系统深层语义**：① SAP 串类（tsp00_OldPascalString 无 char* 构造器——rawAssign 临时对象模式需调用点类型传播）② 访问器重载+int（sp1p_buf_len() + 1 的重载解析）③ sp1_header()/sp1h_no_of_segm() 链式访问器（tsp1_packet_ptr 的 typedef 解析——tsp1_packet 类的 sp1_header 访问器链）④ @X[i] 指针赋值的类型转换（char* → tsp1_segment_ptr 需显式 cast）。**工具状态**：vdnpas.py（递归下降 ✓ 访问器 ✓ WITH 展开 ✓ 函数返回类型 ✓）、genvdnc.py（重写干净版：collect/translate_module/pascal_params_to_c/externs ✓）。**下个会话**：④ 指针 cast（机械）→ ③② SAP 类语义（需读 vsp001.h 的类定义）→ ① rawAssign 模式
+- [x] B5（续）：**语义层迭代 3（2026-12-20）**：.use extern 修复 ✅（无参过程正则 + pascal_params_to_c 转换——sqlabort 等外部声明生效）。61→60 错误。**剩余 60 个 = SAP 类系统深层语义**：① SAP 串类（tsp00_OldPascalString 无 char* 构造器——rawAssign 临时对象模式需调用点类型传播）② 访问器重载+int（sp1p_buf_len() + 1 的重载解析）③ sp1_header()/sp1h_no_of_segm() 链式访问器（tsp1_packet_ptr 的 typedef 解析——tsp1_packet 类的 sp1_header 访问器链）④ @X[i] 指针赋值的类型转换（char* → tsp1_segment_ptr 需显式 cast）。**工具状态**：vdnpas.py（递归下降 ✓ 访问器 ✓ WITH 展开 ✓ 函数返回类型 ✓）、genvdnc.py（重写干净版：collect/translate_module/pascal_params_to_c/externs ✓）。**下个会话**：④ 指针 cast（机械）→ ③② SAP 类语义（需读 vsp001.h 的类定义）→ ① rawAssign 模式
+- [x] **B5 里程碑 2（2026-12-20）：vsp26.cpp 全量编译通过（104→0 错误），13 个 s26*/sp26* 符号全部产出**。关键机制（vdnpas.py）：
+  - `_load_sap_members()`：扫描 cc_shadow/sp/*.h + src/*/*.h，一次性收集四类集合（懒加载）：ACC（inline accessor `name() { return ... }`）、FIELDS（数据成员声明）、ENUMC（枚举值）、DEFINES（头文件对象宏）。同一名字既在 FIELDS 又在 ACC 时 ACC 优先（SAP variant 惯例：底层字段名=访问器名）
+  - `_member(name)`：链式成员名统一出口——ACC 命中→补 `()`，纯字段（如 tsp1_packet::sp1_header、tsp1_packet_header::sp1h_no_of_segm）→裸访问
+  - WITH 前缀豁免规则：关键字字面量（true/false/nil）、模块 CONST、枚举值、头文件宏、后跟 `(` 的调用名都不加前缀（`segm.false()` / `last_segm->sp26abort()(...)` / `segm.0()` 三类污染全部消除）
+  - `assign_text`：集合字面量 `[a,b]` → `.clear().addElement(...)`（tsp00_SmallSet API）；常量赋值 → `memcpy(lhs, const, 字节数)`；指针 cast 仅限裸名 LHS（链式 LHS 不再误包 `(tsp1_part_ptr)(...)`）
+  - 函数名赋值 → `fname_result = rhs`（复用既有 result 机制）；FUNCTION 内 `s26packet_len := len` 正确变返回值赋值
+  - SAP 串字面量实参 → 块级临时 `{ tsp00_C50 _strtmp0; _strtmp0.rawAssign("..."); sp26abort(_strtmp0, ...); }`（OldPascalString 无 char* 构造器，rawAssign 是唯一入口）
+  - 下标表达式 `_fix_idx`：`[finish_part.sp1p_segm_offset + 1]` 内的成员也走 `_member`
+  - 验证：`genvdnc.gen_c('vsp26')` → g++ -std=c++03 -fpermissive **0 错误**；nm 符号（c++filt）：s26find_part/s26packet_len/s26finish_part/s26next_segment/sp26init_segment 等 13 个，VAR 参数正确映射为 `&` 引用 / `*&` 指针
+- [ ] B5（续下）：**批量推广**——对 ~110 个 VDN 模块跑 gen_c + 编译，统计每类新错误模式；逐类修复直到收敛；然后接入 link_kernel.py（翻译产出的 .o 替换 chase 阶段的 .cod 直编）
 
 ### 线 C：可运行验证（+1 个月）
 - [ ] 建实例 → dbmcli/sqlcli 走通 → CRUD → 崩溃重启不丢数据

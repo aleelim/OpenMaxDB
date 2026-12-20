@@ -20,6 +20,51 @@ TOKEN_RE = re.compile(r'''
   | (?P<sym>:=|<=|>=|<>|\.\.|[-+*/=<>()\[\],;:^@&.])
 ''', re.X | re.S)
 
+_SAP_MEMBERS = None
+
+def _load_sap_members():
+    """扫描头文件: ACC=inline accessor, FIELDS=数据成员, ENUMC=枚举值."""
+    global _SAP_MEMBERS
+    if _SAP_MEMBERS is not None:
+        return _SAP_MEMBERS
+    import glob, os
+    acc, flds, enumc = set(), set(), set()
+    defines = set()
+    acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
+    fld_re = re.compile(r'^\s*[\w:<>,\s&*]+?\s(\w+)\s*;\s*$')
+    enum_re = re.compile(r'^\s*(\w+)\s*,\s*$')
+    def_re = re.compile(r'^\s*#define\s+(\w+)\s*[^\s(]')
+    pats = glob.glob('/tmp/opencode/cc_shadow/sp/*.h')
+    pats += glob.glob('/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/*/*.h')
+    for f in pats:
+        try:
+            txt = open(f, errors='ignore').read()
+        except OSError:
+            continue
+        if '()  { return' in txt or '() { return' in txt:
+            for m in acc_re.finditer(txt):
+                acc.add(m.group(1))
+        for line in txt.splitlines():
+            if '(' not in line:
+                m = fld_re.match(line)
+                if m:
+                    flds.add(m.group(1))
+                m = enum_re.match(line)
+                if m:
+                    enumc.add(m.group(1))
+            m = def_re.match(line)
+            if m:
+                defines.add(m.group(1))
+    _SAP_MEMBERS = (acc, flds, enumc, defines)
+    return _SAP_MEMBERS
+
+def _member(name):
+    """链式成员名: 已知数据字段不加 (), 其余 (accessor/未知) 加 ()."""
+    acc, flds = _load_sap_members()[0], _load_sap_members()[1]
+    if name in flds and name not in acc:
+        return name
+    return name + '()'
+
 def tokenize(text):
     toks, i, n = [], 0, len(text)
     while i < n:
@@ -42,6 +87,10 @@ class P:
         self.out = []
         self.indent = 0
         self.with_stack = []       # (prefix, is_ptr)
+        self.consts = {}           # 常量名 -> C 字面量
+        self.const_sizes = {}      # 常量名 -> 字节数
+        self.proc_sigs = {}        # 过程名 -> [参数类型]
+        self.last_arg_vals = []
         self.var_types = [{}]      # name → type
         self.var_ptr = [{}]        # name → bool (pointer semantics)
         self.pos = 0
@@ -153,6 +202,19 @@ class P:
             self.pos += 1
         return ' '.join(p for p in parts if p)
 
+    def _fix_idx(self, toks):
+        """下标表达式内: '.' 后的成员名走 _member (accessor 补 ())."""
+        out, i = [], 0
+        while i < len(toks):
+            v = toks[i]
+            if v == '.' and i + 1 < len(toks):
+                out.append('.' + _member(toks[i + 1]))
+                i += 2
+            else:
+                out.append(v)
+                i += 1
+        return ' '.join(out)
+
     def chain(self, i, as_prefix=False):
         """Identifier + suffix chain (.field()/^[idx]) → C. Returns (text, next)."""
         k, v = self.toks[i]
@@ -164,11 +226,17 @@ class P:
                 is_local = True
                 break
         base = v
+        nxt = self.toks[i + 1][1] if i + 1 < len(self.toks) else None
         if not is_local and v != 'sizeof':
-            for prefix, is_ptr in reversed(self.with_stack):
-                base = prefix + ('->' if is_ptr else '.') + v + '()'
-                ptr = is_ptr
-                break
+            _, _, enumc, defines = _load_sap_members()
+            if v.lower() in ('true', 'false', 'nil') or v in self.consts \
+                    or v in enumc or v in defines or nxt == '(':
+                base = v  # 字面量/常量/枚举值/过程调用: 不加 WITH 前缀
+            else:
+                for prefix, is_ptr in reversed(self.with_stack):
+                    base = prefix + ('->' if is_ptr else '.') + _member(v)
+                    ptr = is_ptr
+                    break
         j = i + 1
         out = [base]
         while j < len(self.toks):
@@ -176,7 +244,7 @@ class P:
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
                 out.append('->' if ptr else '.')
-                out.append(fld + '()')
+                out.append(_member(fld))
                 ptr = False
                 j += 2
             elif k2 == 'sym' and v2 == '^':
@@ -186,7 +254,7 @@ class P:
                     ptr = True
                     j += 2
                     fld = self.toks[j][1]
-                    out.append(fld + '()')
+                    out.append(_member(fld))
                     ptr = False
                     j += 1
                 elif as_prefix and nxt in ('DO', ';', 'END'):
@@ -206,7 +274,7 @@ class P:
                     if depth:
                         idx.append(v3 if k3 != 'id' else v3)
                     j += 1
-                out.append('[' + ' '.join(idx) + ']')
+                out.append('[' + self._fix_idx(idx) + ']')
                 ptr = False
             else:
                 break
@@ -379,11 +447,31 @@ class P:
         if v == ':=':
             self.pos += 1
             rhs = self.expr(stops={';'} | set(stops))
+            fr = self.func_result
+            if fr and fr[0] == txt:
+                self.w(f'{fr[1]} = {rhs};')  # FUNCTION 名赋值 = 返回值
+                return
             self.w(self.assign_text(txt, rhs) + ';')
             return
         # 调用语句: 链 + 可选括号参数
         if self.tk()[0] == 'sym' and self.tk()[1] == '(':
             args, self.pos = self.call_args(self.pos, stops)
+            vals = self.last_arg_vals
+            callee = txt.split()[0].split('.')[0].split('->')[0]
+            sig = self.proc_sigs.get(callee)
+            if sig and any(re.fullmatch(r'".*"', a) for a in vals):
+                tmps, nv = [], []
+                for vi, av in enumerate(vals):
+                    t = sig[vi] if vi < len(sig) else ''
+                    if re.fullmatch(r'".*"', av) and re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', t):
+                        tn = '_strtmp%d' % len(tmps)
+                        tmps.append(f'{t} {tn}; {tn}.rawAssign({av})')
+                        nv.append(tn)
+                    else:
+                        nv.append(av)
+                self.w('{ ' + '; '.join(tmps) + '; '
+                       + txt + '(' + ', '.join(nv) + ')' + '; }')
+                return
             txt = txt + '(' + args + ')'
         self.w(txt + ';')
 
@@ -391,6 +479,7 @@ class P:
         """i at '('. Returns (args_c_text, next_pos past ')')."""
         self.pos = i + 1
         parts, depth = [], 1
+        self.last_arg_vals = []
         while True:
             k, v = self.tk()
             if k == 'eof':
@@ -411,20 +500,45 @@ class P:
                 continue
             e = self.expr(stops={',', ')'} | set(stops))
             parts.append(e)
+            self.last_arg_vals.append(e)
         return ' '.join(p for p in parts if p), self.pos
 
     def assign_text(self, lhs, rhs):
-        """赋值: 字符数组/记录 → memcpy; 标量 → =."""
+        """赋值: 字符数组/记录 → memcpy; 指针类型裸名 LHS → 显式 cast; 标量 → =."""
+        if re.fullmatch(r'\[\s*.*?\s*\]', rhs.strip()):
+            elems = [e.strip() for e in rhs.strip()[1:-1].split(',') if e.strip()]
+            return lhs + '.clear()' + ''.join(f'.addElement({e})' for e in elems)
         tsz = self.type_size_of(lhs)
         if tsz:
             return f'memcpy({lhs}, {rhs}, {tsz})'
+        if re.fullmatch(r'\w+', rhs) and rhs in self.const_sizes:
+            return f'memcpy({lhs}, {rhs}, {self.const_sizes[rhs]})'
+        ltype = self.type_of(lhs)
+        if ltype and 'ptr' in ltype.lower() and re.fullmatch(r'\w+', lhs):
+            # 指针类型赋值: 显式 cast (仅裸名 LHS, 链式赋值不 cast)
+            return f'{lhs} = ({ltype})({rhs})'
         return f'{lhs} = {rhs}'
+
+    def type_of(self, lhs):
+        base = lhs.split('.')[0].split('->')[0].split('[')[0].strip()
+        for scope in reversed(self.var_types):
+            if base in scope:
+                return scope[base]
+        return None
+        """从 var_types 取 LHS 的类型 (裸名或链首)."""
+        base = lhs.split('.')[0].split('->')[0].split('[')[0].strip()
+        for scope in reversed(self.var_types):
+            if base in scope:
+                return scope[base]
+        return None
 
     def type_size_of(self, lhs):
         """从 LHS 的类型名推导字节数 (SAP 命名: tsp00_C8→8, tsp_c2→2)."""
-        # 取 lhs 的已知类型
-        for scope in reversed(self.var_types):
-            pass
+        ltype = self.type_of(lhs)
+        if ltype:
+            m = re.search(r'_C(\d+)\b', ltype) or re.search(r'_c(\d+)\b', ltype)
+            if m:
+                return m.group(1)
         m = re.search(r'_C(\d+)\b', lhs) or re.search(r'_c(\d+)\b', lhs)
         if m:
             return m.group(1)
@@ -450,6 +564,9 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                         val = p.expr(stops={';'})
                         val = val.replace('~', '\\000')
                         consts[cname] = val
+                        p.consts[cname] = val
+                        if val.startswith('"'):
+                            p.const_sizes[cname] = len(val.replace('\\\\000', 'X'))
                     continue
                 p.pos += 1
             continue
@@ -457,7 +574,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
             p.pos += 1
             fname = p.tk()[1]; p.pos += 1
             ret_type = 'void'
-            params, locals_ = [], []
+            params, locals_, sig_types = [], [], []
             if p.accept('('):
                 cur_names, cur_var = [], False
                 while True:
@@ -478,6 +595,9 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                                     params.append(f'{typ} &{cn}')
                                 else:
                                     params.append(f'{typ} {cn}')
+                                p.var_types[0][cn] = typ
+                                p.var_ptr[0][cn] = 'ptr' in typ.lower()
+                                sig_types.append(typ)
                             cur_names, cur_var = [], False
                         elif nxt == ',':
                             cur_names.append(v); p.pos += 2
@@ -488,6 +608,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                 p.accept(')')
             if p.accept(':'):
                 ret_type = p.tk()[1]; p.pos += 1  # FUNCTION 返回类型
+            p.proc_sigs[fname] = sig_types
             while p.accept(';'):
                 pass
             is_forward = False
