@@ -123,6 +123,11 @@ def _load_sap_members():
                 tgt = m.group(1).replace('*', '').replace('struct', '').strip()
                 if tgt:
                     typedef_target[m.group(2)] = tgt
+            # 宏 typedef: ARRAY_TYPE_MSP00 (name, elem, count) / SMALLSET_TYPE_MSP00 ...
+            m = re.match(r'^\s*(?:typedef\s+)?(\w*_TYPE_MSP00)\s*\(\s*(\w+)\s*,\s*(\w+)', line)
+            if m:
+                typedefs.add(m.group(2))
+                typedef_target[m.group(2)] = 'tsp00_Array<%s>' % m.group(3)
     _SAP_MEMBERS = (acc, flds, enumc, defines_str, class_map, typedefs, defines, field_types, typedef_target, fields_pure)
     return _SAP_MEMBERS
 
@@ -154,6 +159,17 @@ def _deref_class(t):
         return base
     return t
 
+def _elem_class(cls):
+    """数组类型的元素类 (tsp00_Array<Elem, ...> → Elem)."""
+    cls = _norm_type(cls)
+    tt = _load_sap_members()[8]
+    tgt = tt.get(cls)
+    if tgt:
+        m = re.match(r'tsp00_Array<\s*([\w:]+)', tgt)
+        if m:
+            return m.group(1)
+    return cls
+
 def _field_type(cls, fld):
     """查类的成员类型 (含 _F 后缀字段). 返回 None=未知."""
     if not cls:
@@ -164,6 +180,10 @@ def _field_type(cls, fld):
         return ft[fld]
     if fld + '_F' in ft:
         return ft[fld + '_F']
+    # 数组类型: 元素类的同名字段
+    elem = _elem_class(cls)
+    if elem != cls:
+        return _field_type(elem, fld)
     return None
 
 def _member(name, cls=None):
@@ -175,6 +195,9 @@ def _member(name, cls=None):
             return name  # 当前类的纯数据字段
         if name in mem[4].get(ncls, set()):
             return name + '()'  # 当前类的 accessor/方法
+        elem = _elem_class(ncls)
+        if elem != ncls:
+            return _member(name, elem)  # 数组元素的字段
     if name in mem[1] and name not in mem[0]:
         return name
     return name + '()'
@@ -438,6 +461,7 @@ class P:
             return txt2, j2
         ptr = False
         is_local = False
+        cur_class = ''
         for scope in reversed(self.var_ptr):
             if v in scope:
                 ptr = scope[v]
@@ -458,26 +482,30 @@ class P:
                 for prefix, is_ptr, typ in reversed(self.with_stack):
                     members = class_map.get(typ or '', set())
                     ftm = _ft.get(typ or '', {})
+                    fpm = _fp.get(typ or '', set())
                     if not members or v in members or v + '_F' in members \
-                            or v in ftm:
+                            or v in ftm or v in fpm:
                         chosen = (prefix, is_ptr, typ)
                         break
                 if chosen is None and self.with_stack:
                     chosen = (self.with_stack[-1][0], self.with_stack[-1][1],
                               self.with_stack[-1][2])
+
                 if chosen:
                     base = chosen[0] + ('->' if chosen[1] else '.') \
                            + _member(v, chosen[2])
                     ptr = chosen[1]
                     cur_class = _deref_class(_field_type(chosen[2], v) or '')
+
         j = i + 1
         out = [base]
-        cur_class = ''
         if is_local:
+            cur_class = ''
             for scope in reversed(self.var_types):
                 if v in scope:
                     cur_class = scope[v]
                     break
+        # 非局部: cur_class 已由 WITH 前缀分支设置 (链尾类型)
         while j < len(self.toks):
             k2, v2 = self.toks[j]
             if k2 == 'sym' and v2 == '.':
@@ -523,6 +551,7 @@ class P:
                 out.append('[' + idx_txt + ']')
                 j = self.pos
                 ptr = False
+                cur_class = _elem_class(cur_class)
             else:
                 break
         self.last_type = cur_class
