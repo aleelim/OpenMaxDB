@@ -164,9 +164,9 @@ class P:
                 is_local = True
                 break
         base = v
-        if not is_local:
+        if not is_local and v != 'sizeof':
             for prefix, is_ptr in reversed(self.with_stack):
-                base = prefix + ('->' if is_ptr else '.') + v
+                base = prefix + ('->' if is_ptr else '.') + v + '()'
                 ptr = is_ptr
                 break
         j = i + 1
@@ -298,7 +298,7 @@ class P:
         self.accept('THEN')  # 消费 THEN 关键字 (expr 停在其上)
         self.w(f'if ({cond}) {{')
         self.indent += 1
-        self.block({'ELSE', 'ELSIF', 'END'} | set(stops))
+        self.statement({'ELSE', 'ELSIF', 'END'} | set(stops))
         self.indent -= 1
         k, v = self.tk()
         if v in ('ELSE', 'ELSIF'):
@@ -309,7 +309,7 @@ class P:
             if v2 == 'IF':
                 self.st_if(stops)
             else:
-                self.block({'END'} | set(stops))
+                self.statement({'END'} | set(stops))
             self.indent -= 1
         self.w('}')
 
@@ -329,21 +329,19 @@ class P:
         self.accept('DO')
         op = '>=' if downto else '<='
         step = '--' if downto else '++'
-        self.w(f'for ({var} = {start}; {var} {op} ({stop}); {var}{step}) {{')
+        self.w(f'for ({var} = {start}; {var} {op} ({stop}); {var}{step})')
         self.indent += 1
-        self.block({'END'} | set(stops))
+        self.statement({'END'} | set(stops))
         self.indent -= 1
-        self.w('}')
 
     def st_while(self, stops):
         self.pos += 1
         cond = self.expr(stops={'DO'} | set(stops))
         self.accept('DO')
-        self.w(f'while ({cond}) {{')
+        self.w(f'while ({cond})')
         self.indent += 1
-        self.block({'END'} | set(stops))
+        self.statement({'END'} | set(stops))
         self.indent -= 1
-        self.w('}')
 
     def st_repeat(self, stops):
         self.pos += 1
@@ -369,7 +367,7 @@ class P:
         self.with_stack.append((prefix, ptr))
         self.w('{  /* WITH ' + prefix + ' */')
         self.indent += 1
-        self.block({'END'} | set(stops))
+        self.statement({'END'} | set(stops))
         self.indent -= 1
         self.with_stack.pop()
         self.w('}')
@@ -488,6 +486,8 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                         continue
                     p.pos += 1
                 p.accept(')')
+            if p.accept(':'):
+                ret_type = p.tk()[1]; p.pos += 1  # FUNCTION 返回类型
             while p.accept(';'):
                 pass
             is_forward = False
