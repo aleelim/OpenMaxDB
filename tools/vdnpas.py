@@ -243,6 +243,7 @@ class P:
         """Collect the expression tokens until a stop token (top level).
         Returns the C text; advances pos past it."""
         parts = []
+        start_pos = self.pos
         depth = 0
         while self.pos < len(self.toks):
             k, v = self.tk()
@@ -353,6 +354,8 @@ class P:
             else:
                 parts.append(v)
             self.pos += 1
+        if self.pos == start_pos and not parts:
+            self.pos += 1  # 防御: 停于非参 token 未消费, 强制推进防死循环
         return self._str_compare(parts)
 
     def _str_compare(self, parts):

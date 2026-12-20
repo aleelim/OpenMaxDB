@@ -192,9 +192,15 @@ for f in sorted(os.listdir(DESC)):
                     continue
             if bare in INC_MAP:
                 continue
-            INC_MAP[bare] = [x.lstrip('+') for x in ginc + ilist]
+            incs_all = [x.lstrip('+') for x in ginc + ilist]
+            excl = {x.lstrip('-') for x in incs_all if x.startswith('-')}
+            INC_MAP[bare] = [x for x in incs_all
+                             if not x.startswith('-') and x not in excl]
             if ginc:
-                GLOBAL_INC[os.path.basename(f)[:-4]] = [x.lstrip('+') for x in ginc]
+                gexcl = {x.lstrip('-') for x in ginc if x.startswith('-')}
+                ginc2 = [x.lstrip('+') for x in ginc
+                         if not x.startswith('-') and x.lstrip('+') not in gexcl]
+                GLOBAL_INC[os.path.basename(f)[:-4]] = ginc2
             DEF_MAP[bare] = gdef + defs
             if '*' in bare:
                 WILD.append((bare, INC_MAP[bare], DEF_MAP[bare]))
