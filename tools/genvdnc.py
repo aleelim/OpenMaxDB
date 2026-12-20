@@ -167,8 +167,12 @@ def gen_c(name, base_includes=(), kernel=False):
                 params_c = pascal_params_to_c(params)
                 ret = m.group(6) if m.group(1) == 'FUNCTION' and m.group(6) else 'void'
                 externs.append(f'{ret} {fname}({params_c});')
-            # .use VAR 段 → 外部全局变量声明
-            for seg in re.split(r'-{5,}|PROCEDURE', u_clean):
+            # .use VAR 段 → 外部全局变量声明 (跳过 PROCEDURE 段内的参数 VAR)
+            uparts = re.split(r'(-{5,}|PROCEDURE)', u_clean)
+            for k in range(0, len(uparts), 2):
+                seg = uparts[k]
+                if k > 0 and uparts[k - 1] == 'PROCEDURE':
+                    continue  # PROCEDURE 段: 其中的 VAR 是参数
                 iv = seg.find('VAR')
                 if iv < 0:
                     continue
