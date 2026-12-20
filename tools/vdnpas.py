@@ -909,6 +909,23 @@ class P:
             vals = self.last_arg_vals
             callee = txt.split()[0].split('.')[0].split('->')[0]
             sig = self.proc_sigs.get(callee)
+            enumc_set = _load_sap_members()[2]
+            if sig and len(vals) == len(sig):
+                wrap, nv = [], []
+                for vi, av in enumerate(vals):
+                    t = sig[vi]
+                    if (re.fullmatch(r'\w+', av) and av in enumc_set
+                            and t and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t)
+                            and not t.endswith('_Enum')):
+                        tn = '_enump%d' % len(wrap)
+                        wrap.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
+                        nv.append(tn)
+                    else:
+                        nv.append(av)
+                if wrap:
+                    self.w('{ ' + ' '.join(wrap) + ' '
+                           + txt + '(' + ', '.join(nv) + ')' + '; }')
+                    return
             if sig and any(re.fullmatch(r'".*"', a) for a in vals):
                 tmps, nv = [], []
                 for vi, av in enumerate(vals):
@@ -1009,9 +1026,11 @@ class P:
             return m.group(1)
         return None
 
-def translate_module(text, name, type_sizes=None, kernel=False):
+def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None):
     """mfspl .cod (CONST/PROCEDURE sections) → C++ text."""
     p = P(type_sizes)
+    if extern_sigs:
+        p.proc_sigs.update(extern_sigs)
     p.toks = tokenize(text)
     p._fold_ranges()
     p.pos = 0
