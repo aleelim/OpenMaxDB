@@ -2,7 +2,7 @@
 # link_dbmcli.py — archive-per-group link with iterative undefined-symbol
 # chasing: link, grep the source tree for each undefined symbol's defining TU,
 # compile it (descinc), add to its group archive, relink. Report what's left.
-import os, re, subprocess, sys, json
+import os, re, subprocess, sys, json, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import descinc
 
@@ -103,6 +103,56 @@ def chase_candidates(symbol):
     hits.sort(key=rank)
     return hits[:4]
 
+VDN_OBJ_DIR = '/tmp/opencode/vdn_obj'
+
+def build_vdn_inc():
+    inc = ['-I/tmp/opencode/cc_shadow', '-I/tmp/opencode/genhdr',
+           '-I/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src',
+           '-I/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/SAPDB']
+    for d in sorted(glob.glob('/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/*/')):
+        b = d.rstrip('/').rsplit('/', 1)[-1]
+        if b in ('MaxDB_DEV', 'SAPDB'):
+            continue
+        inc.append('-I' + d)
+    inc.append('-I/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/sp')
+    return inc
+
+VDN_IDX = None
+
+def vdn_for_symbol(symbol):
+    """未定义符号 → 0 错误 VDN 模块 (symbol_index)."""
+    global VDN_IDX
+    if VDN_IDX is None:
+        try:
+            VDN_IDX = json.load(open('/tmp/opencode/vdn_symbol_index.json'))
+        except Exception:
+            VDN_IDX = {}
+    dem = subprocess.run(['c++filt', symbol], capture_output=True,
+                         text=True).stdout.strip()
+    for mod, syms in VDN_IDX.items():
+        if dem in syms or symbol in syms:
+            return mod
+    return None
+
+def compile_vdn_mod(mod):
+    """VDN 模块 gen_c + 编译 → .o (kernel profile)."""
+    o = os.path.join(VDN_OBJ_DIR, mod + '.o')
+    if os.path.isfile(o):
+        return o
+    os.makedirs(VDN_OBJ_DIR, exist_ok=True)
+    import genvdnc, descinc
+    base = ['gsp00', 'vsp001'] if mod.startswith('vsp') else ['gsp00']
+    genvdnc.gen_c(mod, base_includes=base, kernel=True)
+    cpp = os.path.join('/tmp/opencode/genimpl', mod + '.cpp')
+    _il, dl = descinc.tu_inc_def(mod + '.cpp')
+    defines = ['-DKERNEL', '-DUSE_KGS', '-DSOCKETS'] + dl
+    p = subprocess.run(['g++', '-std=c++03', '-fpermissive', '-w', '-c', '-O0']
+                       + defines + build_vdn_inc() + [cpp, '-o', o],
+                       capture_output=True, text=True, errors='ignore', timeout=180)
+    if p.returncode != 0 and not os.path.isfile(o):
+        return None
+    return o
+
 def main():
     spec = json.load(open('/tmp/opencode/kernel_resolved.json'))
     src2tok = {info['src']: tok for tok, info in spec['have'].items()}
@@ -171,6 +221,14 @@ def main():
                 if rel in compiled:
                     tried += 1
                     continue
+            # VDN fallback: 符号在 0 错误 VDN 模块的导出符号里
+            vmod = vdn_for_symbol(sym)
+            if vmod:
+                o = compile_vdn_mod(vmod)
+                if o and o not in extras:
+                    extras.append(o)
+                    added += 1
+                    print('   VDN chase:', sym, '->', vmod)
                 # kernel-only TU (desc marks USE_KGS): cannot link in a client
                 # target — its kgs/UKT dependencies don't exist client-side
                 _, dl = descinc.tu_inc_def(rel)
