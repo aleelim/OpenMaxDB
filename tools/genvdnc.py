@@ -68,6 +68,10 @@ def use_modules(use_text):
                 mods.append(tok)
     return mods
 
+def strip_use_from_lines(u):
+    """.use 的 FROM 行是 mfspl 语法, pgenc 不认识 — 剥离."""
+    return re.sub(r'FROM\s+\S+\s*:\s*\w+\s*;', '', u, flags=re.I)
+
 def concom(text, extra_vars=None):
     import descinc
     saved = dict(descinc.CC_VARS)
@@ -88,6 +92,7 @@ def collect(name, acc, depth=0, vars_extra=None):
     if parts is None:
         return
     d, u, c = (concom(t, vars_extra) for t in parts)
+    u = strip_use_from_lines(u)
     acc[name] = (d, u, c)
     for dep in use_modules(u):
         collect(dep, acc, depth + 1, vars_extra)
