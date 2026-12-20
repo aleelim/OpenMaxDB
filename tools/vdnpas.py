@@ -34,6 +34,7 @@ def _load_sap_members():
     typedefs = set()
     class_map = {}
     field_types = {}   # class -> {member: type}
+    fields_pure = {}   # class -> set(纯数据字段名, 非 accessor)
     typedef_target = {}  # typedef 名 -> 目标类型 (追指针)
     acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
     fld_re = re.compile(r'^\s*[\w:<>,\s&*]+?\s(\w+)\s*;\s*$')
@@ -70,6 +71,7 @@ def _load_sap_members():
                     if mm:
                         members.add(mm.group(2))
                         field_types.setdefault(cname, {})[mm.group(2)] = ''
+                        fields_pure.setdefault(cname, set()).add(mm.group(2))
                         lbuf = []
                         continue
                     lm = re.search(r'(\w+)\s*\(\s*\)\s*(?:const\s*)?(\{.*\})?\s*$', s2)
@@ -80,6 +82,10 @@ def _load_sap_members():
                         if mtype.startswith('const '):
                             mtype = mtype[6:].strip()
                         field_types.setdefault(cname, {})[mname] = mtype
+                        if lm.group(2):  # 单行定义 (含 return 体) = accessor
+                            fields_pure.setdefault(cname, set())
+                        else:
+                            fields_pure.setdefault(cname, set()).add(mname)
                     else:
                         lm = re.search(r'(\w+)\s*;\s*$', seg)
                         if lm and '(' not in seg.split(lm.group(1))[-1]:
@@ -89,6 +95,7 @@ def _load_sap_members():
                             if mtype.startswith('const '):
                                 mtype = mtype[6:].strip()
                             field_types.setdefault(cname, {})[mname] = mtype
+                            fields_pure.setdefault(cname, set()).add(mname)
                     lbuf = []
                 elif depth >= 1:
                     lbuf.append(c)
@@ -116,7 +123,7 @@ def _load_sap_members():
                 tgt = m.group(1).replace('*', '').replace('struct', '').strip()
                 if tgt:
                     typedef_target[m.group(2)] = tgt
-    _SAP_MEMBERS = (acc, flds, enumc, defines_str, class_map, typedefs, defines, field_types, typedef_target)
+    _SAP_MEMBERS = (acc, flds, enumc, defines_str, class_map, typedefs, defines, field_types, typedef_target, fields_pure)
     return _SAP_MEMBERS
 
 def _norm_type(t):
@@ -159,9 +166,15 @@ def _field_type(cls, fld):
         return ft[fld + '_F']
     return None
 
-def _member(name):
-    """链式成员名: 已知数据字段不加 (), 其余 (accessor/未知) 加 ()."""
+def _member(name, cls=None):
+    """链式成员名: 当前类的数据字段不加 (), 类方法/未知加 ()."""
     mem = _load_sap_members()
+    if cls:
+        ncls = _norm_type(cls)
+        if name in mem[9].get(ncls, set()):
+            return name  # 当前类的纯数据字段
+        if name in mem[4].get(ncls, set()):
+            return name + '()'  # 当前类的 accessor/方法
     if name in mem[1] and name not in mem[0]:
         return name
     return name + '()'
@@ -434,7 +447,7 @@ class P:
         nxt = self.toks[i + 1][1] if i + 1 < len(self.toks) else None
         if not is_local and v != 'sizeof':
             (_, _, enumc, defines_str, class_map, typedefs, defines,
-             _ft, _tt) = _load_sap_members()
+             _ft, _tt, _fp) = _load_sap_members()
             all_defines = defines_str.keys() | defines.keys()
             if v.lower() in ('true', 'false', 'nil') or v in self.consts \
                     or v in enumc or v in all_defines or v in typedefs \
@@ -453,7 +466,8 @@ class P:
                     chosen = (self.with_stack[-1][0], self.with_stack[-1][1],
                               self.with_stack[-1][2])
                 if chosen:
-                    base = chosen[0] + ('->' if chosen[1] else '.') + _member(v)
+                    base = chosen[0] + ('->' if chosen[1] else '.') \
+                           + _member(v, chosen[2])
                     ptr = chosen[1]
                     cur_class = _deref_class(_field_type(chosen[2], v) or '')
         j = i + 1
@@ -469,7 +483,7 @@ class P:
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
                 out.append('->' if ptr else '.')
-                out.append(_member(fld))
+                out.append(_member(fld, cur_class))
                 ftype = _field_type(cur_class, fld)
                 if ftype:
                     ptr = _is_ptr(ftype)
@@ -485,7 +499,7 @@ class P:
                     ptr = True
                     j += 2
                     fld = self.toks[j][1]
-                    out.append(_member(fld))
+                    out.append(_member(fld, _deref_class(cur_class)))
                     ftype = _field_type(_deref_class(cur_class), fld)
                     if ftype:
                         ptr = _is_ptr(ftype)
@@ -496,6 +510,7 @@ class P:
                     j += 1
                 elif as_prefix and nxt in ('DO', ';', 'END'):
                     ptr = True
+                    cur_class = _deref_class(cur_class)  # curr^ → 所指类
                     j += 1
                 else:
                     out.insert(0, '*')
@@ -680,7 +695,7 @@ class P:
                 while p.tk()[1] != 'OF' and p.tk()[0] != 'eof':
                     p.pos += 1
                 p.accept('OF')
-                fields = []
+                fields, rec_pairs = [], []
                 while True:
                     k2, v2 = p.tk()
                     if v2 == 'END' or k2 == 'eof':
@@ -694,13 +709,15 @@ class P:
                         p.pos += 2
                         ftyp = self.read_type(p)
                         fields.append(self._decl(ftyp, fname) + ';')
+                        rec_pairs.append((fname, ftyp))
                         if _SAP_MEMBERS is not None:
                             _SAP_MEMBERS[1].add(fname)
                         continue
                     p.pos += 1
+                self._last_record_fields = rec_pairs
                 return 'union { ' + ' '.join(fields) + ' }'
             # 普通 RECORD → struct 文本 (变量声明内联)
-            fields = []
+            fields, rec_pairs = [], []
             while True:
                 k2, v2 = p.tk()
                 if v2 == 'END' or k2 == 'eof':
@@ -714,8 +731,10 @@ class P:
                     p.pos += 2
                     ftyp = self.read_type(p)
                     fields.append(self._decl(ftyp, fname) + ';')
+                    rec_pairs.append((fname, ftyp))
                     continue
                 p.pos += 1
+            self._last_record_fields = rec_pairs
             return 'struct { ' + ' '.join(fields) + ' }'
         if v == '^':
             p.pos += 1
@@ -782,6 +801,12 @@ class P:
             return 'typedef enum { %s } %s' % (', '.join(vals), name)
         if v == 'RECORD':
             st = self.read_type(p)
+            for fname, ftyp in self._last_record_fields:
+                if _SAP_MEMBERS is not None:
+                    _SAP_MEMBERS[1].add(fname)
+                    _SAP_MEMBERS[7].setdefault(name, {})[fname] = \
+                        _norm_type(ftyp)
+                    _SAP_MEMBERS[9].setdefault(name, set()).add(fname)
             return 'typedef %s %s' % (st, name)
         if v == 'ARRAY':
             p.pos += 1
@@ -797,6 +822,12 @@ class P:
                 p.pos += 1
             p.accept('OF')
             etext = self.read_type(p)
+            for fname, ftyp in self._last_record_fields:
+                if _SAP_MEMBERS is not None:
+                    _SAP_MEMBERS[1].add(fname)
+                    _SAP_MEMBERS[7].setdefault(name, {})[fname] = \
+                        _norm_type(ftyp)
+                    _SAP_MEMBERS[9].setdefault(name, set()).add(fname)
             return 'typedef %s %s[(%s) - (%s) + 1]' % (etext, name, hi, lo)
         if v == '^':
             p.pos += 1
