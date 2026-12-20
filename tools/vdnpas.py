@@ -798,6 +798,10 @@ class P:
                     vals.append(v2)
                     p.consts[v2] = None  # 枚举值: 裸名豁免
                 p.pos += 1
+            _, _, enumc0 = _load_sap_members()[0], _load_sap_members()[1], \
+                _load_sap_members()[2]
+            if vals and any(v2 in enumc0 for v2 in vals):
+                return 'typedef int %s' % name  # 头文件已有同名枚举: 避免重定义
             return 'typedef enum { %s } %s' % (', '.join(vals), name)
         if v == 'RECORD':
             st = self.read_type(p)
