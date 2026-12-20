@@ -159,14 +159,16 @@ def gen_c(name, base_includes=(), kernel=False):
         open(cpp_path, 'w').write(cpp)
         cpps.append(cpp_path)
         if mod == name:
-            for m in re.finditer(r'(PROCEDURE|FUNCTION)\s+(\w+)\s*(\(([^)]*)\))?\s*(:\s*(\w+))?', u, re.S):
+            u_clean = re.sub(r'\(\*.*?\*\)', ' ', u, flags=re.S)  # 剥 Pascal 注释
+            u_clean = re.sub(r'\{.*?\}', ' ', u_clean, flags=re.S)
+            for m in re.finditer(r'(PROCEDURE|FUNCTION)\s+(\w+)\s*(\(([^)]*)\))?\s*(:\s*(\w+))?', u_clean, re.S):
                 fname = m.group(2)
                 params = m.group(4) or ''
                 params_c = pascal_params_to_c(params)
                 ret = m.group(6) if m.group(1) == 'FUNCTION' and m.group(6) else 'void'
                 externs.append(f'{ret} {fname}({params_c});')
             # .use VAR 段 → 外部全局变量声明
-            for seg in re.split(r'-{5,}|PROCEDURE', u):
+            for seg in re.split(r'-{5,}|PROCEDURE', u_clean):
                 iv = seg.find('VAR')
                 if iv < 0:
                     continue

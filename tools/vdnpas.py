@@ -1043,8 +1043,9 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                 if k == 'id' and p.tk(1)[1] == ':':
                     vname = p._rename(v); p.pos += 2
                     typ = p.read_type(p)
-                    gvars.append(p._decl(typ, vname))
-                    p.var_types[0][vname] = typ
+                    if vname not in p.var_types[0]:  # 多个 VAR 段去重
+                        gvars.append(p._decl(typ, vname))
+                        p.var_types[0][vname] = typ
                     p.var_ptr[0][vname] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
                     continue
                 p.pos += 1
@@ -1054,6 +1055,8 @@ def translate_module(text, name, type_sizes=None, kernel=False):
             fname = p.tk()[1]; p.pos += 1
             ret_type = 'void'
             params, locals_, sig_types = [], [], []
+            p.var_types = [{}]  # 新作用域 (VAR 段解析前重置, 防跨函数去重误跳)
+            p.var_ptr = [{}]
             if p.accept('('):
                 cur_names, cur_var = [], False
                 while True:
@@ -1108,6 +1111,8 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                             typ = p.read_type(p)
                             for cn in cur_names:
                                 cn = p._rename(cn)
+                                if cn in p.var_types[0]:
+                                    continue  # mfspl VAR 段重复声明: 跳过这一个
                                 locals_.append(p._decl(typ, cn))
                                 p.var_types[0][cn] = typ
                                 p.var_ptr[0][cn] = _is_ptr(typ) and not typ.rstrip().endswith('}')
