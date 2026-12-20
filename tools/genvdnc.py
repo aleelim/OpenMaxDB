@@ -89,6 +89,24 @@ def collect(name, acc, depth=0, vars_extra=None):
     for dep in use_modules(u):
         collect(dep, acc, depth + 1, vars_extra)
 
+def pascal_params_to_c(params_text):
+    """'val : tsp00_Int4; VAR dest : tsp00_C4' → 'tsp00_Int4 val, tsp00_C4 &dest'"""
+    out = []
+    for part in params_text.split(';'):
+        part = part.strip()
+        if not part:
+            continue
+        m = re.match(r'^(VAR\s+)?(\w+)\s*:\s*(.+)$', part, re.S)
+        if m:
+            is_var = bool(m.group(1))
+            pname = m.group(2)
+            ptype = m.group(3).strip()
+            if is_var:
+                out.append(f'{ptype} &{pname}')
+            else:
+                out.append(f'{ptype} {pname}')
+    return ', '.join(out)
+
 def gen_c(name, base_includes=(), kernel=False):
     """生成模块及依赖的 .cpp. 返回 (cpp_paths, externs, log)."""
     log = []
@@ -107,9 +125,10 @@ def gen_c(name, base_includes=(), kernel=False):
         open(cpp_path, 'w').write(cpp)
         cpps.append(cpp_path)
         if mod == name:
-            for m in re.finditer(r'PROCEDURE\s+(\w+)\s*\(([^)]*)\)', u, re.S):
-                fname, params = m.group(1), m.group(2)
-                params_c = re.sub(r'\bVAR\b', '', params).strip()
+            for m in re.finditer(r'PROCEDURE\s+(\w+)\s*(\(([^)]*)\))?', u, re.S):
+                fname = m.group(1)
+                params = m.group(3) or ''
+                params_c = pascal_params_to_c(params)
                 externs.append(f'void {fname}({params_c});')
     main_cpp = os.path.join(OUT, name + '.cpp')
     t = open(main_cpp, errors='ignore').read()
