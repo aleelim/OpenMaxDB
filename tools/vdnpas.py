@@ -30,6 +30,7 @@ def _load_sap_members():
     import glob, os
     acc, flds, enumc = set(), set(), set()
     defines = set()
+    class_map = {}
     acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
     fld_re = re.compile(r'^\s*[\w:<>,\s&*]+?\s(\w+)\s*;\s*$')
     enum_re = re.compile(r'^\s*(\w+)\s*,\s*$')
@@ -44,6 +45,33 @@ def _load_sap_members():
         if '()  { return' in txt or '() { return' in txt:
             for m in acc_re.finditer(txt):
                 acc.add(m.group(1))
+        # per-class 成员映射 (WITH 嵌套时按字段归属选宿主)
+        for m in re.finditer(r'(?:typedef\s+)?(?:struct|class)\s+(\w+)[^;{()]*\{', txt):
+            cname = m.group(1)
+            i, depth, members, line = m.end() - 1, 0, set(), []
+            while i < len(txt):
+                c = txt[i]
+                if c == '{':
+                    depth += 1
+                elif c == '}':
+                    depth -= 1
+                    if depth == 0:
+                        break
+                if c == '\n' and depth >= 1:
+                    seg = ''.join(line).strip()
+                    lm = re.search(r'(\w+)\s*\(\s*\)\s*(?:const\s*)?\{$', seg)
+                    if lm:
+                        members.add(lm.group(1))
+                    else:
+                        lm = re.search(r'(\w+)\s*;\s*$', seg)
+                        if lm and '(' not in seg.split(lm.group(1))[-1]:
+                            members.add(lm.group(1))
+                    line = []
+                elif depth >= 1:
+                    line.append(c)
+                i += 1
+            if members:
+                class_map.setdefault(cname, set()).update(members)
         for line in txt.splitlines():
             if '(' not in line:
                 m = fld_re.match(line)
@@ -55,13 +83,13 @@ def _load_sap_members():
             m = def_re.match(line)
             if m:
                 defines.add(m.group(1))
-    _SAP_MEMBERS = (acc, flds, enumc, defines)
+    _SAP_MEMBERS = (acc, flds, enumc, defines, class_map)
     return _SAP_MEMBERS
 
 def _member(name):
     """链式成员名: 已知数据字段不加 (), 其余 (accessor/未知) 加 ()."""
-    acc, flds = _load_sap_members()[0], _load_sap_members()[1]
-    if name in flds and name not in acc:
+    mem = _load_sap_members()
+    if name in mem[1] and name not in mem[0]:
         return name
     return name + '()'
 
@@ -163,6 +191,46 @@ class P:
                 if depth < 0 and ')' in stops:
                     break
             if k == 'id':
+                if v == 'ORD':
+                    self.pos += 1
+                    if self.tk()[1] == '(':
+                        arg, self.pos = self.call_args(self.pos)
+                        parts.append('(int) (%s)' % arg)
+                    else:
+                        t2, self.pos = self.chain(self.pos)
+                        parts.append('(int) (%s)' % t2)
+                    continue
+                if v == 'IN':
+                    # x in [a,b] → ((x)==(a)||...);  x in s → s.includes(x)
+                    end = len(parts) - 1
+                    if end >= 0 and parts[end].endswith(')'):
+                        depth2, start = 0, end
+                        while start >= 0:
+                            t = parts[start]
+                            depth2 += t.count(')') - t.count('(')
+                            if depth2 == 0:
+                                break
+                            start -= 1
+                        lhs = ' '.join(parts[start:end + 1])
+                        del parts[start:]
+                    else:
+                        lhs = parts.pop() if parts else ''
+                    self.pos += 1
+                    k2, v2 = self.tk()
+                    if k2 == 'sym' and v2 == '[':
+                        self.pos += 1
+                        elems = []
+                        while True:
+                            elems.append(self.expr(stops={',', ']'}))
+                            if self.accept(']'):
+                                break
+                            self.accept(',')
+                        parts.append('(' + ' || '.join(
+                            '(%s) == (%s)' % (lhs, e) for e in elems) + ')')
+                    else:
+                        sset, self.pos = self.chain(self.pos)
+                        parts.append('(%s).includes(%s)' % (sset, lhs))
+                    continue
                 if v in ('AND', 'OR'):
                     parts.append('&&' if v == 'AND' else '||')
                 elif v == 'NOT':
@@ -228,15 +296,22 @@ class P:
         base = v
         nxt = self.toks[i + 1][1] if i + 1 < len(self.toks) else None
         if not is_local and v != 'sizeof':
-            _, _, enumc, defines = _load_sap_members()
+            _, _, enumc, defines, class_map = _load_sap_members()
             if v.lower() in ('true', 'false', 'nil') or v in self.consts \
                     or v in enumc or v in defines or nxt == '(':
                 base = v  # 字面量/常量/枚举值/过程调用: 不加 WITH 前缀
             else:
-                for prefix, is_ptr in reversed(self.with_stack):
-                    base = prefix + ('->' if is_ptr else '.') + _member(v)
-                    ptr = is_ptr
-                    break
+                chosen = None
+                for prefix, is_ptr, typ in reversed(self.with_stack):
+                    members = class_map.get(typ or '', set())
+                    if not members or v in members or v + '_F' in members:
+                        chosen = (prefix, is_ptr)
+                        break
+                if chosen is None and self.with_stack:
+                    chosen = (self.with_stack[-1][0], self.with_stack[-1][1])
+                if chosen:
+                    base = chosen[0] + ('->' if chosen[1] else '.') + _member(v)
+                    ptr = chosen[1]
         j = i + 1
         out = [base]
         while j < len(self.toks):
@@ -438,7 +513,52 @@ class P:
         return labels, self.tk()[1]
 
     def read_type(self, p):
-        """读类型名; 子界 lo..hi → 基类型 (C 无子界, 用 Int4)."""
+        """读类型名; 子界 lo..hi → Int4; 匿名变体记录 → union 文本."""
+        k, v = p.tk()
+        if v == 'RECORD':
+            p.pos += 1
+            if p.tk()[1] == 'CASE':  # RECORD CASE integer OF 1: (f : t); ... END
+                p.pos += 2
+                while p.tk()[1] != 'OF' and p.tk()[0] != 'eof':
+                    p.pos += 1
+                p.accept('OF')
+                fields = []
+                while True:
+                    k2, v2 = p.tk()
+                    if v2 == 'END' or k2 == 'eof':
+                        p.accept('END')
+                        break
+                    if v2 == ';':
+                        p.pos += 1
+                        continue
+                    if k2 == 'id' and p.tk(1)[1] == ':':
+                        fname = v2
+                        p.pos += 2
+                        ftyp = self.read_type(p)
+                        fields.append('%s %s;' % (ftyp, fname))
+                        if _SAP_MEMBERS is not None:
+                            _SAP_MEMBERS[1].add(fname)
+                        continue
+                    p.pos += 1
+                return 'union { ' + ' '.join(fields) + ' }'
+            # 普通 RECORD → struct 文本 (变量声明内联)
+            fields = []
+            while True:
+                k2, v2 = p.tk()
+                if v2 == 'END' or k2 == 'eof':
+                    p.accept('END')
+                    break
+                if v2 == ';':
+                    p.pos += 1
+                    continue
+                if k2 == 'id' and p.tk(1)[1] == ':':
+                    fname = v2
+                    p.pos += 2
+                    ftyp = self.read_type(p)
+                    fields.append('%s %s;' % (ftyp, fname))
+                    continue
+                p.pos += 1
+            return 'struct { ' + ' '.join(fields) + ' }'
         typ = p.tk()[1]
         p.pos += 1
         if p.tk()[1] == '..':
@@ -496,21 +616,29 @@ class P:
 
     def st_with(self, stops):
         self.pos += 1
-        r = self.chain(self.pos, as_prefix=True)
-        prefix, ptr = r[0], r[2]
-        # chain 返回 (text, next) 或 (text, next, ptr) — 统一
-        if isinstance(ptr, tuple):
-            ptr = ptr[2] if len(ptr) > 2 else False
-        # 推进到 DO
-        while self.tk()[1] != 'DO' and self.tk()[0] != 'eof':
-            self.pos += 1
-        self.accept('DO')
-        self.with_stack.append((prefix, ptr))
-        self.w('{  /* WITH ' + prefix + ' */')
+        prefixes = []
+        while True:
+            r = self.chain(self.pos, as_prefix=True)
+            prefix, ptr = r[0], r[2]
+            if isinstance(ptr, tuple):
+                ptr = ptr[2] if len(ptr) > 2 else False
+            prefixes.append((prefix, ptr))
+            # 推进到 ',' 或 DO
+            while self.tk()[1] not in ('DO', ',') and self.tk()[0] != 'eof':
+                self.pos += 1
+            if self.accept(','):
+                continue
+            self.accept('DO')
+            break
+        for prefix, ptr in prefixes:
+            base_name = prefix.split('.')[0].split('->')[0].split()[0].strip()
+            self.with_stack.append((prefix, ptr, self.type_of(base_name) or ''))
+        self.w('{  /* WITH ' + ' , '.join(p for p, _ in prefixes) + ' */')
         self.indent += 1
         self.statement({'END'} | set(stops))
         self.indent -= 1
-        self.with_stack.pop()
+        for _ in prefixes:
+            self.with_stack.pop()
         self.w('}')
 
     def assign_or_call(self, stops):
@@ -578,6 +706,12 @@ class P:
 
     def assign_text(self, lhs, rhs):
         """赋值: 字符数组/记录 → memcpy; 指针类型裸名 LHS → 显式 cast; 标量 → =."""
+        # 集合运算: s := s + [x] → s.addElement(x);  s := s - [x] → delElement
+        m = re.fullmatch(r'(.+?)\s*([+-])\s*\[\s*(.*?)\s*\]', rhs.strip())
+        if m and m.group(1).strip() == lhs.strip():
+            elems = [e.strip() for e in m.group(3).split(',') if e.strip()]
+            op = '.addElement(' if m.group(2) == '+' else '.delElement('
+            return lhs + ''.join(op + e + ')' for e in elems)
         if re.fullmatch(r'\[\s*.*?\s*\]', rhs.strip()):
             elems = [e.strip() for e in rhs.strip()[1:-1].split(',') if e.strip()]
             return lhs + '.clear()' + ''.join(f'.addElement({e})' for e in elems)
@@ -670,7 +804,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                                 else:
                                     params.append(f'{typ} {cn}')
                                 p.var_types[0][cn] = typ
-                                p.var_ptr[0][cn] = 'ptr' in typ.lower()
+                                p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
                                 sig_types.append(typ)
                             cur_names, cur_var = [], False
                         elif nxt == ',':
