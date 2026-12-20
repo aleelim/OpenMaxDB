@@ -920,6 +920,14 @@ class P:
                         tn = '_enump%d' % len(wrap)
                         wrap.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
                         nv.append(tn)
+                    elif re.fullmatch(r'\[\s*.*?\s*\]', av) and t:
+                        # 集合字面量实参 → SmallSet 临时
+                        tn = '_setp%d' % len(wrap)
+                        elems = [e.strip() for e in av[1:-1].split(',') if e.strip()]
+                        chain_s = '.clear()' + ''.join(
+                            '.addElement(%s)' % e for e in elems)
+                        wrap.append('%s %s; %s%s;' % (t, tn, tn, chain_s))
+                        nv.append(tn)
                     else:
                         nv.append(av)
                 if wrap:
@@ -970,6 +978,19 @@ class P:
             self.last_arg_vals.append(e)
         return ' '.join(p for p in parts if p), self.pos
 
+    def _macro_str(self, name, depth=0):
+        """宏名的字符串值 (沿宏链解析). None=非字符串宏."""
+        if depth > 5 or not re.fullmatch(r'\w+', name or ''):
+            return None
+        mem = _load_sap_members()
+        if name in mem[3]:
+            return mem[3][name]
+        if name in mem[6]:
+            m2 = re.search(r'#define\s+\w+\s+(\w+)\s*$', mem[6][name])
+            if m2:
+                return self._macro_str(m2.group(1), depth + 1)
+        return None
+
     def assign_text(self, lhs, rhs):
         """赋值: 字符数组/记录 → memcpy; 指针类型裸名 LHS → 显式 cast; 标量 → =."""
         # 集合运算: s := s + [x] → s.addElement(x);  s := s - [x] → delElement
@@ -979,7 +1000,7 @@ class P:
             op = '.addElement(' if m.group(2) == '+' else '.delElement('
             return lhs + ''.join(op + e + ')' for e in elems)
         rhs_b = rhs.strip()
-        macro_val = _load_sap_members()[3].get(rhs_b) if re.fullmatch(r'\w+', rhs_b) else None
+        macro_val = self._macro_str(rhs_b) if re.fullmatch(r'\w+', rhs_b) else None
         if macro_val is not None:
             n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', macro_val[1:-1]))
             return f'memcpy({lhs}, {rhs_b}, {n})'
