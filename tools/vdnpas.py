@@ -202,14 +202,15 @@ class P:
             if k == 'id':
                 vu = v.upper()
                 if vu in ('SUCC', 'PRED', 'CHR', 'ODD', 'TRUNC', 'ROUND'):
-                    self.pos += 1
-                    if self.tk()[1] == '(':
+                    if self.tk(1)[1] == '(':
+                        self.pos += 1
                         arg, self.pos = self.call_args(self.pos)
                         tpl = {'SUCC': '((%s) + 1)', 'PRED': '((%s) - 1)',
                                'CHR': '(char) (%s)', 'ODD': '((((%s) %% 2)) != 0)',
                                'TRUNC': '(tsp00_Int4) (%s)', 'ROUND': '(tsp00_Int4) (%s)'}
                         parts.append(tpl[vu] % arg)
                         continue
+                    # 无括号: 是同名变量 (如局部 trunc), 走普通 chain
                 if vu == 'ORD':
                     self.pos += 1
                     if self.tk()[1] == '(':
@@ -337,6 +338,14 @@ class P:
     def chain(self, i, as_prefix=False):
         """Identifier + suffix chain (.field()/^[idx]) → C. Returns (text, next)."""
         k, v = self.toks[i]
+        if k == 'sym' and v == '*' and i + 1 < len(self.toks) \
+                and self.toks[i + 1][0] == 'id':
+            # WITH * ptr^ DO: 解引用后的记录 → 值语义 (字段用 .)
+            txt2, j2 = self.chain(i + 1)
+            txt2 = '*' + txt2
+            if as_prefix:
+                return txt2, j2, False
+            return txt2, j2
         ptr = False
         is_local = False
         for scope in reversed(self.var_ptr):
@@ -393,16 +402,11 @@ class P:
                     ptr = False
                     j += 1
             elif k2 == 'sym' and v2 == '[':
-                j += 1
-                idx, depth = [], 1
-                while j < len(self.toks) and depth:
-                    k3, v3 = self.toks[j]
-                    if v3 == '[': depth += 1
-                    if v3 == ']': depth -= 1
-                    if depth:
-                        idx.append(v3 if k3 != 'id' else v3)
-                    j += 1
-                out.append('[' + self._fix_idx(idx) + ']')
+                self.pos = j + 1
+                idx_txt = self.expr(stops={']'})
+                self.accept(']')
+                out.append('[' + idx_txt + ']')
+                j = self.pos
                 ptr = False
             else:
                 break
