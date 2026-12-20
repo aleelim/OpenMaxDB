@@ -33,11 +33,14 @@ def _load_sap_members():
     defines_str = {}
     typedefs = set()
     class_map = {}
+    field_types = {}   # class -> {member: type}
+    typedef_target = {}  # typedef 名 -> 目标类型 (追指针)
     acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
     fld_re = re.compile(r'^\s*[\w:<>,\s&*]+?\s(\w+)\s*;\s*$')
-    enum_re = re.compile(r'^\s*(\w+)\s*,\s*$')
+    enum_re = re.compile(r'^\s*(\w+)\s*,?\s*$')
     def_re = re.compile(r'^\s*#define\s+(\w+)\s*[^\s(]')
-    pats = glob.glob('/tmp/opencode/cc_shadow/sp/*.h')
+    pats = glob.glob('/tmp/opencode/genhdr/*.h')
+    pats += glob.glob('/tmp/opencode/cc_shadow/sp/*.h')
     pats += glob.glob('/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/*/*.h')
     for f in pats:
         try:
@@ -61,13 +64,31 @@ def _load_sap_members():
                         break
                 if c == '\n' and depth >= 1:
                     seg = ''.join(lbuf).strip()
-                    lm = re.search(r'(\w+)\s*\(\s*\)\s*(?:const\s*)?\{$', seg)
+                    s2 = seg[:-1].rstrip() if seg.endswith(';') else seg
+                    # SAP 宏成员 (ARRAY_VAR_MSP00 (name, ...) 等): 第一参数=成员名
+                    mm = re.match(r'^([A-Z][A-Z0-9_]+)\s*\(\s*(\w+)', s2)
+                    if mm:
+                        members.add(mm.group(2))
+                        field_types.setdefault(cname, {})[mm.group(2)] = ''
+                        lbuf = []
+                        continue
+                    lm = re.search(r'(\w+)\s*\(\s*\)\s*(?:const\s*)?(\{.*\})?\s*$', s2)
                     if lm:
-                        members.add(lm.group(1))
+                        mname = lm.group(1)
+                        members.add(mname)
+                        mtype = s2[:lm.start()].strip().rstrip('&').strip()
+                        if mtype.startswith('const '):
+                            mtype = mtype[6:].strip()
+                        field_types.setdefault(cname, {})[mname] = mtype
                     else:
                         lm = re.search(r'(\w+)\s*;\s*$', seg)
                         if lm and '(' not in seg.split(lm.group(1))[-1]:
-                            members.add(lm.group(1))
+                            mname = lm.group(1)
+                            members.add(mname)
+                            mtype = seg[:lm.start()].strip().rstrip('&').strip()
+                            if mtype.startswith('const '):
+                                mtype = mtype[6:].strip()
+                            field_types.setdefault(cname, {})[mname] = mtype
                     lbuf = []
                 elif depth >= 1:
                     lbuf.append(c)
@@ -89,11 +110,56 @@ def _load_sap_members():
             m = def_re.match(line)
             if m:
                 defines[m.group(1)] = line
-            m = re.match(r'^\s*typedef\s+[\w:<>,\s]+?\s(\w+)\s*;', line)
+            m = re.match(r'^\s*typedef\s+([\w:<>,\s*]+?)\s(\w+)\s*;\s*$', line)
             if m:
-                typedefs.add(m.group(1))
-    _SAP_MEMBERS = (acc, flds, enumc, defines_str, class_map, typedefs, defines)
+                typedefs.add(m.group(2))
+                tgt = m.group(1).replace('*', '').replace('struct', '').strip()
+                if tgt:
+                    typedef_target[m.group(2)] = tgt
+    _SAP_MEMBERS = (acc, flds, enumc, defines_str, class_map, typedefs, defines, field_types, typedef_target)
     return _SAP_MEMBERS
+
+def _norm_type(t):
+    t = (t or '').strip()
+    while t.startswith('const '):
+        t = t[6:].strip()
+    return t
+
+def _is_ptr(t):
+    t = _norm_type(t)
+    if not t:
+        return False
+    if t in _load_sap_members()[7]:   # 类型本身是已知类/union → 值语义
+        return False
+    tl = t.lower()
+    return (t.endswith('_ptr') or t.endswith('_Ptr') or '*' in t
+            or tl.endswith('pointer') or tl.endswith('_p'))
+
+def _deref_class(t):
+    """指针类型 → 所指类 (typedef 目标优先, X_ptr→X 惯例兜底)."""
+    mem = _load_sap_members()
+    tt = mem[8]
+    t = _norm_type(t).rstrip('*').strip()
+    if t in tt:
+        return tt[t]
+    if t.lower().endswith('_ptr'):
+        base = t[:-4]
+        if base in tt:
+            return tt[base]
+        return base
+    return t
+
+def _field_type(cls, fld):
+    """查类的成员类型 (含 _F 后缀字段). 返回 None=未知."""
+    if not cls:
+        return None
+    mem = _load_sap_members()
+    ft = mem[7].get(_norm_type(cls), {})
+    if fld in ft:
+        return ft[fld]
+    if fld + '_F' in ft:
+        return ft[fld + '_F']
+    return None
 
 def _member(name):
     """链式成员名: 已知数据字段不加 (), 其余 (accessor/未知) 加 ()."""
@@ -342,6 +408,7 @@ class P:
                 and self.toks[i + 1][0] == 'id':
             # WITH * ptr^ DO: 解引用后的记录 → 值语义 (字段用 .)
             txt2, j2 = self.chain(i + 1)
+            self.last_type = _deref_class(self.last_type)
             txt2 = '*' + txt2
             if as_prefix:
                 return txt2, j2, False
@@ -356,7 +423,8 @@ class P:
         base = self._rename(v) if is_local else v
         nxt = self.toks[i + 1][1] if i + 1 < len(self.toks) else None
         if not is_local and v != 'sizeof':
-            _, _, enumc, defines_str, class_map, typedefs, defines = _load_sap_members()
+            (_, _, enumc, defines_str, class_map, typedefs, defines,
+             _ft, _tt) = _load_sap_members()
             all_defines = defines_str.keys() | defines.keys()
             if v.lower() in ('true', 'false', 'nil') or v in self.consts \
                     or v in enumc or v in all_defines or v in typedefs \
@@ -366,23 +434,39 @@ class P:
                 chosen = None
                 for prefix, is_ptr, typ in reversed(self.with_stack):
                     members = class_map.get(typ or '', set())
-                    if not members or v in members or v + '_F' in members:
-                        chosen = (prefix, is_ptr)
+                    ftm = _ft.get(typ or '', {})
+                    if not members or v in members or v + '_F' in members \
+                            or v in ftm:
+                        chosen = (prefix, is_ptr, typ)
                         break
                 if chosen is None and self.with_stack:
-                    chosen = (self.with_stack[-1][0], self.with_stack[-1][1])
+                    chosen = (self.with_stack[-1][0], self.with_stack[-1][1],
+                              self.with_stack[-1][2])
                 if chosen:
                     base = chosen[0] + ('->' if chosen[1] else '.') + _member(v)
                     ptr = chosen[1]
+                    cur_class = _deref_class(_field_type(chosen[2], v) or '')
         j = i + 1
         out = [base]
+        cur_class = ''
+        if is_local:
+            for scope in reversed(self.var_types):
+                if v in scope:
+                    cur_class = scope[v]
+                    break
         while j < len(self.toks):
             k2, v2 = self.toks[j]
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
                 out.append('->' if ptr else '.')
                 out.append(_member(fld))
-                ptr = False
+                ftype = _field_type(cur_class, fld)
+                if ftype:
+                    ptr = _is_ptr(ftype)
+                    cur_class = _deref_class(ftype)
+                else:
+                    ptr = False
+                    cur_class = ''
                 j += 2
             elif k2 == 'sym' and v2 == '^':
                 nxt = self.toks[j + 1][1]
@@ -392,7 +476,13 @@ class P:
                     j += 2
                     fld = self.toks[j][1]
                     out.append(_member(fld))
-                    ptr = False
+                    ftype = _field_type(_deref_class(cur_class), fld)
+                    if ftype:
+                        ptr = _is_ptr(ftype)
+                        cur_class = _deref_class(ftype)
+                    else:
+                        ptr = False
+                        cur_class = ''
                     j += 1
                 elif as_prefix and nxt in ('DO', ';', 'END'):
                     ptr = True
@@ -410,6 +500,7 @@ class P:
                 ptr = False
             else:
                 break
+        self.last_type = cur_class
         if as_prefix:
             return ' '.join(out), j, ptr
         return ' '.join(out), j
@@ -763,13 +854,16 @@ class P:
 
     def st_with(self, stops):
         self.pos += 1
-        prefixes = []
+        prefixes, typs = [], []
         while True:
+            self.last_type = ''
             r = self.chain(self.pos, as_prefix=True)
             prefix, ptr = r[0], r[2]
             if isinstance(ptr, tuple):
                 ptr = ptr[2] if len(ptr) > 2 else False
             prefixes.append((prefix, ptr))
+            # 立即入栈: 多对象时后续对象的 chain 递归依赖前面的对象
+            self.with_stack.append((prefix, ptr, self.last_type))
             # 推进到 ',' 或 DO
             while self.tk()[1] not in ('DO', ',') and self.tk()[0] != 'eof':
                 self.pos += 1
@@ -777,9 +871,7 @@ class P:
                 continue
             self.accept('DO')
             break
-        for prefix, ptr in prefixes:
-            base_name = prefix.split('.')[0].split('->')[0].split()[0].strip()
-            self.with_stack.append((prefix, ptr, self.type_of(base_name) or ''))
+
         self.w('{  /* WITH ' + ' , '.join(p for p, _ in prefixes) + ' */')
         self.indent += 1
         self.statement({'END'} | set(stops))
@@ -984,7 +1076,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                                 else:
                                     params.append(decl)
                                 p.var_types[0][cn] = typ
-                                p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
+                                p.var_ptr[0][cn] = _is_ptr(typ) and not typ.rstrip().endswith('}')
                                 sig_types.append(typ)
                             cur_names, cur_var = [], False
                         elif nxt == ',':
@@ -1017,7 +1109,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                                 cn = p._rename(cn)
                                 locals_.append(p._decl(typ, cn))
                                 p.var_types[0][cn] = typ
-                                p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
+                                p.var_ptr[0][cn] = _is_ptr(typ) and not typ.rstrip().endswith('}')
                             cur_names = []
                         elif nxt == ',':
                             cur_names.append(v); p.pos += 2
