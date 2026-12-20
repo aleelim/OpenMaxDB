@@ -138,7 +138,11 @@ def gen_c(name, base_includes=(), kernel=False):
                     tl.append(mm.group(1).strip())
             if tl:
                 ext_sigs[m.group(1)] = tl
-        cpp = vdnpas.translate_module(concat, mod, extern_sigs=ext_sigs)
+        d_clean0 = re.sub(r'\(\*.*?\*\)', ' ', d, flags=re.S)
+        exported = set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', d_clean0))
+        exported |= set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', u_clean0))
+        cpp = vdnpas.translate_module(concat, mod, extern_sigs=ext_sigs,
+                                      exported=exported)
         # desc inc= 列表 → 类型头 include 注入 (tak/ggg 等类型来源)
         try:
             import descinc

@@ -1078,7 +1078,7 @@ class P:
             return m.group(1)
         return None
 
-def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None):
+def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None, exported=None):
     """mfspl .cod (CONST/PROCEDURE sections) → C++ text."""
     p = P(type_sizes)
     if extern_sigs:
@@ -1251,16 +1251,20 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     out += typedefs
     for g in gvars:
         out.append(g + ';')
+    exported = exported or set()
     seen_names = set()
     for fname, params_s, locals_, body, ret_type, result_var in funcs:
-        out.append(f'static {ret_type} {fname}({params_s});')
+        kw = '' if fname in exported else 'static '
+        out.append(f'{kw}{ret_type} {fname}({params_s});')
         seen_names.add(fname)
     for fname, params_s, ret_type in forwards:
         if fname not in seen_names:
-            out.append(f'static {ret_type} {fname}({params_s});')
+            kw = '' if fname in exported else 'static '
+            out.append(f'{kw}{ret_type} {fname}({params_s});')
             seen_names.add(fname)
     for fname, params_s, locals_, body, ret_type, result_var in funcs:
-        out.append(f'static {ret_type} {fname}({params_s}) {{')
+        kw = '' if fname in exported else 'static '
+        out.append(f'{kw}{ret_type} {fname}({params_s}) {{')
         for l in locals_:
             out.append('  ' + l + ';')
         out.append(body)
