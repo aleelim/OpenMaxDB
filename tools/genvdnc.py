@@ -127,6 +127,22 @@ def gen_c(name, base_includes=(), kernel=False):
             incs, _defs = descinc.tu_inc_def(mod + '.cpp')
         except Exception:
             incs = []
+        if not incs:
+            # desc 无条目 → 模块所在目录 .com 的全局 inc 行
+            try:
+                import descinc
+                p = vdn_path(mod)
+                d = os.path.basename(os.path.dirname(p)) if p else ''
+                incs = descinc.GLOBAL_INC.get(d, [])
+            except Exception:
+                incs = []
+        if not incs:
+            # 仍无 → ptoc00 生成的 <mod>.h 的 include 链
+            h = os.path.join('/tmp/opencode/genhdr', mod + '.h')
+            if os.path.isfile(h):
+                incs = [m.group(1) for m in
+                        re.finditer(r'#include "([^"]+)"', open(h, errors='ignore').read())]
+                incs = [x for x in incs if x not in ('gsp00.h', mod + '.h')]
         if incs:
             inc_lines = '\n'.join('#include "%s"'
                                   % (x if x.endswith(('.h', '.hpp')) else x + '.h')

@@ -30,6 +30,7 @@ def _load_sap_members():
     import glob, os
     acc, flds, enumc = set(), set(), set()
     defines = set()
+    typedefs = set()
     class_map = {}
     acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
     fld_re = re.compile(r'^\s*[\w:<>,\s&*]+?\s(\w+)\s*;\s*$')
@@ -83,7 +84,10 @@ def _load_sap_members():
             m = def_re.match(line)
             if m:
                 defines.add(m.group(1))
-    _SAP_MEMBERS = (acc, flds, enumc, defines, class_map)
+            m = re.match(r'^\s*typedef\s+[\w:<>,\s]+?\s(\w+)\s*;', line)
+            if m:
+                typedefs.add(m.group(1))
+    _SAP_MEMBERS = (acc, flds, enumc, defines, class_map, typedefs)
     return _SAP_MEMBERS
 
 def _member(name):
@@ -296,9 +300,10 @@ class P:
         base = v
         nxt = self.toks[i + 1][1] if i + 1 < len(self.toks) else None
         if not is_local and v != 'sizeof':
-            _, _, enumc, defines, class_map = _load_sap_members()
+            _, _, enumc, defines, class_map, typedefs = _load_sap_members()
             if v.lower() in ('true', 'false', 'nil') or v in self.consts \
-                    or v in enumc or v in defines or nxt == '(':
+                    or v in enumc or v in defines or v in typedefs \
+                    or v in class_map or nxt == '(':
                 base = v  # 字面量/常量/枚举值/过程调用: 不加 WITH 前缀
             else:
                 chosen = None
@@ -804,7 +809,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                                 else:
                                     params.append(f'{typ} {cn}')
                                 p.var_types[0][cn] = typ
-                                p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
+                                p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}') and not typ.rstrip().endswith('}')
                                 sig_types.append(typ)
                             cur_names, cur_var = [], False
                         elif nxt == ',':

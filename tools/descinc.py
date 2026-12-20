@@ -177,6 +177,7 @@ def _parse_com(path):
         entries.append((pat, ilist, re.findall(r'-D\S+', rest), '-NO' in rest.split()))
     return ginc, gdef, entries
 
+GLOBAL_INC = {}
 for f in sorted(os.listdir(DESC)):
     if f.endswith('.com'):
         ginc, gdef, entries = _parse_com(os.path.join(DESC, f))
@@ -192,6 +193,8 @@ for f in sorted(os.listdir(DESC)):
             if bare in INC_MAP:
                 continue
             INC_MAP[bare] = [x.lstrip('+') for x in ginc + ilist]
+            if ginc:
+                GLOBAL_INC[os.path.basename(f)[:-4]] = [x.lstrip('+') for x in ginc]
             DEF_MAP[bare] = gdef + defs
             if '*' in bare:
                 WILD.append((bare, INC_MAP[bare], DEF_MAP[bare]))
