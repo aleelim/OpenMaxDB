@@ -155,7 +155,7 @@ class P:
 
     def chain(self, i, as_prefix=False):
         """Identifier + suffix chain (.field()/^[idx]) → C. Returns (text, next)."""
-        k, v = self.tk(i)
+        k, v = self.toks[i]
         ptr = False
         is_local = False
         for scope in reversed(self.var_ptr):
@@ -172,20 +172,20 @@ class P:
         j = i + 1
         out = [base]
         while j < len(self.toks):
-            k2, v2 = self.tk(j)
+            k2, v2 = self.toks[j]
             if k2 == 'sym' and v2 == '.':
-                fld = self.tk(j + 1)[1]
+                fld = self.toks[j + 1][1]
                 out.append('->' if ptr else '.')
                 out.append(fld + '()')
                 ptr = False
                 j += 2
             elif k2 == 'sym' and v2 == '^':
-                nxt = self.tk(j + 1)[1]
+                nxt = self.toks[j + 1][1]
                 if nxt == '.':
                     out.append('->')
                     ptr = True
                     j += 2
-                    fld = self.tk(j)[1]
+                    fld = self.toks[j][1]
                     out.append(fld + '()')
                     ptr = False
                     j += 1
@@ -200,7 +200,7 @@ class P:
                 j += 1
                 idx, depth = [], 1
                 while j < len(self.toks) and depth:
-                    k3, v3 = self.tk(j)
+                    k3, v3 = self.toks[j]
                     if v3 == '[': depth += 1
                     if v3 == ']': depth -= 1
                     if depth:
@@ -265,8 +265,7 @@ class P:
         if v == 'BEGIN':
             self.pos += 1
             self.block({'END'} | stops)
-            if self.accept('END'):
-                self.w('}')
+            self.accept('END')
             return
         if v == 'IF':
             self.st_if(stops); return
@@ -296,6 +295,7 @@ class P:
     def st_if(self, stops):
         self.pos += 1
         cond = self.expr(stops={'THEN'} | set(stops))
+        self.accept('THEN')  # 消费 THEN 关键字 (expr 停在其上)
         self.w(f'if ({cond}) {{')
         self.indent += 1
         self.block({'ELSE', 'ELSIF', 'END'} | set(stops))
@@ -311,10 +311,7 @@ class P:
             else:
                 self.block({'END'} | set(stops))
             self.indent -= 1
-        if self.accept('END'):
-            self.w('}')
-        else:
-            self.w('}')
+        self.w('}')
 
     def st_for(self, stops):
         self.pos += 1
@@ -336,10 +333,7 @@ class P:
         self.indent += 1
         self.block({'END'} | set(stops))
         self.indent -= 1
-        if self.accept('END'):
-            self.w('}')
-        else:
-            self.w('}')
+        self.w('}')
 
     def st_while(self, stops):
         self.pos += 1
@@ -349,7 +343,6 @@ class P:
         self.indent += 1
         self.block({'END'} | set(stops))
         self.indent -= 1
-        self.accept('END')
         self.w('}')
 
     def st_repeat(self, stops):
@@ -379,10 +372,7 @@ class P:
         self.block({'END'} | set(stops))
         self.indent -= 1
         self.with_stack.pop()
-        if self.accept('END'):
-            self.w('}')
-        else:
-            self.w('}')
+        self.w('}')
 
     def assign_or_call(self, stops):
         start = self.pos
