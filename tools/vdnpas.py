@@ -311,8 +311,15 @@ class P:
                                 break
                             if not self.accept(','):
                                 break
-                        parts.append('(' + ' || '.join(
-                            '(%s) == (%s)' % (lhs, e) for e in elems) + ')')
+                        conds = []
+                        for e in elems:
+                            if '...' in e:
+                                lo, hi = e.split('...', 1)
+                                conds.append('((%s) >= (%s) && (%s) <= (%s))'
+                                             % (lhs, lo.strip(), lhs, hi.strip()))
+                            else:
+                                conds.append('(%s) == (%s)' % (lhs, e))
+                        parts.append('(' + ' || '.join(conds) + ')')
                     else:
                         sset, self.pos = self.chain(self.pos)
                         parts.append('(%s).includes(%s)' % (sset, lhs))
@@ -365,7 +372,8 @@ class P:
             for i, op in enumerate(parts):
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and (re.match(r'^".*"$', parts[i + 1])
-                             or parts[i + 1] in _load_sap_members()[3]):
+                             or parts[i + 1] in _load_sap_members()[3]) \
+                        and '[' not in parts[i - 1]:
                     lhs = parts[i - 1]
                     call = ('(%s).rawEqual(%s)' % (lhs, parts[i + 1])
                             if op == '==' else
@@ -374,7 +382,8 @@ class P:
                     break
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and (re.match(r'^".*"$', parts[i - 1])
-                             or parts[i - 1] in _load_sap_members()[3]):
+                             or parts[i - 1] in _load_sap_members()[3]) \
+                        and '[' not in parts[i + 1]:
                     rhs2 = parts[i + 1]
                     call = ('(%s).rawEqual(%s)' % (rhs2, parts[i - 1])
                             if op == '==' else
@@ -809,8 +818,8 @@ class P:
         """X .. Y → 'X...Y' 单 token (CASE 子界; '..' 仅此用途)."""
         toks, out, i = self.toks, [], 0
         while i < len(toks):
-            if (i + 2 < len(toks) and toks[i][0] == 'id'
-                    and toks[i + 1][1] == '..' and toks[i + 2][0] == 'id'):
+            if (i + 2 < len(toks) and toks[i][0] in ('id', 'str')
+                    and toks[i + 1][1] == '..' and toks[i + 2][0] in ('id', 'str')):
                 out.append(('id', toks[i][1] + '...' + toks[i + 2][1]))
                 i += 3
             else:
