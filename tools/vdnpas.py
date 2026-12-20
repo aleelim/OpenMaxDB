@@ -197,10 +197,20 @@ class P:
                 depth += 1
             elif v in (')', ']'):
                 depth -= 1
-                if depth < 0 and ')' in stops:
+                if depth < 0 and ('' ')' in stops or ']' in stops):
                     break
             if k == 'id':
-                if v == 'ORD':
+                vu = v.upper()
+                if vu in ('SUCC', 'PRED', 'CHR', 'ODD', 'TRUNC', 'ROUND'):
+                    self.pos += 1
+                    if self.tk()[1] == '(':
+                        arg, self.pos = self.call_args(self.pos)
+                        tpl = {'SUCC': '((%s) + 1)', 'PRED': '((%s) - 1)',
+                               'CHR': '(char) (%s)', 'ODD': '((((%s) %% 2)) != 0)',
+                               'TRUNC': '(tsp00_Int4) (%s)', 'ROUND': '(tsp00_Int4) (%s)'}
+                        parts.append(tpl[vu] % arg)
+                        continue
+                if vu == 'ORD':
                     self.pos += 1
                     if self.tk()[1] == '(':
                         arg, self.pos = self.call_args(self.pos)
@@ -209,7 +219,7 @@ class P:
                         t2, self.pos = self.chain(self.pos)
                         parts.append('(int) (%s)' % t2)
                     continue
-                if v == 'IN':
+                if vu == 'IN':
                     # x in [a,b] → ((x)==(a)||...);  x in s → s.includes(x)
                     end = len(parts) - 1
                     if end >= 0 and parts[end].endswith(')'):
@@ -233,7 +243,8 @@ class P:
                             elems.append(self.expr(stops={',', ']'}))
                             if self.accept(']'):
                                 break
-                            self.accept(',')
+                            if not self.accept(','):
+                                break
                         parts.append('(' + ' || '.join(
                             '(%s) == (%s)' % (lhs, e) for e in elems) + ')')
                     else:
@@ -577,7 +588,7 @@ class P:
                         fname = v2
                         p.pos += 2
                         ftyp = self.read_type(p)
-                        fields.append('%s %s;' % (ftyp, fname))
+                        fields.append(self._decl(ftyp, fname) + ';')
                         if _SAP_MEMBERS is not None:
                             _SAP_MEMBERS[1].add(fname)
                         continue
@@ -597,10 +608,28 @@ class P:
                     fname = v2
                     p.pos += 2
                     ftyp = self.read_type(p)
-                    fields.append('%s %s;' % (ftyp, fname))
+                    fields.append(self._decl(ftyp, fname) + ';')
                     continue
                 p.pos += 1
             return 'struct { ' + ' '.join(fields) + ' }'
+        if v == '^':
+            p.pos += 1
+            return p.tk()[1] + ' *'
+        if v == 'ARRAY':
+            p.pos += 1
+            lo = hi = '0'
+            if p.tk()[1] == '[':
+                p.pos += 1
+                lo = p.tk()[1]; p.pos += 1
+                if p.tk()[1] == '..':
+                    p.pos += 1
+                    hi = p.tk()[1]; p.pos += 1
+                p.accept(']')
+            while p.tk()[1] != 'OF' and p.tk()[0] != 'eof':
+                p.pos += 1
+            p.accept('OF')
+            et = self.read_type(p)
+            return '%s__DIMS__(%s) - (%s) + 1' % (et, hi, lo)
         typ = p.tk()[1]
         p.pos += 1
         if p.tk()[1] == '..':
@@ -615,6 +644,70 @@ class P:
     def _rename(self, v):
         """C++ 保留字变量名 → v_p (声明与引用统一)."""
         return v + '_p' if v in self._CPP_KW else v
+
+    def mod_type(self, p, typedefs):
+        """模块级 TYPE 段: name = body; → typedef 文本. 枚举值注册 consts."""
+        p.pos += 1  # TYPE
+        while True:
+            k, v = p.tk()
+            if k == 'eof' or v in ('PROCEDURE', 'FUNCTION', 'VAR', 'BEGIN', 'CONST'):
+                break
+            if k != 'id':
+                p.pos += 1
+                continue
+            name = self._rename(v); p.pos += 1
+            if not p.accept('='):
+                continue
+            typedefs.append(self._type_body(p, name) + ';')
+
+    def _type_body(self, p, name):
+        k, v = p.tk()
+        if v == '(':
+            p.pos += 1
+            vals = []
+            while True:
+                k2, v2 = p.tk()
+                if v2 == ')' or k2 == 'eof':
+                    p.accept(')')
+                    break
+                if k2 == 'id':
+                    vals.append(v2)
+                    p.consts[v2] = None  # 枚举值: 裸名豁免
+                p.pos += 1
+            return 'typedef enum { %s } %s' % (', '.join(vals), name)
+        if v == 'RECORD':
+            st = self.read_type(p)
+            return 'typedef %s %s' % (st, name)
+        if v == 'ARRAY':
+            p.pos += 1
+            lo = hi = '0'
+            if p.tk()[1] == '[':
+                p.pos += 1
+                lo = p.tk()[1]; p.pos += 1
+                if p.tk()[1] == '..':
+                    p.pos += 1
+                    hi = p.tk()[1]; p.pos += 1
+                p.accept(']')
+            while p.tk()[1] != 'OF' and p.tk()[0] != 'eof':
+                p.pos += 1
+            p.accept('OF')
+            etext = self.read_type(p)
+            return 'typedef %s %s[(%s) - (%s) + 1]' % (etext, name, hi, lo)
+        if v == '^':
+            p.pos += 1
+            return 'typedef %s *%s' % (p.tk()[1], name)
+        t1 = p.tk()[1]; p.pos += 1
+        if p.tk()[1] == '..':
+            p.pos += 2
+            return 'typedef tsp00_Int4 %s' % name
+        return 'typedef %s %s' % (t1, name)
+
+    def _decl(self, ftyp, fname):
+        """声明拼接: 含 __DIMS__ 的数组类型把维度移到名后."""
+        if '__DIMS__' in ftyp:
+            base, n = ftyp.split('__DIMS__')
+            return '%s %s[%s]' % (base, fname, n)
+        return '%s %s' % (ftyp, fname)
 
     def _fold_ranges(self):
         """X .. Y → 'X...Y' 单 token (CASE 子界; '..' 仅此用途)."""
@@ -817,6 +910,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
     p._fold_ranges()
     p.pos = 0
     consts, funcs, forwards = {}, [], []
+    typedefs, gvars = [], []
     while p.pos < len(p.toks):
         k, v = p.tk()
         if v == 'CONST':
@@ -834,6 +928,27 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                         p.consts[cname] = val
                         if val.startswith('"'):
                             p.const_sizes[cname] = len(val.replace('\\\\000', 'X'))
+                    continue
+                p.pos += 1
+            continue
+        if v == 'TYPE':
+            p.mod_type(p, typedefs)
+            continue
+        if v == 'VAR':
+            p.pos += 1
+            while True:
+                k, v = p.tk()
+                if k == 'eof' or v in ('PROCEDURE', 'FUNCTION', 'TYPE', 'BEGIN', 'CONST'):
+                    break
+                if v == ';':
+                    p.pos += 1
+                    continue
+                if k == 'id' and p.tk(1)[1] == ':':
+                    vname = p._rename(v); p.pos += 2
+                    typ = p.read_type(p)
+                    gvars.append(p._decl(typ, vname))
+                    p.var_types[0][vname] = typ
+                    p.var_ptr[0][vname] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
                     continue
                 p.pos += 1
             continue
@@ -859,10 +974,11 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                             typ = p.read_type(p)
                             for cn in cur_names:
                                 cn = p._rename(cn)
+                                decl = p._decl(typ, cn)
                                 if cur_var:
-                                    params.append(f'{typ} &{cn}')
+                                    params.append(f'{typ} &{decl.split(" ", 1)[-1]}')
                                 else:
-                                    params.append(f'{typ} {cn}')
+                                    params.append(decl)
                                 p.var_types[0][cn] = typ
                                 p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
                                 sig_types.append(typ)
@@ -895,7 +1011,7 @@ def translate_module(text, name, type_sizes=None, kernel=False):
                             typ = p.read_type(p)
                             for cn in cur_names:
                                 cn = p._rename(cn)
-                                locals_.append(f'{typ} {cn}')
+                                locals_.append(p._decl(typ, cn))
                                 p.var_types[0][cn] = typ
                                 p.var_ptr[0][cn] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
                             cur_names = []
@@ -945,6 +1061,9 @@ def translate_module(text, name, type_sizes=None, kernel=False):
         break
     for cn, cv in consts.items():
         out.append(f'#define {cn} {cv}' if not cv.startswith('"') else f'#define {cn} {cv}')
+    out += typedefs
+    for g in gvars:
+        out.append(g + ';')
     seen_names = set()
     for fname, params_s, locals_, body, ret_type, result_var in funcs:
         out.append(f'static {ret_type} {fname}({params_s});')
