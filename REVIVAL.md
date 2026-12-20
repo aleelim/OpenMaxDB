@@ -106,6 +106,10 @@ webdbm/WebDAV、ia64 目标、32 位路径、python2.3/2.4 绑定、Oms/liveCach
 | 社区冷启动 | B2 生成物入库 + 诚实定位 heritage/教学，直到现代化 |
 | 商标 | 改名已定 OpenMaxDB；加免责声明；可选致函 SAP |
 
+## 4b. 数组下标语义结论（2026-12-20 验证）
+
+**下标直出与 SAP C++ 惯例一致，不做 -1 偏移**。依据：`sentrytyp` 类型为 `tsp00_C2`（OldPascalString<2>），其 `operator[]` 的 RANGE_CHECK 范围是 `0..elemCount-1`，而 SAP 自家 C++ 代码以 `sentrytyp[1]`/`[2]`（即 data_IV[1]/[2]）1-based 访问——第 0 字节被浪费是 SAP 全家（ptoc .org.c 与现代 C++ 层）的统一惯例。生成的 `sentrytyp[2]` 与 SAP 现代层语义完全一致。
+
 ## 5. 里程碑时间预期
 
 1–2 名核心维护者：**半年内到 0.1.0-heritage**（参照 Debian 2006–2007 将此代码移植到 gcc4/amd64 的先例）。
