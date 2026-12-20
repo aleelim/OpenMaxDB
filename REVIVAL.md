@@ -59,6 +59,8 @@ not affiliated with or endorsed by SAP SE. MaxDB is a trademark of SAP SE.
   - **mfspl 生成头 C++ 兼容化**：genhdr/gsp00_2.h 的 tsp00_OldPascalString 加 `const char*` 构造器（C 头 `tsp00_C8 x="AK CACHE"` 初始化需要）；删除 `typedef struct X X;` 仅当 X 已是基础头 typedef-name（**不能全删**——大量合法前置 typedef，误删曾致 ggg00.h 崩溃，已按 shadow 源行级恢复 36 行+精删 1 行）。验证：t5/t7 全头链 0 错误
   - 探针数字（v bd/ak 内核层）：vsp78 588→320、vak10 1852→833、vbd18 351→323、vbd61 183→176、vak261 214→209、vkb57 384→257
 - [ ] B5（续下）已知缺口（按探针证据）：
+  0. **解析失步**：生成的 .cpp 里有原始 Pascal 直出（vak10.cpp 的 case 分支区出现 `cak_ctriggerparsinfo ] THEN ... PROCEDURE a10mark_release ( VAR acv ...`）——parser 在某语句处失去同步后把 token 原样输出，污染后续（"expected ';' before 'p'" / duplicate label 'p' 类错误的来源）。**优先排查**：statement 解析的 stops 传递与失步点定位
+  0b. **ptoc00 只翻译了 .typ 前半**：genhdr/vak10.h 缺 tak10_used_blocks（`ARRAY[1..10000] OF RECORD` 翻译失败/跳过）——模块内 TYPE 段需 vdnpas 自己支持（mfspl 的 .def/.cod 不含 TYPE；genheader.py 的 mfcod→typ→ptoc00 链对复杂类型不完整）
   1. **TYPE 段未翻译**（vak10 的 tak10_used_blocks 等模块内类型缺失→172× not declared）——mfspl 产出 .typ 被 gen_c 丢弃；需 RECORD→struct、`(e1,e2)`→enum、`ARRAY[lo..hi] OF T`→C 数组（**注意 1-based 语义**：SAP ptoc 生成 C 数组+访问 [i-1]，现有生成代码未做偏移——数组语义是下一个大坑）
   2. GOTO 标签（`999:;` → `L999:`）与 GOTO 语句
   3. `IN` 集合测试（`sp6dfm_iso in modif` → `modif.includes(x)`）与集合运算 `s + [x]`→`s.addElement(x)`（语句级）
