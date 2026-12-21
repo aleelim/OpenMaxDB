@@ -940,9 +940,12 @@ class P:
             k, v = self.tk()
             if k == 'eof' or v == 'END':
                 break
-            if v in ('ELSE', 'OTHERS'):
+            if v in ('ELSE', 'OTHERS', 'OTHERWISE'):
                 self.pos += 1
                 while True:
+                    if self.tk()[1] in ('END', ';') or self.tk()[0] == 'eof':
+                        self.w('break;')
+                        break
                     self.statement({'END', ';'} | set(stops))
                     self.w('break;')
                     if self.tk()[1] == ';':
