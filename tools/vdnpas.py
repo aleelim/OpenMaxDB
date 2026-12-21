@@ -541,11 +541,16 @@ class P:
                 out.append('->' if ptr else '.')
                 out.append(_member(fld, cur_class))
                 ftype = _field_type(cur_class, fld)
-                if ftype:
+                is_pure = fld in _load_sap_members()[9].get(
+                    _norm_type(cur_class), set())
+                if ftype and is_pure:
+                    # 纯数据字段: 指针 typedef → '->', 引用/值 → '.'
                     ptr = _is_ptr(ftype)
                     cur_class = _deref_class(ftype)
                 else:
-                    ptr = False
+                    ptr = False  # accessor 返回引用: 值语义
+                    cur_class = ''
+                if not ftype:
                     cur_class = ''
                 j += 2
             elif k2 == 'sym' and v2 == '^':
