@@ -564,8 +564,6 @@ class P:
                 else:
                     ptr = False  # accessor 返回引用: 值语义
                     cur_class = ''
-                if not ftype:
-                    cur_class = ''
             elif k2 == 'sym' and v2 == '^':
                 nxt = self.toks[j + 1][1]
                 if nxt == '.':
@@ -994,6 +992,7 @@ class P:
             if isinstance(ptr, tuple):
                 ptr = ptr[2] if len(ptr) > 2 else False
             prefixes.append((prefix, ptr))
+            self.pos = r[1]  # chain 的 j → 同步 pos
             # 立即入栈: 多对象时后续对象的 chain 递归依赖前面的对象
             self.with_stack.append((prefix, ptr, self.last_type))
             # 推进到 ',' 或 DO
