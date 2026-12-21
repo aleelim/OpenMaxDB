@@ -570,7 +570,7 @@ class P:
             cur_class = ''
             for scope in reversed(self.var_types):
                 if v in scope:
-                    cur_class = scope[v]
+                    cur_class = _deref_class(scope[v])  # 指针参数 → 所指类
                     break
         # 非局部: cur_class 已由 WITH 前缀分支设置 (链尾类型)
         while j < len(self.toks):
