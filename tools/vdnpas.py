@@ -1106,7 +1106,8 @@ class P:
             callee = txt.split()[0].split('.')[0].split('->')[0]
             sig = self.proc_sigs.get(callee)
             enumc_set = _load_sap_members()[2]
-            if sig and len(vals) == len(sig):
+            has_str = any(re.fullmatch(r'".*"', a) for a in vals)
+            if sig and len(vals) == len(sig) and not has_str:
                 wrap, nv = [], []
                 for vi, av in enumerate(vals):
                     t = sig[vi]
@@ -1126,10 +1127,13 @@ class P:
                         nv.append(tn)
                     else:
                         nv.append(av)
-                if wrap:
-                    self.w('{ ' + ' '.join(wrap) + ' '
-                           + txt + '(' + self._ptr_casts(nv, sig) + ')' + '; }')
-                    return
+                args_txt, tmps2 = self._ptr_casts(nv, sig)
+                if wrap or tmps2:
+                    self.w('{ ' + ' '.join(wrap + tmps2) + ' '
+                           + txt + '(' + args_txt + ')' + '; }')
+                else:
+                    self.w(txt + '(' + args_txt + ')' + ';')
+                return
             if sig and any(re.fullmatch(r'".*"', a) for a in vals):
                 tmps, nv = [], []
                 for vi, av in enumerate(vals):
@@ -1140,23 +1144,37 @@ class P:
                         nv.append(tn)
                     else:
                         nv.append(av)
-                self.w('{ ' + '; '.join(tmps) + '; '
-                       + txt + '(' + self._ptr_casts(nv, sig) + ')' + '; }')
+                args_txt, tmps2 = self._ptr_casts(nv, sig)
+                self.w('{ ' + '; '.join(tmps + tmps2) + '; '
+                       + txt + '(' + args_txt + ')' + '; }')
                 return
             txt = txt + '(' + args + ')'
         self.w(txt + ';')
 
     def _ptr_casts(self, nv, sig):
-        """指针形参: 显式 cast (@rec.field → MoveObjPtr 等)."""
-        out = []
+        """指针形参: 显式 cast (@rec.field → MoveObjPtr 等).
+        引用形参收到右值 (&x / 字面量 / cast) → 值临时变量. 返回 (args, tmps)."""
+        out, tmps = [], []
         for vi, a in enumerate(nv):
-            t = sig[vi] if vi < len(sig) else ''
-            if (t and (t.endswith('Ptr') or t.endswith('ptr') or '*' in t)
-                    and a.strip() and not a.strip().startswith('(' + t)):
-                out.append('(%s)(%s)' % (t, a))
-            else:
+            t = (sig[vi] if vi < len(sig) else '').strip()
+            a = a.strip()
+            if not t or not a:
                 out.append(a)
-        return ', '.join(out)
+                continue
+            if (t.endswith('Ptr') or t.endswith('ptr') or '*' in t) \
+                    and not a.startswith('(' + t):
+                out.append('(%s)(%s)' % (t, a))
+                continue
+            if '&' in t and (a.startswith('&') or a.startswith('"')
+                             or a.startswith('(')
+                             or re.fullmatch(r'[\d\dxXa-fA-F\$]+', a)):
+                tn = '_refp%d' % len(tmps)
+                tval = t.replace('&', '').strip()
+                tmps.append('%s %s = (%s)(%s);' % (tval, tn, tval, a))
+                out.append(tn)
+                continue
+            out.append(a)
+        return ', '.join(out), tmps
 
     def call_args(self, i, stops=()):
         """i at '('. Returns (args_c_text, next_pos past ')')."""
@@ -1277,6 +1295,8 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                         val = val.replace('~', '\\000')
                         consts[cname] = val
                         p.consts[cname] = val
+                        if _SAP_MEMBERS is not None and cname not in _SAP_MEMBERS[6]:
+                            _SAP_MEMBERS[6][cname] = val  # 模块常量入全局 defines: 参数改名/豁免可见
                         if val.startswith('"'):
                             p.const_sizes[cname] = len(val.replace('\\\\000', 'X'))
                     continue
