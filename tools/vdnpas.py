@@ -68,6 +68,24 @@ def _load_sap_members():
                     seg = ''.join(lbuf).strip()
                     s2 = seg[:-1].rstrip() if seg.endswith(';') else seg
                     # SAP 宏成员 (ARRAY_VAR_MSP00 (name, ...) 等): 第一参数=成员名
+                    mm = re.match(r'^(ARRAY2?_(?:VAR|TYPE)_MSP00)\s*\(\s*(\w+)'
+                                  r'\s*,\s*([^,)]+)\s*(?:,\s*([^,)]+)\s*)?'
+                                  r'(?:,\s*([^,)]+)\s*)?\)', s2)
+                    if mm:
+                        args = [a.strip() for a in mm.groups()[1:] if a]
+                        members.add(args[0])
+                        if mm.group(1).startswith('ARRAY2'):
+                            e, s0, s1 = args[1], args[2], args[3]
+                            ft = 'tsp00_Array<tsp00_Array<%s, %s, %s>, %s, %s>' \
+                                % (e, s1, s1, s0, s0)
+                        else:
+                            e = args[1]
+                            s0 = args[2] if len(args) > 2 else '0'
+                            ft = 'tsp00_Array<%s, %s, %s>' % (e, s0, s0)
+                        field_types.setdefault(cname, {})[args[0]] = ft
+                        fields_pure.setdefault(cname, set()).add(args[0])
+                        lbuf = []
+                        continue
                     mm = re.match(r'^([A-Z][A-Z0-9_]+)\s*\(\s*(\w+)', s2)
                     if mm:
                         members.add(mm.group(2))
@@ -180,6 +198,9 @@ def _elem_class(cls, _d=0):
     if _d > 8:
         return cls
     cls = _norm_type(cls)
+    m = re.match(r'tsp00_Array\s*<\s*([\w:]+)', cls)
+    if m:
+        return m.group(1)  # 直接的数组类型 (宏成员注册形式)
     tt = _load_sap_members()[8]
     tgt = tt.get(cls)
     if tgt:
@@ -602,9 +623,12 @@ class P:
                     if j + 2 < len(self.toks) and self.toks[j + 1] == ('sym', '(') \
                             and self.toks[j + 2] == ('sym', ')'):
                         out.append(fld + '()')
-                        j += 3  # 消费 fld + '()'
+                        j += 2  # 消费 '()' (fld 由下方 j += 1 消费)
                     else:
-                        out.append(_member(fld, dc) + ('()' if is_acc else ''))
+                        nx2 = self.toks[j + 1][1] if j + 1 < len(self.toks) else None
+                        call0 = nx2 == '('
+                        out.append(_member(fld, dc)
+                                   + ('()' if is_acc and not call0 else ''))
                     ftype = _field_type(dc, fld)
                     if ftype:
                         ptr = _is_ptr(ftype)
