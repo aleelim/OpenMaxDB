@@ -551,8 +551,9 @@ class P:
                         v not in m0[9].get(nc0, set())
                     base = chosen[0] + ('->' if chosen[1] else '.') \
                            + _member(v, chosen[2]) + ('()' if is_acc0 else '')
-                    ptr = chosen[1]
-                    cur_class = _deref_class(_field_type(chosen[2], v) or '')
+                    f0 = _field_type(chosen[2], v)
+                    ptr = _is_ptr(f0) if f0 else chosen[1]
+                    cur_class = _deref_class(f0 or '')
                 elif v in self.consts or v in enumc or v in all_defines \
                         or v in typedefs or v in class_map or nxt == '(':
                     base = v  # 字面量/常量/枚举值/过程调用: 不加 WITH 前缀
@@ -641,7 +642,7 @@ class P:
                     # p^[i] → (*p)[i]: 解引用交给 '[' 分支的 wrap
                     ptr = True
                     j += 1
-                elif as_prefix and nxt in ('DO', ';', 'END'):
+                elif as_prefix and nxt in ('DO', ';', 'END', ','):
                     ptr = True
                     cur_class = _deref_class(cur_class)  # curr^ → 所指类
                     j += 1
@@ -1143,23 +1144,19 @@ class P:
     def call_args(self, i, stops=()):
         """i at '('. Returns (args_c_text, next_pos past ')')."""
         self.pos = i + 1
-        parts, depth = [], 1
+        parts = []
         self.last_arg_vals = []
         while True:
             k, v = self.tk()
             if k == 'eof':
                 break
-            if v == '(':
-                depth += 1
-            elif v == ')':
-                depth -= 1
-                if depth == 0:
-                    self.pos += 1
-                    break
-            if v == ';' and depth == 1:
+            if v == ')':
+                self.pos += 1
+                break
+            if v == ';':
                 self.pos += 1
                 continue  # OpenMaxDB: 分号不该出现在实参里, 跳过防死循环
-            if v == ',' and depth == 1:
+            if v == ',':
                 parts.append(',')
                 self.pos += 1
                 continue
