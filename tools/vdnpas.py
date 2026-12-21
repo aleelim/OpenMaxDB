@@ -39,7 +39,7 @@ def _load_sap_members():
     acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
     fld_re = re.compile(r'^\s*[\w:<>,\s&*]+?\s(\w+)\s*;\s*$')
     enum_re = re.compile(r'^\s*(\w+)\s*,?\s*$')
-    def_re = re.compile(r'^\s*#define\s+(\w+)\s*[^\s(]')
+    def_re = re.compile(r'^\s*#define\s+(\w+)\s*\S')
     pats = glob.glob('/tmp/opencode/genhdr/*.h')
     pats += glob.glob('/tmp/opencode/cc_shadow/sp/*.h')
     pats += glob.glob('/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/*/*.h')
@@ -539,6 +539,13 @@ class P:
             k2, v2 = self.toks[j]
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
+                mem0 = _load_sap_members()
+                all_def = mem0[6].keys() | mem0[3].keys()
+                if fld in all_def or fld in mem0[2] or fld.lower() in (
+                        'true', 'false', 'nil'):
+                    out.append(fld)  # 全局函数/变量/枚举值/宏: 裸名
+                    j += 2
+                    continue
                 out.append('->' if ptr else '.')
                 out.append(fld)
                 j += 2  # 消费 '.' + fld
