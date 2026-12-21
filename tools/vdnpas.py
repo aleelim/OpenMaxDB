@@ -502,11 +502,10 @@ class P:
             (_, _, enumc, defines_str, class_map, typedefs, defines,
              _ft, _tt, _fp) = _load_sap_members()
             all_defines = defines_str.keys() | defines.keys()
-            if v.lower() in ('true', 'false', 'nil') or v in self.consts \
-                    or v in enumc or v in all_defines or v in typedefs \
-                    or v in class_map or nxt == '(':
-                base = v  # 字面量/常量/枚举值/过程调用: 不加 WITH 前缀
+            if v.lower() in ('true', 'false', 'nil'):
+                base = v  # true/false/nil: 永远裸名
             else:
+                # WITH 字段优先 (Pascal: WITH 字段遮蔽外层同名常量/枚举)
                 chosen = None
                 for prefix, is_ptr, typ in reversed(self.with_stack):
                     members = class_map.get(typ or '', set())
@@ -520,10 +519,19 @@ class P:
                     pass  # 所有 WITH 层都没有此成员 → 全局/外层变量: 裸名
 
                 if chosen:
+                    m0 = _load_sap_members()
+                    nc0 = _norm_type(chosen[2] or '')
+                    is_acc0 = self.tk(1)[1] != '(' and \
+                        v in m0[4].get(nc0, set()) and \
+                        v not in m0[9].get(nc0, set())
                     base = chosen[0] + ('->' if chosen[1] else '.') \
-                           + _member(v, chosen[2])
+                           + _member(v, chosen[2]) + ('()' if is_acc0 else '')
                     ptr = chosen[1]
                     cur_class = _deref_class(_field_type(chosen[2], v) or '')
+                elif v in self.consts or v in enumc or v in all_defines \
+                        or v in typedefs or v in class_map or nxt == '(':
+                    base = v  # 字面量/常量/枚举值/过程调用: 不加 WITH 前缀
+                # 其余: 全局/外层变量 → 裸名 (默认)
 
         j = i + 1
         out = [base]
@@ -542,18 +550,22 @@ class P:
                 all_def = mem0[6].keys() | mem0[3].keys()
                 if fld in all_def or fld in mem0[2] or fld.lower() in (
                         'true', 'false', 'nil'):
-                    out.append(fld)  # 全局函数/变量/枚举值/宏: 裸名
-                    j += 2
-                    continue
+                    ncls0 = _norm_type(cur_class)
+                    if fld not in mem0[4].get(ncls0, set()) and \
+                            fld not in mem0[9].get(ncls0, set()):
+                        out.append(fld)  # 全局函数/变量/枚举值/宏: 裸名
+                        j += 2
+                        continue
+                    # 同名也是 cur_class 的字段 → 字段优先 (走三路分发)
                 out.append('->' if ptr else '.')
                 mem0 = _load_sap_members()
                 ncls = _norm_type(cur_class)
                 is_acc = fld in mem0[4].get(ncls, set()) and \
                     fld not in mem0[9].get(ncls, set())
-                if j + 1 < len(self.toks) and self.toks[j] == ('sym', '(') \
-                        and self.toks[j + 1] == ('sym', ')'):
+                if j + 3 < len(self.toks) and self.toks[j + 2] == ('sym', '(') \
+                        and self.toks[j + 3] == ('sym', ')'):
                     out.append(fld + '()')
-                    j += 3  # 消费 fld '()' 
+                    j += 4  # 消费 '.' + fld + '()'
                 elif is_acc:
                     out.append(fld + '()')  # accessor 无 token (): 加 ()
                     j += 2
@@ -599,13 +611,17 @@ class P:
                 self.pos = j + 1
                 idx_txt = self.expr(stops={']'})
                 self.accept(']')
+                tt0 = _load_sap_members()[8].get(
+                    _norm_type(cur_class) or '', '')
+                if ptr and re.match(r'tsp00_Array\s*<', tt0):
+                    # 指针→数组: p[i] 是第 i 个数组, 元素须 (*p)[i]
+                    out = ['(*' + ' '.join(out) + ')']
                 out.append('[' + idx_txt + ']')
                 j = self.pos
                 ptr = False
                 cur_class = _elem_class(cur_class)
             else:
                 break
-        print('CHAIN-OUT:', out, file=sys.stderr)
         self.last_type = cur_class
         if as_prefix:
             return ' '.join(out), j, ptr
@@ -898,7 +914,7 @@ class P:
                 if _SAP_MEMBERS is not None:
                     _SAP_MEMBERS[1].add(fname)
                     _SAP_MEMBERS[7].setdefault(name, {})[fname] = \
-                        _norm_type(ftyp)
+                        _norm_type(ftyp.split('__DIMS__')[0])
                     _SAP_MEMBERS[9].setdefault(name, set()).add(fname)
             return 'typedef %s %s' % (st, name)
         if v == 'ARRAY':
@@ -919,7 +935,7 @@ class P:
                 if _SAP_MEMBERS is not None:
                     _SAP_MEMBERS[1].add(fname)
                     _SAP_MEMBERS[7].setdefault(name, {})[fname] = \
-                        _norm_type(ftyp)
+                        _norm_type(ftyp.split('__DIMS__')[0])
                     _SAP_MEMBERS[9].setdefault(name, set()).add(fname)
             return 'typedef %s %s[(%s) - (%s) + 1]' % (etext, name, hi, lo)
         if v == '^':
