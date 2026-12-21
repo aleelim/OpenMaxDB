@@ -117,12 +117,17 @@ def _load_sap_members():
             m = def_re.match(line)
             if m:
                 defines[m.group(1)] = line
-            m = re.match(r'^\s*typedef\s+([\w:<>,\s*]+?)\s(\w+)\s*;\s*$', line)
-            if m:
+            m = re.match(r'^\s*typedef\s+([\w:<>,\s]+?)\s*\*\s*(\w+)\s*;\s*$', line)
+            if m:  # X *Y (指针 typedef): 目标带 * 保留指针信息
                 typedefs.add(m.group(2))
-                tgt = m.group(1).replace('*', '').replace('struct', '').strip()
-                if tgt:
-                    typedef_target[m.group(2)] = tgt
+                typedef_target[m.group(2)] = \
+                    m.group(1).replace('struct', '').strip() + ' *'
+            else:
+                m = re.match(r'^\s*typedef\s+([\w:<>,\s]+?)\s+(\w+)\s*;\s*$', line)
+                if m:
+                    typedefs.add(m.group(2))
+                    typedef_target[m.group(2)] = \
+                        m.group(1).replace('struct', '').strip()
             # 宏 typedef: ARRAY_TYPE_MSP00 (name, elem, count) / SMALLSET_TYPE_MSP00 ...
             m = re.match(r'^\s*(?:typedef\s+)?(\w*_TYPE_MSP00)\s*\(\s*(\w+)\s*,\s*(\w+)', line)
             if m:
@@ -141,11 +146,14 @@ def _is_ptr(t):
     t = _norm_type(t)
     if not t:
         return False
-    if t in _load_sap_members()[7]:   # 类型本身是已知类/union → 值语义
+    mem = _load_sap_members()
+    if t in mem[8]:  # typedef: 目标含 * 则是指针
+        return '*' in mem[8][t]
+    if t in mem[7]:   # 类型本身是已知类/union → 值语义
         return False
     tl = t.lower()
-    return (t.endswith('_ptr') or t.endswith('_Ptr') or '*' in t
-            or tl.endswith('pointer') or tl.endswith('_p'))
+    return ('*' in t or tl.endswith('ptr') or tl.endswith('pointer')
+            or tl.endswith('_p'))
 
 def _deref_class(t):
     """指针类型 → 所指类 (typedef 目标优先). 剥不出已知类则原样返回."""
@@ -153,14 +161,16 @@ def _deref_class(t):
     tt, ft = mem[8], mem[7]
     t = _norm_type(t).rstrip('*').strip()
     if t in tt:
-        return tt[t]
-    base = re.sub(r'_ptr$', '', t, flags=re.I)
+        return _norm_type(tt[t]).rstrip('*').strip()
+    base = re.sub(r'_?ptr$', '', t, flags=re.I)
     if base != t and (base in ft or base in tt):
         return base
     return t
 
-def _elem_class(cls):
-    """数组类型的元素类 (tsp00_Array<Elem, ...> → Elem)."""
+def _elem_class(cls, _d=0):
+    """数组类型的元素类 (tsp00_Array<Elem, ...> → Elem; X_ptr 先剥壳)."""
+    if _d > 8:
+        return cls
     cls = _norm_type(cls)
     tt = _load_sap_members()[8]
     tgt = tt.get(cls)
@@ -168,6 +178,12 @@ def _elem_class(cls):
         m = re.match(r'tsp00_Array<\s*([\w:]+)', tgt)
         if m:
             return m.group(1)
+    low = cls.lower()
+    if '*' in cls or low.endswith('ptr') or low.endswith('pointer'):
+        nxt = _deref_class(cls)
+        if nxt == cls:
+            return cls  # 自引用 typedef
+        return _elem_class(nxt, _d + 1)
     return cls
 
 def _field_type(cls, fld):
@@ -183,7 +199,9 @@ def _field_type(cls, fld):
     # 数组类型: 元素类的同名字段
     elem = _elem_class(cls)
     if elem != cls:
-        return _field_type(elem, fld)
+        r = _field_type(elem, fld)
+        if r is not None:
+            return r
     return None
 
 def _member(name, cls=None):
@@ -196,7 +214,8 @@ def _member(name, cls=None):
         if name in mem[4].get(ncls, set()):
             return name + '()'  # 当前类的 accessor/方法
         elem = _elem_class(ncls)
-        if elem != ncls:
+        if elem != ncls and name not in mem[9].get(elem, set()) \
+                and name not in mem[4].get(elem, set()):
             return _member(name, elem)  # 数组元素的字段
     if name in mem[1] and name not in mem[0]:
         return name
