@@ -104,8 +104,8 @@ def pascal_params_to_c(params_text):
         if m:
             is_var = bool(m.group(1))
             pname = m.group(2)
-            if pname in _CPP_KW:
-                pname += '_p'
+            if pname in _CPP_KW or pname in vdnpas._load_sap_members()[6]:
+                pname += '_p'  # C++ 关键字或 SAP 宏名: 避免展开污染签名
             ptype = m.group(3).strip()
             if is_var:
                 out.append(f'{ptype} &{pname}')

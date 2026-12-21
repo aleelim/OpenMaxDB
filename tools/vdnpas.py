@@ -511,8 +511,12 @@ class P:
                     members = class_map.get(typ or '', set())
                     ftm = _ft.get(typ or '', {})
                     fpm = _fp.get(typ or '', set())
-                    if not members or v in members or v + '_F' in members \
+                    if v in members or v + '_F' in members \
                             or v in ftm or v in fpm:
+                        chosen = (prefix, is_ptr, typ)
+                        break
+                    if not members and nxt != '(':
+                        # 类型未知的宿主: 非调用名按 Pascal 语义挂宿主
                         chosen = (prefix, is_ptr, typ)
                         break
                 if chosen is None:
@@ -581,8 +585,9 @@ class P:
                     ptr = _is_ptr(ftype)
                     cur_class = _deref_class(ftype)
                 else:
-                    ptr = False  # accessor 返回引用: 值语义
-                    cur_class = ''
+                    # accessor: _field_type 经 F 后缀给返回类型
+                    ptr = _is_ptr(ftype) if ftype else False
+                    cur_class = _deref_class(ftype) if ftype else ''
             elif k2 == 'sym' and v2 == '^':
                 nxt = self.toks[j + 1][1]
                 if nxt == '.':
@@ -590,14 +595,27 @@ class P:
                     ptr = True
                     j += 2
                     fld = self.toks[j][1]
-                    out.append(_member(fld, _deref_class(cur_class)))
-                    ftype = _field_type(_deref_class(cur_class), fld)
+                    dc = _deref_class(cur_class)
+                    m0 = _load_sap_members()
+                    is_acc = fld in m0[4].get(_norm_type(dc), set()) and \
+                        fld not in m0[9].get(_norm_type(dc), set())
+                    if j + 2 < len(self.toks) and self.toks[j + 1] == ('sym', '(') \
+                            and self.toks[j + 2] == ('sym', ')'):
+                        out.append(fld + '()')
+                        j += 3  # 消费 fld + '()'
+                    else:
+                        out.append(_member(fld, dc) + ('()' if is_acc else ''))
+                    ftype = _field_type(dc, fld)
                     if ftype:
                         ptr = _is_ptr(ftype)
                         cur_class = _deref_class(ftype)
                     else:
                         ptr = False
                         cur_class = ''
+                    j += 1
+                elif nxt == '[':
+                    # p^[i] → (*p)[i]: 解引用交给 '[' 分支的 wrap
+                    ptr = True
                     j += 1
                 elif as_prefix and nxt in ('DO', ';', 'END'):
                     ptr = True
@@ -867,7 +885,11 @@ class P:
 
     def _rename(self, v):
         """C++ 保留字变量名 → v_p (声明与引用统一)."""
-        return v + '_p' if v in self._CPP_KW else v
+        if v in self._CPP_KW:
+            return v + '_p'
+        if v in _load_sap_members()[6]:
+            return v + '_p'  # SAP 宏名: 引用会展开, 统一改名
+        return v
 
     def mod_type(self, p, typedefs):
         """模块级 TYPE 段: name = body; → typedef 文本. 枚举值注册 consts."""
