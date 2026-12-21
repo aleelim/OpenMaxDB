@@ -161,7 +161,12 @@ def _deref_class(t):
     tt, ft = mem[8], mem[7]
     t = _norm_type(t).rstrip('*').strip()
     if t in tt:
-        return _norm_type(tt[t]).rstrip('*').strip()
+        tgt = _norm_type(tt[t]).rstrip('*').strip()
+        # 数组 typedef: tsp00_Array<Elem, ...> → Elem
+        m2 = re.match(r'tsp00_Array<\s*([\w:]+)', tgt)
+        if m2:
+            return m2.group(1)
+        return tgt
     base = re.sub(r'_?ptr$', '', t, flags=re.I)
     if base != t and (base in ft or base in tt):
         return base
