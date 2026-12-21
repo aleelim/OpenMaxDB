@@ -516,9 +516,8 @@ class P:
                             or v in ftm or v in fpm:
                         chosen = (prefix, is_ptr, typ)
                         break
-                if chosen is None and self.with_stack:
-                    chosen = (self.with_stack[-1][0], self.with_stack[-1][1],
-                              self.with_stack[-1][2])
+                if chosen is None:
+                    pass  # 所有 WITH 层都没有此成员 → 全局/外层变量: 裸名
 
                 if chosen:
                     base = chosen[0] + ('->' if chosen[1] else '.') \
