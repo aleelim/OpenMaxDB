@@ -121,17 +121,19 @@ def _load_sap_members():
             m = re.match(r'^\s*typedef\s+([\w:<>,\s]+?)\s*\*\s*(\w+)\s*;\s*$', line)
             if m:  # X *Y (指针 typedef): 目标带 * 保留指针信息
                 typedefs.add(m.group(2))
-                typedef_target[m.group(2)] = \
-                    m.group(1).replace('struct', '').strip() + ' *'
+                tgt = m.group(1).replace('struct', '').strip()
+                if tgt != m.group(2):
+                    typedef_target[m.group(2)] = tgt + ' *'
             else:
                 m = re.match(r'^\s*typedef\s+([\w:<>,\s]+?)\s+(\w+)\s*;\s*$', line)
                 if m:
                     typedefs.add(m.group(2))
-                    typedef_target[m.group(2)] = \
-                        m.group(1).replace('struct', '').strip()
+                    tgt = m.group(1).replace('struct', '').strip()
+                    if tgt != m.group(2) and tgt not in typedef_target:
+                        typedef_target[m.group(2)] = tgt
             # 宏 typedef: ARRAY_TYPE_MSP00 (name, elem, count) / SMALLSET_TYPE_MSP00 ...
             m = re.match(r'^\s*(?:typedef\s+)?(\w*_TYPE_MSP00)\s*\(\s*(\w+)\s*,\s*(\w+)', line)
-            if m:
+            if m and m.group(2) not in typedef_target:
                 typedefs.add(m.group(2))
                 typedef_target[m.group(2)] = 'tsp00_Array<%s>' % m.group(3)
     _SAP_MEMBERS = (acc, flds, enumc, defines_str, class_map, typedefs, defines, field_types, typedef_target, fields_pure)
@@ -184,6 +186,10 @@ def _elem_class(cls, _d=0):
         m = re.match(r'tsp00_Array<\s*([\w:]+)', tgt)
         if m:
             return m.group(1)
+        # 非 typedef 指针: 追目标 (tsp00_MoveObj → tsp00_Void → operator[])
+        clean = _norm_type(tgt)
+        if clean in tt and clean != cls:
+            return _elem_class(clean, _d + 1)
     low = cls.lower()
     if '*' in cls or low.endswith('ptr') or low.endswith('pointer'):
         nxt = _deref_class(cls)
@@ -579,7 +585,6 @@ class P:
                     ptr = False
                     j += 1
             elif k2 == 'sym' and v2 == '[':
-                print('DBGIDX j=%d' % j, file=sys.stderr)
                 self.pos = j + 1
                 idx_txt = self.expr(stops={']'})
                 self.accept(']')
