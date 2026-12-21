@@ -202,6 +202,11 @@ def _field_type(cls, fld):
         r = _field_type(elem, fld)
         if r is not None:
             return r
+    # 指针 typedef: 剥壳后查所指类
+    if _is_ptr(_norm_type(cls)):
+        nxt = _deref_class(cls)
+        if nxt != cls:
+            return _field_type(nxt, fld)
     return None
 
 def _member(name, cls=None):
@@ -217,6 +222,10 @@ def _member(name, cls=None):
         if elem != ncls and name not in mem[9].get(elem, set()) \
                 and name not in mem[4].get(elem, set()):
             return _member(name, elem)  # 数组元素的字段
+        if _is_ptr(ncls):
+            nxt = _deref_class(ncls)
+            if nxt != ncls:
+                return _member(name, nxt)  # 指针 typedef 剥壳
     if name in mem[1] and name not in mem[0]:
         return name
     return name + '()'
