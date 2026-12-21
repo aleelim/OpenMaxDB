@@ -36,6 +36,7 @@ def _load_sap_members():
     field_types = {}   # class -> {member: type}
     fields_pure = {}   # class -> set(纯数据字段名, 非 accessor)
     typedef_target = {}  # typedef 名 -> 目标类型 (追指针)
+    accessor_mem = {}  # class -> set(accessor 成员 (有函数体))
     acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
     fld_re = re.compile(r'^\s*[\w:<>,\s&*]+?\s(\w+)\s*;\s*$')
     enum_re = re.compile(r'^\s*(\w+)\s*,?\s*$')
@@ -103,6 +104,7 @@ def _load_sap_members():
                         field_types.setdefault(cname, {})[mname] = mtype
                         if lm.group(2):  # 单行定义 (含 return 体) = accessor
                             fields_pure.setdefault(cname, set())
+                            accessor_mem.setdefault(cname, set()).add(mname)
                         else:
                             fields_pure.setdefault(cname, set()).add(mname)
                     else:
@@ -154,6 +156,9 @@ def _load_sap_members():
             if m and m.group(2) not in typedef_target:
                 typedefs.add(m.group(2))
                 typedef_target[m.group(2)] = 'tsp00_Array<%s>' % m.group(3)
+    # #else 双分支: 同名成员既有 struct 纯字段又有 class accessor → accessor 优先
+    for c, accs in accessor_mem.items():
+        fields_pure[c] -= accs
     _SAP_MEMBERS = (acc, flds, enumc, defines_str, class_map, typedefs, defines, field_types, typedef_target, fields_pure)
     return _SAP_MEMBERS
 
