@@ -54,6 +54,7 @@ def _load_sap_members():
         # per-class 成员映射 (WITH 嵌套时按字段归属选宿主)
         for m in re.finditer(r'(?:typedef\s+)?(?:struct|class)\s+(\w+)[^;{()]*\{', txt):
             cname = m.group(1)
+            typedefs.add(cname)  # 结构名也是 typedef 名 (ptoc00 多行形式)
             i, depth, members, lbuf = m.end() - 1, 0, set(), []
             while i < len(txt):
                 c = txt[i]
@@ -215,25 +216,8 @@ def _field_type(cls, fld):
     return None
 
 def _member(name, cls=None):
-    """链式成员名: 当前类的数据字段不加 (), 类方法/未知加 ()."""
-    mem = _load_sap_members()
-    if cls:
-        ncls = _norm_type(cls)
-        if name in mem[9].get(ncls, set()):
-            return name  # 当前类的纯数据字段
-        if name in mem[4].get(ncls, set()):
-            return name + '()'  # 当前类的 accessor/方法
-        elem = _elem_class(ncls)
-        if elem != ncls and name not in mem[9].get(elem, set()) \
-                and name not in mem[4].get(elem, set()):
-            return _member(name, elem)  # 数组元素的字段
-        if _is_ptr(ncls):
-            nxt = _deref_class(ncls)
-            if nxt != ncls:
-                return _member(name, nxt)  # 指针 typedef 剥壳
-    if name in mem[1] and name not in mem[0]:
-        return name
-    return name + '()'
+    """链式成员名: 统一返回裸名 (token 流的 () 自然跟随 accessor)."""
+    return name
 
 def tokenize(text):
     toks, i, n = [], 0, len(text)
@@ -488,7 +472,13 @@ class P:
             # WITH * ptr^ DO: 解引用后的记录 → 值语义 (字段用 .)
             txt2, j2 = self.chain(i + 1)
             self.last_type = _deref_class(self.last_type)
-            txt2 = '*' + txt2
+            # 数组指针: *ptr[idx] 语义错 → (*ptr)[idx]
+            s2 = txt2.strip().lstrip('*').strip()
+            b = s2.find('[')
+            if b > 0:
+                txt2 = '(*' + s2[:b].rstrip() + ')' + s2[b:]
+            else:
+                txt2 = '(*' + s2 + ')'
             if as_prefix:
                 return txt2, j2, False
             return txt2, j2
@@ -544,7 +534,14 @@ class P:
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
                 out.append('->' if ptr else '.')
-                out.append(_member(fld, cur_class))
+                out.append(fld)
+                j += 2  # 消费 '.' + fld
+                # accessor 的 token '()' — 拼接 (fld 与 () 同 part)
+                if j < len(self.toks) and self.toks[j] == ('sym', '(') \
+                        and self.toks[j + 1] == ('sym', ')'):
+                    out[-1] += '()'
+                    j += 2  # 消费 token '()'
+                self.pos = j  # 同步 pos (idx 分支的 expr 依赖)
                 ftype = _field_type(cur_class, fld)
                 is_pure = fld in _load_sap_members()[9].get(
                     _norm_type(cur_class), set())
@@ -557,7 +554,6 @@ class P:
                     cur_class = ''
                 if not ftype:
                     cur_class = ''
-                j += 2
             elif k2 == 'sym' and v2 == '^':
                 nxt = self.toks[j + 1][1]
                 if nxt == '.':
@@ -583,6 +579,7 @@ class P:
                     ptr = False
                     j += 1
             elif k2 == 'sym' and v2 == '[':
+                print('DBGIDX j=%d' % j, file=sys.stderr)
                 self.pos = j + 1
                 idx_txt = self.expr(stops={']'})
                 self.accept(']')
@@ -592,6 +589,7 @@ class P:
                 cur_class = _elem_class(cur_class)
             else:
                 break
+        print('CHAIN-OUT:', out, file=sys.stderr)
         self.last_type = cur_class
         if as_prefix:
             return ' '.join(out), j, ptr
@@ -768,8 +766,11 @@ class P:
                     if v2 == 'END' or k2 == 'eof':
                         p.accept('END')
                         break
-                    if v2 == ';':
+                    if v2 in (';', '(', ')', ','):
                         p.pos += 1
+                        continue
+                    if v2 in ('true', 'false') or k2 == 'num':
+                        p.pos += 1  # CASE 分支标签
                         continue
                     if k2 == 'id' and p.tk(1)[1] == ':':
                         fname = v2
@@ -828,7 +829,7 @@ class P:
             typ = 'tsp00_Int4'
         return typ
 
-    _CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short',
+    _CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short', 'true', 'false',
                'signed', 'unsigned', 'void', 'union', 'enum', 'new', 'delete',
                'operator', 'template', 'class', 'struct', 'const', 'static'}
 
@@ -849,10 +850,15 @@ class P:
             name = self._rename(v); p.pos += 1
             if not p.accept('='):
                 continue
-            typedefs.append(self._type_body(p, name) + ';')
+            tbody = self._type_body(p, name)
+            if tbody:
+                typedefs.append(tbody + ';')
 
     def _type_body(self, p, name):
         k, v = p.tk()
+        mem = _load_sap_members()
+        if name in mem[5] or name in mem[8]:
+            return ''  # genhdr/ptoc00 头已有此 typedef: 跳过
         if v == '(':
             p.pos += 1
             vals = []
@@ -868,7 +874,7 @@ class P:
             _, _, enumc0 = _load_sap_members()[0], _load_sap_members()[1], \
                 _load_sap_members()[2]
             if vals and any(v2 in enumc0 for v2 in vals):
-                return 'typedef int %s' % name  # 头文件已有同名枚举: 避免重定义
+                return ''  # genhdr 已有此枚举: 跳过
             return 'typedef enum { %s } %s' % (', '.join(vals), name)
         if v == 'RECORD':
             st = self.read_type(p)

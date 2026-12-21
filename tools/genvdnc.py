@@ -194,7 +194,9 @@ def gen_c(name, base_includes=(), kernel=False):
                     continue
                 varseg = seg[iv:]
                 for em in re.finditer(r'(\w+)\s*:\s*([\w<>,\s]+?)\s*;', varseg):
-                    externs.append('extern %s %s;' % (em.group(2).strip(), em.group(1)))
+                    ext = 'extern %s %s;' % (em.group(2).strip(), em.group(1))
+                    if ext not in externs:
+                        externs.append(ext)
     main_cpp = os.path.join(OUT, name + '.cpp')
     t = open(main_cpp, errors='ignore').read()
     if externs:
