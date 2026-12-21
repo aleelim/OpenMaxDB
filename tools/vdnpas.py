@@ -11,8 +11,13 @@ KEYWORDS = {'CONST', 'TYPE', 'PROCEDURE', 'FUNCTION', 'BEGIN', 'END', 'IF',
             'REPEAT', 'UNTIL', 'WITH', 'VAR', 'CASE', 'OF', 'NIL', 'NOT',
             'MOD', 'DIV', 'TRUE', 'FALSE', 'IN', 'EXTERNAL', 'FORWARD'}
 
-TOKEN_RE = re.compile(r'''
-    (?P<ws>\s+)
+PASCAL_KW = {'BEGIN', 'END', 'IF', 'THEN', 'ELSE', 'ELSIF', 'GOTO', 'WHILE',
+             'DO', 'FOR', 'REPEAT', 'UNTIL', 'CASE', 'OF', 'WITH', 'VAR',
+             'CONST', 'TYPE', 'PROCEDURE', 'FUNCTION', 'LABEL', 'AND', 'OR',
+             'NOT', 'DIV', 'MOD', 'IN', 'NIL', 'TRUE', 'FALSE', 'SET',
+             'RECORD', 'ARRAY', 'PACKED', 'TO', 'DOWNTO', 'OTHERS', 'OTHERS'}
+
+TOKEN_RE = re.compile(r'''    (?P<ws>\s+)
   | (?P<comment>\(\*.*?\*\)|\{.*?\})
   | (?P<str>'(?:[^'\\]|\\[0-9A-Fa-f]{2}|\\')*')
   | (?P<num>\$[0-9A-Fa-f]+|\d+)
@@ -259,7 +264,10 @@ def tokenize(text):
             raise SyntaxError(f'lex error at {i}: {text[i:i+30]!r}')
         kind = m.lastgroup
         if kind not in ('ws', 'comment'):
-            toks.append((kind, m.group()))
+            v = m.group()
+            if kind == 'id' and v.upper() in PASCAL_KW:
+                v = v.upper()  # 小写关键字源 (vkb71) → 统一大写匹配
+            toks.append((kind, v))
         i = m.end()
     toks.append(('eof', ''))
     return toks
@@ -742,6 +750,17 @@ class P:
             self.skip_consts(); return
         if v == 'CASE':
             self.st_case(stops); return
+        if v == 'GOTO':
+            self.pos += 1
+            lab = self.tk()[1]
+            self.pos += 1
+            self.w('goto lab%s;' % lab)
+            return
+        if k == 'num' and self.tk(1)[1] == ':':  # '999 : stmt' → 标号
+            self.w('lab%s:' % v)
+            self.pos += 2
+            self.statement(stops)
+            return
         # 赋值或调用
         self.assign_or_call(stops)
 
@@ -849,7 +868,7 @@ class P:
                     if v2 in (';', '(', ')', ','):
                         p.pos += 1
                         continue
-                    if v2 in ('true', 'false') or k2 == 'num':
+                    if v2 in ('true', 'false', 'TRUE', 'FALSE') or k2 == 'num':
                         p.pos += 1  # CASE 分支标签
                         continue
                     if k2 == 'id' and p.tk(1)[1] == ':':
@@ -887,6 +906,15 @@ class P:
         if v == '^':
             p.pos += 1
             return p.tk()[1] + ' *'
+        if v == 'SET':
+            p.pos += 1  # SET
+            p.accept('OF')
+            e0 = p.tk()[1]; p.pos += 1
+            if p.tk()[1] == '..':  # SET OF lo..hi → SmallSet<int, hi>
+                p.pos += 1
+                hi = p.tk()[1]; p.pos += 1
+                return 'tsp00_SmallSet<int, %s>' % hi
+            return 'tsp00_SmallSet<%s, %s>' % (e0, e0)
         if v == 'ARRAY':
             p.pos += 1
             lo = hi = '0'
@@ -993,6 +1021,15 @@ class P:
         if v == '^':
             p.pos += 1
             return 'typedef %s *%s' % (p.tk()[1], name)
+        if v == 'SET':
+            p.pos += 1  # SET
+            p.accept('OF')
+            e0 = p.tk()[1]; p.pos += 1
+            if p.tk()[1] == '..':  # TYPE x = SET OF lo..hi
+                p.pos += 1
+                hi = p.tk()[1]; p.pos += 1
+                return 'typedef tsp00_SmallSet<int, %s> %s' % (hi, name)
+            return 'typedef tsp00_SmallSet<%s, %s> %s' % (e0, e0, name)
         t1 = p.tk()[1]; p.pos += 1
         if p.tk()[1] == '..':
             p.pos += 2
