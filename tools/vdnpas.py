@@ -1123,7 +1123,7 @@ class P:
                         nv.append(av)
                 if wrap:
                     self.w('{ ' + ' '.join(wrap) + ' '
-                           + txt + '(' + ', '.join(nv) + ')' + '; }')
+                           + txt + '(' + self._ptr_casts(nv, sig) + ')' + '; }')
                     return
             if sig and any(re.fullmatch(r'".*"', a) for a in vals):
                 tmps, nv = [], []
@@ -1136,10 +1136,22 @@ class P:
                     else:
                         nv.append(av)
                 self.w('{ ' + '; '.join(tmps) + '; '
-                       + txt + '(' + ', '.join(nv) + ')' + '; }')
+                       + txt + '(' + self._ptr_casts(nv, sig) + ')' + '; }')
                 return
             txt = txt + '(' + args + ')'
         self.w(txt + ';')
+
+    def _ptr_casts(self, nv, sig):
+        """指针形参: 显式 cast (@rec.field → MoveObjPtr 等)."""
+        out = []
+        for vi, a in enumerate(nv):
+            t = sig[vi] if vi < len(sig) else ''
+            if (t and (t.endswith('Ptr') or t.endswith('ptr') or '*' in t)
+                    and a.strip() and not a.strip().startswith('(' + t)):
+                out.append('(%s)(%s)' % (t, a))
+            else:
+                out.append(a)
+        return ', '.join(out)
 
     def call_args(self, i, stops=()):
         """i at '('. Returns (args_c_text, next_pos past ')')."""
