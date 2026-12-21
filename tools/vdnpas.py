@@ -546,13 +546,20 @@ class P:
                     j += 2
                     continue
                 out.append('->' if ptr else '.')
-                out.append(fld)
-                j += 2  # 消费 '.' + fld
-                # accessor 的 token '()' — 拼接 (fld 与 () 同 part)
-                if j < len(self.toks) and self.toks[j] == ('sym', '(') \
+                mem0 = _load_sap_members()
+                ncls = _norm_type(cur_class)
+                is_acc = fld in mem0[4].get(ncls, set()) and \
+                    fld not in mem0[9].get(ncls, set())
+                if j + 1 < len(self.toks) and self.toks[j] == ('sym', '(') \
                         and self.toks[j + 1] == ('sym', ')'):
-                    out[-1] += '()'
-                    j += 2  # 消费 token '()'
+                    out.append(fld + '()')
+                    j += 3  # 消费 fld '()' 
+                elif is_acc:
+                    out.append(fld + '()')  # accessor 无 token (): 加 ()
+                    j += 2
+                else:
+                    out.append(fld)
+                    j += 2  # 消费 '.' + fld (纯字段)
                 self.pos = j  # 同步 pos (idx 分支的 expr 依赖)
                 ftype = _field_type(cur_class, fld)
                 is_pure = fld in _load_sap_members()[9].get(
