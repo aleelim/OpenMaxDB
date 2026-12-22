@@ -767,7 +767,11 @@ class P:
                     out = ['(*' + ' '.join(out) + ')']
                 idxs = []
                 while True:
-                    idxs.append(self.expr(stops={',', ']'}))
+                    idx = self.expr(stops={',', ']'})
+                    m1 = re.fullmatch(r'"(.)"', idx.strip())
+                    if m1:
+                        idx = "'%s'" % m1.group(1)  # Pascal 'A' 下标 → char 字面量
+                    idxs.append(idx)
                     if self.accept(']'):
                         break
                     if not self.accept(','):
@@ -1018,19 +1022,33 @@ class P:
             return 'tsp00_SmallSet<%s, %s>' % (e0, _set_max(e0))
         if v == 'ARRAY':
             p.pos += 1
-            lo = hi = '0'
+            dims = []
             if p.tk()[1] == '[':
                 p.pos += 1
-                lo = p.tk()[1]; p.pos += 1
-                if p.tk()[1] == '..':
-                    p.pos += 1
-                    hi = p.tk()[1]; p.pos += 1
-                p.accept(']')
+                while True:
+                    lo = p.tk()[1]; p.pos += 1
+                    if p.tk()[1] == '..':
+                        p.pos += 1
+                        hi = p.tk()[1]; p.pos += 1
+                        dims.append(self._dim_txt(lo, hi))
+                    elif '..' in lo or '...' in lo:  # 折叠的子界 token
+                        dims.append(self._dim_txt(lo, ''))
+                    else:  # 裸类型界 (枚举全范围): max+1
+                        dims.append('((%s) + 1)' % _set_max(lo)
+                                    if not lo.isdigit() else '(%s)' % lo)
+                    if p.accept(','):
+                        continue
+                    p.accept(']')
+                    break
             while p.tk()[1] != 'OF' and p.tk()[0] != 'eof':
                 p.pos += 1
             p.accept('OF')
             et = self.read_type(p)
-            return '%s__DIMS__%s' % (et, self._dim_txt(lo, hi))
+            dim = ']['.join(dims) if dims else '1'
+            if '__DIMS__' in et:  # 嵌套数组: 维度合并 [d1][d2]
+                inner_base, inner_dim = et.split('__DIMS__', 1)
+                return '%s__DIMS__%s][%s' % (inner_base, dim, inner_dim)
+            return '%s__DIMS__%s' % (et, dim)
         typ = p.tk()[1]
         p.pos += 1
         if p.tk()[1] == '..':
@@ -1112,14 +1130,24 @@ class P:
             return 'typedef %s %s' % (st, name)
         if v == 'ARRAY':
             p.pos += 1
-            lo = hi = '0'
+            dims = []
             if p.tk()[1] == '[':
                 p.pos += 1
-                lo = p.tk()[1]; p.pos += 1
-                if p.tk()[1] == '..':
-                    p.pos += 1
-                    hi = p.tk()[1]; p.pos += 1
-                p.accept(']')
+                while True:
+                    lo = p.tk()[1]; p.pos += 1
+                    if p.tk()[1] == '..':
+                        p.pos += 1
+                        hi = p.tk()[1]; p.pos += 1
+                        dims.append(self._dim_txt(lo, hi))
+                    elif '..' in lo or '...' in lo:
+                        dims.append(self._dim_txt(lo, ''))
+                    else:
+                        dims.append('((%s) + 1)' % _set_max(lo)
+                                    if not lo.isdigit() else '(%s)' % lo)
+                    if p.accept(','):
+                        continue
+                    p.accept(']')
+                    break
             while p.tk()[1] != 'OF' and p.tk()[0] != 'eof':
                 p.pos += 1
             p.accept('OF')
@@ -1130,7 +1158,11 @@ class P:
                     _SAP_MEMBERS[7].setdefault(name, {})[fname] = \
                         _norm_type(ftyp.split('__DIMS__')[0])
                     _SAP_MEMBERS[9].setdefault(name, set()).add(fname)
-            return 'typedef %s %s[%s]' % (etext, name, self._dim_txt(lo, hi))
+            dim = ']['.join(dims) if dims else '1'
+            if '__DIMS__' in etext:  # 嵌套数组: 维度合并
+                inner_base, inner_dim = etext.split('__DIMS__', 1)
+                return 'typedef %s %s[%s][%s]' % (inner_base, name, dim, inner_dim)
+            return 'typedef %s %s[%s]' % (etext, name, dim)
         if v == '^':
             p.pos += 1
             return 'typedef %s *%s' % (p.tk()[1], name)

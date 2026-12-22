@@ -303,6 +303,17 @@ def gen_c(name, base_includes=(), kernel=False):
     main_cpp = os.path.join(OUT, name + '.cpp')
     t = open(main_cpp, errors='ignore').read()
     if externs:
+        # 同名冲突: 变量 extern 与无参函数声明并存 (g01optimize_outer_join
+        # 在 .use 的 VAR 与 PROC 段都出现) → SAP 全局变量优先
+        var_names = set()
+        for e in externs:
+            m2 = re.match(r'extern\s+[\w:<>,\s]+?\s(\w+)\s*;', e)
+            if m2:
+                var_names.add(m2.group(1))
+        externs = [e for e in externs
+                   if not (re.match(r'\w+\s+\w+\s*\(\s*\)\s*;', e)
+                           and re.search(r'\b(\w+)\s*\(', e)
+                           and re.search(r'\b(\w+)\s*\(', e).group(1) in var_names)]
         # extern 声明必须位于所有 include (含 inc= 注入的类型头) 之后,
         # 否则签名里的 tak/ggg 类型未声明
         lines = t.split('\n')
