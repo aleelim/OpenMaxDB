@@ -217,6 +217,11 @@ def main():
             if os.path.isfile(o) and o not in extras:
                 extras.append(o)
                 nadd += 1
+        for pat in ('ven75', 'ven04', 'ven73', 'ven71', 'ven81'):
+            for o in glob.glob('/tmp/opencode/legacy_obj/en_' + pat + '.o'):
+                if o not in extras:
+                    extras.append(o)
+                    nadd += 1
         for o in glob.glob('/tmp/opencode/linkobj/bd_vbd04.o'):
             if o not in extras:
                 extras.append(o)
