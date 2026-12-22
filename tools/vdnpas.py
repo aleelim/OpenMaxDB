@@ -295,17 +295,15 @@ def _elem_class(cls, _d=0):
     cls = _norm_type(cls)
     if '__DIMS__' in cls:  # 内联数组 VAR 的注册形式 → 元素类
         return _elem_class(cls.split('__DIMS__')[0].strip(), _d + 1)
-    m = re.match(r'tsp00_Array\s*<\s*([\w:]+)', cls)
+    m = re.match(r'tsp00_Array\s*<\s*([\w:]+\s*\*?)', cls)
     if m:
-        return m.group(1)  # 直接的数组类型 (宏成员注册形式)
+        return m.group(1).strip()  # 直接的数组类型 (宏成员注册形式)
     tt = _load_sap_members()[8]
     tgt = tt.get(cls)
     if tgt:
-        m = re.match(r'tsp00_Array<\s*([\w:]+)', tgt)
+        m = re.match(r'tsp00_Array\s*<\s*([\w:]+\s*\*?)', tgt)
         if m:
-            return m.group(1)
-        if '*' in tgt:
-            return cls  # 元素本身是指针 typedef (tsp00_MoveObjPtr 等): 保持原名
+            return m.group(1).strip()  # 元素 (含指针元素 tsp00_Void*)
         # 非 typedef 指针: 追目标 (tsp00_MoveObj → tsp00_Void → operator[])
         clean = _norm_type(tgt)
         if clean in tt and clean != cls:

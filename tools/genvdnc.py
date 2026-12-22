@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # genvdnc.py — VDN 模块 → C++ 生成管线 (route C)
 # collect (递归依赖) → translate_module (vdnpas) → .cpp
-import os, re, sys, subprocess
+import os, re, sys, subprocess, glob
 sys.path.insert(0, '/work/maxdb/tools')
 import descinc
 import vdnpas
@@ -119,6 +119,37 @@ def pascal_params_to_c(params_text):
                 out.append(f'{ptype} {pname}')
     return ', '.join(out)
 
+_GSIGS = None
+def _global_sigs():
+    """全部 .use 文件的签名索引 (跨模块调用的参数类型可用)."""
+    global _GSIGS
+    if _GSIGS is not None:
+        return _GSIGS
+    cands = {}
+    for f in glob.glob('/tmp/opencode/genimpl/work/*.use'):
+        try:
+            u = open(f, errors='ignore').read()
+        except OSError:
+            continue
+        u_clean = re.sub(r'\(\*.*?\*\)', ' ', u, flags=re.S)
+        u_clean = re.sub(r'\{.*?\}', ' ', u_clean, flags=re.S)
+        for m in re.finditer(r'(?:PROCEDURE|FUNCTION)\s+(\w+)\s*((?:\(([^)]*)\))?)',
+                             u_clean, re.S):
+            tl = []
+            for seg in re.split(r';', m.group(2) or ''):
+                s2 = seg.strip()
+                if s2.endswith(')'):
+                    s2 = s2[:-1].rstrip()  # group(2) 含闭括号
+                is_var = s2.startswith('VAR')
+                mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
+                if mm:
+                    tl.append(mm.group(1).strip() + (' &' if is_var else ''))
+            cands.setdefault(m.group(1), []).append(tl)
+    # 同名多签名 (跨模块 .use 不一致): 取参数最多者 (最完整)
+    s = {k: max(v, key=len) for k, v in cands.items()}
+    _GSIGS = s
+    return s
+
 def gen_c(name, base_includes=(), kernel=False):
     """生成模块及依赖的 .cpp. 返回 (cpp_paths, externs, log)."""
     log = []
@@ -153,6 +184,8 @@ def gen_c(name, base_includes=(), kernel=False):
             tl = []
             for seg in re.split(r';', m.group(2) or ''):
                 s2 = seg.strip()
+                if s2.endswith(')'):
+                    s2 = s2[:-1].rstrip()  # group(2) 含闭括号
                 is_var = s2.startswith('VAR')
                 mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
                 if mm:
@@ -161,7 +194,9 @@ def gen_c(name, base_includes=(), kernel=False):
         d_clean0 = re.sub(r'\(\*.*?\*\)', ' ', d, flags=re.S)
         exported = set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', d_clean0))
         exported |= set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', u_clean0))
-        cpp = vdnpas.translate_module(concat, mod, extern_sigs=ext_sigs,
+        merged_sigs = dict(_global_sigs())
+        merged_sigs.update(ext_sigs)
+        cpp = vdnpas.translate_module(concat, mod, extern_sigs=merged_sigs,
                                       exported=exported,
                                       extern_vars=ext_vars.get(mod, {}))
         # desc inc= 列表 → 类型头 include 注入 (tak/ggg 等类型来源)
