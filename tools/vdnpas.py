@@ -1618,7 +1618,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                 p.var_types[0][fname] = ret_type
                 p.var_ptr[0][fname] = False
             p.func_result = (fname, result_var) if result_var else None
-            p.block({'END'})
+            p.block({'END', 'PROCEDURE', 'FUNCTION'})
             body = '\n'.join(p.out)
             p.accept('END')
             p.func_result = None
