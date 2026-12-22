@@ -1445,7 +1445,8 @@ class P:
                     t = sig[vi]
                     if (re.fullmatch(r'\w+', av) and av in enumc_set
                             and t and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t)
-                            and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t)):
+                            and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t)
+                            and 'tsp00_Enum' in str(_load_sap_members()[8].get(t, ''))):
                         tn = '_enump%d' % len(wrap)
                         wrap.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
                         nv.append(tn)
@@ -1478,7 +1479,8 @@ class P:
                         nv.append(tn)
                     elif (re.fullmatch(r'\w+', av) and av in enumc_set
                             and t and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t)
-                            and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t)):
+                            and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t)
+                            and 'tsp00_Enum' in str(_load_sap_members()[8].get(t, ''))):
                         tn = '_enump%d' % len(tmps)
                         tmps.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
                         nv.append(tn)
@@ -1517,7 +1519,8 @@ class P:
             return a
         if re.fullmatch(r'\w+', a) and a in _load_sap_members()[2] \
                 and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t) \
-                and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t):
+                and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t) \
+                and 'tsp00_Enum' in str(_load_sap_members()[8].get(t, '')):
             tn = '_enump%d' % len(tmps)
             tmps.append('%s %s; %s.becomes(%s);' % (t, tn, tn, a))
             return tn
@@ -1539,6 +1542,14 @@ class P:
                     and not re.fullmatch(r'\w+', a):
                 out.append('(%s)(%s)' % (t, a))
                 continue
+            tval0 = t.replace('&', '').strip()
+            if re.fullmatch(r'\w+', a) and a in _load_sap_members()[2] \
+                    and ('tsp00_SmallSet' in tval0 or 'tsp00_Set' in tval0):
+                tn = '_refp%d' % len(tmps)  # 集合形参收枚举值 → 1 元素集合
+                tmps.append('%s %s; %s.clear(); %s.addElement(%s);'
+                            % (tval0, tn, tval0, tval0, a))
+                out.append(tn)
+                continue
             if '&' in t and (a.startswith('&') or a.startswith('"')
                              or a.startswith('(')
                              or re.fullmatch(r'[\d\dxXa-fA-F\$]+', a)):
@@ -1548,7 +1559,8 @@ class P:
                         or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', tval)):
                     tmps.append('%s %s; %s.rawAssign(%s);' % (tval, tn, tn, a))
                 else:
-                    tmps.append('%s %s = (%s)(%s);' % (tval, tn, tval, a))
+                    a2 = a[1:].strip() if a.startswith('&') else a
+                    tmps.append('%s %s = *(%s *)&(%s);' % (tval, tn, tval, a2))
                 out.append(tn)
                 continue
             out.append(a)
@@ -1805,10 +1817,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                 if cn in func_scope:
                                     continue  # mfspl VAR 段重复声明: 跳过这一个
                                 func_scope.add(cn)
-                                ltyp2 = _c_param_type(typ, False)
-                                if ltyp2.endswith(' &'):
-                                    ltyp2 = ltyp2[:-2]  # 局部变量不能是未初始化引用
-                                locals_.append(p._decl(ltyp2, cn))
+                                locals_.append(p._decl(typ, cn))
                                 p.var_types[0][cn] = typ
                                 p.var_ptr[0][cn] = _is_ptr(typ) and not typ.rstrip().endswith('}')
                             cur_names = []
