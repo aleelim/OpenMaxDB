@@ -28,6 +28,7 @@ TOKEN_RE = re.compile(r'''    (?P<ws>\s+)
 _SAP_MEMBERS = None
 _STR_TYPES = set()  # 字符串类类型名 (typedef 链 → OldPascalString)
 _ENUM_MAXIMA = {}  # 枚举类型名 -> 最大成员名
+_TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
 
 def _load_sap_members():
     """扫描头文件: ACC=inline accessor, FIELDS=数据成员, ENUMC=枚举值."""
@@ -56,6 +57,7 @@ def _load_sap_members():
             txt = open(f, errors='ignore').read()
         except OSError:
             continue
+        _tsrc = os.path.basename(f)
         if '()  { return' in txt or '() { return' in txt:
             for m in acc_re.finditer(txt):
                 acc.add(m.group(1))
@@ -148,6 +150,7 @@ def _load_sap_members():
             m = re.match(r'^\s*typedef\s+([\w:<>,\s]+?)\s*\*\s*(\w+)\s*;\s*$', line)
             if m:  # X *Y (指针 typedef): 目标带 * 保留指针信息
                 typedefs.add(m.group(2))
+                _TYPEDEF_SRC[m.group(2)] = _tsrc
                 tgt = m.group(1).replace('struct', '').strip()
                 if tgt != m.group(2):
                     typedef_target[m.group(2)] = tgt + ' *'
@@ -155,6 +158,7 @@ def _load_sap_members():
                 m = re.match(r'^\s*typedef\s+([\w:<>,\s]+?)\s+(\w+)\s*;\s*$', line)
                 if m:
                     typedefs.add(m.group(2))
+                    _TYPEDEF_SRC[m.group(2)] = _tsrc
                     tgt = m.group(1).replace('struct', '').strip()
                     if tgt != m.group(2) and m.group(2) not in typedef_target:
                         typedef_target[m.group(2)] = tgt
@@ -164,6 +168,7 @@ def _load_sap_members():
                          r'(?:,\s*[^,)]+)*\s*\)', line)
             if m and m.group(2) not in typedef_target:
                 typedefs.add(m.group(2))
+                _TYPEDEF_SRC[m.group(2)] = _tsrc
                 mac, a2, a3, a4 = m.group(1), m.group(2), \
                     (m.group(3) or '').strip(), (m.group(4) or '').strip()
                 if mac.startswith('OLDPASCALSTRING'):
@@ -250,6 +255,15 @@ def _deref_class(t):
     if base != t and (base in ft or base in tt):
         return base
     return t
+
+def _c_type_name(e0):
+    """SET 元素名的 C 类型名: typedef 链目标若也是已注册名则用之 (kb3_all_states→tkb3_all_states)."""
+    tt = _load_sap_members()[8]
+    t = tt.get(e0)
+    if t and '*' not in t and t in tt and t in _load_sap_members()[5] \
+            and not t.startswith('tsp00_'):
+        return t
+    return e0
 
 def _set_max(elem):
     """SET OF <elem> 的 maxSymbol (ptoc00 setInfo 惯例: 枚举最大成员/char=255)."""
@@ -980,6 +994,7 @@ class P:
                 p.pos += 1
                 hi = p.tk()[1]; p.pos += 1
                 return 'tsp00_SmallSet<int, %s>' % hi
+            e0 = _c_type_name(e0)
             return 'tsp00_SmallSet<%s, %s>' % (e0, _set_max(e0))
         if v == 'ARRAY':
             p.pos += 1
@@ -1028,9 +1043,12 @@ class P:
             name = self._rename(v); p.pos += 1
             if not p.accept('='):
                 continue
+            if name in getattr(p, 'typedef_seen', set()):
+                continue  # 条件编译变体 (&ifdef): 只取第一个
             tbody = self._type_body(p, name)
             if tbody:
                 typedefs.append(tbody + ';')
+                p.typedef_seen = getattr(p, 'typedef_seen', set()) | {name}
 
     def _type_body(self, p, name):
         k, v = p.tk()
@@ -1052,6 +1070,9 @@ class P:
             _, _, enumc0 = _load_sap_members()[0], _load_sap_members()[1], \
                 _load_sap_members()[2]
             if vals and any(v2 in enumc0 for v2 in vals):
+                # genhdr 已有此枚举: 跳过; SAP 惯例 C 包装名 = 't'+Pascal 名
+                if _SAP_MEMBERS is not None:
+                    _load_sap_members()[8][name] = 't' + name
                 return ''  # genhdr 已有此枚举: 跳过
             return 'typedef enum { %s } %s' % (', '.join(vals), name)
         if v == 'RECORD':
@@ -1098,12 +1119,57 @@ class P:
                 p.pos += 1
                 hi = p.tk()[1]; p.pos += 1
                 return 'typedef tsp00_SmallSet<int, %s> %s' % (hi, name)
+            e0 = _c_type_name(e0)
             return 'typedef tsp00_SmallSet<%s, %s> %s' % (e0, _set_max(e0), name)
         t1 = p.tk()[1]; p.pos += 1
         if p.tk()[1] == '..':
             p.pos += 2
             return 'typedef tsp00_Int4 %s' % name
         return 'typedef %s %s' % (t1, name)
+
+    def _prescan_sigs(self):
+        """签名预扫: PROCEDURE/FUNCTION 头 → proc_sigs (调用点先于定义时可用)."""
+        toks = self.toks
+        i, n = 0, len(toks)
+        while i < n:
+            k, v = toks[i]
+            if k == 'id' and v in ('PROCEDURE', 'FUNCTION'):
+                j = i + 1
+                if j < n and toks[j][0] == 'id':
+                    fname = toks[j][1]
+                    j += 1
+                    sig = []
+                    if j < n and toks[j] == ('sym', '('):
+                        depth = 1
+                        j += 1
+                        names, cur_type, in_type = [], '', False
+                        while j < n and depth > 0:
+                            k2, v2 = toks[j]
+                            if v2 == '(':
+                                depth += 1
+                            elif v2 == ')':
+                                depth -= 1
+                                if depth == 0:
+                                    if names and cur_type:
+                                        sig.extend([cur_type] * len(names))
+                                    break
+                            elif v2 == ';':
+                                if names and cur_type:
+                                    sig.extend([cur_type] * len(names))
+                                names, cur_type, in_type = [], '', False
+                            elif v2 == ':':
+                                in_type = True
+                            elif v2 == ',':
+                                pass
+                            elif k2 == 'id' and v2 != 'VAR':
+                                if in_type:
+                                    cur_type = (cur_type + ' ' + v2).strip()
+                                else:
+                                    names.append(v2)
+                            j += 1
+                    self.proc_sigs[fname] = sig
+                    i = j
+            i += 1
 
     def _dim_txt(self, lo, hi):
         """数组维度表达式; 处理 _fold_ranges 的 'lo...hi' 折叠 token."""
@@ -1265,6 +1331,12 @@ class P:
                         tn = '_strtmp%d' % len(tmps)
                         tmps.append('%s %s; %s.rawAssign(%s)' % (t, tn, tn, sv))
                         nv.append(tn)
+                    elif (re.fullmatch(r'\w+', av) and av in enumc_set
+                            and t and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t)
+                            and not t.endswith('_Enum')):
+                        tn = '_enump%d' % len(tmps)
+                        tmps.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
+                        nv.append(tn)
                     else:
                         nv.append(av)
                 args_txt, tmps2 = self._ptr_casts(nv, sig)
@@ -1403,6 +1475,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
         p.var_ptr[0][gname] = _is_ptr(gtype)
     p.toks = tokenize(text)
     p._fold_ranges()
+    p._prescan_sigs()
     p.pos = 0
     consts, funcs, forwards = {}, [], []
     typedefs, gvars = [], []

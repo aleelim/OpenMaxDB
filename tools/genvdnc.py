@@ -179,6 +179,19 @@ def gen_c(name, base_includes=(), kernel=False):
                 incs = [m.group(1) for m in
                         re.finditer(r'#include "([^"]+)"', open(h, errors='ignore').read())]
                 incs = [x for x in incs if x not in ('gsp00.h', mod + '.h')]
+        # 类型头注入补充: 模块自身 typedef 引用的类型 → 其定义头
+        try:
+            tsrc = vdnpas._TYPEDEF_SRC
+        except AttributeError:
+            tsrc = {}
+        have_inc = set(re.findall(r'#include "([^"]+)"', cpp))
+        for tm in re.finditer(r'^typedef\s+([^{;]+)\s(\w+)\s*;', cpp, re.M):
+            for tok in re.findall(r'\b[A-Za-z_]\w*\b', tm.group(1)):
+                if tok in tsrc and tsrc[tok] not in have_inc:
+                    cpp = cpp.replace('#include "gsp00.h"',
+                                      '#include "gsp00.h"\n#include "%s"'
+                                      % tsrc[tok], 1)
+                    have_inc.add(tsrc[tok])
         if incs:
             inc_lines = '\n'.join('#include "%s"'
                                   % (x if x.endswith(('.h', '.hpp')) else x + '.h')
@@ -207,7 +220,10 @@ def gen_c(name, base_includes=(), kernel=False):
                 if iv < 0:
                     continue
                 varseg = seg[iv:]
+                _defs_now = vdnpas._load_sap_members()[6]
                 for em in re.finditer(r'(\w+)\s*:\s*([\w<>,\s]+?)\s*;', varseg):
+                    if em.group(1) in _defs_now:
+                        continue  # 同名模块常量/宏: extern 会被展开破坏
                     ext = 'extern %s %s;' % (em.group(2).strip(), em.group(1))
                     if ext not in externs:
                         externs.append(ext)
