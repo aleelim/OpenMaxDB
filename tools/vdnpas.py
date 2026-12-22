@@ -248,6 +248,8 @@ def _deref_class(t):
     mem = _load_sap_members()
     tt, ft = mem[8], mem[7]
     t = _norm_type(t).rstrip('*').strip()
+    if '__DIMS__' in t:
+        t = t.split('__DIMS__')[0].strip()  # 内联数组 VAR 注册形式
     if t in tt:
         tgt = _norm_type(tt[t]).rstrip('*').strip()
         # 数组 typedef: tsp00_Array<Elem, ...> → Elem
@@ -290,6 +292,8 @@ def _elem_class(cls, _d=0):
     if _d > 8:
         return cls
     cls = _norm_type(cls)
+    if '__DIMS__' in cls:  # 内联数组 VAR 的注册形式 → 元素类
+        return _elem_class(cls.split('__DIMS__')[0].strip(), _d + 1)
     m = re.match(r'tsp00_Array\s*<\s*([\w:]+)', cls)
     if m:
         return m.group(1)  # 直接的数组类型 (宏成员注册形式)
