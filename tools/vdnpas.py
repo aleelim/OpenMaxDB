@@ -481,7 +481,7 @@ class P:
                 if vu in ('SUCC', 'PRED', 'CHR', 'ODD', 'TRUNC', 'ROUND'):
                     if self.tk(1)[1] == '(':
                         self.pos += 1
-                        arg, self.pos = self.call_args(self.pos)
+                        arg, self.pos = self.call_args(self.pos, stops={')'} | set(stops))
                         tpl = {'SUCC': '((%s) + 1)', 'PRED': '((%s) - 1)',
                                'CHR': '(char) (%s)', 'ODD': '((((%s) %% 2)) != 0)',
                                'TRUNC': '(tsp00_Int4) (%s)', 'ROUND': '(tsp00_Int4) (%s)'}
@@ -491,7 +491,7 @@ class P:
                 if vu == 'ORD':
                     self.pos += 1
                     if self.tk()[1] == '(':
-                        arg, self.pos = self.call_args(self.pos)
+                        arg, self.pos = self.call_args(self.pos, stops={')'} | set(stops))
                         parts.append('(int) (%s)' % arg)
                     else:
                         t2, self.pos = self.chain(self.pos)
