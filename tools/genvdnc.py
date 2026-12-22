@@ -179,19 +179,42 @@ def gen_c(name, base_includes=(), kernel=False):
                 incs = [m.group(1) for m in
                         re.finditer(r'#include "([^"]+)"', open(h, errors='ignore').read())]
                 incs = [x for x in incs if x not in ('gsp00.h', mod + '.h')]
-        # 类型头注入补充: 模块自身 typedef 引用的类型 → 其定义头
+        # 类型头注入补充: 模块自身 typedef 引用的类型 / externPascal 全局 → 其定义头
         try:
             tsrc = vdnpas._TYPEDEF_SRC
+            esrc = vdnpas._EXTERN_SRC
         except AttributeError:
-            tsrc = {}
+            tsrc, esrc = {}, {}
         have_inc = set(re.findall(r'#include "([^"]+)"', cpp))
+        _hdr_cache = {}
+
+        def _hdr_declares(hdr, name):
+            t = _hdr_cache.get(hdr)
+            if t is None:
+                try:
+                    t = open('/tmp/opencode/genhdr/' + hdr,
+                             errors='ignore').read()
+                except OSError:
+                    t = ''
+                _hdr_cache[hdr] = t
+            return re.search(r'\b%s\b' % name, t)
+
+        need = []
         for tm in re.finditer(r'^typedef\s+([^{;]+)\s(\w+)\s*;', cpp, re.M):
             for tok in re.findall(r'\b[A-Za-z_]\w*\b', tm.group(1)):
-                if tok in tsrc and tsrc[tok] not in have_inc:
-                    cpp = cpp.replace('#include "gsp00.h"',
-                                      '#include "gsp00.h"\n#include "%s"'
-                                      % tsrc[tok], 1)
-                    have_inc.add(tsrc[tok])
+                hdr = tsrc.get(tok)
+                if hdr and hdr not in have_inc and hdr not in need:
+                    need.append(hdr)
+        for gname, hdr in sorted(esrc.items()):
+            if hdr in have_inc or hdr in need:
+                continue
+            if re.search(r'\b%s\b' % gname, cpp) \
+                    and not any(_hdr_declares(h, gname) for h in have_inc):
+                need.append(hdr)
+        for hdr in need:
+            cpp = cpp.replace('#include "gsp00.h"',
+                              '#include "gsp00.h"\n#include "%s"' % hdr, 1)
+            have_inc.add(hdr)
         if incs:
             inc_lines = '\n'.join('#include "%s"'
                                   % (x if x.endswith(('.h', '.hpp')) else x + '.h')

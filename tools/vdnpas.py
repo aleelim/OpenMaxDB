@@ -29,6 +29,7 @@ _SAP_MEMBERS = None
 _STR_TYPES = set()  # 字符串类类型名 (typedef 链 → OldPascalString)
 _ENUM_MAXIMA = {}  # 枚举类型名 -> 最大成员名
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
+_EXTERN_SRC = {}   # externPascal 全局变量名 -> 所在头文件 (include 注入)
 
 def _load_sap_members():
     """扫描头文件: ACC=inline accessor, FIELDS=数据成员, ENUMC=枚举值."""
@@ -50,7 +51,7 @@ def _load_sap_members():
     enum_re = re.compile(r'^\s*(\w+)\s*,?\s*$')
     def_re = re.compile(r'^\s*#define\s+(\w+)\s*\S')
     pats = glob.glob('/tmp/opencode/genhdr/*.h')
-    pats += glob.glob('/tmp/opencode/cc_shadow/sp/*.h')
+    pats += glob.glob('/tmp/opencode/cc_shadow/*/*.h')
     pats += glob.glob('/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/*/*.h')
     for f in pats:
         try:
@@ -177,32 +178,35 @@ def _load_sap_members():
                     typedef_target[a2] = 'tsp00_SmallSet<%s, %s>' % (a3, a4 or a3)
                 else:
                     typedef_target[a2] = 'tsp00_Array<%s>' % a3
+        # 枚举最大成员 (SET OF EnumType 的 maxSymbol): 单行/多行两种形式
+        global _ENUM_MAXIMA
+        for m in re.finditer(r'typedef\s+enum\s*(?:\w+\s*)?\{([^}]*)\}\s*(\w+)', txt,
+                             re.S):
+            members = [x.strip().rstrip(',') for x in m.group(1).split(',')
+                       if x.strip()]
+            if members:
+                _ENUM_MAXIMA[m.group(2)] = members[-1]
+        last_mem = None
+        for line in txt.splitlines():
+            m = re.match(r'^\s*typedef\s+enum\s+(\w+)', line)
+            if m:
+                last_mem = None
+                continue
+            m = re.match(r'^\s*\}\s*(\w+)\s*;', line)
+            if m:
+                if last_mem and 'enum' not in m.group(1):
+                    _ENUM_MAXIMA[m.group(1)] = last_mem
+                last_mem = None
+                continue
+            m = enum_re.match(line)
+            if m:
+                last_mem = m.group(1)
+            m = re.match(r'^\s*externPascal\s+[\w:<>,\s]+?\s(\w+)\s*;\s*$', line)
+            if m:
+                _EXTERN_SRC[m.group(1)] = _tsrc
     # #else 双分支: 同名成员既有 struct 纯字段又有 class accessor → accessor 优先
     for c, accs in accessor_mem.items():
         fields_pure[c] -= accs
-    # 枚举最大成员 (SET OF EnumType 的 maxSymbol): 单行/多行两种形式
-    global _ENUM_MAXIMA
-    for m in re.finditer(r'typedef\s+enum\s*(?:\w+\s*)?\{([^}]*)\}\s*(\w+)', txt,
-                         re.S):
-        members = [x.strip().rstrip(',') for x in m.group(1).split(',')
-                   if x.strip()]
-        if members:
-            _ENUM_MAXIMA[m.group(2)] = members[-1]
-    last_mem = None
-    for line in txt.splitlines():
-        m = re.match(r'^\s*typedef\s+enum\s+(\w+)', line)
-        if m:
-            last_mem = None
-            continue
-        m = re.match(r'^\s*\}\s*(\w+)\s*;', line)
-        if m:
-            if last_mem and 'enum' not in m.group(1):
-                _ENUM_MAXIMA[m.group(1)] = last_mem
-            last_mem = None
-            continue
-        m = enum_re.match(line)
-        if m:
-            last_mem = m.group(1)
     # 字符串类集合: typedef 链终点为 OldPascalString 的类型名
     global _STR_TYPES
     _STR_TYPES = {'OldPascalString'}
@@ -1357,7 +1361,8 @@ class P:
                 out.append(a)
                 continue
             if (t.endswith('Ptr') or t.endswith('ptr') or '*' in t) \
-                    and not a.startswith('(' + t):
+                    and '&' not in t and not a.startswith('(' + t) \
+                    and not re.fullmatch(r'\w+', a):
                 out.append('(%s)(%s)' % (t, a))
                 continue
             if '&' in t and (a.startswith('&') or a.startswith('"')
