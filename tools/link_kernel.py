@@ -210,7 +210,9 @@ def main():
         batch = _json.load(open('/tmp/opencode/batch_all.json'))
         zeromods = [r['mod'] for r in batch if r['errs'] == 0]
         nadd = 0
-        for m in zeromods:
+        nearzero = ['vbd20', 'vbd17', 'vbd73', 'vbd14', 'vkb50', 'vbd01',
+                    'vbd30', 'vbd34', 'ven04', 'vkb79', 'vgg17', 'vin59']
+        for m in zeromods + nearzero:
             o = '/tmp/opencode/vdnobj/%s.o' % m
             if os.path.isfile(o) and o not in extras:
                 extras.append(o)

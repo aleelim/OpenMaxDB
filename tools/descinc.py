@@ -132,7 +132,8 @@ for root, dirs, files in os.walk(CC_DIR):
     MIR_DIRS.append(root)
 MIR_DIRS.sort()
 
-incdirs = ['-I' + CC_DIR, '-I' + SHADOW] + ['-I' + d for d in MIR_DIRS] + \
+incdirs = ['-I' + CC_DIR, '-I' + SHADOW, '-I/tmp/opencode/shims'] + \
+    ['-I' + d for d in MIR_DIRS] + \
     ['-I' + SRC, '-I' + os.path.join(SRC, 'SAPDB')]
 for sub in sorted(os.listdir(os.path.join(SRC, 'SAPDB'))):
     p = os.path.join(SRC, 'SAPDB', sub)
