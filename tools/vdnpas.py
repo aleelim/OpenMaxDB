@@ -549,8 +549,10 @@ class P:
                             or v in ftm or v in fpm:
                         chosen = (prefix, is_ptr, typ)
                         break
-                    if not members and nxt != '(':
+                    if not members and nxt != '(' and v not in enumc \
+                            and v not in self.consts and v not in all_defines:
                         # 类型未知的宿主: 非调用名按 Pascal 语义挂宿主
+                        # (已知枚举/常量/宏除外: 它们是确定的全局值)
                         chosen = (prefix, is_ptr, typ)
                         break
                 if chosen is None:
@@ -929,7 +931,7 @@ class P:
                 p.pos += 1
             p.accept('OF')
             et = self.read_type(p)
-            return '%s__DIMS__(%s) - (%s) + 1' % (et, hi, lo)
+            return '%s__DIMS__%s' % (et, self._dim_txt(lo, hi))
         typ = p.tk()[1]
         p.pos += 1
         if p.tk()[1] == '..':
@@ -1017,7 +1019,7 @@ class P:
                     _SAP_MEMBERS[7].setdefault(name, {})[fname] = \
                         _norm_type(ftyp.split('__DIMS__')[0])
                     _SAP_MEMBERS[9].setdefault(name, set()).add(fname)
-            return 'typedef %s %s[(%s) - (%s) + 1]' % (etext, name, hi, lo)
+            return 'typedef %s %s[%s]' % (etext, name, self._dim_txt(lo, hi))
         if v == '^':
             p.pos += 1
             return 'typedef %s *%s' % (p.tk()[1], name)
@@ -1035,6 +1037,13 @@ class P:
             p.pos += 2
             return 'typedef tsp00_Int4 %s' % name
         return 'typedef %s %s' % (t1, name)
+
+    def _dim_txt(self, lo, hi):
+        """数组维度表达式; 处理 _fold_ranges 的 'lo...hi' 折叠 token."""
+        if lo and '...' in str(lo):
+            a, b = str(lo).split('...', 1)
+            return '((%s) - (%s) + 1)' % (b, a)
+        return '(%s) - (%s) + 1' % (hi, lo)
 
     def _decl(self, ftyp, fname):
         """声明拼接: 含 __DIMS__ 的数组类型把维度移到名后."""
@@ -1306,11 +1315,15 @@ class P:
             return m.group(1)
         return None
 
-def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None, exported=None):
+def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None, exported=None, extern_vars=None):
     """mfspl .cod (CONST/PROCEDURE sections) → C++ text."""
     p = P(type_sizes)
     if extern_sigs:
         p.proc_sigs.update(extern_sigs)
+    for gname, gtype in (extern_vars or {}).items():
+        # .use VAR 段的外部全局: 注册为模块作用域变量 (类型+指针语义)
+        p.var_types[0][gname] = gtype
+        p.var_ptr[0][gname] = _is_ptr(gtype)
     p.toks = tokenize(text)
     p._fold_ranges()
     p.pos = 0

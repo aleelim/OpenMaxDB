@@ -123,11 +123,24 @@ def gen_c(name, base_includes=(), kernel=False):
     os.makedirs(OUT, exist_ok=True)
     vmode = {'kernel': 'YES'} if kernel else None
     cpps, externs = [], []
+    ext_vars = {}  # mod -> {全局变量名: 类型} (.use VAR 段)
     for mod, parts in acc.items():
         d, u, c = parts
         concat = d + '\n' + c
         # .use 的 extern 签名 → 枚举实参包装用
         u_clean0 = re.sub(r'\(\*.*?\*\)', ' ', u, flags=re.S)
+        ev = {}
+        uparts0 = re.split(r'(-{5,}|PROCEDURE)', u_clean0)
+        for k in range(0, len(uparts0), 2):
+            if k > 0 and uparts0[k - 1] == 'PROCEDURE':
+                continue
+            iv = uparts0[k].find('VAR')
+            if iv < 0:
+                continue
+            for em in re.finditer(r'(\w+)\s*:\s*([\w<>,\s]+?)\s*;',
+                                  uparts0[k][iv:]):
+                ev[em.group(1)] = em.group(2).strip()
+        ext_vars[mod] = ev
         ext_sigs = {}
         for m in re.finditer(r'(?:PROCEDURE|FUNCTION)\s+(\w+)\s*\(([^)]*)\)',
                              u_clean0, re.S):
@@ -142,7 +155,8 @@ def gen_c(name, base_includes=(), kernel=False):
         exported = set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', d_clean0))
         exported |= set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', u_clean0))
         cpp = vdnpas.translate_module(concat, mod, extern_sigs=ext_sigs,
-                                      exported=exported)
+                                      exported=exported,
+                                      extern_vars=ext_vars.get(mod, {}))
         # desc inc= 列表 → 类型头 include 注入 (tak/ggg 等类型来源)
         try:
             import descinc
