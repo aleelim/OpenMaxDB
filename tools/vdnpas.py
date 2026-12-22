@@ -27,6 +27,7 @@ TOKEN_RE = re.compile(r'''    (?P<ws>\s+)
 
 _SAP_MEMBERS = None
 _STR_TYPES = set()  # 字符串类类型名 (typedef 链 → OldPascalString)
+_ENUM_MAXIMA = {}  # 枚举类型名 -> 最大成员名
 
 def _load_sap_members():
     """扫描头文件: ACC=inline accessor, FIELDS=数据成员, ENUMC=枚举值."""
@@ -159,20 +160,44 @@ def _load_sap_members():
                         typedef_target[m.group(2)] = tgt
             # 宏 typedef: *_TYPE_MSP00 (name, ...) 按宏族展开
             m = re.match(r'^\s*(?:typedef\s+)?(\w*_TYPE_MSP00)\s*\(\s*(\w+)'
-                         r'\s*,\s*([^,)]+)\s*(?:,\s*([^,)]+)\s*)?\)', line)
+                         r'\s*,\s*([^,)]+)\s*(?:,\s*([^,)]+)\s*)?'
+                         r'(?:,\s*[^,)]+)*\s*\)', line)
             if m and m.group(2) not in typedef_target:
                 typedefs.add(m.group(2))
                 mac, a2, a3, a4 = m.group(1), m.group(2), \
                     (m.group(3) or '').strip(), (m.group(4) or '').strip()
                 if mac.startswith('OLDPASCALSTRING'):
                     typedef_target[a2] = 'tsp00_OldPascalString<%s>' % a3
-                elif mac.startswith('SMALLSET'):
+                elif mac.startswith('SMALLSET') or mac.startswith('SET_'):
                     typedef_target[a2] = 'tsp00_SmallSet<%s, %s>' % (a3, a4 or a3)
                 else:
                     typedef_target[a2] = 'tsp00_Array<%s>' % a3
     # #else 双分支: 同名成员既有 struct 纯字段又有 class accessor → accessor 优先
     for c, accs in accessor_mem.items():
         fields_pure[c] -= accs
+    # 枚举最大成员 (SET OF EnumType 的 maxSymbol): 单行/多行两种形式
+    global _ENUM_MAXIMA
+    for m in re.finditer(r'typedef\s+enum\s*(?:\w+\s*)?\{([^}]*)\}\s*(\w+)', txt,
+                         re.S):
+        members = [x.strip().rstrip(',') for x in m.group(1).split(',')
+                   if x.strip()]
+        if members:
+            _ENUM_MAXIMA[m.group(2)] = members[-1]
+    last_mem = None
+    for line in txt.splitlines():
+        m = re.match(r'^\s*typedef\s+enum\s+(\w+)', line)
+        if m:
+            last_mem = None
+            continue
+        m = re.match(r'^\s*\}\s*(\w+)\s*;', line)
+        if m:
+            if last_mem and 'enum' not in m.group(1):
+                _ENUM_MAXIMA[m.group(1)] = last_mem
+            last_mem = None
+            continue
+        m = enum_re.match(line)
+        if m:
+            last_mem = m.group(1)
     # 字符串类集合: typedef 链终点为 OldPascalString 的类型名
     global _STR_TYPES
     _STR_TYPES = {'OldPascalString'}
@@ -225,6 +250,22 @@ def _deref_class(t):
     if base != t and (base in ft or base in tt):
         return base
     return t
+
+def _set_max(elem):
+    """SET OF <elem> 的 maxSymbol (ptoc00 setInfo 惯例: 枚举最大成员/char=255)."""
+    if elem.lower() == 'char':
+        return '255'
+    cur, seen = elem, 0
+    while seen < 8:
+        for cand in (cur, cur + '_Enum', cur.rstrip('_Param')):
+            if cand in _ENUM_MAXIMA:
+                return _ENUM_MAXIMA[cand]
+        nxt = _load_sap_members()[8].get(cur)
+        if nxt is None:
+            break
+        cur = nxt.replace('*', '').strip()
+        seen += 1
+    return '255'
 
 def _elem_class(cls, _d=0):
     """数组类型的元素类 (tsp00_Array<Elem, ...> → Elem; X_ptr 先剥壳)."""
@@ -939,7 +980,7 @@ class P:
                 p.pos += 1
                 hi = p.tk()[1]; p.pos += 1
                 return 'tsp00_SmallSet<int, %s>' % hi
-            return 'tsp00_SmallSet<%s, %s>' % (e0, e0)
+            return 'tsp00_SmallSet<%s, %s>' % (e0, _set_max(e0))
         if v == 'ARRAY':
             p.pos += 1
             lo = hi = '0'
@@ -1046,6 +1087,9 @@ class P:
         if v == '^':
             p.pos += 1
             return 'typedef %s *%s' % (p.tk()[1], name)
+        if v == 'PACKED':  # PACKED SET OF ... / PACKED RECORD
+            p.pos += 1
+            v = p.tk()[1]
         if v == 'SET':
             p.pos += 1  # SET
             p.accept('OF')
@@ -1054,7 +1098,7 @@ class P:
                 p.pos += 1
                 hi = p.tk()[1]; p.pos += 1
                 return 'typedef tsp00_SmallSet<int, %s> %s' % (hi, name)
-            return 'typedef tsp00_SmallSet<%s, %s> %s' % (e0, e0, name)
+            return 'typedef tsp00_SmallSet<%s, %s> %s' % (e0, _set_max(e0), name)
         t1 = p.tk()[1]; p.pos += 1
         if p.tk()[1] == '..':
             p.pos += 2
