@@ -204,6 +204,18 @@ def main():
         if not o:
             e1 = re.search(r'error: (.+)', err)
             print('   FAIL', rel, ':', (e1.group(1)[:70] if e1 else 'rc!=0'))
+    if os.environ.get('VDN_ALL'):
+        # 实验: 全部零错误 VDN 模块对象入池
+        import json as _json
+        batch = _json.load(open('/tmp/opencode/batch_all.json'))
+        zeromods = [r['mod'] for r in batch if r['errs'] == 0]
+        nadd = 0
+        for m in zeromods:
+            o = '/tmp/opencode/vdnobj/%s.o' % m
+            if os.path.isfile(o) and o not in extras:
+                extras.append(o)
+                nadd += 1
+        print('VDN_ALL: %d zero-error objects added (%d mods)' % (nadd, len(zeromods)))
     direct, archives = build_archives(spec, have_obj, extras)
     print('pool start: %d direct objects, %d archives' % (len(have_obj), len(archives)))
     r, undef = link(direct, archives, spec['syslibs'])
