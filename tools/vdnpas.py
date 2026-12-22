@@ -284,6 +284,8 @@ def _c_param_type(typ, is_var):
     if is_var and typ in _BUFFER_TYPES:
         return 'void *'
     tt = _load_sap_members()[8].get(typ)
+    if tt and ('tsp00_SmallSet' in tt or 'tsp00_Set' in tt):
+        return typ + ' &'  # ptocProto: set 参数 → arrayRefType (引用)
     if not is_var and tt and 'tsp00_Enum' in tt:
         return typ + '_Param'
     if not is_var and tt and ('tsp00_Array' in tt or 'tsp00_OldPascalString' in tt):
@@ -730,8 +732,7 @@ class P:
             k2, v2 = self.toks[j]
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
-                if fld.lower() == 'aspasstr' and \
-                        _norm_type(cur_class) == 'tsp00_Void':
+                if fld.lower() == 'aspasstr':
                     fld = 'ascharp'  # SAP Pascal 字符串指针 → C++ 方法
                 mem0 = _load_sap_members()
                 all_def = mem0[6].keys() | mem0[3].keys()
@@ -968,7 +969,18 @@ class P:
         stop = self.expr(stops={'DO'} | set(stops))
         self.accept('DO')
         op = '>=' if downto else '<='
-        step = '--' if downto else '++'
+        vtype = ''
+        for scope in reversed(self.var_types):
+            if var in scope:
+                vtype = scope[var]
+                break
+        vpt = _c_param_type(vtype, False) if vtype else ''
+        if vpt and ('_Param' in vpt or 'tsp00_Enum' in str(
+                _load_sap_members()[8].get(vpt, ''))):
+            # 枚举循环变量: ++ 不可用 → 显式赋值
+            step = ' = (%s)((%s) %s 1)' % (vpt, var, '-' if downto else '+')
+        else:
+            step = '--' if downto else '++'
         self.w(f'for ({var} = {start}; {var} {op} ({stop}); {var}{step})')
         self.indent += 1
         self.statement({'END'} | set(stops))
@@ -1499,7 +1511,8 @@ class P:
                         or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', tval)):
                     tmps.append('%s %s; %s.rawAssign(%s);' % (tval, tn, tn, a))
                 else:
-                    tmps.append('%s %s = (%s)(%s);' % (tval, tn, tval, a))
+                    a2 = a[1:].strip() if a.startswith('&') else a
+                    tmps.append('%s %s = *(%s *)&(%s);' % (tval, tn, tval, a2))
                 return tn
             return a
         if re.fullmatch(r'\w+', a) and a in _load_sap_members()[2] \
@@ -1792,7 +1805,10 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                 if cn in func_scope:
                                     continue  # mfspl VAR 段重复声明: 跳过这一个
                                 func_scope.add(cn)
-                                locals_.append(p._decl(typ, cn))
+                                ltyp2 = _c_param_type(typ, False)
+                                if ltyp2.endswith(' &'):
+                                    ltyp2 = ltyp2[:-2]  # 局部变量不能是未初始化引用
+                                locals_.append(p._decl(ltyp2, cn))
                                 p.var_types[0][cn] = typ
                                 p.var_ptr[0][cn] = _is_ptr(typ) and not typ.rstrip().endswith('}')
                             cur_names = []
