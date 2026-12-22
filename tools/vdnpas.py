@@ -169,7 +169,7 @@ def _load_sap_members():
             m = re.match(r'^\s*(?:typedef\s+)?(\w*_TYPE_MSP00)\s*\(\s*(\w+)'
                          r'\s*,\s*([^,)]+)\s*(?:,\s*([^,)]+)\s*)?'
                          r'(?:,\s*([^,)]+)\s*)?(?:,\s*([^,)]+)\s*)?\)', line)
-            if m and m.group(2) not in typedef_target:
+            if m:
                 typedefs.add(m.group(2))
                 _TYPEDEF_SRC[m.group(2)] = _tsrc
                 mac, a2, a3, a4, a5 = m.group(1), m.group(2), \
@@ -1250,6 +1250,12 @@ class P:
             e0 = _c_type_name(e0)
             return 'typedef tsp00_SmallSet<%s, %s> %s' % (e0, _set_max(e0), name)
         t1 = p.tk()[1]; p.pos += 1
+        if t1 == '-' and p.tk()[1].isdigit():
+            p.pos += 1  # 负下界子界 (-1..4)
+            if p.tk()[1] == '..':
+                p.pos += 2
+                return 'typedef tsp00_Int4 %s' % name
+            return 'typedef tsp00_Int4 %s' % name
         if p.tk()[1] == '..':
             p.pos += 2
             return 'typedef tsp00_Int4 %s' % name
