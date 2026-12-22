@@ -683,9 +683,11 @@ class P:
                         chosen = (prefix, is_ptr, typ)
                         break
                     if not members and nxt != '(' and v not in enumc \
-                            and v not in self.consts and v not in all_defines:
+                            and v not in self.consts and v not in all_defines \
+                            and not (v in self.proc_sigs
+                                     and self.proc_sigs[v] == []):
                         # 类型未知的宿主: 非调用名按 Pascal 语义挂宿主
-                        # (已知枚举/常量/宏除外: 它们是确定的全局值)
+                        # (枚举/常量/宏/无参过程除外: 确定的全局值)
                         chosen = (prefix, is_ptr, typ)
                         break
                 if chosen is None:
@@ -1645,10 +1647,6 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     p = P(type_sizes)
     if extern_sigs:
         p.proc_sigs.update(extern_sigs)
-    for gname, gtype in (extern_vars or {}).items():
-        # .use VAR 段的外部全局: 注册为模块作用域变量 (类型+指针语义)
-        p.var_types[0][gname] = gtype
-        p.var_ptr[0][gname] = _is_ptr(gtype)
     p.toks = tokenize(text)
     p._fold_ranges()
     p._prescan_consts()
@@ -1657,6 +1655,10 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     consts, funcs, forwards = {}, [], []
     typedefs, gvars = [], []
     module_var_types = {}  # 模块级 VAR: 独立于函数作用域
+    for gname, gtype in (extern_vars or {}).items():
+        # .use/全局 extern 变量: 注册为模块作用域 (proc 复制含之, 不被重置)
+        if gname not in module_var_types:
+            module_var_types[gname] = gtype
     while p.pos < len(p.toks):
         k, v = p.tk()
         if v == 'CONST':

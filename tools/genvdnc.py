@@ -172,6 +172,33 @@ def _global_sigs():
     _GSIGS = s
     return s
 
+_GVARS = None
+def _global_vars():
+    """全部 .use 的 VAR 段全局变量索引 (类型注册用)."""
+    global _GVARS
+    if _GVARS is not None:
+        return _GVARS
+    v = {}
+    for f in glob.glob('/tmp/opencode/genimpl/work/*.use'):
+        try:
+            u = open(f, errors='ignore').read()
+        except OSError:
+            continue
+        u_clean = re.sub(r'\(\*.*?\*\)', ' ', u, flags=re.S)
+        u_clean = re.sub(r'\{.*?\}', ' ', u_clean, flags=re.S)
+        uparts = re.split(r'(-{5,}|PROCEDURE)', u_clean)
+        for k in range(0, len(uparts), 2):
+            if k > 0 and uparts[k - 1] == 'PROCEDURE':
+                continue
+            iv = uparts[k].find('VAR')
+            if iv < 0:
+                continue
+            for em in re.finditer(r'(\w+)\s*:\s*([\w<>,\s]+?)\s*;',
+                                  uparts[k][iv:]):
+                v.setdefault(em.group(1), em.group(2).strip())
+    _GVARS = v
+    return v
+
 def gen_c(name, base_includes=(), kernel=False):
     """生成模块及依赖的 .cpp. 返回 (cpp_paths, externs, log)."""
     log = []
@@ -219,9 +246,11 @@ def gen_c(name, base_includes=(), kernel=False):
         exported |= set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', u_clean0))
         merged_sigs = dict(_global_sigs())
         merged_sigs.update(ext_sigs)
+        merged_vars = dict(_global_vars())
+        merged_vars.update(ext_vars.get(mod, {}))
         cpp = vdnpas.translate_module(concat, mod, extern_sigs=merged_sigs,
                                       exported=exported,
-                                      extern_vars=ext_vars.get(mod, {}))
+                                      extern_vars=merged_vars)
         # desc inc= 列表 → 类型头 include 注入 (tak/ggg 等类型来源)
         try:
             import descinc
