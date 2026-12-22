@@ -217,7 +217,18 @@ def main():
             if os.path.isfile(o) and o not in extras:
                 extras.append(o)
                 nadd += 1
-        print('VDN_ALL: %d zero-error objects added (%d mods)' % (nadd, len(zeromods)))
+        for o in glob.glob('/tmp/opencode/linkobj/bd_vbd04.o'):
+            if o not in extras:
+                extras.append(o)
+                nadd += 1
+        # LVC/OMS/SystemViews 对象 (IDL stub 解锁)
+        for pat in ('LVC_Dispatcher', 'LVC_DispatcherParams', 'LVC_InProcDispatcher',
+                    'OMS_DbpError', 'SysView_OMSLocks', 'SysView_MemoryHolders'):
+            for o in glob.glob('/tmp/opencode/linkobj/*' + pat + '*.o'):
+                if o not in extras:
+                    extras.append(o)
+                    nadd += 1
+        print('VDN_ALL: %d objects added (%d zero mods)' % (nadd, len(zeromods)))
     direct, archives = build_archives(spec, have_obj, extras)
     print('pool start: %d direct objects, %d archives' % (len(have_obj), len(archives)))
     r, undef = link(direct, archives, spec['syslibs'])
