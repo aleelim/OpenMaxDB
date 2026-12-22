@@ -278,11 +278,13 @@ def _deref_class(t):
 _BUFFER_TYPES = ('tsp00_MoveObj', 'tsp00_Buf')
 
 def _c_param_type(typ, is_var):
-    """ptocProto 惯例: VAR buffer 类型 → void *; 值传枚举包装 → _Param;
-    值传数组/字符串 → 引用 (ptocProto 的 arrayRefType)."""
+    """ptocProto 惯例: VAR buffer 类型 → void *; VAR 指针类型 → 引用;
+    值传枚举包装 → _Param; 值传数组/字符串 → 引用 (ptocProto 的 arrayRefType)."""
     typ = (typ or '').strip()
     if is_var and typ in _BUFFER_TYPES:
         return 'void *'
+    if is_var and _is_ptr(typ):
+        return typ + ' &'  # ptocProto: VAR 指针参数 = Type VAR_VALUE_REF
     tt = _load_sap_members()[8].get(typ)
     if tt and ('tsp00_SmallSet' in tt or 'tsp00_Set' in tt):
         return typ + ' &'  # ptocProto: set 参数 → arrayRefType (引用)
@@ -1561,6 +1563,8 @@ class P:
                 if a.startswith('"') and (tval in _STR_TYPES
                         or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', tval)):
                     tmps.append('%s %s; %s.rawAssign(%s);' % (tval, tn, tn, a))
+                elif a.startswith('('):
+                    tmps.append('%s %s = %s;' % (tval, tn, a))
                 else:
                     a2 = a[1:].strip() if a.startswith('&') else a
                     tmps.append('%s %s = *(%s *)&(%s);' % (tval, tn, tval, a2))
