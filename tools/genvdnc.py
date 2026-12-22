@@ -89,9 +89,15 @@ def collect(name, acc, depth=0, vars_extra=None):
     for dep in use_modules(u):
         collect(dep, acc, depth + 1, vars_extra)
 
-_CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short',
+_CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short', 'true', 'false',
            'signed', 'unsigned', 'void', 'union', 'enum', 'new', 'delete',
-           'operator', 'template', 'class', 'struct', 'const', 'static'}
+           'operator', 'template', 'class', 'struct', 'const', 'static',
+           'this', 'virtual', 'public', 'private', 'protected', 'friend',
+           'inline', 'explicit', 'mutable', 'namespace', 'using', 'try',
+           'catch', 'throw', 'typeid', 'register', 'volatile', 'extern',
+           'default', 'case', 'switch', 'do', 'while', 'for', 'return',
+           'break', 'continue', 'sizeof', 'typedef', 'goto', 'auto',
+           'compl', 'bitand', 'bitor', 'asm', 'wchar_t', 'exit', 'main', 'abs'}
 
 def pascal_params_to_c(params_text):
     """'val : tsp00_Int4; VAR dest : tsp00_C4' → 'tsp00_Int4 val, tsp00_C4 &dest'"""
@@ -247,7 +253,10 @@ def gen_c(name, base_includes=(), kernel=False):
                 for em in re.finditer(r'(\w+)\s*:\s*([\w<>,\s]+?)\s*;', varseg):
                     if em.group(1) in _defs_now:
                         continue  # 同名模块常量/宏: extern 会被展开破坏
-                    ext = 'extern %s %s;' % (em.group(2).strip(), em.group(1))
+                    gn = em.group(1)
+                    if gn in _CPP_KW:
+                        gn += '_p'  # C++ 关键字全局 (this/exit): 统一改名
+                    ext = 'extern %s %s;' % (em.group(2).strip(), gn)
                     if ext not in externs:
                         externs.append(ext)
     main_cpp = os.path.join(OUT, name + '.cpp')

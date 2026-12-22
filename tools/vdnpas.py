@@ -1030,7 +1030,13 @@ class P:
 
     _CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short', 'true', 'false',
                'signed', 'unsigned', 'void', 'union', 'enum', 'new', 'delete',
-               'operator', 'template', 'class', 'struct', 'const', 'static'}
+               'operator', 'template', 'class', 'struct', 'const', 'static',
+               'this', 'virtual', 'public', 'private', 'protected', 'friend',
+               'inline', 'explicit', 'mutable', 'namespace', 'using', 'try',
+               'catch', 'throw', 'typeid', 'register', 'volatile', 'extern',
+               'default', 'case', 'switch', 'do', 'while', 'for', 'return',
+               'break', 'continue', 'sizeof', 'typedef', 'goto', 'auto',
+               'compl', 'bitand', 'bitor', 'asm', 'wchar_t', 'exit', 'main', 'abs'}
 
     def _rename(self, v):
         """C++ 保留字变量名 → v_p (声明与引用统一)."""
@@ -1136,6 +1142,24 @@ class P:
             p.pos += 2
             return 'typedef tsp00_Int4 %s' % name
         return 'typedef %s %s' % (t1, name)
+
+    def _prescan_consts(self):
+        """模块 CONST 段预扫: 常量名先注册 (前向声明的参数改名可见)."""
+        toks = self.toks
+        for i, (k, v) in enumerate(toks):
+            if v == 'CONST':
+                j = i + 1
+                while j < len(toks):
+                    v2 = toks[j][1]
+                    if v2 in ('PROCEDURE', 'FUNCTION', 'TYPE', 'VAR', 'BEGIN'):
+                        break
+                    if toks[j][0] == 'id' and j + 1 < len(toks) \
+                            and toks[j + 1][1] == '=' \
+                            and _SAP_MEMBERS is not None \
+                            and toks[j][1] not in _SAP_MEMBERS[6]:
+                        _SAP_MEMBERS[6][toks[j][1]] = ''
+                        self.consts.setdefault(toks[j][1], None)
+                    j += 1
 
     def _prescan_sigs(self):
         """签名预扫: PROCEDURE/FUNCTION 头 → proc_sigs (调用点先于定义时可用)."""
@@ -1423,10 +1447,14 @@ class P:
         """赋值: 字符数组/记录 → memcpy; 指针类型裸名 LHS → 显式 cast; 标量 → =."""
         # 集合运算: s := s + [x] → s.addElement(x);  s := s - [x] → delElement
         m = re.fullmatch(r'(.+?)\s*([+-])\s*\[\s*(.*?)\s*\]', rhs.strip())
-        if m and m.group(1).strip() == lhs.strip():
+        if m:
             elems = [e.strip() for e in m.group(3).split(',') if e.strip()]
             op = '.addElement(' if m.group(2) == '+' else '.delElement('
-            return lhs + ''.join(op + e + ')' for e in elems)
+            if m.group(1).strip() == lhs.strip():
+                return lhs + ''.join(op + e + ')' for e in elems)
+            # 跨宿主: lhs := X ± [e] → lhs = X; lhs.±Element(e)
+            return '%s = %s; %s%s' % (lhs, m.group(1), lhs,
+                                      ''.join(op + e + ')' for e in elems))
         rhs_b = rhs.strip()
         macro_val = self._macro_str(rhs_b) if re.fullmatch(r'\w+', rhs_b) else None
         if macro_val is not None:
@@ -1486,6 +1514,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
         p.var_ptr[0][gname] = _is_ptr(gtype)
     p.toks = tokenize(text)
     p._fold_ranges()
+    p._prescan_consts()
     p._prescan_sigs()
     p.pos = 0
     consts, funcs, forwards = {}, [], []
