@@ -148,15 +148,16 @@ def gen_c(name, base_includes=(), kernel=False):
                 ev[em.group(1)] = em.group(2).strip()
         ext_vars[mod] = ev
         ext_sigs = {}
-        for m in re.finditer(r'(?:PROCEDURE|FUNCTION)\s+(\w+)\s*\(([^)]*)\)',
+        for m in re.finditer(r'(?:PROCEDURE|FUNCTION)\s+(\w+)\s*((?:\(([^)]*)\))?)',
                              u_clean0, re.S):
             tl = []
-            for seg in re.split(r';', m.group(2)):
-                mm = re.search(r':\s*([\w<>,\s]+?)\s*$', seg.strip())
+            for seg in re.split(r';', m.group(2) or ''):
+                s2 = seg.strip()
+                is_var = s2.startswith('VAR')
+                mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
                 if mm:
-                    tl.append(mm.group(1).strip())
-            if tl:
-                ext_sigs[m.group(1)] = tl
+                    tl.append(mm.group(1).strip() + (' &' if is_var else ''))
+            ext_sigs[m.group(1)] = tl  # 无参函数也注册 (作值用需 ()); VAR 形参标 &
         d_clean0 = re.sub(r'\(\*.*?\*\)', ' ', d, flags=re.S)
         exported = set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', d_clean0))
         exported |= set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', u_clean0))
@@ -249,14 +250,19 @@ def gen_c(name, base_includes=(), kernel=False):
                 if iv < 0:
                     continue
                 varseg = seg[iv:]
-                _defs_now = vdnpas._load_sap_members()[6]
+                _own = getattr(vdnpas, '_LAST_CONSTS', {})
                 for em in re.finditer(r'(\w+)\s*:\s*([\w<>,\s]+?)\s*;', varseg):
-                    if em.group(1) in _defs_now:
-                        continue  # 同名模块常量/宏: extern 会被展开破坏
+                    if em.group(1) in _own:
+                        continue  # 本模块常量: extern 会被展开破坏 (跨模块的不跳)
                     gn = em.group(1)
                     if gn in _CPP_KW:
                         gn += '_p'  # C++ 关键字全局 (this/exit): 统一改名
-                    ext = 'extern %s %s;' % (em.group(2).strip(), gn)
+                    ty = em.group(2).strip()
+                    if '__DIMS__' in ty:
+                        base, dim = ty.split('__DIMS__', 1)
+                        ext = 'extern %s %s%s;' % (base.strip(), gn, dim)
+                    else:
+                        ext = 'extern %s %s;' % (ty, gn)
                     if ext not in externs:
                         externs.append(ext)
     main_cpp = os.path.join(OUT, name + '.cpp')

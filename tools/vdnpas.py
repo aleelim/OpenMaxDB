@@ -28,6 +28,7 @@ TOKEN_RE = re.compile(r'''    (?P<ws>\s+)
 _SAP_MEMBERS = None
 _STR_TYPES = set()  # 字符串类类型名 (typedef 链 → OldPascalString)
 _ENUM_MAXIMA = {}  # 枚举类型名 -> 最大成员名
+_LAST_CONSTS = {}  # 最近一次 translate_module 的模块自身常量
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
 _EXTERN_SRC = {}   # externPascal 全局变量名 -> 所在头文件 (include 注入)
 
@@ -303,6 +304,8 @@ def _elem_class(cls, _d=0):
         m = re.match(r'tsp00_Array<\s*([\w:]+)', tgt)
         if m:
             return m.group(1)
+        if '*' in tgt:
+            return cls  # 元素本身是指针 typedef (tsp00_MoveObjPtr 等): 保持原名
         # 非 typedef 指针: 追目标 (tsp00_MoveObj → tsp00_Void → operator[])
         clean = _norm_type(tgt)
         if clean in tt and clean != cls:
@@ -666,7 +669,12 @@ class P:
             cur_class = ''
             for scope in reversed(self.var_types):
                 if v in scope:
-                    cur_class = _deref_class(scope[v])  # 指针参数 → 所指类
+                    sv = scope[v]
+                    if '__DIMS__' in sv:
+                        # 数组 VAR: 基类 = 元素类型 (后续 [i] 走 _elem_class)
+                        cur_class = sv.split('__DIMS__')[0].strip()
+                    else:
+                        cur_class = _deref_class(sv)
                     break
         # 非局部: cur_class 已由 WITH 前缀分支设置 (链尾类型)
         while j < len(self.toks):
@@ -1338,7 +1346,7 @@ class P:
                     t = sig[vi]
                     if (re.fullmatch(r'\w+', av) and av in enumc_set
                             and t and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t)
-                            and not t.endswith('_Enum')):
+                            and not t.endswith('_Enum') and not _is_ptr(t)):
                         tn = '_enump%d' % len(wrap)
                         wrap.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
                         nv.append(tn)
@@ -1371,7 +1379,7 @@ class P:
                         nv.append(tn)
                     elif (re.fullmatch(r'\w+', av) and av in enumc_set
                             and t and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t)
-                            and not t.endswith('_Enum')):
+                            and not t.endswith('_Enum') and not _is_ptr(t)):
                         tn = '_enump%d' % len(tmps)
                         tmps.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
                         nv.append(tn)
@@ -1394,8 +1402,9 @@ class P:
             if not t or not a:
                 out.append(a)
                 continue
-            if (t.endswith('Ptr') or t.endswith('ptr') or '*' in t) \
-                    and '&' not in t and not a.startswith('(' + t) \
+            if (_is_ptr(t) or '*' in t or t.endswith('Ptr')
+                    or t.endswith('ptr')) and '&' not in t \
+                    and not a.startswith('(' + t) \
                     and not re.fullmatch(r'\w+', a):
                 out.append('(%s)(%s)' % (t, a))
                 continue
@@ -1539,6 +1548,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                         val = val.replace('~', '\\000')
                         consts[cname] = val
                         p.consts[cname] = val
+                        _LAST_CONSTS[cname] = val  # 本模块常量 (extern skip 判定用)
                         if _SAP_MEMBERS is not None and cname not in _SAP_MEMBERS[6]:
                             _SAP_MEMBERS[6][cname] = val  # 模块常量入全局 defines: 参数改名/豁免可见
                         if val.startswith('"'):
@@ -1602,7 +1612,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                 func_scope.add(cn)
                                 p.var_types[0][cn] = typ
                                 p.var_ptr[0][cn] = _is_ptr(typ) and not typ.rstrip().endswith('}')
-                                sig_types.append(typ)
+                                sig_types.append(typ + (' &' if cur_var else ''))
                             cur_names, cur_var = [], False
                         elif nxt == ',':
                             cur_names.append(v); p.pos += 2
