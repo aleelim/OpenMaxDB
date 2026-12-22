@@ -296,7 +296,7 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
         attempts = [('g++', ['-std=c++03', '-fpermissive'], prepend),
                     ('g++', ['-std=c++03', '-fpermissive'], PASCAL_BASE)]
     else:
-        gcc_flags = ['-std=gnu89']
+        gcc_flags = ['-std=gnu89', '-Dstrings']
         attempts = [('gcc', gcc_flags, prepend),
                     ('gcc', gcc_flags, PASCAL_BASE),
                     ('g++', ['-std=c++03', '-fpermissive'], prepend),
