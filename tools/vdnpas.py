@@ -31,6 +31,7 @@ _ENUM_MAXIMA = {}  # 枚举类型名 -> 最大成员名
 _LAST_CONSTS = {}  # 最近一次 translate_module 的模块自身常量
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
 _EXTERN_SRC = {}   # externPascal 全局变量名 -> 所在头文件 (include 注入)
+_EXTERN_FUNC = set()  # externPascal 无参函数名 (作值用需 ())
 
 def _load_sap_members():
     """扫描头文件: ACC=inline accessor, FIELDS=数据成员, ENUMC=枚举值."""
@@ -202,6 +203,14 @@ def _load_sap_members():
             m = enum_re.match(line)
             if m:
                 last_mem = m.group(1)
+            m = re.match(r'^\s*externPascal\s+[\w:<>,\s]+?\s(\w+)\s*\(\s*\)\s*;\s*$', line)
+            if m:
+                _EXTERN_FUNC.add(m.group(1))
+                continue
+            m = re.match(r'^\s*externPascal\s+[\w:<>,\s]+?\s(\w+)\s*\(\s*\)\s*;\s*$', line)
+            if m:
+                _EXTERN_FUNC.add(m.group(1))
+                continue
             m = re.match(r'^\s*externPascal\s+[\w:<>,\s]+?\s(\w+)\s*;\s*$', line)
             if m:
                 _EXTERN_SRC[m.group(1)] = _tsrc
@@ -659,6 +668,9 @@ class P:
                 elif v in self.consts or v in enumc or v in all_defines \
                         or v in typedefs or v in class_map or nxt == '(':
                     base = v  # 字面量/常量/枚举值/过程调用: 不加 WITH 前缀
+                elif v in self.proc_sigs and self.proc_sigs[v] == [] \
+                        and nxt != '(' and v not in _EXTERN_SRC:
+                    base = v + '()'  # 无参函数作值用 (SAP .h 无括号者才是函数)
                 # 其余: 全局/外层变量 → 裸名 (默认)
 
         j = i + 1
@@ -1516,9 +1528,16 @@ class P:
         if re.fullmatch(r'\w+', rhs) and rhs in self.const_sizes:
             return f'memcpy({lhs}, {rhs}, {self.const_sizes[rhs]})'
         ltype = self.type_of(lhs)
-        if ltype and 'ptr' in ltype.lower() and re.fullmatch(r'\w+', lhs):
+        if ltype and (_is_ptr(ltype) or 'ptr' in ltype.lower()) \
+                and re.fullmatch(r'\w+', lhs):
             # 指针类型赋值: 显式 cast (仅裸名 LHS, 链式赋值不 cast)
             return f'{lhs} = ({ltype})({rhs})'
+        mem2 = _load_sap_members()
+        if re.fullmatch(r'\w+', rhs) and rhs in mem2[2] and ltype \
+                and ltype in mem2[8] \
+                and 'tsp00_Enum' in str(mem2[8][ltype]):
+            # 枚举包装赋值: region := rgnData_egg00 → region.becomes(...)
+            return '%s.becomes(%s)' % (lhs, rhs)
         return f'{lhs} = {rhs}'
 
     def type_of(self, lhs):

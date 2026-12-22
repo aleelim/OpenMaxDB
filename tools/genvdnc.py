@@ -310,10 +310,16 @@ def gen_c(name, base_includes=(), kernel=False):
             m2 = re.match(r'extern\s+[\w:<>,\s]+?\s(\w+)\s*;', e)
             if m2:
                 var_names.add(m2.group(1))
+        func_names = getattr(vdnpas, '_EXTERN_FUNC', set())
+        def _ext_name(e):
+            m3 = re.search(r'\b(\w+)\s*(\(|;)', e)
+            return m3.group(1) if m3 else None
         externs = [e for e in externs
-                   if not (re.match(r'\w+\s+\w+\s*\(\s*\)\s*;', e)
-                           and re.search(r'\b(\w+)\s*\(', e)
-                           and re.search(r'\b(\w+)\s*\(', e).group(1) in var_names)]
+                   if not ((_ext_name(e) or '') in func_names
+                           and e.startswith('extern '))
+                   and not (re.match(r'\w+\s+\w+\s*\(\s*\)\s*;', e)
+                            and (_ext_name(e) or '') in var_names
+                            and (_ext_name(e) or '') not in func_names)]
         # extern 声明必须位于所有 include (含 inc= 注入的类型头) 之后,
         # 否则签名里的 tak/ggg 类型未声明
         lines = t.split('\n')
