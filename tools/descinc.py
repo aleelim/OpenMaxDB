@@ -15,7 +15,7 @@ DEFS_BASE = ['-DREL30', '-DLINUX', '-DX86_64', '-DSAG', '-DBIT64', '-DSAPDB_FAST
              '-DASSERTION_FAST_CODE']
 # kernel-target-only flags: applying them to client TUs activates kernel-only
 # code paths (kgs references etc.) that cannot link in client executables
-KERNEL_EXTRA = ['-DKERNEL', '-DUSE_KGS', '-DSOCKETS']
+KERNEL_EXTRA = ['-DKERNEL', '-DUSE_KGS', '-DSOCKETS', '-DLINUX']
 DEFS = DEFS_BASE + KERNEL_EXTRA  # legacy kernel-profile scan (batchcompile parity)
 
 # --- concom emulation: vmake &if/&elsif/&else/&endif/&set control lines ---
@@ -296,8 +296,9 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
         attempts = [('g++', ['-std=c++03', '-fpermissive'], prepend),
                     ('g++', ['-std=c++03', '-fpermissive'], PASCAL_BASE)]
     else:
-        attempts = [('gcc', ['-std=gnu89'], prepend),
-                    ('gcc', ['-std=gnu89'], PASCAL_BASE),
+        gcc_flags = ['-std=gnu89']
+        attempts = [('gcc', gcc_flags, prepend),
+                    ('gcc', gcc_flags, PASCAL_BASE),
                     ('g++', ['-std=c++03', '-fpermissive'], prepend),
                     ('g++', ['-std=c++03', '-fpermissive'], PASCAL_BASE)]
     if relpath in COMP_CACHE:
