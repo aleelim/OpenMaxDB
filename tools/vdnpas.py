@@ -1505,13 +1505,16 @@ class P:
         if '&' in t:
             if a.startswith('* '):
                 return a[1:].strip()  # 解引用实参 → 传指针本身
-            if a.startswith('"') or a.startswith('&') or a.startswith('(') \
+            mstr = self._macro_str(a) if re.fullmatch(r'\w+', a) else None
+            lit = mstr if mstr is not None else a
+            strlit = lit.startswith('"') and (tval0 in _STR_TYPES
+                    or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', tval0))
+            if lit.startswith('"') or a.startswith('&') or a.startswith('(') \
                     or re.fullmatch(r'[\d\dxXa-fA-F\$]+', a):
                 tn = '_refp%d' % len(tmps)
                 tval = t.replace('&', '').strip()
-                if a.startswith('"') and (tval in _STR_TYPES
-                        or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', tval)):
-                    tmps.append('%s %s; %s.rawAssign(%s);' % (tval, tn, tn, a))
+                if strlit:
+                    tmps.append('%s %s; %s.rawAssign(%s);' % (tval, tn, tn, lit))
                 else:
                     a2 = a[1:].strip() if a.startswith('&') else a
                     tmps.append('%s %s = *(%s *)&(%s);' % (tval, tn, tval, a2))
@@ -1770,6 +1773,8 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                             for cn in cur_names:
                                 cn = p._rename(cn)
                                 ptyp = _c_param_type(typ, cur_var)
+                                if ptyp.endswith(' &'):
+                                    ptyp = ptyp[:-2]  # 引用标记由下方统一加 &
                                 if ptyp == 'void *':
                                     params.append('void *%s' % cn)
                                 elif cur_var:
