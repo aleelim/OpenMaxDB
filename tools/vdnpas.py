@@ -730,6 +730,9 @@ class P:
             k2, v2 = self.toks[j]
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
+                if fld.lower() == 'aspasstr' and \
+                        _norm_type(cur_class) == 'tsp00_Void':
+                    fld = 'ascharp'  # SAP Pascal 字符串指针 → C++ 方法
                 mem0 = _load_sap_members()
                 all_def = mem0[6].keys() | mem0[3].keys()
                 if fld in all_def or fld in mem0[2] or fld.lower() in (
@@ -1587,6 +1590,17 @@ class P:
             # 跨宿主: lhs := X ± [e] → lhs = X; lhs.±Element(e)
             return '%s = %s; %s%s' % (lhs, m.group(1), lhs,
                                       ''.join(op + e + ')' for e in elems))
+        # 集合变量运算: lhs := X ± Y (Y 为集合变量) → addSet/delSet
+        ltype0 = self.last_type or self.type_of(lhs) or ''
+        if ltype0 and ('tsp00_SmallSet' in ltype0 or 'tsp00_Set' in ltype0
+                       or 'set' in ltype0.lower()):
+            m2 = re.match(r'(.+?)\s*([+-])\s*(\w+)$', rhs.strip())
+            argt = (self.type_of(m2.group(3)) or '') if m2 else ''
+            if m2 and 'set' in argt.lower():
+                op = '.addSet(' if m2.group(2) == '+' else '.delSet('
+                if m2.group(1).strip() == lhs.strip():
+                    return lhs + op + m2.group(3) + ')'
+                return '%s = %s; %s%s%s)' % (lhs, m2.group(1), lhs, op, m2.group(3))
         rhs_b = rhs.strip()
         macro_val = self._macro_str(rhs_b) if re.fullmatch(r'\w+', rhs_b) else None
         if macro_val is not None:
