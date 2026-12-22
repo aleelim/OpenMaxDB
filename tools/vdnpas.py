@@ -749,14 +749,20 @@ class P:
                     j += 1
             elif k2 == 'sym' and v2 == '[':
                 self.pos = j + 1
-                idx_txt = self.expr(stops={']'})
-                self.accept(']')
                 tt0 = _load_sap_members()[8].get(
                     _norm_type(cur_class) or '', '')
-                if ptr and re.match(r'tsp00_Array\s*<', tt0):
-                    # 指针→数组: p[i] 是第 i 个数组, 元素须 (*p)[i]
+                if ptr and (re.match(r'tsp00_Array\s*<', tt0)
+                            or tt0 == 'tsp00_Void'):
+                    # 指针→数组: p[i] 是第 i 个数组/对象, 元素须 (*p)[i]
                     out = ['(*' + ' '.join(out) + ')']
-                out.append('[' + idx_txt + ']')
+                idxs = []
+                while True:
+                    idxs.append(self.expr(stops={',', ']'}))
+                    if self.accept(']'):
+                        break
+                    if not self.accept(','):
+                        break  # 语法异常防死循环
+                out.append('[' + ']['.join(idxs) + ']')
                 j = self.pos
                 ptr = False
                 cur_class = _elem_class(cur_class)
