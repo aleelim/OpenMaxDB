@@ -26,6 +26,7 @@ TOKEN_RE = re.compile(r'''    (?P<ws>\s+)
 ''', re.X | re.S)
 
 _SAP_MEMBERS = None
+_STR_TYPES = set()  # 字符串类类型名 (typedef 链 → OldPascalString)
 
 def _load_sap_members():
     """扫描头文件: ACC=inline accessor, FIELDS=数据成员, ENUMC=枚举值."""
@@ -154,16 +155,38 @@ def _load_sap_members():
                 if m:
                     typedefs.add(m.group(2))
                     tgt = m.group(1).replace('struct', '').strip()
-                    if tgt != m.group(2) and tgt not in typedef_target:
+                    if tgt != m.group(2) and m.group(2) not in typedef_target:
                         typedef_target[m.group(2)] = tgt
-            # 宏 typedef: ARRAY_TYPE_MSP00 (name, elem, count) / SMALLSET_TYPE_MSP00 ...
-            m = re.match(r'^\s*(?:typedef\s+)?(\w*_TYPE_MSP00)\s*\(\s*(\w+)\s*,\s*(\w+)', line)
+            # 宏 typedef: *_TYPE_MSP00 (name, ...) 按宏族展开
+            m = re.match(r'^\s*(?:typedef\s+)?(\w*_TYPE_MSP00)\s*\(\s*(\w+)'
+                         r'\s*,\s*([^,)]+)\s*(?:,\s*([^,)]+)\s*)?\)', line)
             if m and m.group(2) not in typedef_target:
                 typedefs.add(m.group(2))
-                typedef_target[m.group(2)] = 'tsp00_Array<%s>' % m.group(3)
+                mac, a2, a3, a4 = m.group(1), m.group(2), \
+                    (m.group(3) or '').strip(), (m.group(4) or '').strip()
+                if mac.startswith('OLDPASCALSTRING'):
+                    typedef_target[a2] = 'tsp00_OldPascalString<%s>' % a3
+                elif mac.startswith('SMALLSET'):
+                    typedef_target[a2] = 'tsp00_SmallSet<%s, %s>' % (a3, a4 or a3)
+                else:
+                    typedef_target[a2] = 'tsp00_Array<%s>' % a3
     # #else 双分支: 同名成员既有 struct 纯字段又有 class accessor → accessor 优先
     for c, accs in accessor_mem.items():
         fields_pure[c] -= accs
+    # 字符串类集合: typedef 链终点为 OldPascalString 的类型名
+    global _STR_TYPES
+    _STR_TYPES = {'OldPascalString'}
+    for n in list(typedef_target):
+        cur, seen = n, 0
+        while seen < 8:
+            cur = typedef_target.get(cur)
+            if cur is None:
+                break
+            cur = cur.replace('*', '').strip()
+            if 'OldPascalString' in cur:
+                _STR_TYPES.add(n)
+                break
+            seen += 1
     _SAP_MEMBERS = (acc, flds, enumc, defines_str, class_map, typedefs, defines, field_types, typedef_target, fields_pure)
     return _SAP_MEMBERS
 
@@ -1152,7 +1175,15 @@ class P:
             callee = txt.split()[0].split('.')[0].split('->')[0]
             sig = self.proc_sigs.get(callee)
             enumc_set = _load_sap_members()[2]
-            has_str = any(re.fullmatch(r'".*"', a) for a in vals)
+
+            def _is_strlit(a):
+                if re.fullmatch(r'".*"', a):
+                    return a
+                if re.fullmatch(r'\w+', a):
+                    return self._macro_str(a)
+                return None
+
+            has_str = any(_is_strlit(a) for a in vals)
             if sig and len(vals) == len(sig) and not has_str:
                 wrap, nv = [], []
                 for vi, av in enumerate(vals):
@@ -1180,13 +1211,15 @@ class P:
                 else:
                     self.w(txt + '(' + args_txt + ')' + ';')
                 return
-            if sig and any(re.fullmatch(r'".*"', a) for a in vals):
+            if sig and any(_is_strlit(a) for a in vals):
                 tmps, nv = [], []
                 for vi, av in enumerate(vals):
                     t = sig[vi] if vi < len(sig) else ''
-                    if re.fullmatch(r'".*"', av) and re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', t):
+                    sv = _is_strlit(av)
+                    if sv is not None and (t in _STR_TYPES
+                            or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', t)):
                         tn = '_strtmp%d' % len(tmps)
-                        tmps.append(f'{t} {tn}; {tn}.rawAssign({av})')
+                        tmps.append('%s %s; %s.rawAssign(%s)' % (t, tn, tn, sv))
                         nv.append(tn)
                     else:
                         nv.append(av)
