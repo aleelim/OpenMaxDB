@@ -112,14 +112,36 @@ def pascal_params_to_c(params_text):
             pname = m.group(2)
             if pname in _CPP_KW or pname in vdnpas._load_sap_members()[6]:
                 pname += '_p'  # C++ 关键字或 SAP 宏名: 避免展开污染签名
-            ptype = m.group(3).strip()
-            if is_var:
+            ptype = vdnpas._c_param_type(m.group(3).strip(), is_var)
+            if ptype == 'void *':
+                out.append(f'void *{pname}')
+            elif is_var:
                 out.append(f'{ptype} &{pname}')
             else:
                 out.append(f'{ptype} {pname}')
     return ', '.join(out)
 
 _GSIGS = None
+_HDR_TEXT_CACHE = {}
+
+def _hdr_text(hdr):
+    """头文件文本: genhdr 与 cc_shadow 各子目录."""
+    t = _HDR_TEXT_CACHE.get(hdr)
+    if t is not None:
+        return t
+    for p in ('/tmp/opencode/genhdr/' + hdr,) + tuple(
+            glob.glob('/tmp/opencode/cc_shadow/*/' + hdr)):
+        try:
+            t = open(p, errors='ignore').read()
+            if t:
+                break
+        except OSError:
+            continue
+    _HDR_TEXT_CACHE[hdr] = t or ''
+    return t or ''
+
+def _hdr_declares_g(hdr, name):
+    return re.search(r'\b%s\b' % name, _hdr_text(hdr))
 def _global_sigs():
     """全部 .use 文件的签名索引 (跨模块调用的参数类型可用)."""
     global _GSIGS
@@ -160,6 +182,7 @@ def gen_c(name, base_includes=(), kernel=False):
     os.makedirs(OUT, exist_ok=True)
     vmode = {'kernel': 'YES'} if kernel else None
     cpps, externs = [], []
+    pending_externs = []
     ext_vars = {}  # mod -> {全局变量名: 类型} (.use VAR 段)
     for mod, parts in acc.items():
         d, u, c = parts
@@ -231,15 +254,7 @@ def gen_c(name, base_includes=(), kernel=False):
         _hdr_cache = {}
 
         def _hdr_declares(hdr, name):
-            t = _hdr_cache.get(hdr)
-            if t is None:
-                try:
-                    t = open('/tmp/opencode/genhdr/' + hdr,
-                             errors='ignore').read()
-                except OSError:
-                    t = ''
-                _hdr_cache[hdr] = t
-            return re.search(r'\b%s\b' % name, t)
+            return _hdr_declares_g(hdr, name)
 
         need = []
         for tm in re.finditer(r'^typedef\s+([^{;]+)\s(\w+)\s*;', cpp, re.M):
@@ -257,6 +272,23 @@ def gen_c(name, base_includes=(), kernel=False):
             cpp = cpp.replace('#include "gsp00.h"',
                               '#include "gsp00.h"\n#include "%s"' % hdr, 1)
             have_inc.add(hdr)
+
+        # 前向声明去重: SAP 头已声明的过程, 删我们的 extern "C" 前向 (翻译差异会冲突)
+        lines2 = cpp.split('\n')
+        seen_fc = set()
+        keep = []
+        for l in lines2:
+            m4 = re.match(r'extern "C" \w+ (\w+)\(.*\);\s*$', l)
+            if m4:
+                nm4 = m4.group(1)
+                if nm4 in seen_fc:
+                    continue
+                if any(_hdr_declares(h, nm4) for h in have_inc):
+                    continue
+                seen_fc.add(nm4)
+            keep.append(l)
+        cpp = '\n'.join(keep)
+
         if incs:
             inc_lines = '\n'.join('#include "%s"'
                                   % (x if x.endswith(('.h', '.hpp')) else x + '.h')
@@ -274,7 +306,7 @@ def gen_c(name, base_includes=(), kernel=False):
                 params = m.group(4) or ''
                 params_c = pascal_params_to_c(params)
                 ret = m.group(6) if m.group(1) == 'FUNCTION' and m.group(6) else 'void'
-                externs.append(f'{ret} {fname}({params_c});')
+                pending_externs.append(f'{ret} {fname}({params_c});')
             # .use VAR 段 → 外部全局变量声明 (跳过 PROCEDURE 段内的参数 VAR)
             uparts = re.split(r'(-{5,}|PROCEDURE)', u_clean)
             for k in range(0, len(uparts), 2):
@@ -300,6 +332,24 @@ def gen_c(name, base_includes=(), kernel=False):
                         ext = 'extern %s %s;' % (ty, gn)
                     if ext not in externs:
                         externs.append(ext)
+    # .use 过程 extern: SAP 头已声明者跳过 (其 C 原型为准, Pascal/C 翻译差异会冲突)
+    have_inc = set(re.findall(r'#include "([^"]+)"', open(
+        os.path.join(OUT, name + '.cpp'), errors='ignore').read()))
+    _hdr_cache2 = {}
+
+    def _hdr_declares2(hdr, nm2):
+        return _hdr_declares_g(hdr, nm2)
+
+    def _ext_proc_name(e):
+        m3 = re.match(r'\w+\s+(\w+)\s*\(', e)
+        return m3.group(1) if m3 else None
+
+    externs = [e for e in externs
+               if not (not e.startswith('extern ')
+                       and _ext_proc_name(e)
+                       and any(_hdr_declares2(h, _ext_proc_name(e))
+                               for h in have_inc))]
+    externs.extend(pending_externs)
     main_cpp = os.path.join(OUT, name + '.cpp')
     t = open(main_cpp, errors='ignore').read()
     if externs:

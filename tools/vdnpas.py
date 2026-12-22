@@ -168,16 +168,19 @@ def _load_sap_members():
             # 宏 typedef: *_TYPE_MSP00 (name, ...) 按宏族展开
             m = re.match(r'^\s*(?:typedef\s+)?(\w*_TYPE_MSP00)\s*\(\s*(\w+)'
                          r'\s*,\s*([^,)]+)\s*(?:,\s*([^,)]+)\s*)?'
-                         r'(?:,\s*[^,)]+)*\s*\)', line)
+                         r'(?:,\s*([^,)]+)\s*)?(?:,\s*([^,)]+)\s*)?\)', line)
             if m and m.group(2) not in typedef_target:
                 typedefs.add(m.group(2))
                 _TYPEDEF_SRC[m.group(2)] = _tsrc
-                mac, a2, a3, a4 = m.group(1), m.group(2), \
-                    (m.group(3) or '').strip(), (m.group(4) or '').strip()
+                mac, a2, a3, a4, a5 = m.group(1), m.group(2), \
+                    (m.group(3) or '').strip(), (m.group(4) or '').strip(), \
+                    (m.group(5) or '').strip()
                 if mac.startswith('OLDPASCALSTRING'):
                     typedef_target[a2] = 'tsp00_OldPascalString<%s>' % a3
                 elif mac.startswith('SMALLSET') or mac.startswith('SET_'):
                     typedef_target[a2] = 'tsp00_SmallSet<%s, %s>' % (a3, a4 or a3)
+                elif mac.startswith('ENUM'):
+                    typedef_target[a2] = 'tsp00_Enum<%s, %s, %s>' % (a3, a4 or '255', a5 or 'unsigned char')
                 else:
                     typedef_target[a2] = 'tsp00_Array<%s>' % a3
         # 枚举最大成员 (SET OF EnumType 的 maxSymbol): 单行/多行两种形式
@@ -271,6 +274,22 @@ def _deref_class(t):
     if base != t and (base in ft or base in tt):
         return base
     return t
+
+_BUFFER_TYPES = ('tsp00_MoveObj', 'tsp00_Buf')
+
+def _c_param_type(typ, is_var):
+    """ptocProto 惯例: VAR buffer 类型 → void *; 值传枚举包装 → _Param;
+    值传数组/字符串 → 引用 (ptocProto 的 arrayRefType)."""
+    typ = (typ or '').strip()
+    if is_var and typ in _BUFFER_TYPES:
+        return 'void *'
+    tt = _load_sap_members()[8].get(typ)
+    if not is_var and tt and 'tsp00_Enum' in tt:
+        return typ + '_Param'
+    if not is_var and tt and ('tsp00_Array' in tt or 'tsp00_OldPascalString' in tt):
+        return typ + ' &'  # ptocProto: 值传数组/字符串 → 引用
+    return typ
+    return typ
 
 def _c_type_name(e0):
     """SET 元素名的 C 类型名: typedef 链目标若也是已注册名则用之 (kb3_all_states→tkb3_all_states)."""
@@ -530,6 +549,24 @@ class P:
                     parts.append(v)
                 else:
                     txt, self.pos = self.chain(self.pos)
+                    # 有签名的函数调用 (RHS 侧): 参数包装 → g++ 语句表达式
+                    if self.tk()[1] == '(':
+                        base0 = txt.split()[0].split('.')[0].split('->')[0].strip()
+                        sig0 = self.proc_sigs.get(base0)
+                        if sig0:
+                            args, self.pos = self.call_args(self.pos, stops)
+                            vals = self.last_arg_vals
+                            tmps, nv = [], []
+                            for vi, av in enumerate(vals):
+                                nv.append(self._wrap_arg(
+                                    av, sig0[vi] if vi < len(sig0) else '', tmps))
+                            call = '%s(%s)' % (txt, ', '.join(nv))
+                            if tmps:
+                                parts.append('__extension__ ({ %s %s; })'
+                                             % (' '.join(tmps), call))
+                            else:
+                                parts.append(call)
+                            continue
                     parts.append(txt)
                     continue
             elif k == 'str':
@@ -773,10 +810,12 @@ class P:
                 self.pos = j + 1
                 tt0 = _load_sap_members()[8].get(
                     _norm_type(cur_class) or '', '')
-                if ptr and (re.match(r'tsp00_Array\s*<', tt0)
-                            or tt0 == 'tsp00_Void'):
+                if ptr and (re.match(r'tsp00_Array\s*<', tt0) or tt0 == 'tsp00_Void'):
                     # 指针→数组: p[i] 是第 i 个数组/对象, 元素须 (*p)[i]
                     out = ['(*' + ' '.join(out) + ')']
+                elif ptr and cur_class == 'tsp00_Void':
+                    # void* 参数的字节访问: ((char *)p)[i]
+                    out = ['((char *)' + ' '.join(out) + ')']
                 idxs = []
                 while True:
                     idx = self.expr(stops={',', ']'})
@@ -1299,6 +1338,7 @@ class P:
                 break
             if v in ('ELSE', 'OTHERS', 'OTHERWISE'):
                 self.pos += 1
+                self.accept(':')  # OTHERWISE: (带冒号形式)
                 while True:
                     if self.tk()[1] in ('END', ';') or self.tk()[0] == 'eof':
                         self.w('break;')
@@ -1388,7 +1428,7 @@ class P:
                     t = sig[vi]
                     if (re.fullmatch(r'\w+', av) and av in enumc_set
                             and t and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t)
-                            and not t.endswith('_Enum') and not _is_ptr(t)):
+                            and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t)):
                         tn = '_enump%d' % len(wrap)
                         wrap.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
                         nv.append(tn)
@@ -1421,7 +1461,7 @@ class P:
                         nv.append(tn)
                     elif (re.fullmatch(r'\w+', av) and av in enumc_set
                             and t and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t)
-                            and not t.endswith('_Enum') and not _is_ptr(t)):
+                            and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t)):
                         tn = '_enump%d' % len(tmps)
                         tmps.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
                         nv.append(tn)
@@ -1433,6 +1473,37 @@ class P:
                 return
             txt = txt + '(' + args + ')'
         self.w(txt + ';')
+
+    def _wrap_arg(self, av, t, tmps):
+        """单实参包装: 指针 cast / 引用临时 / 枚举 becomes. t 含 '&' 为引用形参."""
+        a = av.strip()
+        if not t or not a:
+            return a
+        if (t.endswith('Ptr') or t.endswith('ptr') or '*' in t) \
+                and '&' not in t and not a.startswith('(' + t) \
+                and not re.fullmatch(r'\w+', a):
+            return '(%s)(%s)' % (t, a)
+        if '&' in t:
+            if a.startswith('* '):
+                return a[1:].strip()  # 解引用实参 → 传指针本身
+            if a.startswith('"') or a.startswith('&') or a.startswith('(') \
+                    or re.fullmatch(r'[\d\dxXa-fA-F\$]+', a):
+                tn = '_refp%d' % len(tmps)
+                tval = t.replace('&', '').strip()
+                if a.startswith('"') and (tval in _STR_TYPES
+                        or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', tval)):
+                    tmps.append('%s %s; %s.rawAssign(%s);' % (tval, tn, tn, a))
+                else:
+                    tmps.append('%s %s = (%s)(%s);' % (tval, tn, tval, a))
+                return tn
+            return a
+        if re.fullmatch(r'\w+', a) and a in _load_sap_members()[2] \
+                and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t) \
+                and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t):
+            tn = '_enump%d' % len(tmps)
+            tmps.append('%s %s; %s.becomes(%s);' % (t, tn, tn, a))
+            return tn
+        return a
 
     def _ptr_casts(self, nv, sig):
         """指针形参: 显式 cast (@rec.field → MoveObjPtr 等).
@@ -1455,7 +1526,11 @@ class P:
                              or re.fullmatch(r'[\d\dxXa-fA-F\$]+', a)):
                 tn = '_refp%d' % len(tmps)
                 tval = t.replace('&', '').strip()
-                tmps.append('%s %s = (%s)(%s);' % (tval, tn, tval, a))
+                if a.startswith('"') and (tval in _STR_TYPES
+                        or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', tval)):
+                    tmps.append('%s %s; %s.rawAssign(%s);' % (tval, tn, tn, a))
+                else:
+                    tmps.append('%s %s = (%s)(%s);' % (tval, tn, tval, a))
                 out.append(tn)
                 continue
             out.append(a)
@@ -1653,15 +1728,22 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                             typ = p.read_type(p)
                             for cn in cur_names:
                                 cn = p._rename(cn)
-                                decl = p._decl(typ, cn)
-                                if cur_var:
-                                    params.append(f'{typ} &{decl.split(" ", 1)[-1]}')
+                                ptyp = _c_param_type(typ, cur_var)
+                                if ptyp == 'void *':
+                                    params.append('void *%s' % cn)
+                                elif cur_var:
+                                    decl = p._decl(ptyp, cn)
+                                    params.append(f'{ptyp} &{decl.split(" ", 1)[-1]}')
                                 else:
-                                    params.append(decl)
+                                    params.append(p._decl(ptyp, cn))
                                 func_scope.add(cn)
                                 p.var_types[0][cn] = typ
-                                p.var_ptr[0][cn] = _is_ptr(typ) and not typ.rstrip().endswith('}')
-                                sig_types.append(typ + (' &' if cur_var else ''))
+                                p.var_ptr[0][cn] = ptyp == 'void *' or \
+                                    (_is_ptr(typ) and not typ.rstrip().endswith('}'))
+                                if ptyp == 'void *':
+                                    sig_types.append('void *')
+                                else:
+                                    sig_types.append(ptyp + (' &' if cur_var else ''))
                             cur_names, cur_var = [], False
                         elif nxt == ',':
                             cur_names.append(v); p.pos += 2
@@ -1750,16 +1832,17 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     exported = exported or set()
     seen_names = set()
     for fname, params_s, locals_, body, ret_type, result_var in funcs:
-        kw = '' if fname in exported else 'static '
+        # 导出过程: C 链接 (kernel 的 SAP C 原型用未重整名)
+        kw = 'extern "C" ' if fname in exported else 'static '
         out.append(f'{kw}{ret_type} {fname}({params_s});')
         seen_names.add(fname)
     for fname, params_s, ret_type in forwards:
         if fname not in seen_names:
-            kw = '' if fname in exported else 'static '
+            kw = 'extern "C" ' if fname in exported else 'static '
             out.append(f'{kw}{ret_type} {fname}({params_s});')
             seen_names.add(fname)
     for fname, params_s, locals_, body, ret_type, result_var in funcs:
-        kw = '' if fname in exported else 'static '
+        kw = 'extern "C" ' if fname in exported else 'static '
         out.append(f'{kw}{ret_type} {fname}({params_s}) {{')
         for l in locals_:
             out.append('  ' + l + ';')
