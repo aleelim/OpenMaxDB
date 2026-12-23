@@ -5,6 +5,7 @@ import os, re, sys, subprocess, glob
 sys.path.insert(0, '/work/maxdb/tools')
 import descinc
 import vdnpas
+from vdnpas import _c_param_type
 
 SRC = '/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src'
 TOOL = '/work/maxdb/maxdb-buildtools'
@@ -167,7 +168,10 @@ def _global_sigs():
                 is_var = s2.startswith('VAR')
                 mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
                 if mm:
-                    tl.append(mm.group(1).strip() + (' &' if is_var else ''))
+                    t0 = mm.group(1).strip()
+                    tl.append(t0 + (' &' if is_var
+                                    or _c_param_type(t0, False).endswith(' &')
+                                    else ''))
             cands.setdefault(m.group(1), []).append(tl)
     # 同名多签名 (跨模块 .use 不一致): 取参数最多者 (最完整)
     s = {k: max(v, key=len) for k, v in cands.items()}
@@ -241,7 +245,10 @@ def gen_c(name, base_includes=(), kernel=False):
                 is_var = s2.startswith('VAR')
                 mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
                 if mm:
-                    tl.append(mm.group(1).strip() + (' &' if is_var else ''))
+                    t0 = mm.group(1).strip()
+                    tl.append(t0 + (' &' if is_var
+                                    or _c_param_type(t0, False).endswith(' &')
+                                    else ''))
             ext_sigs[m.group(1)] = tl  # 无参函数也注册 (作值用需 ()); VAR 形参标 &
         d_clean0 = re.sub(r'\(\*.*?\*\)', ' ', d, flags=re.S)
         exported = set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', d_clean0))

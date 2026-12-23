@@ -293,9 +293,14 @@ def _c_param_type(typ, is_var):
         return typ + ' &'  # ptocProto: set 参数 → arrayRefType (引用)
     if not is_var and tt and 'tsp00_Enum' in tt:
         return typ + '_Param'
-    if not is_var and tt and ('tsp00_Array' in tt or 'tsp00_OldPascalString' in tt):
-        return typ + ' &'  # ptocProto: 值传数组/字符串 → 引用
-    return typ
+    cur = tt
+    for _ in range(4):  # typedef 链追到串/数组类 → 值传也用引用 (ptocProto arrayRefType)
+        if cur is None:
+            break
+        if cur in _STR_TYPES or 'tsp00_OldPascalString' in cur \
+                or 'tsp00_Array' in cur:
+            return typ + ' &'
+        cur = _load_sap_members()[8].get(cur)
     return typ
 
 def _c_type_name(e0):
@@ -484,7 +489,7 @@ class P:
                 if vu in ('SUCC', 'PRED', 'CHR', 'ODD', 'TRUNC', 'ROUND'):
                     if self.tk(1)[1] == '(':
                         self.pos += 1
-                        arg, self.pos = self.call_args(self.pos, stops={')'} | set(stops))
+                        arg, self.pos, _ = self.call_args(self.pos, stops={')'} | set(stops))
                         tpl = {'SUCC': '((%s) + 1)', 'PRED': '((%s) - 1)',
                                'CHR': '(char) (%s)', 'ODD': '((((%s) %% 2)) != 0)',
                                'TRUNC': '(tsp00_Int4) (%s)', 'ROUND': '(tsp00_Int4) (%s)'}
@@ -494,7 +499,7 @@ class P:
                 if vu == 'ORD':
                     self.pos += 1
                     if self.tk()[1] == '(':
-                        arg, self.pos = self.call_args(self.pos, stops={')'} | set(stops))
+                        arg, self.pos, _ = self.call_args(self.pos, stops={')'} | set(stops))
                         parts.append('(int) (%s)' % arg)
                     else:
                         t2, self.pos = self.chain(self.pos)
@@ -561,8 +566,7 @@ class P:
                         base0 = txt.split()[0].split('.')[0].split('->')[0].strip()
                         sig0 = self.proc_sigs.get(base0)
                         if sig0:
-                            args, self.pos = self.call_args(self.pos, stops)
-                            vals = self.last_arg_vals
+                            args, self.pos, vals = self.call_args(self.pos, stops)
                             tmps, nv = [], []
                             for vi, av in enumerate(vals):
                                 nv.append(self._wrap_arg(
@@ -598,6 +602,16 @@ class P:
             self.pos += 1  # 防御: 停于非参 token 未消费, 强制推进防死循环
         return self._str_compare(parts)
 
+    def _str_nonstr(self, name):
+        """裸标识符确定非串类: 变量类型已知且非串, 或头文件宏/CONST."""
+        if '.' in name or '[' in name:
+            return False
+        t = self.type_of(name)
+        if t:
+            return t not in _STR_TYPES
+        mem = _load_sap_members()
+        return name in mem[6] or name in mem[3]
+
     def _str_compare(self, parts):
         """SAP 串与字面量比较 → rawEqual/rawCompare. 跳过裸短标识符 lhs (char 局部)."""
         CMP = {'==', '!=', '<', '>', '<=', '>='}
@@ -609,7 +623,8 @@ class P:
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and (re.match(r'^".*"$', parts[i + 1])
                              or parts[i + 1] in _load_sap_members()[3]) \
-                        and '[' not in parts[i - 1]:
+                        and '[' not in parts[i - 1] \
+                        and not self._str_nonstr(parts[i - 1]):
                     lhs = parts[i - 1]
                     call = ('(%s).rawEqual(%s)' % (lhs, parts[i + 1])
                             if op == '==' else
@@ -619,7 +634,8 @@ class P:
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and (re.match(r'^".*"$', parts[i - 1])
                              or parts[i - 1] in _load_sap_members()[3]) \
-                        and '[' not in parts[i + 1]:
+                        and '[' not in parts[i + 1] \
+                        and not self._str_nonstr(parts[i + 1]):
                     rhs2 = parts[i + 1]
                     call = ('(%s).rawEqual(%s)' % (rhs2, parts[i - 1])
                             if op == '==' else
@@ -1301,6 +1317,7 @@ class P:
                         depth = 1
                         j += 1
                         names, cur_type, in_type = [], '', False
+                        cur_isvar = False
                         while j < n and depth > 0:
                             k2, v2 = toks[j]
                             if v2 == '(':
@@ -1309,17 +1326,26 @@ class P:
                                 depth -= 1
                                 if depth == 0:
                                     if names and cur_type:
-                                        sig.extend([cur_type] * len(names))
+                                        t0 = _c_param_type(cur_type, cur_isvar)
+                                        if not t0.endswith(' &') and cur_isvar:
+                                            t0 = t0 + ' &'
+                                        sig.extend([t0] * len(names))
                                     break
                             elif v2 == ';':
                                 if names and cur_type:
-                                    sig.extend([cur_type] * len(names))
+                                    t0 = _c_param_type(cur_type, cur_isvar)
+                                    if not t0.endswith(' &') and cur_isvar:
+                                        t0 = t0 + ' &'
+                                    sig.extend([t0] * len(names))
                                 names, cur_type, in_type = [], '', False
+                                cur_isvar = False
+                            elif v2 == 'VAR':
+                                cur_isvar = True
                             elif v2 == ':':
                                 in_type = True
                             elif v2 == ',':
                                 pass
-                            elif k2 == 'id' and v2 != 'VAR':
+                            elif k2 == 'id':
                                 if in_type:
                                     cur_type = (cur_type + ' ' + v2).strip()
                                 else:
@@ -1439,8 +1465,7 @@ class P:
             return
         # 调用语句: 链 + 可选括号参数
         if self.tk()[0] == 'sym' and self.tk()[1] == '(':
-            args, self.pos = self.call_args(self.pos, stops)
-            vals = self.last_arg_vals
+            args, self.pos, vals = self.call_args(self.pos, stops)
             callee = txt.split()[0].split('.')[0].split('->')[0]
             sig = self.proc_sigs.get(callee)
             enumc_set = _load_sap_members()[2]
@@ -1462,7 +1487,8 @@ class P:
                             and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t)
                             and 'tsp00_Enum' in str(_load_sap_members()[8].get(t, ''))):
                         tn = '_enump%d' % len(wrap)
-                        wrap.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
+                        tdecl = t.replace('&', '').strip()
+                        wrap.append('%s %s; %s.becomes(%s);' % (tdecl, tn, tn, av))
                         nv.append(tn)
                     elif re.fullmatch(r'\[\s*.*?\s*\]', av) and t:
                         # 集合字面量实参 → SmallSet 临时
@@ -1470,7 +1496,8 @@ class P:
                         elems = [e.strip() for e in av[1:-1].split(',') if e.strip()]
                         chain_s = '.clear()' + ''.join(
                             '.addElement(%s)' % e for e in elems)
-                        wrap.append('%s %s; %s%s;' % (t, tn, tn, chain_s))
+                        tdecl = t.replace('&', '').strip()
+                        wrap.append('%s %s; %s%s;' % (tdecl, tn, tn, chain_s))
                         nv.append(tn)
                     else:
                         nv.append(av)
@@ -1496,7 +1523,8 @@ class P:
                             and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t)
                             and 'tsp00_Enum' in str(_load_sap_members()[8].get(t, ''))):
                         tn = '_enump%d' % len(tmps)
-                        tmps.append('%s %s; %s.becomes(%s);' % (t, tn, tn, av))
+                        tdecl = t.replace('&', '').strip()
+                        tmps.append('%s %s; %s.becomes(%s);' % (tdecl, tn, tn, av))
                         nv.append(tn)
                     else:
                         nv.append(av)
@@ -1517,8 +1545,21 @@ class P:
                 and not re.fullmatch(r'\w+', a):
             return '(%s)(%s)' % (t, a)
         if '&' in t:
+            tval0 = t.replace('&', '').strip()
             if a.startswith('* '):
-                return a[1:].strip()  # 解引用实参 → 传指针本身
+                # 解引用实参: 引用形参(非指针目标)保留 (*x) 绑定; 其余传指针本身
+                if not _is_ptr(tval0):
+                    return '(%s)' % a
+                return a[1:].strip()
+            if re.fullmatch(r'\w+', a) \
+                    and any(scope.get(a) for scope in self.var_ptr) \
+                    and not _is_ptr(tval0):
+                vt = self.type_of(a) or ''
+                if 'void' in vt.lower() or 'MoveObj' in vt or 'Buf' in vt:
+                    tn = '_refp%d' % len(tmps)
+                    tmps.append('%s %s = *(%s *)&(%s);' % (tval0, tn, tval0, a))
+                    return tn
+                return '(*%s)' % a  # 指针实参 → 引用形参: 解引用 (ptoc 惯例)
             mstr = self._macro_str(a) if re.fullmatch(r'\w+', a) else None
             lit = mstr if mstr is not None else a
             strlit = lit.startswith('"') and (tval0 in _STR_TYPES
@@ -1539,7 +1580,8 @@ class P:
                 and not t.endswith('_Enum') and not t.endswith('_Param') and not _is_ptr(t) \
                 and 'tsp00_Enum' in str(_load_sap_members()[8].get(t, '')):
             tn = '_enump%d' % len(tmps)
-            tmps.append('%s %s; %s.becomes(%s);' % (t, tn, tn, a))
+            tdecl = t.replace('&', '').strip()
+            tmps.append('%s %s; %s.becomes(%s);' % (tdecl, tn, tn, a))
             return tn
         return a
 
@@ -1560,6 +1602,17 @@ class P:
                 out.append('(%s)(%s)' % (t, a))
                 continue
             tval0 = t.replace('&', '').strip()
+            if '&' in t and re.fullmatch(r'\w+', a) \
+                    and any(scope.get(a) for scope in self.var_ptr) \
+                    and not _is_ptr(tval0):
+                vt = self.type_of(a) or ''
+                if 'void' in vt.lower() or 'MoveObj' in vt or 'Buf' in vt:
+                    tn = '_refp%d' % len(tmps)
+                    tmps.append('%s %s = *(%s *)&(%s);' % (tval0, tn, tval0, a))
+                    out.append(tn)
+                else:
+                    out.append('(*%s)' % a)  # 指针实参 → 引用形参: 解引用
+                continue
             if re.fullmatch(r'\w+', a) and a in _load_sap_members()[2] \
                     and ('tsp00_SmallSet' in tval0 or 'tsp00_Set' in tval0):
                 tn = '_refp%d' % len(tmps)  # 集合形参收枚举值 → 1 元素集合
@@ -1567,18 +1620,20 @@ class P:
                             % (tval0, tn, tval0, tval0, a))
                 out.append(tn)
                 continue
-            if '&' in t and (a.startswith('&') or a.startswith('"')
-                             or a.startswith('(')
+            mstr0 = self._macro_str(a) if re.fullmatch(r'\w+', a) else None
+            a_m = mstr0 if mstr0 is not None else a
+            if '&' in t and (a_m.startswith('&') or a_m.startswith('"')
+                             or a_m.startswith('(')
                              or re.fullmatch(r'[\d\dxXa-fA-F\$]+', a)):
                 tn = '_refp%d' % len(tmps)
                 tval = t.replace('&', '').strip()
-                if a.startswith('"') and (tval in _STR_TYPES
+                if a_m.startswith('"') and (tval in _STR_TYPES
                         or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', tval)):
-                    tmps.append('%s %s; %s.rawAssign(%s);' % (tval, tn, tn, a))
-                elif a.startswith('('):
-                    tmps.append('%s %s = %s;' % (tval, tn, a))
+                    tmps.append('%s %s; %s.rawAssign(%s);' % (tval, tn, tn, a_m))
+                elif a_m.startswith('('):
+                    tmps.append('%s %s = %s;' % (tval, tn, a_m))
                 else:
-                    a2 = a[1:].strip() if a.startswith('&') else a
+                    a2 = a_m[1:].strip() if a_m.startswith('&') else a
                     tmps.append('%s %s = *(%s *)&(%s);' % (tval, tn, tval, a2))
                 out.append(tn)
                 continue
@@ -1586,10 +1641,11 @@ class P:
         return ', '.join(out), tmps
 
     def call_args(self, i, stops=()):
-        """i at '('. Returns (args_c_text, next_pos past ')')."""
+        """i at '('. Returns (args_c_text, next_pos past ')', arg_vals).
+        实参列表局部化: 嵌套调用 (ord(...) 等) 不再清空外层实参."""
         self.pos = i + 1
         parts = []
-        self.last_arg_vals = []
+        arg_vals = []
         while True:
             k, v = self.tk()
             if k == 'eof':
@@ -1606,8 +1662,8 @@ class P:
                 continue
             e = self.expr(stops={',', ')'} | set(stops))
             parts.append(e)
-            self.last_arg_vals.append(e)
-        return ' '.join(p for p in parts if p), self.pos
+            arg_vals.append(e)
+        return ' '.join(p for p in parts if p), self.pos, arg_vals
 
     def _macro_str(self, name, depth=0):
         """宏名的字符串值 (沿宏链解析). None=非字符串宏."""
@@ -1617,7 +1673,10 @@ class P:
         if name in mem[3]:
             return mem[3][name]
         if name in mem[6]:
-            m2 = re.search(r'#define\s+\w+\s+(\w+)\s*$', mem[6][name])
+            v = mem[6][name]
+            if v.startswith('"'):  # 模块 CONST 字符串: 存的是裸值而非 #define 行
+                return v
+            m2 = re.search(r'#define\s+\w+\s+(\w+)\s*$', v)
             if m2:
                 return self._macro_str(m2.group(1), depth + 1)
         return None
@@ -1650,6 +1709,11 @@ class P:
         if macro_val is not None:
             n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', macro_val[1:-1]))
             return f'memcpy({lhs}, {rhs_b}, {n})'
+        if re.fullmatch(r'(?:"(?:[^"\\]|\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.)+"\s*)+', rhs_b) \
+                and '[' not in lhs and '.' not in lhs \
+                and (self.type_of(lhs) or '') in _STR_TYPES:
+            # 串类 := 相邻字符串字面量 → rawAssign (SAP C++ 惯例, 支持多段拼接)
+            return f'{lhs}.rawAssign({rhs_b})'
         m_str = re.fullmatch(r'("(?:[^"\\]|\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.)+")', rhs.strip())
         if m_str:
             n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', m_str.group(1)[1:-1]))
@@ -1733,8 +1797,8 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                         consts[cname] = val
                         p.consts[cname] = val
                         _LAST_CONSTS[cname] = val  # 本模块常量 (extern skip 判定用)
-                        if _SAP_MEMBERS is not None and cname not in _SAP_MEMBERS[6]:
-                            _SAP_MEMBERS[6][cname] = val  # 模块常量入全局 defines: 参数改名/豁免可见
+                        if _SAP_MEMBERS is not None:
+                            _SAP_MEMBERS[6][cname] = val  # 覆盖 prescan 的空占位: 参数改名/宏串可见
                         if val.startswith('"'):
                             p.const_sizes[cname] = len(val.replace('\\\\000', 'X'))
                     continue
@@ -1788,7 +1852,8 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                             typ = p.read_type(p)
                             for cn in cur_names:
                                 cn = p._rename(cn)
-                                ptyp = _c_param_type(typ, cur_var)
+                                ptyp0 = _c_param_type(typ, cur_var)
+                                ptyp = ptyp0
                                 if ptyp.endswith(' &'):
                                     ptyp = ptyp[:-2]  # 引用标记由下方统一加 &
                                 if ptyp == 'void *':
@@ -1805,7 +1870,9 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                 if ptyp == 'void *':
                                     sig_types.append('void *')
                                 else:
-                                    sig_types.append(ptyp + (' &' if cur_var else ''))
+                                    # 值传串/数组参数 ptocProto 也是引用 (arrayRefType)
+                                    sig_types.append(ptyp0 if ptyp0.endswith(' &')
+                                                     else ptyp + (' &' if cur_var else ''))
                             cur_names, cur_var = [], False
                         elif nxt == ',':
                             cur_names.append(v); p.pos += 2
@@ -1820,6 +1887,28 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
             while p.accept(';'):
                 pass
             is_forward = False
+            save_pos = p.pos
+            proc_consts = {}
+            if p.accept('CONST'):
+                # 过程级 CONST 段 (k54upd_templog 家族): 不识别则整个过程被当 forward 丢弃
+                while True:
+                    k, v = p.tk()
+                    if k == 'eof' or v in ('BEGIN', 'PROCEDURE', 'FUNCTION',
+                                           'TYPE', 'VAR', 'CONST'):
+                        break
+                    if v == ';':
+                        p.pos += 1
+                        continue
+                    if k == 'id':
+                        cname = v; p.pos += 1
+                        if p.accept('='):
+                            val = p.expr(stops={';'})
+                            val = val.replace('~', '\\000')
+                            proc_consts[cname] = val
+                            if val.startswith('"'):
+                                p.const_sizes[cname] = len(val.replace('\\000', 'X'))
+                        continue
+                    p.pos += 1
             if p.accept('VAR'):
                 cur_names = []
                 while True:
@@ -1851,6 +1940,15 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
             params_s = ', '.join(params) if params else 'void'
             if not p.accept('BEGIN'):
                 is_forward = True  # 无体声明 (.def 前向声明)
+                p.pos = save_pos  # .def 头后接 .cod 模块段 → 回退, 模块循环重新接管 CONST/VAR
+            else:
+                # 过程体开始: 提交过程级 consts (模块级语义, ptoc 惯例前置)
+                for cn2, cv2 in proc_consts.items():
+                    consts[cn2] = cv2
+                    p.consts[cn2] = cv2
+                    _LAST_CONSTS[cn2] = cv2
+                    if _SAP_MEMBERS is not None:
+                        _SAP_MEMBERS[6][cn2] = cv2  # 覆盖 prescan 占位
             if is_forward:
                 forwards.append((fname, params_s, ret_type))
                 p.out = []
