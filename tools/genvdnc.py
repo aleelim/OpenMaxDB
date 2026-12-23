@@ -166,6 +166,7 @@ def _global_sigs():
                 s2 = seg.strip()
                 if s2.endswith(')'):
                     s2 = s2[:-1].rstrip()  # group(2) 含闭括号
+                s2 = s2.lstrip('(').strip()  # group(2) 含首 '(' (长线 bug: 首参数 VAR 丢失)
                 is_var = s2.startswith('VAR')
                 mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
                 if mm:
@@ -243,6 +244,7 @@ def gen_c(name, base_includes=(), kernel=False):
                 s2 = seg.strip()
                 if s2.endswith(')'):
                     s2 = s2[:-1].rstrip()  # group(2) 含闭括号
+                s2 = s2.lstrip('(').strip()  # group(2) 含首 '(' (长线 bug: 首参数 VAR 丢失)
                 is_var = s2.startswith('VAR')
                 mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
                 if mm:
@@ -355,7 +357,11 @@ def gen_c(name, base_includes=(), kernel=False):
                 iv = seg.find('VAR')
                 if iv < 0:
                     continue
-                varseg = seg[iv:]
+                seg_scan = re.sub(r'\([^)]*\)', '(?)', seg)  # 剥过程参数表: 其中的 VAR 是参数不是全局
+                iv2 = seg_scan.find('VAR')
+                if iv2 < 0:
+                    continue
+                varseg = seg_scan[iv2:]
                 _own = getattr(vdnpas, '_LAST_CONSTS', {})
                 for em in re.finditer(r'(\w+)\s*:\s*([\w<>,\s]+?)\s*;', varseg):
                     if em.group(1) in _own:

@@ -30,6 +30,7 @@ _STR_TYPES = set()  # 字符串类类型名 (typedef 链 → OldPascalString)
 _ENUM_MAXIMA = {}  # 枚举类型名 -> 最大成员名
 _LAST_CONSTS = {}  # 最近一次 translate_module 的模块自身常量
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
+_ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
 _EXTERN_SRC = {}   # externPascal 全局变量名 -> 所在头文件 (include 注入)
 _EXTERN_FUNC = set()  # externPascal 无参函数名 (作值用需 ())
 
@@ -49,6 +50,7 @@ def _load_sap_members():
     typedef_target = {}  # typedef 名 -> 目标类型 (追指针)
     accessor_mem = {}  # class -> set(accessor 成员 (有函数体))
     acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
+    accrt_re = re.compile(r'^\s*([\w:<>,\s]+?)\s*&*\s*(\w+)\s*\(\s*\)\s*(?:const\s*)?\{', re.M)
     fld_re = re.compile(r'^\s*[\w:<>,\s&*]+?\s(\w+)\s*;\s*$')
     enum_re = re.compile(r'^\s*(\w+)\s*,?\s*$')
     def_re = re.compile(r'^\s*#define\s+(\w+)\s*\S')
@@ -64,7 +66,11 @@ def _load_sap_members():
         if '()  { return' in txt or '() { return' in txt:
             for m in acc_re.finditer(txt):
                 acc.add(m.group(1))
-        # per-class 成员映射 (WITH 嵌套时按字段归属选宿主)
+            for m in accrt_re.finditer(txt):
+                # accessor 返回类型 (链尾类型传播/赋值 cast 依据)
+                rt = m.group(1).strip()
+                if rt and rt not in ('void', 'bool', 'inline'):
+                    _ACC_RT.setdefault(m.group(2), rt)        # per-class 成员映射 (WITH 嵌套时按字段归属选宿主)
         for m in re.finditer(r'(?:typedef\s+)?(?:struct|class)\s+(\w+)[^;{()]*\{', txt):
             cname = m.group(1)
             typedefs.add(cname)  # 结构名也是 typedef 名 (ptoc00 多行形式)
@@ -360,6 +366,8 @@ def _field_type(cls, fld):
     """查类的成员类型 (含 _F 后缀字段). 返回 None=未知."""
     if not cls:
         return None
+    if fld in _ACC_RT:
+        return _ACC_RT[fld]
     mem = _load_sap_members()
     ft = mem[7].get(_norm_type(cls), {})
     if fld in ft:
@@ -490,7 +498,7 @@ class P:
                 if vu in ('SUCC', 'PRED', 'CHR', 'ODD', 'TRUNC', 'ROUND'):
                     if self.tk(1)[1] == '(':
                         self.pos += 1
-                        arg, self.pos, _ = self.call_args(self.pos, stops={')'} | set(stops))
+                        arg, self.pos, _, _t = self.call_args(self.pos, stops={')'} | set(stops))
                         tpl = {'SUCC': '((%s) + 1)', 'PRED': '((%s) - 1)',
                                'CHR': '(char) (%s)', 'ODD': '((((%s) %% 2)) != 0)',
                                'TRUNC': '(tsp00_Int4) (%s)', 'ROUND': '(tsp00_Int4) (%s)'}
@@ -500,7 +508,7 @@ class P:
                 if vu == 'ORD':
                     self.pos += 1
                     if self.tk()[1] == '(':
-                        arg, self.pos, _ = self.call_args(self.pos, stops={')'} | set(stops))
+                        arg, self.pos, _, _t = self.call_args(self.pos, stops={')'} | set(stops))
                         parts.append('(int) (%s)' % arg)
                     else:
                         t2, self.pos = self.chain(self.pos)
@@ -595,7 +603,7 @@ class P:
                         base0 = txt.split()[0].split('.')[0].split('->')[0].strip()
                         sig0 = self.proc_sigs.get(base0)
                         if sig0:
-                            args, self.pos, vals = self.call_args(self.pos, stops)
+                            args, self.pos, vals, tys = self.call_args(self.pos, stops)
                             tmps, nv = [], []
                             for vi, av in enumerate(vals):
                                 nv.append(self._wrap_arg(
@@ -655,6 +663,16 @@ class P:
                         and '[' not in parts[i - 1] \
                         and not self._str_nonstr(parts[i - 1]):
                     lhs = parts[i - 1]
+                    tgg = (self.last_type or '').replace('&', '').replace(
+                        'const', '').strip()
+                    if tgg.startswith('tgg90') or tgg.startswith('tgg91'):
+                        bl = parts[i + 1].strip()
+                        bn = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X',
+                                        bl[1:-1])) if bl.startswith('"') else 0
+                        if bn:
+                            parts[i - 1:i + 2] = [
+                                '(memcmp(&( %s ), %s, %d) %s 0)' % (lhs, bl, bn, op)]
+                            break
                     call = ('(%s).rawEqual(%s)' % (lhs, parts[i + 1])
                             if op == '==' else
                             '(%s).rawCompare(%s) %s 0' % (lhs, parts[i + 1], op))
@@ -785,6 +803,9 @@ class P:
             k2, v2 = self.toks[j]
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
+                if fld in ('ci2_gg00', 'ci4_gg00', 'ci6_gg00', 'ci8_gg00'):
+                    j += 2  # ciN_gg00: gg90/gg91 类下即父对象本身 (SAP C++ 无此成员)
+                    continue
                 if fld.lower() == 'aspasstr':
                     fld = 'ascharp'  # SAP Pascal 字符串指针 → C++ 方法
                 mem0 = _load_sap_members()
@@ -894,7 +915,9 @@ class P:
                 break
         self.last_type = cur_class
         if as_prefix:
+            self.last_chain_ptr = ptr
             return ' '.join(out), j, ptr
+        self.last_chain_ptr = ptr
         return ' '.join(out), j
 
     def pstr(self, s):
@@ -1206,6 +1229,8 @@ class P:
             return v + '_p'
         if v in _load_sap_members()[6]:
             return v + '_p'  # SAP 宏名: 引用会展开, 统一改名
+        if v == 'str':
+            return 'str_p'  # libc 冲突 (vpr08)
         return v
 
     def mod_type(self, p, typedefs):
@@ -1498,6 +1523,8 @@ class P:
     def assign_or_call(self, stops):
         start = self.pos
         txt, self.pos = self.chain(self.pos)
+        lhs_type = self.last_type  # LHS 链尾类型 (rhs 解析会覆盖 last_type)
+        lhs_ptr = getattr(self, 'last_chain_ptr', False)
         k, v = self.tk()
         if v == ':=':
             self.pos += 1
@@ -1506,12 +1533,30 @@ class P:
             if fr and fr[0] == txt:
                 self.w(f'{fr[1]} = {rhs};')  # FUNCTION 名赋值 = 返回值
                 return
-            self.w(self.assign_text(txt, rhs) + ';')
+            self.w(self.assign_text(txt, rhs, lhs_type, lhs_ptr) + ';')
             return
         # 调用语句: 链 + 可选括号参数
         if self.tk()[0] == 'sym' and self.tk()[1] == '(':
-            args, self.pos, vals = self.call_args(self.pos, stops)
+            args, self.pos, vals, tys = self.call_args(self.pos, stops)
             callee = txt.split()[0].split('.')[0].split('->')[0]
+            if callee in ('memcpy', 'memmove') and len(vals) == 3:
+                def _gg(tn):
+                    tn = (tn or '').replace('&', '').replace('const', '').strip()
+                    return tn.startswith('tgg90') or tn.startswith('tgg91')
+                s1 = vals[1].strip()
+                lit1 = s1.startswith('"') or (re.fullmatch(r'\w+', s1)
+                                              and self._macro_str(s1) is not None)
+                if _gg(tys[0]) and lit1:
+                    self.w('%s.becomes(%s);' % (vals[0], s1))
+                    return
+                nv = list(vals)
+                if _gg(tys[0]):
+                    nv[0] = '(char *)&(%s)' % vals[0]
+                if len(tys) > 1 and _gg(tys[1]):
+                    nv[1] = '(char *)&(%s)' % vals[1]
+                if nv != vals:
+                    self.w('memcpy(%s, %s, %s);' % (nv[0], nv[1], nv[2]))
+                    return
             sig = self.proc_sigs.get(callee)
             enumc_set = _load_sap_members()[2]
 
@@ -1669,6 +1714,7 @@ class P:
             a_m = mstr0 if mstr0 is not None else a
             if '&' in t and (a_m.startswith('&') or a_m.startswith('"')
                              or a_m.startswith('(')
+                             or '()' in a_m
                              or re.fullmatch(r'[\d\dxXa-fA-F\$]+', a)):
                 tn = '_refp%d' % len(tmps)
                 tval = t.replace('&', '').strip()
@@ -1691,6 +1737,7 @@ class P:
         self.pos = i + 1
         parts = []
         arg_vals = []
+        self._last_arg_tys = []
         while True:
             k, v = self.tk()
             if k == 'eof':
@@ -1708,7 +1755,8 @@ class P:
             e = self.expr(stops={',', ')'} | set(stops))
             parts.append(e)
             arg_vals.append(e)
-        return ' '.join(p for p in parts if p), self.pos, arg_vals
+            self._last_arg_tys.append(self.last_type)
+        return ' '.join(p for p in parts if p), self.pos, arg_vals, self._last_arg_tys
 
     def _macro_str(self, name, depth=0):
         """宏名的字符串值 (沿宏链解析). None=非字符串宏."""
@@ -1793,11 +1841,11 @@ class P:
                              % (lhs, 'addSet' if op == '+' else 'delSet', seg))
         return '; '.join(stmts)
 
-    def assign_text(self, lhs, rhs):
+    def assign_text(self, lhs, rhs, lhs_type='', lhs_ptr=False):
         """赋值: 字符数组/记录 → memcpy; 指针类型裸名 LHS → 显式 cast; 标量 → =."""
         rhs_b = rhs.strip()
         # 集合运算: 统一处理 [lits] / 字面量±变量 / 多操作数 / 区间元素
-        ltype0 = self.last_type or self.type_of(lhs) or ''
+        ltype0 = lhs_type or self.type_of(lhs) or ''
         is_set = ('tsp00_SmallSet' in ltype0 or 'tsp00_Set' in ltype0
                   or 'set' in ltype0.lower())
         segs, ops = self._set_split(rhs_b)
@@ -1807,16 +1855,27 @@ class P:
                 and (is_set or any_lit):
             return self._set_assign(lhs, segs, ops)
         macro_val = self._macro_str(rhs_b) if re.fullmatch(r'\w+', rhs_b) else None
+        lt = (lhs_type or '').replace('&', '').replace('const', '').strip()
+        lt_str = lt in _STR_TYPES
+        lt_gg = lt.startswith('tgg90') or lt.startswith('tgg91')
         if macro_val is not None:
+            if lt_str and '[' not in lhs:
+                return f'{lhs}.rawAssign({rhs_b})'
+            if lt_gg:
+                return f'{lhs}.becomes({rhs_b})'  # gg90/gg91 类: SAP becomes 惯例
             n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', macro_val[1:-1]))
             return f'memcpy({lhs}, {rhs_b}, {n})'
         if re.fullmatch(r'(?:"(?:[^"\\]|\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.)+"\s*)+', rhs_b) \
                 and '[' not in lhs and '.' not in lhs \
-                and (self.type_of(lhs) or '') in _STR_TYPES:
+                and lt_str:
             # 串类 := 相邻字符串字面量 → rawAssign (SAP C++ 惯例, 支持多段拼接)
             return f'{lhs}.rawAssign({rhs_b})'
         m_str = re.fullmatch(r'("(?:[^"\\]|\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.)+")', rhs.strip())
         if m_str:
+            if lt_str and '[' not in lhs:
+                return f'{lhs}.rawAssign({rhs})'
+            if lt_gg:
+                return f'{lhs}.becomes({rhs})'
             n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', m_str.group(1)[1:-1]))
             return f'memcpy({lhs}, {rhs}, {n})'
         if re.fullmatch(r'\[\s*.*?\s*\]', rhs.strip()):
@@ -1830,12 +1889,23 @@ class P:
         ltype = self.type_of(lhs)
         if ltype and (_is_ptr(ltype) or 'ptr' in ltype.lower()) \
                 and re.fullmatch(r'\w+', lhs):
-            # 指针类型赋值: 显式 cast (仅裸名 LHS, 链式赋值不 cast)
+            # 指针类型赋值: 显式 cast (仅裸名 LHS, 变量自身类型)
             return f'{lhs} = ({ltype})({rhs})'
+        # 链式 LHS: 只凭链尾信息 (base 变量类型对链无效)
+        lt = (lhs_type or '').replace('&', '').replace('const', '').strip()
+        ptr_l = ''
+        if lhs_ptr and lt and lt not in ('void', 'bool'):
+            ptr_l = lt if ('*' in lt or lt.lower().endswith('ptr')) else lt + ' *'
+        elif lt and re.search(r'\*', lt):
+            ptr_l = lt
+        if ptr_l and '()' in lhs and not re.fullmatch(r'\s*0\s*', rhs.strip()):
+            # accessor 链尾指针赋值: 显式 cast (0/NULL 不加)
+            return f'{lhs} = ({ptr_l})({rhs})'
         mem2 = _load_sap_members()
-        if re.fullmatch(r'\w+', rhs) and rhs in mem2[2] and ltype \
-                and ltype in mem2[8] \
-                and 'tsp00_Enum' in str(mem2[8][ltype]):
+        et = lhs_type or ltype or ''
+        if re.fullmatch(r'\w+', rhs) and rhs in mem2[2] and et \
+                and et in mem2[8] \
+                and 'tsp00_Enum' in str(mem2[8][et]):
             # 枚举包装赋值: region := rgnData_egg00 → region.becomes(...)
             return '%s.becomes(%s)' % (lhs, rhs)
         return f'{lhs} = {rhs}'
@@ -2089,7 +2159,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
         p.pos += 1
     # ---- C 发射 ----
     out = [f'/* OpenMaxDB: generated from VDN module {name} (route C translator) */',
-           '#include <string.h>', '#include <stdbool.h>', '#include "gsp00.h"']
+           '#include <string.h>', '#include <math.h>', '#include <stdbool.h>', '#include "gsp00.h"']
     import glob
     for h in glob.glob('/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/*/%s.h' % name):
         out.append('#include "%s.h"' % name)
