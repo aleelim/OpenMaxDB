@@ -599,8 +599,11 @@ class P:
         return self._str_compare(parts)
 
     def _str_compare(self, parts):
-        """SAP 串与字面量比较 → rawEqual/rawCompare (== != < > <= >=)."""
+        """SAP 串与字面量比较 → rawEqual/rawCompare. 跳过裸短标识符 lhs (char 局部)."""
         CMP = {'==', '!=', '<', '>', '<=', '>='}
+        if len(parts) == 3 and parts[1] in CMP and \
+                re.fullmatch(r'[a-z]', parts[0] if parts[0] not in CMP else parts[2]):
+            return ' '.join(p for p in parts if p)
         for _ in range(6):
             for i, op in enumerate(parts):
                 if op in CMP and 0 < i < len(parts) - 1 \
