@@ -2048,6 +2048,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     p.pos = 0
     consts, funcs, forwards = {}, [], []
     typedefs, gvars = [], []
+    emitted_gvars = set()  # VAR 段去重 (独立于 extern 导入预注册)
     module_var_types = {}  # 模块级 VAR: 独立于函数作用域
     for gname, gtype in (extern_vars or {}).items():
         # .use/全局 extern 变量: 注册为模块作用域 (proc 复制含之, 不被重置)
@@ -2091,7 +2092,8 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                 if k == 'id' and p.tk(1)[1] == ':':
                     vname = p._rename(v); p.pos += 2
                     typ = p.read_type(p)
-                    if vname not in module_var_types:  # 多个 VAR 段去重
+                    if vname not in emitted_gvars:  # VAR 段去重 (独立于 extern 导入表: 本模块定义优先)
+                        emitted_gvars.add(vname)
                         gvars.append(p._decl(typ, vname))
                         module_var_types[vname] = typ
                     if v != vname and v not in module_var_types:
