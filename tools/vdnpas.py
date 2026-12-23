@@ -29,6 +29,7 @@ _SAP_MEMBERS = None
 _STR_TYPES = set()  # 字符串类类型名 (typedef 链 → OldPascalString)
 _ENUM_MAXIMA = {}  # 枚举类型名 -> 最大成员名
 _LAST_CONSTS = {}  # 最近一次 translate_module 的模块自身常量
+_LAST_GVARS = set()  # 最近一次 translate_module 的模块自身全局变量名
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
 _ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
 _EXTERN_SRC = {}   # externPascal 全局变量名 -> 所在头文件 (include 注入)
@@ -842,8 +843,6 @@ class P:
                         unknown_layer = (prefix, is_ptr, typ)
                 if chosen is None:
                     chosen = unknown_layer  # 无正匹配才落到最近的未知层
-                if chosen is None:
-                    pass  # 所有 WITH 层都没有此成员 → 全局/外层变量: 裸名
 
                 if chosen:
                     m0 = _load_sap_members()
@@ -2271,6 +2270,8 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     out += typedefs
     for g in gvars:
         out.append(g + ';')
+    _LAST_GVARS.clear()
+    _LAST_GVARS.update(g.rsplit(None, 1)[-1].strip('[]') for g in gvars if g.split())
     exported = exported or set()
     seen_names = set()
     for fname, params_s, locals_, body, ret_type, result_var in funcs:

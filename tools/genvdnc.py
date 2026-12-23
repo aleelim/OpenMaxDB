@@ -198,11 +198,16 @@ def _global_vars():
         for k in range(0, len(uparts), 2):
             if k > 0 and uparts[k - 1] == 'PROCEDURE':
                 continue
-            iv = uparts[k].find('VAR')
+            seg = uparts[k]
+            iv = seg.find('VAR')
             if iv < 0:
                 continue
+            seg_scan = re.sub(r'\([^)]*\)', '(?)', seg)  # 剥过程参数表: 其中的 VAR 是参数
+            iv2 = seg_scan.find('VAR')
+            if iv2 < 0:
+                continue
             for em in re.finditer(r'(\w+)\s*:\s*([\w<>,\s]+?)\s*;',
-                                  uparts[k][iv:]):
+                                  seg_scan[iv2:]):
                 v.setdefault(em.group(1), em.group(2).strip())
     _GVARS = v
     return v
@@ -397,6 +402,25 @@ def gen_c(name, base_includes=(), kernel=False):
     externs.extend(pending_externs)
     main_cpp = os.path.join(OUT, name + '.cpp')
     t = open(main_cpp, errors='ignore').read()
+    # VDN FROM 隐式导入的全局: 其他模块的模块级 VAR 全局被本模块引用
+    # 且非本模块所有 → 补 extern 声明 (vak651 的 d_sparr / vin01 的 i01g 族)
+    _own_g = getattr(vdnpas, '_LAST_GVARS', set())
+    _mem_types = vdnpas._load_sap_members()
+    for gn2, ty2 in merged_vars.items():
+        if gn2 in _own_g or gn2 in _CPP_KW:
+            continue
+        if gn2 in _mem_types[5] or gn2 in _mem_types[4] or gn2 in _mem_types[7]:
+            continue  # 类型名/类名 (宏参数泄漏进 .use VAR 表): 不是全局变量
+        if not re.search(r'\b%s\b' % gn2, t):
+            continue
+        ty2 = ty2.strip()
+        if '__DIMS__' in ty2:
+            b2, dim2 = ty2.split('__DIMS__', 1)
+            ext2 = 'extern %s %s%s;' % (b2.strip(), gn2, dim2)
+        else:
+            ext2 = 'extern %s %s;' % (ty2, gn2)
+        if ext2 not in externs:
+            externs.append(ext2)
     if externs:
         # 同名冲突: 变量 extern 与无参函数声明并存 (g01optimize_outer_join
         # 在 .use 的 VAR 与 PROC 段都出现) → SAP 全局变量优先
