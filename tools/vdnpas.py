@@ -106,7 +106,9 @@ def _load_sap_members():
                         lbuf = []
                         continue
                     mm = re.match(r'^([A-Z][A-Z0-9_]+)\s*\(\s*(\w+)', s2)
-                    if mm:
+                    if mm and not ('&' in s2 or '()' in s2):
+                        # 成员定义宏; 含 & / () 的是 accessor 返回类型 (ARRAY_TYPESTRING 族),
+                        # 其首参是类型名, 不得当成员 (否则污染 WITH 匹配)
                         members.add(mm.group(2))
                         field_types.setdefault(cname, {})[mm.group(2)] = ''
                         fields_pure.setdefault(cname, set()).add(mm.group(2))
@@ -652,11 +654,46 @@ class P:
     def _str_compare(self, parts):
         """SAP 串与字面量比较 → rawEqual/rawCompare. 跳过裸短标识符 lhs (char 局部)."""
         CMP = {'==', '!=', '<', '>', '<=', '>='}
+        # 集合字面量操作数融合: '[', ..., ']' (操作数位置的 '[') → '[ ... ]'
+        fused, i = [], 0
+        OPS0 = {'+', '-', '==', '!=', '<', '>', '<=', '>=', '(', '||', '&&', 'not', '!', ':='}
+        while i < len(parts):
+            p = parts[i]
+            if p == '[' and (not fused or fused[-1] in OPS0 or
+                             (fused and fused[-1].endswith(')'))):
+                depth, run = 1, ['[']
+                i += 1
+                while i < len(parts) and depth:
+                    if parts[i] == '[':
+                        depth += 1
+                    elif parts[i] == ']':
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    run.append(parts[i])
+                    i += 1
+                run.append(']')
+                fused.append(' '.join(run))
+                i += 1
+                continue
+            fused.append(p)
+            i += 1
+        parts = fused
         if len(parts) == 3 and parts[1] in CMP and \
                 re.fullmatch(r'[a-z]', parts[0] if parts[0] not in CMP else parts[2]):
             return ' '.join(p for p in parts if p)
         for _ in range(6):
             for i, op in enumerate(parts):
+                if op in CMP and 0 < i < len(parts) - 1 \
+                        and re.fullmatch(r'\[\s*\]', parts[i + 1]):
+                    st = (self.last_type or '').replace('&', '').strip()
+                    st = st or (self.type_of(parts[i - 1].split()[0]) or '')
+                    if st and ('tsp00_' in st or 'set' in st.lower()):
+                        st = st.replace('&', '').strip()
+                        parts[i - 1:i + 2] = [
+                            '(%s).equal(%s())' % (parts[i - 1], st)
+                            if op == '==' else '(! (%s).equal(%s()))' % (parts[i - 1], st)]
+                        break
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and (re.match(r'^".*"$', parts[i + 1])
                              or parts[i + 1] in _load_sap_members()[3]) \
@@ -672,6 +709,16 @@ class P:
                         if bn:
                             parts[i - 1:i + 2] = [
                                 '(memcmp(&( %s ), %s, %d) %s 0)' % (lhs, bl, bn, op)]
+                            break
+                    if re.fullmatch(r'\[\s*\]', parts[i + 1]):
+                        # 集合与空集比较 → .equal(T()) / !.equal(T())
+                        st = (self.last_type or '').replace('&', '').strip()
+                        st = st or (self.type_of(lhs.split()[0]) or '')
+                        if st and ('tsp00_' in st or 'set' in st.lower()):
+                            st = st.replace('&', '').strip()
+                            parts[i - 1:i + 2] = [
+                                '(%s).equal(%s())' % (parts[i - 1], st)
+                                if op == '==' else '(! (%s).equal(%s()))' % (parts[i - 1], st)]
                             break
                     call = ('(%s).rawEqual(%s)' % (lhs, parts[i + 1])
                             if op == '==' else
@@ -757,10 +804,11 @@ class P:
                         break
                     if not members and nxt != '(' and v not in enumc \
                             and v not in self.consts and v not in all_defines \
+                            and v not in typedefs \
                             and not (v in self.proc_sigs
                                      and self.proc_sigs[v] == []):
                         # 类型未知的宿主: 非调用名按 Pascal 语义挂宿主
-                        # (枚举/常量/宏/无参过程除外: 确定的全局值)
+                        # (枚举/常量/宏/typedef/无参过程除外: 确定的全局值)
                         chosen = (prefix, is_ptr, typ)
                         break
                 if chosen is None:
