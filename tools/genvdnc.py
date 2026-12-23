@@ -113,7 +113,8 @@ def pascal_params_to_c(params_text):
             pname = m.group(2)
             if pname in _CPP_KW or pname in vdnpas._load_sap_members()[6]:
                 pname += '_p'  # C++ 关键字或 SAP 宏名: 避免展开污染签名
-            ptype = vdnpas._c_param_type(m.group(3).strip(), is_var)
+            ptype0 = vdnpas._c_param_type(m.group(3).strip(), is_var)
+            ptype = ptype0
             if ptype.endswith(' &'):
                 ptype = ptype[:-2]  # 引用标记由下方统一加 &
             if ptype == 'void *':
@@ -121,7 +122,7 @@ def pascal_params_to_c(params_text):
             elif is_var:
                 out.append(f'{ptype} &{pname}')
             else:
-                out.append(f'{ptype} {pname}')
+                out.append(f'{ptype0} {pname}')  # 值传串/数组: ptocProto 也是引用
     return ', '.join(out)
 
 _GSIGS = None

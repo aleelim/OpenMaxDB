@@ -411,6 +411,7 @@ class P:
         self.consts = {}           # 常量名 -> C 字面量
         self.const_sizes = {}      # 常量名 -> 字节数
         self.proc_sigs = {}        # 过程名 -> [参数类型]
+        self._sr_n = 0             # 集合区间循环计数
         self.last_arg_vals = []
         self.var_types = [{}]      # name → type
         self.var_ptr = [{}]        # name → bool (pointer semantics)
@@ -542,6 +543,34 @@ class P:
                         parts.append('(' + ' || '.join(conds) + ')')
                     else:
                         sset, self.pos = self.chain(self.pos)
+                        k3, v3 = self.tk()
+                        if k3 == 'sym' and v3 in ('+', '-') \
+                                and self.tk(1) == ('sym', '['):
+                            # x in (s ± [lits]) → includes ‖/&& 字面量链 (免临时)
+                            self.pos += 2
+                            elems = []
+                            while True:
+                                elems.append(self.expr(stops={',', ']'}))
+                                if self.accept(']'):
+                                    break
+                                if not self.accept(','):
+                                    break
+                            conds = []
+                            for e in elems:
+                                if '...' in e:
+                                    lo, hi = e.split('...', 1)
+                                    conds.append('((%s) >= (%s) && (%s) <= (%s))'
+                                                 % (lhs, lo.strip(), lhs, hi.strip()))
+                                else:
+                                    conds.append('(%s) == (%s)' % (lhs, e))
+                            lit_test = '(' + ' || '.join(conds) + ')'
+                            if v3 == '+':
+                                parts.append('((%s).includes(%s) || %s)'
+                                             % (sset, lhs, lit_test))
+                            else:
+                                parts.append('((%s).includes(%s) && !%s)'
+                                             % (sset, lhs, lit_test))
+                            continue
                         parts.append('(%s).includes(%s)' % (sset, lhs))
                     continue
                 if v in ('AND', 'OR'):
@@ -1040,7 +1069,17 @@ class P:
         """收集 CASE 标签列表. 子界已在 token 层折叠为 'lo...hi' 单 token."""
         labels = []
         while True:
-            labels.append('case ' + self.expr(stops={',', ':'}) + ':')
+            lab = self.expr(stops={',', ':'})
+            m1 = re.fullmatch(r'"(.)"', lab.strip())
+            if m1:
+                lab = "'%s'" % m1.group(1)  # 单字符标签: switch 须整型常量 (与下标同款)
+            else:
+                ms = self._macro_str(lab.strip()) \
+                    if re.fullmatch(r'\w+', lab.strip()) else None
+                m2 = re.fullmatch(r'"(.)"', ms) if ms else None
+                if m2:
+                    lab = "'%s'" % m2.group(1)  # 1 字符串常量作标签 → char 字面量
+            labels.append('case ' + lab + ':')
             if not self.accept(','):
                 break
         return labels, self.tk()[1]
@@ -1111,6 +1150,9 @@ class P:
                 hi = p.tk()[1]; p.pos += 1
                 return 'tsp00_SmallSet<int, %s>' % hi
             e0 = _c_type_name(e0)
+            if e0.lower() == 'char':
+                # SAP ptoc00: SET OF char → SET_TYPE_MSP00(unsigned char,255,33)
+                return 'tsp00_Set<unsigned char, 255, 33>'
             return 'tsp00_SmallSet<%s, %s>' % (e0, _set_max(e0))
         if v == 'ARRAY':
             p.pos += 1
@@ -1270,6 +1312,9 @@ class P:
                 hi = p.tk()[1]; p.pos += 1
                 return 'typedef tsp00_SmallSet<int, %s> %s' % (hi, name)
             e0 = _c_type_name(e0)
+            if e0.lower() == 'char':
+                # SAP ptoc00: SET OF char → SET_TYPE_MSP00(unsigned char,255,33)
+                return 'typedef tsp00_Set<unsigned char, 255, 33> %s' % name
             return 'typedef tsp00_SmallSet<%s, %s> %s' % (e0, _set_max(e0), name)
         t1 = p.tk()[1]; p.pos += 1
         if t1 == '-' and p.tk()[1].isdigit():
@@ -1681,30 +1726,86 @@ class P:
                 return self._macro_str(m2.group(1), depth + 1)
         return None
 
+    def _set_split(self, s):
+        """顶层 ± 切分 ([]/() 深度外). 返回 (操作数列表, 操作符列表)."""
+        segs, ops = [], []
+        depth_b = depth_p = 0
+        start = 0
+        for i, c in enumerate(s):
+            if c == '[':
+                depth_b += 1
+            elif c == ']':
+                depth_b -= 1
+            elif c == '(':
+                depth_p += 1
+            elif c == ')':
+                depth_p -= 1
+            elif depth_b == 0 and depth_p == 0 and c in '+-' \
+                    and not (c == '-' and i + 1 < len(s) and s[i + 1] == '>') \
+                    and s[start:i].strip():
+                segs.append(s[start:i].strip())
+                ops.append(c)
+                start = i + 1
+        segs.append(s[start:].strip())
+        return segs, ops
+
+    def _set_range_add(self, lhs, e):
+        """区间元素 'a'...'i' / (char) (66)..(char) (73) → int 循环 addElement."""
+        parts = e.split('...', 1) if '...' in e else e.split('..', 1)
+        if len(parts) != 2:
+            return lhs + '.addElement(' + e + ')'
+        n = '_sr%d' % self._sr_n
+        self._sr_n += 1
+        lo, hi = (p.strip() for p in parts)
+        return ('{ int %s = (int)(%s); for (; %s <= (int)(%s); %s++) '
+                '%s.addElement((teo00_Byte)%s); }'
+                % (n, lo, n, hi, n, lhs, n))
+
+    def _set_lit_stmt(self, lhs, lit, clear, meth=None):
+        """[lits] → add/delElement 语句序列; 区间元素展开为循环."""
+        elems = [e.strip() for e in lit.strip()[1:-1].split(',') if e.strip()]
+        out = [lhs + '.clear()'] if clear else []
+        for e in elems:
+            m1 = re.fullmatch(r'"(.)"', e)
+            if m1:
+                e = "'%s'" % m1.group(1)  # 字符集合: 单字符串 → char 字面量
+            if '..' in e:
+                out.append(self._set_range_add(lhs, e))
+            else:
+                out.append(lhs + (meth or '.addElement') + '(' + e + ')')
+        return '; '.join(out)
+
+    def _set_assign(self, lhs, segs, ops):
+        """x := [lits] / [lits] ± y / y ± [lits] / y1 ± y2 (± y3...) → C."""
+        stmts = []
+        first = segs[0]
+        if re.fullmatch(r'\[\s*.*\s*\]', first):
+            stmts.append(self._set_lit_stmt(lhs, first, clear=True))
+        elif re.sub(r'\s+', '', first) != re.sub(r'\s+', '', lhs):
+            stmts.append('%s = %s;' % (lhs, first))
+        for op, seg in zip(ops, segs[1:]):
+            if re.fullmatch(r'\[\s*.*\s*\]', seg):
+                stmts.append(self._set_lit_stmt(
+                    lhs, seg, clear=False,
+                    meth='.addElement' if op == '+' else '.delElement'))
+            else:
+                stmts.append('%s.%s(%s)'
+                             % (lhs, 'addSet' if op == '+' else 'delSet', seg))
+        return '; '.join(stmts)
+
     def assign_text(self, lhs, rhs):
         """赋值: 字符数组/记录 → memcpy; 指针类型裸名 LHS → 显式 cast; 标量 → =."""
-        # 集合运算: s := s + [x] → s.addElement(x);  s := s - [x] → delElement
-        m = re.fullmatch(r'(.+?)\s*([+-])\s*\[\s*(.*?)\s*\]', rhs.strip())
-        if m:
-            elems = [e.strip() for e in m.group(3).split(',') if e.strip()]
-            op = '.addElement(' if m.group(2) == '+' else '.delElement('
-            if m.group(1).strip() == lhs.strip():
-                return lhs + ''.join(op + e + ')' for e in elems)
-            # 跨宿主: lhs := X ± [e] → lhs = X; lhs.±Element(e)
-            return '%s = %s; %s%s' % (lhs, m.group(1), lhs,
-                                      ''.join(op + e + ')' for e in elems))
-        # 集合变量运算: lhs := X ± Y (Y 为集合变量) → addSet/delSet
-        ltype0 = self.last_type or self.type_of(lhs) or ''
-        if ltype0 and ('tsp00_SmallSet' in ltype0 or 'tsp00_Set' in ltype0
-                       or 'set' in ltype0.lower()):
-            m2 = re.match(r'(.+?)\s*([+-])\s*(\w+)$', rhs.strip())
-            argt = (self.type_of(m2.group(3)) or '') if m2 else ''
-            if m2 and 'set' in argt.lower():
-                op = '.addSet(' if m2.group(2) == '+' else '.delSet('
-                if m2.group(1).strip() == lhs.strip():
-                    return lhs + op + m2.group(3) + ')'
-                return '%s = %s; %s%s%s)' % (lhs, m2.group(1), lhs, op, m2.group(3))
         rhs_b = rhs.strip()
+        # 集合运算: 统一处理 [lits] / 字面量±变量 / 多操作数 / 区间元素
+        ltype0 = self.last_type or self.type_of(lhs) or ''
+        is_set = ('tsp00_SmallSet' in ltype0 or 'tsp00_Set' in ltype0
+                  or 'set' in ltype0.lower())
+        segs, ops = self._set_split(rhs_b)
+        any_lit = bool(segs) and any(
+            re.fullmatch(r'\[\s*.*\s*\]', s) for s in segs)
+        if segs and (ops or re.fullmatch(r'\[\s*.*\s*\]', rhs_b)) \
+                and (is_set or any_lit):
+            return self._set_assign(lhs, segs, ops)
         macro_val = self._macro_str(rhs_b) if re.fullmatch(r'\w+', rhs_b) else None
         if macro_val is not None:
             n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', macro_val[1:-1]))
@@ -1822,7 +1923,10 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                     if vname not in module_var_types:  # 多个 VAR 段去重
                         gvars.append(p._decl(typ, vname))
                         module_var_types[vname] = typ
+                    if v != vname and v not in module_var_types:
+                        module_var_types[v] = typ  # 原名入作用域: 引用点经 _rename 归一
                     p.var_ptr[0][vname] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
+                    p.var_ptr[0][v] = p.var_ptr[0][vname]
                     continue
                 p.pos += 1
             continue
@@ -1851,22 +1955,25 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                             cur_names.append(v); p.pos += 2
                             typ = p.read_type(p)
                             for cn in cur_names:
-                                cn = p._rename(cn)
+                                cn_r = p._rename(cn)
                                 ptyp0 = _c_param_type(typ, cur_var)
                                 ptyp = ptyp0
                                 if ptyp.endswith(' &'):
                                     ptyp = ptyp[:-2]  # 引用标记由下方统一加 &
                                 if ptyp == 'void *':
-                                    params.append('void *%s' % cn)
+                                    params.append('void *%s' % cn_r)
                                 elif cur_var:
-                                    decl = p._decl(ptyp, cn)
+                                    decl = p._decl(ptyp, cn_r)
                                     params.append(f'{ptyp} &{decl.split(" ", 1)[-1]}')
                                 else:
-                                    params.append(p._decl(ptyp, cn))
-                                func_scope.add(cn)
-                                p.var_types[0][cn] = typ
-                                p.var_ptr[0][cn] = ptyp == 'void *' or \
+                                    params.append(p._decl(ptyp0, cn_r))
+                                func_scope.add(cn_r)
+                                p.var_types[0][cn_r] = typ
+                                p.var_ptr[0][cn_r] = ptyp == 'void *' or \
                                     (_is_ptr(typ) and not typ.rstrip().endswith('}'))
+                                if cn_r != cn:
+                                    p.var_types[0][cn] = typ
+                                    p.var_ptr[0][cn] = p.var_ptr[0][cn_r]
                                 if ptyp == 'void *':
                                     sig_types.append('void *')
                                 else:
@@ -1923,13 +2030,16 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                             cur_names.append(v); p.pos += 2
                             typ = p.read_type(p)
                             for cn in cur_names:
-                                cn = p._rename(cn)
-                                if cn in func_scope:
+                                cn_r = p._rename(cn)
+                                if cn_r in func_scope:
                                     continue  # mfspl VAR 段重复声明: 跳过这一个
-                                func_scope.add(cn)
-                                locals_.append(p._decl(typ, cn))
-                                p.var_types[0][cn] = typ
-                                p.var_ptr[0][cn] = _is_ptr(typ) and not typ.rstrip().endswith('}')
+                                func_scope.add(cn_r)
+                                locals_.append(p._decl(typ, cn_r))
+                                p.var_types[0][cn_r] = typ
+                                p.var_ptr[0][cn_r] = _is_ptr(typ) and not typ.rstrip().endswith('}')
+                                if cn_r != cn:
+                                    p.var_types[0][cn] = typ
+                                    p.var_ptr[0][cn] = p.var_ptr[0][cn_r]
                             cur_names = []
                         elif nxt == ',':
                             cur_names.append(v); p.pos += 2
