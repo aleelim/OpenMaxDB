@@ -145,7 +145,7 @@ def compile_vdn_mod(mod):
     genvdnc.gen_c(mod, base_includes=base, kernel=True)
     cpp = os.path.join('/tmp/opencode/genimpl', mod + '.cpp')
     _il, dl = descinc.tu_inc_def(mod + '.cpp')
-    defines = ['-DKERNEL', '-DUSE_KGS', '-DSOCKETS'] + dl
+    defines = ['-DKERNEL', '-DUSE_KGS', '-DSOCKETS'] + descinc.DEFS_BASE + dl
     p = subprocess.run(['g++', '-std=c++03', '-fpermissive', '-w', '-c', '-O0']
                        + defines + build_vdn_inc() + [cpp, '-o', o],
                        capture_output=True, text=True, errors='ignore', timeout=180)
