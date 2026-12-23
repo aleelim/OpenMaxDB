@@ -365,11 +365,9 @@ def _elem_class(cls, _d=0):
     return cls
 
 def _field_type(cls, fld):
-    """查类的成员类型 (含 _F 后缀字段). 返回 None=未知."""
+    """查类的成员类型 (含 _F 后缀字段). 类域优先, _ACC_RT 仅兜底."""
     if not cls:
         return None
-    if fld in _ACC_RT:
-        return _ACC_RT[fld]
     mem = _load_sap_members()
     ft = mem[7].get(_norm_type(cls), {})
     if fld in ft:
@@ -387,7 +385,9 @@ def _field_type(cls, fld):
         nxt = _deref_class(cls)
         if nxt != cls:
             return _field_type(nxt, fld)
-    return None
+    # 类域未命中: 全局 accessor 返回类型兜底 (跨类同名 accessor 会污染,
+    # 因此最后才查)
+    return _ACC_RT.get(fld)
 
 def _member(name, cls=None):
     """链式成员名: 统一返回裸名 (token 流的 () 自然跟随 accessor)."""
@@ -823,6 +823,7 @@ class P:
             else:
                 # WITH 字段优先 (Pascal: WITH 字段遮蔽外层同名常量/枚举)
                 chosen = None
+                unknown_layer = None
                 for prefix, is_ptr, typ in reversed(self.with_stack):
                     members = class_map.get(typ or '', set())
                     ftm = _ft.get(typ or '', {})
@@ -831,15 +832,16 @@ class P:
                             or v in ftm or v in fpm:
                         chosen = (prefix, is_ptr, typ)
                         break
-                    if not members and nxt != '(' and v not in enumc \
+                    if unknown_layer is None and not members and nxt != '(' \
+                            and v not in enumc \
                             and v not in self.consts and v not in all_defines \
                             and v not in typedefs \
                             and not (v in self.proc_sigs
                                      and self.proc_sigs[v] == []):
-                        # 类型未知的宿主: 非调用名按 Pascal 语义挂宿主
-                        # (枚举/常量/宏/typedef/无参过程除外: 确定的全局值)
-                        chosen = (prefix, is_ptr, typ)
-                        break
+                        # 类型未知的宿主: 暂记最近层, 继续找正匹配
+                        unknown_layer = (prefix, is_ptr, typ)
+                if chosen is None:
+                    chosen = unknown_layer  # 无正匹配才落到最近的未知层
                 if chosen is None:
                     pass  # 所有 WITH 层都没有此成员 → 全局/外层变量: 裸名
 
@@ -1329,6 +1331,29 @@ class P:
             if tbody:
                 typedefs.append(tbody + ';')
                 p.typedef_seen = getattr(p, 'typedef_seen', set()) | {name}
+                if tbody.startswith('typedef struct'):
+                    # 模块 RECORD: 注册成员 (WITH 成员解析/链尾类型需要)
+                    body = tbody[tbody.find('{') + 1: tbody.rfind('}')]
+                    mem4 = _load_sap_members()
+                    members, ft2, fp2 = set(), {}, set()
+                    for seg in body.split(';'):
+                        seg = seg.strip()
+                        if not seg:
+                            continue
+                        lm = re.search(
+                            r'([\w:<>,\s&*]+?)\s*&?\s*(\w+)\s*(\[[^\]]*\])?\s*$',
+                            seg)
+                        if lm and lm.group(2) and '(' not in seg:
+                            members.add(lm.group(2))
+                            ty = lm.group(1).strip()
+                            if lm.group(3):
+                                ty = ty + ' __DIMS__' + lm.group(3)
+                            ft2[lm.group(2)] = ty
+                            fp2.add(lm.group(2))
+                    if members:
+                        mem4[4].setdefault(name, set()).update(members)
+                        mem4[7].setdefault(name, {}).update(ft2)
+                        mem4[9].setdefault(name, set()).update(fp2)
 
     def _type_body(self, p, name):
         k, v = p.tk()
