@@ -651,10 +651,31 @@ class P:
         mem = _load_sap_members()
         return name in mem[6] or name in mem[3]
 
-    def _str_compare(self, parts):
-        """SAP 串与字面量比较 → rawEqual/rawCompare. 跳过裸短标识符 lhs (char 局部)."""
-        CMP = {'==', '!=', '<', '>', '<=', '>='}
-        # 集合字面量操作数融合: '[', ..., ']' (操作数位置的 '[') → '[ ... ]'
+    def _chain_tail_type(self, text):
+        """链文本逐段求类型: 变量/WITH 宿主类型 + 逐字段/_ACC_RT. None=未知."""
+        ids = [t.strip().strip('()') for t in re.split(r'\.|->', text.strip())
+               if t.strip()]
+        if not ids:
+            return None
+        cur = self.type_of(ids[0])
+        if not cur:
+            for prefix, _ptr, typ in reversed(self.with_stack):
+                if re.search(r'\b%s\b' % re.escape(ids[0]), prefix or ''):
+                    cur = typ
+                    break
+        if not cur:
+            cur = _ACC_RT.get(ids[0])
+        for seg in ids[1:]:
+            if not cur:
+                return None
+            cur = _field_type(_norm_type(cur), seg)
+            if cur is None:
+                return None
+        return (cur or '').replace('&', '').replace('const', '').strip() or None
+
+    @staticmethod
+    def _fuse_set_lits(parts):
+        """操作数位置的集合字面量 '[', ..., ']' → 单 part '[ ... ]'."""
         fused, i = [], 0
         OPS0 = {'+', '-', '==', '!=', '<', '>', '<=', '>=', '(', '||', '&&', 'not', '!', ':='}
         while i < len(parts):
@@ -678,17 +699,24 @@ class P:
                 continue
             fused.append(p)
             i += 1
-        parts = fused
-        if len(parts) == 3 and parts[1] in CMP and \
-                re.fullmatch(r'[a-z]', parts[0] if parts[0] not in CMP else parts[2]):
-            return ' '.join(p for p in parts if p)
+        return fused
+
+    def _str_compare(self, parts):
+        """SAP 串与字面量比较 → rawEqual/rawCompare. 跳过裸短标识符 lhs (char 局部)."""
+        CMP = {'==', '!=', '<', '>', '<=', '>='}
         for _ in range(6):
+            parts = self._fuse_set_lits(parts)
+            if len(parts) == 3 and parts[1] in CMP and \
+                    re.fullmatch(r'[a-z]', parts[0] if parts[0] not in CMP else parts[2]):
+                return ' '.join(p for p in parts if p)
             for i, op in enumerate(parts):
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and re.fullmatch(r'\[\s*\]', parts[i + 1]):
-                    st = (self.last_type or '').replace('&', '').strip()
+                    st = self._chain_tail_type(parts[i - 1]) \
+                        or (self.last_type or '').replace('&', '').strip()
                     st = st or (self.type_of(parts[i - 1].split()[0]) or '')
-                    if st and ('tsp00_' in st or 'set' in st.lower()):
+                    if st and (st in _load_sap_members()[5]
+                               or 'tsp00_' in st or 'set' in st.lower()):
                         st = st.replace('&', '').strip()
                         parts[i - 1:i + 2] = [
                             '(%s).equal(%s())' % (parts[i - 1], st)
@@ -700,7 +728,8 @@ class P:
                         and '[' not in parts[i - 1] \
                         and not self._str_nonstr(parts[i - 1]):
                     lhs = parts[i - 1]
-                    tgg = (self.last_type or '').replace('&', '').replace(
+                    tgg = self._chain_tail_type(lhs) or (
+                        self.last_type or '').replace('&', '').replace(
                         'const', '').strip()
                     if tgg.startswith('tgg90') or tgg.startswith('tgg91'):
                         bl = parts[i + 1].strip()
@@ -1216,7 +1245,7 @@ class P:
             p.pos += 1  # SET
             p.accept('OF')
             e0 = p.tk()[1]; p.pos += 1
-            if p.tk()[1] == '..':  # SET OF lo..hi → SmallSet<int, hi>
+            if p.tk()[1] == '..':  # SET OF lo..hi → SmallSet<int, hi> (模块本地集合, 与外部 Set 无交互)
                 p.pos += 1
                 hi = p.tk()[1]; p.pos += 1
                 return 'tsp00_SmallSet<int, %s>' % hi
@@ -1380,7 +1409,7 @@ class P:
             p.pos += 1  # SET
             p.accept('OF')
             e0 = p.tk()[1]; p.pos += 1
-            if p.tk()[1] == '..':  # TYPE x = SET OF lo..hi
+            if p.tk()[1] == '..':  # TYPE x = SET OF lo..hi → SmallSet<int, hi>
                 p.pos += 1
                 hi = p.tk()[1]; p.pos += 1
                 return 'typedef tsp00_SmallSet<int, %s> %s' % (hi, name)
