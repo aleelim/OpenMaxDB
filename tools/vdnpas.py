@@ -170,6 +170,9 @@ def _load_sap_members():
                          r'\s*,\s*([^,)]+)\s*(?:,\s*([^,)]+)\s*)?'
                          r'(?:,\s*([^,)]+)\s*)?(?:,\s*([^,)]+)\s*)?\)', line)
             if m:
+                is_enum = m.group(1).startswith('ENUM')
+                if not is_enum and m.group(2) in typedef_target:
+                    continue  # 非 ENUM 宏: 已有定义 (plain typedef 等) 优先
                 typedefs.add(m.group(2))
                 _TYPEDEF_SRC[m.group(2)] = _tsrc
                 mac, a2, a3, a4, a5 = m.group(1), m.group(2), \
