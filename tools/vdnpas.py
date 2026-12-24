@@ -808,6 +808,7 @@ class P:
         ptr = False
         is_local = False
         cur_class = ''
+        self.last_chain_ptrtype = None  # 链尾指针的原始类型 (deref 前)
         for scope in reversed(self.var_ptr):
             if v in scope:
                 ptr = scope[v]
@@ -948,7 +949,9 @@ class P:
                     if ftype:
                         ptr = _is_ptr(ftype)
                         cur_class = _deref_class(ftype)
+                        self.last_chain_ptrtype = ftype if ptr else None
                     else:
+                        self.last_chain_ptrtype = None
                         ptr = False
                         cur_class = ''
                     j += 1
@@ -1218,7 +1221,16 @@ class P:
                         continue
                     p.pos += 1
                 self._last_record_fields = rec_pairs
-                return 'union { ' + ' '.join(fields) + ' }'
+                utyp = 'union { ' + ' '.join(fields) + ' }'
+                # 匿名 union 成员注册 (键=类型文本): 赋值 cast 依据
+                # (只入 field_types, 不入 class_map: 成员是数据字段非 accessor)
+                ut = _load_sap_members()
+                ftu = {}
+                for fn2, ft2n in rec_pairs:
+                    ftu[fn2] = ft2n
+                if ftu:
+                    ut[7].setdefault(utyp, {}).update(ftu)
+                return utyp
             # 普通 RECORD → struct 文本 (变量声明内联)
             fields, rec_pairs = [], []
             while True:
@@ -1356,6 +1368,9 @@ class P:
 
     def _type_body(self, p, name):
         k, v = p.tk()
+        if v == 'PACKED':  # PACKED ARRAY/RECORD/SET OF ...: 剥离后走对应分支
+            p.pos += 1
+            v = p.tk()[1]
         mem = _load_sap_members()
         if name in mem[5] or name in mem[8]:
             return ''  # genhdr/ptoc00 头已有此 typedef: 跳过
@@ -1426,9 +1441,6 @@ class P:
         if v == '^':
             p.pos += 1
             return 'typedef %s *%s' % (p.tk()[1], name)
-        if v == 'PACKED':  # PACKED SET OF ... / PACKED RECORD
-            p.pos += 1
-            v = p.tk()[1]
         if v == 'SET':
             p.pos += 1  # SET
             p.accept('OF')
@@ -1626,6 +1638,7 @@ class P:
         txt, self.pos = self.chain(self.pos)
         lhs_type = self.last_type  # LHS 链尾类型 (rhs 解析会覆盖 last_type)
         lhs_ptr = getattr(self, 'last_chain_ptr', False)
+        lhs_ptrtype = getattr(self, 'last_chain_ptrtype', None)
         k, v = self.tk()
         if v == ':=':
             self.pos += 1
@@ -1634,7 +1647,7 @@ class P:
             if fr and fr[0] == txt:
                 self.w(f'{fr[1]} = {rhs};')  # FUNCTION 名赋值 = 返回值
                 return
-            self.w(self.assign_text(txt, rhs, lhs_type, lhs_ptr) + ';')
+            self.w(self.assign_text(txt, rhs, lhs_type, lhs_ptr, lhs_ptrtype) + ';')
             return
         # 调用语句: 链 + 可选括号参数
         if self.tk()[0] == 'sym' and self.tk()[1] == '(':
@@ -1942,7 +1955,7 @@ class P:
                              % (lhs, 'addSet' if op == '+' else 'delSet', seg))
         return '; '.join(stmts)
 
-    def assign_text(self, lhs, rhs, lhs_type='', lhs_ptr=False):
+    def assign_text(self, lhs, rhs, lhs_type='', lhs_ptr=False, lhs_ptrtype=''):
         """赋值: 字符数组/记录 → memcpy; 指针类型裸名 LHS → 显式 cast; 标量 → =."""
         rhs_b = rhs.strip()
         # 集合运算: 统一处理 [lits] / 字面量±变量 / 多操作数 / 区间元素
@@ -1988,19 +2001,23 @@ class P:
         if re.fullmatch(r'\w+', rhs) and rhs in self.const_sizes:
             return f'memcpy({lhs}, {rhs}, {self.const_sizes[rhs]})'
         ltype = self.type_of(lhs)
-        if ltype and (_is_ptr(ltype) or 'ptr' in ltype.lower()) \
+        ptr_l = ''
+        if lhs_ptrtype:
+            ptr_l = lhs_ptrtype.replace('&', '').replace('const', '').strip()
+            ptr_l = ptr_l[:-2].strip() if ptr_l.endswith(' &') else ptr_l
+        if not ptr_l and ltype and (_is_ptr(ltype) or 'ptr' in ltype.lower()) \
                 and re.fullmatch(r'\w+', lhs):
             # 指针类型赋值: 显式 cast (仅裸名 LHS, 变量自身类型)
             return f'{lhs} = ({ltype})({rhs})'
-        # 链式 LHS: 只凭链尾信息 (base 变量类型对链无效)
-        lt = (lhs_type or '').replace('&', '').replace('const', '').strip()
-        ptr_l = ''
-        if lhs_ptr and lt and lt not in ('void', 'bool'):
-            ptr_l = lt if ('*' in lt or lt.lower().endswith('ptr')) else lt + ' *'
-        elif lt and re.search(r'\*', lt):
-            ptr_l = lt
-        if ptr_l and '()' in lhs and not re.fullmatch(r'\s*0\s*', rhs.strip()):
-            # accessor 链尾指针赋值: 显式 cast (0/NULL 不加)
+        if not ptr_l:
+            if lhs_ptr and lt and lt not in ('void', 'bool'):
+                ptr_l = lt if ('*' in lt or lt.lower().endswith('ptr')) else lt + ' *'
+            elif lt and re.search(r'\*', lt):
+                ptr_l = lt
+        if ptr_l and not re.fullmatch(r'\s*0\s*', rhs.strip()) \
+                and ('()' in lhs or '.' in lhs or '->' in lhs
+                     or re.fullmatch(r'\w+', lhs)):
+            # 指针成员/链尾赋值: 显式 cast 到字段确切类型 (0/NULL 不加)
             return f'{lhs} = ({ptr_l})({rhs})'
         mem2 = _load_sap_members()
         et = lhs_type or ltype or ''
