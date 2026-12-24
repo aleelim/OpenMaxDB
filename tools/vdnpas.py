@@ -990,8 +990,23 @@ class P:
                         break  # 语法异常防死循环
                 out.append('[' + ']['.join(idxs) + ']')
                 j = self.pos
-                ptr = False
-                cur_class = _elem_class(cur_class)
+                if _is_ptr(cur_class):
+                    # 元素本身是指针 (tak00_colinfo_ptr 族): 保留指针身份
+                    ptr = True
+                    self.last_chain_ptrtype = cur_class
+                    continue
+                arr_t = _load_sap_members()[8].get(_norm_type(cur_class), '')
+                m_arr = re.match(r'tsp00_Array<\s*([\w:]+)', arr_t) if arr_t else None
+                if m_arr:
+                    elem0 = m_arr.group(1)
+                    ptr = _is_ptr(elem0)
+                    cur_class = elem0
+                    self.last_chain_ptrtype = elem0 if ptr else None
+                else:
+                    elem_t = _elem_class(cur_class)
+                    ptr = _is_ptr(elem_t)
+                    cur_class = elem_t
+                    self.last_chain_ptrtype = elem_t if ptr else None
             else:
                 break
         self.last_type = cur_class
