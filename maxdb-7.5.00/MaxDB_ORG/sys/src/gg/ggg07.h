@@ -39,7 +39,7 @@
     /**/
 #define NOT_SEQUENCED_GG07             (- 5)
 #define IS_UNDEFINED_GG07              (- 9999)
-#define VARKEY_GG07                    (chr ( 255 ))
+#define VARKEY_GG07                    '\377'   /* OpenMaxDB: chr() 是 Pascal 内建, C 侧无定义 (vak723) */
     /**/
 #define cgg07_stratpos_offs                     8
     /**/
