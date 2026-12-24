@@ -2024,6 +2024,13 @@ class P:
                 and re.fullmatch(r'\w+', lhs):
             # 指针类型赋值: 显式 cast (仅裸名 LHS, 变量自身类型)
             return f'{lhs} = ({ltype})({rhs})'
+        if (lt_str or 'OldPascalString' in lt) \
+                and re.match(r'^\(char\)\s*\(', rhs.strip()) \
+                and not re.match(r'^\(char\)\s*\([A-Za-z_]\w*\)', rhs.strip()):
+            # 串类 := (char)(数值) chr 赋值: 单字节经临时写入 (vak35 p_id 族;
+            # (char)(串变量) 形式排除——那是错误的原始转换)
+            inner = re.match(r'^\(char\)\s*\((.*)\)\s*$', rhs.strip()).group(1)
+            return '{ char _c1t = (char)(%s); memcpy(&( %s ), &_c1t, 1); }' % (inner, lhs)
         if not ptr_l:
             if lhs_ptr and lt and lt not in ('void', 'bool'):
                 ptr_l = lt if ('*' in lt or lt.lower().endswith('ptr')) else lt + ' *'
