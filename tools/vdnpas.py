@@ -2087,6 +2087,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     p.pos = 0
     consts, funcs, forwards = {}, [], []
     typedefs, gvars = [], []
+    proc_consts_map = []  # (fname, {const: val}, locals_): 过程级 consts, 发射期分类
     emitted_gvars = set()  # VAR 段去重 (独立于 extern 导入预注册)
     module_var_types = {}  # 模块级 VAR: 独立于函数作用域
     for gname, gtype in (extern_vars or {}).items():
@@ -2264,13 +2265,12 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                 is_forward = True  # 无体声明 (.def 前向声明)
                 p.pos = save_pos  # .def 头后接 .cod 模块段 → 回退, 模块循环重新接管 CONST/VAR
             else:
-                # 过程体开始: 提交过程级 consts (模块级语义, ptoc 惯例前置)
+                # 过程级 consts 延迟到发射期分类 (见 C 发射段): 唯一值 → 模块级;
+                # 同名多值 (嵌套过程各自 CONST) → 过程内 const 局部, 不互相覆盖
+                proc_consts_map.append((fname, dict(proc_consts), locals_))
                 for cn2, cv2 in proc_consts.items():
-                    consts[cn2] = cv2
-                    p.consts[cn2] = cv2
-                    _LAST_CONSTS[cn2] = cv2
                     if _SAP_MEMBERS is not None:
-                        _SAP_MEMBERS[6][cn2] = cv2  # 覆盖 prescan 占位
+                        _SAP_MEMBERS[6][cn2] = cv2  # 名字可见 (值以发射期为准)
             if is_forward:
                 forwards.append((fname, params_s, ret_type))
                 p.out = []
@@ -2306,6 +2306,25 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     for h in glob.glob('/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src/*/%s.h' % name):
         out.append('#include "%s.h"' % name)
         break
+    # 过程级 consts 分类: 同名唯一值 → 模块级 #define (内层过程可引用外层常量);
+    # 同名多值 (各嵌套过程各自 CONST) → 过程内 const 局部, 避免互相覆盖
+    _pc_vals = {}
+    for _fn, _pcs, _ls in proc_consts_map:
+        for _cn, _cv in _pcs.items():
+            _pc_vals.setdefault(_cn, set()).add(_cv.strip())
+    for _fn, _pcs, _ls in proc_consts_map:
+        for _cn, _cv in _pcs.items():
+            _cvs = _cv.strip()
+            if len(_pc_vals[_cn]) == 1:
+                consts.setdefault(_cn, _cv)
+                p.consts[_cn] = _cv
+                _LAST_CONSTS[_cn] = _cv
+            elif re.fullmatch(r'-?\s*\$?[0-9A-Fa-f]+|true|false|".*"|'
+                              r'\(?-?\s*\$?[0-9A-Fa-f]+\s*[+*/-]\s*\$?[0-9A-Fa-f]+\)?', _cvs):
+                _cty = 'const char * const' if _cvs.startswith('"') else 'const int'
+                _ls.append('%s %s = %s' % (_cty, _cn, _cvs))
+            else:
+                consts.setdefault(_cn, _cv)  # 多值非字面量: 退回模块级 (旧惯例)
     for cn, cv in consts.items():
         out.append(f'#define {cn} {cv}' if not cv.startswith('"') else f'#define {cn} {cv}')
     out += typedefs
