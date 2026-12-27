@@ -32,6 +32,7 @@ _LAST_CONSTS = {}  # 最近一次 translate_module 的模块自身常量
 _LAST_GVARS = set()  # 最近一次 translate_module 的模块自身全局变量名
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
 _ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
+_MOD_ARRAYS = {}    # 模块级 ARRAY 类型名 -> 元素类型 (chain 的 (*p)[i] 判定)
 _EXTERN_SRC = {}   # externPascal 全局变量名 -> 所在头文件 (include 注入)
 _EXTERN_FUNC = set()  # externPascal 无参函数名 (作值用需 ())
 
@@ -272,6 +273,7 @@ def _deref_class(t):
     """指针类型 → 所指类 (typedef 目标优先). 剥不出已知类则原样返回."""
     mem = _load_sap_members()
     tt, ft = mem[8], mem[7]
+    was_ptr = '*' in t          # 原始类型带 *: 指向数组时只解到数组本身 (需 (*p)[i])
     t = _norm_type(t).rstrip('*').strip()
     if '__DIMS__' in t:
         t = t.split('__DIMS__')[0].strip()  # 内联数组 VAR 注册形式
@@ -280,7 +282,10 @@ def _deref_class(t):
         # 数组 typedef: tsp00_Array<Elem, ...> → Elem
         m2 = re.match(r'tsp00_Array<\s*([\w:]+)', tgt)
         if m2:
-            return m2.group(1)
+            # 值数组字段 (rec.arr[i]) 直接给元素; 指针字段 (seq : ^arr) 保留数组名,
+            # 由下标分支补 (*p)[i] (vkb57 k57.seq^[ix])
+            ptr_form = was_ptr or '*' in _norm_type(tt[t])
+            return t if ptr_form else m2.group(1)
         return tgt
     base = re.sub(r'_?ptr$', '', t, flags=re.I)
     if base != t and (base in ft or base in tt):
@@ -423,6 +428,7 @@ class P:
         self.const_sizes = {}      # 常量名 -> 字节数
         self.proc_sigs = {}        # 过程名 -> [参数类型]
         self._sr_n = 0             # 集合区间循环计数
+        self._last_record_fields = []  # read_type 未走到记录分支时也要可读 (vak16/vak361)
         self.last_arg_vals = []
         self.var_types = [{}]      # name → type
         self.var_ptr = [{}]        # name → bool (pointer semantics)
@@ -734,6 +740,8 @@ class P:
                         'const', '').strip()
                     if tgg.startswith('tgg90') or tgg.startswith('tgg91'):
                         bl = parts[i + 1].strip()
+                        if not bl.startswith('"') and re.fullmatch(r'\w+', bl):
+                            bl = self._macro_str(bl) or bl  # 常量是宏名: 解析其串值
                         bn = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X',
                                         bl[1:-1])) if bl.startswith('"') else 0
                         if bn:
@@ -971,18 +979,23 @@ class P:
                 self.pos = j + 1
                 tt0 = _load_sap_members()[8].get(
                     _norm_type(cur_class) or '', '')
-                if ptr and (re.match(r'tsp00_Array\s*<', tt0) or tt0 == 'tsp00_Void'):
+                if ptr and (re.match(r'tsp00_Array\s*<', tt0) or tt0 == 'tsp00_Void'
+                            or _norm_type(cur_class) in _MOD_ARRAYS):
                     # 指针→数组: p[i] 是第 i 个数组/对象, 元素须 (*p)[i]
+                    # (模块级 ARRAY 类型: seq : ^tkb57_seq_cache → (*k57.seq)[i])
                     out = ['(*' + ' '.join(out) + ')']
                 elif ptr and cur_class == 'tsp00_Void':
                     # void* 参数的字节访问: ((char *)p)[i]
                     out = ['((char *)' + ' '.join(out) + ')']
+                elif ptr and len(out) == 1 and self.type_of(out[0].strip('* ')) in _BUFFER_TYPES:
+                    # VAR 缓冲区参数 (C 类型 void*): 按字节访问 (vkb43 col_buf 族)
+                    out = ['((char *)' + ' '.join(out) + ')']
                 idxs = []
                 while True:
                     idx = self.expr(stops={',', ']'})
-                    m1 = re.fullmatch(r'"(.)"', idx.strip())
-                    if m1:
-                        idx = "'%s'" % m1.group(1)  # Pascal 'A' 下标 → char 字面量
+                    c1 = self._one_char(idx)
+                    if c1:
+                        idx = c1  # Pascal 'A' 下标 → char 字面量
                     idxs.append(idx)
                     if self.accept(']'):
                         break
@@ -997,8 +1010,8 @@ class P:
                     continue
                 arr_t = _load_sap_members()[8].get(_norm_type(cur_class), '')
                 m_arr = re.match(r'tsp00_Array<\s*([\w:]+)', arr_t) if arr_t else None
-                if m_arr:
-                    elem0 = m_arr.group(1)
+                if m_arr or _norm_type(cur_class) in _MOD_ARRAYS:
+                    elem0 = m_arr.group(1) if m_arr else _MOD_ARRAYS[_norm_type(cur_class)]
                     ptr = _is_ptr(elem0)
                     cur_class = elem0
                     self.last_chain_ptrtype = elem0 if ptr else None
@@ -1184,20 +1197,26 @@ class P:
         q.pos = 0
         return q.expr()
 
+    @staticmethod
+    def _one_char(s):
+        """C 串字面量若恰为一个字符 (可带转义, 如 "\\""), 返回其 char 字面量文本; 否则 None."""
+        s = s.strip()
+        m = re.fullmatch(r'"(\\[xX][0-9A-Fa-f]{1,2}|\\[0-7]{1,3}|\\.|[^"\\])"', s)
+        return "'%s'" % m.group(1) if m else None
+
     def _case_labels(self):
         """收集 CASE 标签列表. 子界已在 token 层折叠为 'lo...hi' 单 token."""
         labels = []
         while True:
             lab = self.expr(stops={',', ':'})
-            m1 = re.fullmatch(r'"(.)"', lab.strip())
-            if m1:
-                lab = "'%s'" % m1.group(1)  # 单字符标签: switch 须整型常量 (与下标同款)
+            c1 = self._one_char(lab)
+            if c1:
+                lab = c1  # 单字符标签: switch 须整型常量 (与下标同款)
             else:
                 ms = self._macro_str(lab.strip()) \
                     if re.fullmatch(r'\w+', lab.strip()) else None
-                m2 = re.fullmatch(r'"(.)"', ms) if ms else None
-                if m2:
-                    lab = "'%s'" % m2.group(1)  # 1 字符串常量作标签 → char 字面量
+                if ms:
+                    lab = self._one_char(ms) or lab  # 1 字符串常量作标签 → char 字面量
             labels.append('case ' + lab + ':')
             if not self.accept(','):
                 break
@@ -1206,6 +1225,9 @@ class P:
     def read_type(self, p):
         """读类型名; 子界 lo..hi → Int4; 匿名变体记录 → union 文本."""
         k, v = p.tk()
+        if v == 'PACKED':  # PACKED ARRAY/RECORD/SET (VAR/参数/变体记录字段): 剥离后走对应分支
+            p.pos += 1
+            k, v = p.tk()
         if v == 'RECORD':
             p.pos += 1
             if p.tk()[1] == 'CASE':  # RECORD CASE integer OF 1: (f : t); ... END
@@ -1357,6 +1379,9 @@ class P:
             if tbody:
                 typedefs.append(tbody + ';')
                 p.typedef_seen = getattr(p, 'typedef_seen', set()) | {name}
+                ma = re.match(r'typedef\s+(.+?)\s+(\w+)\s*\[', tbody)
+                if ma:
+                    _MOD_ARRAYS[ma.group(2)] = ma.group(1).strip()  # 模块级数组类型
                 if tbody.startswith('typedef struct'):
                     # 模块 RECORD: 注册成员 (WITH 成员解析/链尾类型需要)
                     body = tbody[tbody.find('{') + 1: tbody.rfind('}')]
@@ -1660,7 +1685,10 @@ class P:
             rhs = self.expr(stops={';'} | set(stops))
             fr = self.func_result
             if fr and fr[0] == txt:
-                self.w(f'{fr[1]} = {rhs};')  # FUNCTION 名赋值 = 返回值
+                # FUNCTION 名赋值 = 返回值; 指针返回类型走 assign_text 的 cast 逻辑
+                rptr = fr[2] if len(fr) > 2 and _is_ptr(fr[2]) else ''
+                self.w(self.assign_text(fr[1], rhs, fr[2] if len(fr) > 2 else '',
+                                        False, rptr) + ';')
                 return
             self.w(self.assign_text(txt, rhs, lhs_type, lhs_ptr, lhs_ptrtype) + ';')
             return
@@ -2284,7 +2312,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                 locals_.insert(0, f'{ret_type} {result_var}')
                 p.var_types[0][fname] = ret_type
                 p.var_ptr[0][fname] = False
-            p.func_result = (fname, result_var) if result_var else None
+            p.func_result = (fname, result_var, ret_type) if result_var else None
             p.block({'END', 'PROCEDURE', 'FUNCTION'})
             body = '\n'.join(p.out)
             p.accept('END')
