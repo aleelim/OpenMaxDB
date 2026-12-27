@@ -145,7 +145,10 @@ def _hdr_text(hdr):
     return t or ''
 
 def _hdr_declares_g(hdr, name):
-    return re.search(r'\b%s\b' % name, _hdr_text(hdr))
+    """头文件里是否有该名字的真原型 (name 后紧跟 '(')。
+    仅按名字出现判定会误判: 注释/别处提到的名字 (s80uni_trans 族) 并无声明,
+    误跳过我方 extern 会导致 not declared。"""
+    return re.search(r'\b%s\s*\(' % name, _hdr_text(hdr))
 def _global_sigs():
     """全部 .use 文件的签名索引 (跨模块调用的参数类型可用)."""
     global _GSIGS
@@ -399,7 +402,10 @@ def gen_c(name, base_includes=(), kernel=False):
                        and _ext_proc_name(e)
                        and any(_hdr_declares2(h, _ext_proc_name(e))
                                for h in have_inc))]
-    externs.extend(pending_externs)
+    externs.extend(e for e in pending_externs
+                   if not (_ext_proc_name(e)
+                           and any(_hdr_declares2(h, _ext_proc_name(e))
+                                   for h in have_inc)))
     main_cpp = os.path.join(OUT, name + '.cpp')
     t = open(main_cpp, errors='ignore').read()
     # VDN FROM 隐式导入的全局: 其他模块的模块级 VAR 全局被本模块引用
@@ -443,7 +449,12 @@ def gen_c(name, base_includes=(), kernel=False):
         # 否则签名里的 tak/ggg 类型未声明
         lines = t.split('\n')
         last_inc = max(i for i, l in enumerate(lines) if l.startswith('#include'))
-        lines[last_inc + 1:last_inc + 1] = [''] + externs
+        # 过程 extern 包进 extern "C": 属主定义是 extern "C" (exported), 声明侧
+        # 若是 C++ 链接则 mangle 不匹配 → 链接 undefined (a011u_next_symbol 族)
+        proc_ext = [e for e in externs if '(' in e]
+        var_ext = [e for e in externs if '(' not in e]
+        block = var_ext + (['extern "C" {'] + proc_ext + ['}'] if proc_ext else [])
+        lines[last_inc + 1:last_inc + 1] = [''] + block
         open(main_cpp, 'w').write('\n'.join(lines))
     return cpps, externs, log
 
