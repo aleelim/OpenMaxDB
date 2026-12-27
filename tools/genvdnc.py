@@ -100,6 +100,112 @@ _CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short', 'true', 'f
            'break', 'continue', 'sizeof', 'typedef', 'goto', 'auto',
            'compl', 'bitand', 'bitor', 'asm', 'wchar_t', 'exit', 'main', 'abs'}
 
+_DEF_GVARS = None
+_HDR_PROTOS = None
+
+# 实验性机制, 默认关闭 (迭代 62 在 37 个模块上回归, 二分确认全部出自这里)。
+# 方向是对的: .use 的 Pascal 签名与 SAP 实际 C 原型会不一致 (s30eq: VAR a,b : tsp00_C3
+# vs const void*), vak73 的根因即此。但开启后调用点包装要处理的类型不匹配形态很多,
+# 自动补进来的头也有在 VDN TU 里编不过的。待后续用那 37 个模块作测试集逐类完成。
+SAPPROTO = os.environ.get('VDN_SAPPROTO', '0') == '1'   # 调用点以 SAP 头原型为准
+SAPINJECT = os.environ.get('VDN_SAPINJECT', '0') == '1'  # 自动补 include 声明该过程的 SAP 头
+
+def _types_known(tl):
+    """原型里的类型是否都在 VDN 类型体系内 (可安全注入 VDN TU)。"""
+    mem = vdnpas._load_sap_members()
+    builtin = {'void', 'char', 'integer', 'pasbool', 'boolean', 'short', 'int',
+               'long', 'unsigned', 'const', 'signed'}
+    for typ in tl:
+        for tok in re.findall(r'[A-Za-z_]\w*', re.sub(r'<[^>]*>', ' ', typ)):
+            if tok == 'const':
+                continue
+            if tok in builtin or tok in mem[5] or tok in mem[4] \
+                    or tok.startswith(('tsp00_', 'tsp1_', 'tgg0', 'tgg9', 'tak0')):
+                continue
+            return False
+    return True
+
+def _hdr_protos():
+    """SAP 头 (cc_shadow/*/*.h) 的 externPascal 原型: 名字 -> [C 参数类型]。
+    调用点的参数包装以此为准: .use 的 Pascal 签名与 SAP 实际 C 原型会不同
+    (s30eq: .use 写 VAR a,b : tsp00_C3, 头是 const void*)。"""
+    global _HDR_PROTOS
+    if _HDR_PROTOS is not None:
+        return _HDR_PROTOS
+    protos = {}
+    for f in glob.glob('/tmp/opencode/cc_shadow/*/*.h'):
+        try:
+            txt = open(f, errors='ignore').read()
+        except OSError:
+            continue
+        here = []
+        for m in re.finditer(r'externPascal\s+[\w:\s&*]+?\s(\w+)\s*\(', txt):
+            name, i = m.group(1), m.end()
+            depth, j = 1, i
+            while j < len(txt) and depth:
+                depth += txt[j] == '('
+                depth -= txt[j] == ')'
+                j += 1
+            if depth or ';' not in txt[j:j + 4]:
+                continue  # 不是原型 (函数体等)
+            tl = []
+            for seg in txt[i:j - 1].split(','):  # C 原型用逗号分隔参数
+                toks = seg.split()
+                if not toks:
+                    continue
+                typ = ' '.join(x for x in toks[:-1]
+                               if x not in ('VAR_VALUE_REF', 'VAR_ARRAY_REF'))
+                if not typ:
+                    continue
+                typ = re.sub(r'\*(?!\*)', ' *', typ)  # 'const void*' → 'const void *'
+                if 'VAR_VALUE_REF' in toks or 'VAR_ARRAY_REF' in toks:
+                    typ += ' &'
+                tl.append(typ)
+            if tl:
+                here.append((name, tl))
+        # 注入是按文件进行的: 文件里只要有一个原型用到 VDN 体系外的类型
+        # (hkb560.h 的 Log_IOSequenceNo), 整个头就不能注入 → 其原型一概不收录
+        if all(_types_known(tl) for _n, tl in here):
+            for name, tl in here:
+                protos.setdefault(name, tl)
+    _HDR_PROTOS = protos
+    return protos
+
+def _def_globals():
+    """各模块 .def VAR 段的导出全局: 名字 -> C 类型文本 (与 read_type 同一约定, 数组带 __DIMS__)。
+    跨模块引用这些全局时据此补 extern (vak44 用 vak40 的 a40yes_no); 此前只索引了 .use。"""
+    global _DEF_GVARS
+    if _DEF_GVARS is not None:
+        return _DEF_GVARS
+    out = {}
+    for f in glob.glob('/tmp/opencode/genimpl/work/*.def'):
+        try:
+            txt = open(f, errors='ignore').read()
+        except OSError:
+            continue
+        txt = re.sub(r'\(\*.*?\*\)', ' ', txt, flags=re.S)
+        # 模块级 VAR 段只可能出现在第一个 PROCEDURE/FUNCTION 之前。此前用
+        # re.search 找任意 'VAR', 把过程参数表里的 (VAR p1 : T) 和过程局部的
+        # VAR year : integer 也当成了导出全局 → 给无关模块发出伪 extern
+        m = re.match(r'\s*VAR\b(.*?)(?=\b(?:PROCEDURE|FUNCTION|TYPE|CONST|BEGIN)\b|$)',
+                     txt, flags=re.S)
+        if not m:
+            continue
+        varseg = m.group(1)
+        for em in re.finditer(r'(\w+)\s*:\s*([^;]+);', varseg):
+            gn, pty = em.group(1), em.group(2).strip()
+            if gn in out or not pty:
+                continue
+            try:
+                pp = vdnpas.P(None)
+                pp.toks = vdnpas.tokenize(pty)
+                pp._fold_ranges()
+                out[gn] = pp.read_type(pp)
+            except Exception:
+                continue
+    _DEF_GVARS = out
+    return out
+
 def pascal_params_to_c(params_text):
     """'val : tsp00_Int4; VAR dest : tsp00_C4' → 'tsp00_Int4 val, tsp00_C4 &dest'"""
     out = []
@@ -274,12 +380,19 @@ def gen_c(name, base_includes=(), kernel=False):
                                   else '')
                     tl.extend([entry] * n_names)
             ext_sigs[m.group(1)] = tl  # 无参函数也注册 (作值用需 ()); VAR 形参标 &
+        # SAP 头已声明的过程: 调用点包装以头的 C 原型为准 (.use 签名可能与头不同)
+        _hp = _hdr_protos()
+        if SAPPROTO:  # 调用点包装以 SAP 头的 C 原型为准 (实验性, 默认关闭)
+            for _pn in ext_sigs:
+                if _pn in _hp:
+                    ext_sigs[_pn] = list(_hp[_pn])
         d_clean0 = re.sub(r'\(\*.*?\*\)', ' ', d, flags=re.S)
         exported = set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', d_clean0))
         exported |= set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', u_clean0))
         merged_sigs = dict(_global_sigs())
         merged_sigs.update(ext_sigs)
         merged_vars = dict(_global_vars())
+        merged_vars.update(_def_globals())  # .def 是属主的声明, 优先于 .use 文本
         merged_vars.update(ext_vars.get(mod, {}))
         cpp = vdnpas.translate_module(concat, mod, extern_sigs=merged_sigs,
                                       exported=exported,
@@ -330,6 +443,13 @@ def gen_c(name, base_includes=(), kernel=False):
             if re.search(r'\b%s\b' % gname, cpp) \
                     and not any(_hdr_declares(h, gname) for h in have_inc):
                 need.append(hdr)
+        _eps = sorted(getattr(vdnpas, '_EXTERN_PROC_SRC', {}).items()) if SAPINJECT else []
+        for pname, hdr in _eps:
+            if pname not in ext_sigs or pname not in _hp \
+                    or hdr in have_inc or hdr in need:
+                continue  # _hp: 只注入类型都在 VDN 体系内的头
+            if re.search(r'\b%s\s*\(' % pname, cpp):
+                need.append(hdr)  # 本模块调用了 SAP 头声明的过程: 补上该头
         for hdr in need:
             cpp = cpp.replace('#include "gsp00.h"',
                               '#include "gsp00.h"\n#include "%s"' % hdr, 1)
@@ -430,11 +550,14 @@ def gen_c(name, base_includes=(), kernel=False):
             continue
         if gn2 in _mem_types[5] or gn2 in _mem_types[4] or gn2 in _mem_types[7]:
             continue  # 类型名/类名 (宏参数泄漏进 .use VAR 表): 不是全局变量
-        if not re.search(r'\b%s\b' % gn2, t):
-            continue
+        if gn2 not in getattr(vdnpas, '_LAST_FOREIGN_REFS', ()):
+            continue  # 只给确实被当作全局引用的名字补 extern (不是在文本里出现就算)
         ty2 = ty2.strip()
         if '__DIMS__' in ty2:
             b2, dim2 = ty2.split('__DIMS__', 1)
+            dim2 = dim2.strip()
+            if not dim2.startswith('['):
+                dim2 = '[%s]' % dim2  # read_type 的维度不带括号
             ext2 = 'extern %s %s%s;' % (b2.strip(), gn2, dim2)
         else:
             ext2 = 'extern %s %s;' % (ty2, gn2)

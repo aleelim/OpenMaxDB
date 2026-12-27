@@ -30,11 +30,13 @@ _STR_TYPES = set()  # 字符串类类型名 (typedef 链 → OldPascalString)
 _ENUM_MAXIMA = {}  # 枚举类型名 -> 最大成员名
 _LAST_CONSTS = {}  # 最近一次 translate_module 的模块自身常量
 _LAST_GVARS = set()  # 最近一次 translate_module 的模块自身全局变量名
+_LAST_FOREIGN_REFS = set()  # 最近一次 translate_module 里被当作全局裸名发射的名字
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
 _ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
 _MOD_ARRAYS = {}    # 模块级 ARRAY 类型名 -> 元素类型 (chain 的 (*p)[i] 判定)
 _MOD_SETS = set()    # 模块级 SET OF 类型名 (集合判定用)
 _EXTERN_SRC = {}   # externPascal 全局变量名 -> 所在头文件 (include 注入)
+_EXTERN_PROC_SRC = {}  # externPascal 过程名 -> 所在头 (缺则补 include, 原型以头为准)
 _EXTERN_FUNC = set()  # externPascal 无参函数名 (作值用需 ())
 
 def _load_sap_members():
@@ -54,6 +56,7 @@ def _load_sap_members():
     accessor_mem = {}  # class -> set(accessor 成员 (有函数体))
     acc_re = re.compile(r'[&\s](\w+)\s*\(\s*\)\s*(?:const\s*)?\{')
     accrt_re = re.compile(r'^\s*([\w:<>,\s]+?)\s*&*\s*(\w+)\s*\(\s*\)\s*(?:const\s*)?\{', re.M)
+    extproc_re = re.compile(r'^\s*externPascal\s+[\w:\s&*]+?\s(\w+)\s*\(', re.M)
     fld_re = re.compile(r'^\s*[\w:<>,\s&*]+?\s(\w+)\s*;\s*$')
     enum_re = re.compile(r'^\s*(\w+)\s*,?\s*$')
     def_re = re.compile(r'^\s*#define\s+(\w+)\s*\S')
@@ -66,6 +69,8 @@ def _load_sap_members():
         except OSError:
             continue
         _tsrc = os.path.basename(f)
+        for m in extproc_re.finditer(txt):
+            _EXTERN_PROC_SRC.setdefault(m.group(1), _tsrc)
         if '()  { return' in txt or '() { return' in txt:
             for m in acc_re.finditer(txt):
                 acc.add(m.group(1))
@@ -269,6 +274,17 @@ def _balanced_outer(s):
                 return i == len(s.rstrip()) - 1
     return False
 
+def _resolve_t(t):
+    """类型名沿 typedef 链追到底 (剥 & * const); 非 typedef 原样返回。"""
+    tt = _load_sap_members()[8]
+    cur = _norm_type(t).replace('&', '').replace('*', '').strip()
+    for _ in range(8):
+        nxt = tt.get(cur)
+        if not nxt or nxt == cur:
+            break
+        cur = _norm_type(nxt).replace('&', '').replace('*', '').strip()
+    return cur
+
 def _is_set_type(t):
     """类型是否为 SAP 集合 (tsp00_Set / tsp00_SmallSet 模板, SET_TYPE_MSP00 宏,
     或 typedef 链/模块级 SET OF 指向它们)。不用子串启发式:
@@ -365,6 +381,8 @@ def _set_max(elem):
     """SET OF <elem> 的 maxSymbol (ptoc00 setInfo 惯例: 枚举最大成员/char=255)."""
     if elem.lower() == 'char':
         return '255'
+    if elem.lower() == 'boolean':
+        return '1'  # ARRAY[boolean] OF T: false..true → 2 个元素
     cur, seen = elem, 0
     while seen < 8:
         for cand in (cur, cur + '_Enum', cur.rstrip('_Param')):
@@ -464,6 +482,10 @@ class P:
         self.proc_sigs = {}        # 过程名 -> [参数类型]
         self._sr_n = 0             # 集合区间循环计数
         self._last_record_fields = []  # read_type 未走到记录分支时也要可读 (vak16/vak361)
+        self.foreign_refs = set()     # 被当作全局裸名发射的名字 (跨模块全局补 extern 用)
+        self.imported_names = set()  # extern_vars 的名字 (导入的全局)
+        self.own_mod = set()       # 本模块声明的模块级变量名
+        self.own_fn = set()        # 当前函数声明的参数/局部变量名
         self.last_arg_vals = []
         self.var_types = [{}]      # name → type
         self.var_ptr = [{}]        # name → bool (pointer semantics)
@@ -700,8 +722,8 @@ class P:
 
     def _chain_tail_type(self, text):
         """链文本逐段求类型: 变量/WITH 宿主类型 + 逐字段/_ACC_RT. None=未知."""
-        ids = [t.strip().strip('()') for t in re.split(r'\.|->', text.strip())
-               if t.strip()]
+        ids = [re.sub(r'[()*]', '', t).strip() for t in re.split(r'\.|->', text.strip())]
+        ids = [t for t in ids if t]
         if not ids:
             return None
         cur = self.type_of(ids[0])
@@ -807,18 +829,20 @@ class P:
                 return ' '.join(p for p in parts if p)
             for i, op in enumerate(parts):
                 if op in CMP and 0 < i < len(parts) - 1 \
-                        and re.fullmatch(r'\[\s*\]', parts[i + 1]):
-                    # 集合与空集比较。tsp00_Set/SmallSet 无用户构造函数, T() 的 data_IV
-                    # 未初始化, 不能拿默认构造对象当空集 → clear() 过的临时量
+                        and op in ('==', '!=') \
+                        and re.fullmatch(r'\[\s*.*\s*\]', parts[i + 1]):
+                    # 集合与字面量比较 (含空集)。tsp00_Set/SmallSet 无用户构造函数,
+                    # T() 的 data_IV 未初始化 → 用 clear() 后按字面量填充的临时量
                     st = self._chain_tail_type(parts[i - 1]) \
                         or (self.last_type or '').replace('&', '').strip()
                     st = (st or '').replace('&', '').strip() \
                         or (self.type_of(parts[i - 1].split()[0]) or '')
                     if _is_set_type(st):
+                        body = self._set_lit_stmt('_ese', parts[i + 1], clear=True)
                         parts[i - 1:i + 2] = [
-                            '__extension__ ({ %s _ese; _ese.clear(); '
+                            '__extension__ ({ %s _ese; %s; '
                             '%s(%s).equal(_ese); })'
-                            % (st, '' if op == '==' else '!', parts[i - 1])]
+                            % (st, body, '' if op == '==' else '!', parts[i - 1])]
                         break
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and (re.match(r'^".*"$', parts[i + 1])
@@ -898,11 +922,27 @@ class P:
         is_local = False
         cur_class = ''
         self.last_chain_ptrtype = None  # 链尾指针的原始类型 (deref 前)
+        imported_only = False
         for scope in reversed(self.var_ptr):
             if v in scope:
                 ptr = scope[v]
                 is_local = True
+                imported_only = v in self.imported_names \
+                    and v not in self.own_mod and v not in self.own_fn
                 break
+        if imported_only:
+            vw0 = v + '_p' if v in self._CPP_KW else v
+            for _pfx, _ip, typ in reversed(self.with_stack):
+                # 仅靠导入注册的名字: 先看 WITH 层有没有同名字段
+                # (Pascal: WITH 字段遮蔽单元级全局, vak09 的 tree)
+                _m0 = _load_sap_members()
+                if vw0 in _m0[4].get(typ or '', set()) or vw0 + '_F' in _m0[4].get(typ or '', set()) \
+                        or vw0 in _m0[7].get(typ or '', {}) or vw0 in _m0[9].get(typ or '', set()):
+                    is_local = False  # 当作非局部, 交给 WITH 分支解析
+                    ptr = False
+                    break
+        if is_local and imported_only:
+            self.foreign_refs.add(v)  # 导入的全局被引用: 需要补 extern
         base = self._rename(v) if is_local else v
         nxt = self.toks[i + 1][1] if i + 1 < len(self.toks) else None
         if not is_local and v != 'sizeof':
@@ -913,14 +953,16 @@ class P:
                 base = v  # true/false/nil: 永远裸名
             else:
                 # WITH 字段优先 (Pascal: WITH 字段遮蔽外层同名常量/枚举)
+                # 字段名是 C++ 关键字时声明处已改名 (_decl): 查找用改名后的名字
+                vw = v + '_p' if v in self._CPP_KW else v
                 chosen = None
                 unknown_layer = None
                 for prefix, is_ptr, typ in reversed(self.with_stack):
                     members = class_map.get(typ or '', set())
                     ftm = _ft.get(typ or '', {})
                     fpm = _fp.get(typ or '', set())
-                    if v in members or v + '_F' in members \
-                            or v in ftm or v in fpm:
+                    if vw in members or vw + '_F' in members \
+                            or vw in ftm or vw in fpm:
                         chosen = (prefix, is_ptr, typ)
                         break
                     if unknown_layer is None and not members and nxt != '(' \
@@ -938,11 +980,11 @@ class P:
                     m0 = _load_sap_members()
                     nc0 = _norm_type(chosen[2] or '')
                     is_acc0 = self.tk(1)[1] != '(' and \
-                        v in m0[4].get(nc0, set()) and \
-                        v not in m0[9].get(nc0, set())
+                        vw in m0[4].get(nc0, set()) and \
+                        vw not in m0[9].get(nc0, set())
                     base = chosen[0] + ('->' if chosen[1] else '.') \
-                           + _member(v, chosen[2]) + ('()' if is_acc0 else '')
-                    f0 = _field_type(chosen[2], v)
+                           + _member(vw, chosen[2]) + ('()' if is_acc0 else '')
+                    f0 = _field_type(chosen[2], vw)
                     ptr = _is_ptr(f0) if f0 else chosen[1]
                     cur_class = _deref_class(f0 or '')
                 elif v in self.consts or v in enumc or v in all_defines \
@@ -951,7 +993,10 @@ class P:
                 elif v in self.proc_sigs and self.proc_sigs[v] == [] \
                         and nxt != '(' and v not in _EXTERN_SRC:
                     base = v + '()'  # 无参函数作值用 (SAP .h 无括号者才是函数)
-                # 其余: 全局/外层变量 → 裸名 (默认)
+                else:
+                    # 其余: 全局/外层变量 → 裸名。记下来: genvdnc 据此补 extern。
+                    # 不能事后在 cpp 文本里搜名字——会撞上同名的参数/局部变量
+                    self.foreign_refs.add(v)
 
         j = i + 1
         out = [base]
@@ -971,6 +1016,8 @@ class P:
             k2, v2 = self.toks[j]
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
+                if fld in self._CPP_KW:
+                    fld += '_p'  # 字段名是 C++ 关键字: 声明处已改名
                 if fld in ('ci2_gg00', 'ci4_gg00', 'ci6_gg00', 'ci8_gg00'):
                     j += 2  # ciN_gg00: gg90/gg91 类下即父对象本身 (SAP C++ 无此成员)
                     continue
@@ -1055,6 +1102,7 @@ class P:
                 else:
                     out.insert(0, '*')
                     ptr = False
+                    self.last_chain_ptrtype = None  # p^ := rec 是给所指对象赋值, 不是给指针
                     j += 1
             elif k2 == 'sym' and v2 == '[':
                 self.pos = j + 1
@@ -1674,6 +1722,8 @@ class P:
 
     def _decl(self, ftyp, fname):
         """声明拼接: 含 __DIMS__ 的数组类型把维度移到名后."""
+        if fname in self._CPP_KW:
+            fname += '_p'  # 记录字段名是 C++ 关键字 (a58_strat 的 enum 字段)
         if '__DIMS__' in ftyp:
             base, n = ftyp.split('__DIMS__')
             return '%s %s[%s]' % (base, fname, n)
@@ -1874,13 +1924,13 @@ class P:
         a = av.strip()
         if not t or not a:
             return a
+        b0 = self._buf_arg(a, t)  # 先于 cast: 无类型缓冲区参数要的是地址
+        if b0:
+            return b0
         if (t.endswith('Ptr') or t.endswith('ptr') or '*' in t) \
                 and '&' not in t and not a.startswith('(' + t) \
                 and not re.fullmatch(r'\w+', a):
             return '(%s)(%s)' % (t, a)
-        b0 = self._buf_arg(a, t)
-        if b0:
-            return b0
         if '&' in t:
             tval0 = t.replace('&', '').strip()
             if a.startswith('* '):
@@ -1923,19 +1973,33 @@ class P:
         return a
 
     def _buf_arg(self, a, t):
-        """VAR 缓冲区参数 (tsp00_MoveObj/tsp00_Buf, 或 void *) 收到裸名变量:
-        Pascal 传的是它的地址。指针类变量直接传, 其余 (集合/记录/串) 取址。
-        非缓冲区形参或非裸名返回 None。"""
-        if not re.fullmatch(r'\w+', a):
-            return None
-        if self._macro_str(a) is not None or a in _load_sap_members()[2]:
-            return None  # 宏名 (串常量) / 枚举值: 不是变量, 不能取地址
+        """无类型缓冲区参数 (VAR tsp00_MoveObj/tsp00_Buf; SAP 头的 void */const void *)
+        收到变量: Pascal 传的是它的地址。指针类变量/表达式直接传,
+        其余 (集合/记录/串/gg 类对象) 取址。非缓冲区形参或拿不准时返回 None。"""
+        t = t.strip()
         tb = _norm_type(t).replace('&', '').strip()
-        if t != 'void *' and tb not in _BUFFER_TYPES:
+        untyped = t in ('void *', 'const void *', 'char *')
+        if not untyped and tb not in _BUFFER_TYPES:
             return None
-        if any(scope.get(a) for scope in self.var_ptr) or _is_ptr(self.type_of(a) or ''):
-            return None  # 已是指针: 隐式转 void* 即可
-        return '(tsp00_MoveObjPtr)(&%s)' % a
+        a = a.strip()
+        m_d = re.fullmatch(r'\(\*\s*(.+?)\s*\)\s*', a)
+        if m_d:
+            a = m_d.group(1).strip()  # (* ptr): Pascal 的 ptr^ 传给无类型参数 = 传指针本身
+        if re.fullmatch(r'\w+', a):
+            if self._macro_str(a) is not None or a in _load_sap_members()[2]:
+                return None  # 宏名 (串常量) / 枚举值: 不是变量, 不能取地址
+            if any(scope.get(a) for scope in self.var_ptr) or _is_ptr(self.type_of(a) or ''):
+                return None  # 已是指针: 隐式转 void* 即可
+            # cast 类型必须是指针: 签名 'tsp00_Buf &' 是引用形式, 取址后要转成 'tsp00_Buf *'
+            ct = t if untyped else tb + ' *'
+            return '(%s)(&%s)' % (ct, a)
+        if not untyped:
+            return None
+        rt = self._chain_tail_type(a)
+        if rt and not _is_ptr(rt) and '..' not in a:
+            return '(%s)(&(%s))' % (t, a)  # 非指针的左值 (如 gg91 会话号对象): 取地址
+            # (走到这里时 untyped 必为真, t 本身就是指针类型)
+        return None  # 指针类或类型未知: 原样传递
 
     def _ptr_casts(self, nv, sig):
         """指针形参: 显式 cast (@rec.field → MoveObjPtr 等).
@@ -1947,15 +2011,15 @@ class P:
             if not t or not a:
                 out.append(a)
                 continue
+            b0 = self._buf_arg(a, t)  # 先于 cast: 无类型缓冲区参数要的是地址
+            if b0:
+                out.append(b0)
+                continue
             if (_is_ptr(t) or '*' in t or t.endswith('Ptr')
                     or t.endswith('ptr')) and '&' not in t \
                     and not a.startswith('(' + t) \
                     and not re.fullmatch(r'\w+', a):
                 out.append('(%s)(%s)' % (t, a))
-                continue
-            b0 = self._buf_arg(a, t)
-            if b0:
-                out.append(b0)
                 continue
             tval0 = t.replace('&', '').strip()
             if '&' in t and re.fullmatch(r'\w+', a) \
@@ -1994,6 +2058,14 @@ class P:
                     tmps.append('%s %s = *(%s *)&(%s);' % (tval, tn, tval, a2))
                 out.append(tn)
                 continue
+            if '&' in t and re.fullmatch(r'[\w\.\(\)\-\s>\[\]]+', a_m):
+                # 左值 (裸名/链) 且类型与引用形参不同: Pascal 不严格的按位复用
+                # (tak_parsid 传给 tsp00_C12&, tgg00_Rec 传给 tgg00_Lkey&) → 引用 cast
+                tval = t.replace('&', '').strip()
+                rt = self._chain_tail_type(a_m)
+                if rt and not _is_ptr(rt) and _resolve_t(rt) != _resolve_t(tval):
+                    out.append('(%s &)(%s)' % (tval, a_m))
+                    continue
             out.append(a)
         return ', '.join(out), tmps
 
@@ -2172,6 +2244,11 @@ class P:
                 and re.fullmatch(r'\w+', lhs):
             # 指针类型赋值: 显式 cast (仅裸名 LHS, 变量自身类型)
             return f'{lhs} = ({ltype})({rhs})'
+        rt_gg = (self._chain_tail_type(rhs) or '')
+        if (lt_str or 'OldPascalString' in lt) and '.' in rhs and '[' not in rhs \
+                and (rt_gg.startswith('tgg90') or rt_gg.startswith('tgg91')):
+            # 串字段 := gg90/gg91 整数类对象: 按原始字节拷贝 (Pascal 里两者都是定长字节串)
+            return '{ memcpy(&( %s ), &( %s ), sizeof( %s )); }' % (lhs, rhs, rhs)
         if (lt_str or 'OldPascalString' in lt) \
                 and re.match(r'^\(char\)\s*\(', rhs.strip()) \
                 and not re.match(r'^\(char\)\s*\([A-Za-z_]\w*\)', rhs.strip()):
@@ -2236,6 +2313,11 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     p = P(type_sizes)
     if extern_sigs:
         p.proc_sigs.update(extern_sigs)
+    p.imported_names = set(extern_vars or ())
+    # 本模块声明的变量名: 模块变量 (全模块) 与 参数/局部 (仅当前函数) 分开记——
+    # 别的过程里声明过同名参数, 不能让这个过程里的同名导入全局被当成本地变量
+    p.own_mod = set()
+    p.own_fn = set()
     p.toks = tokenize(text)
     p._fold_ranges()
     p._prescan_consts()
@@ -2292,6 +2374,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                         emitted_gvars.add(vname)
                         gvars.append(p._decl(typ, vname))
                         module_var_types[vname] = typ
+                        p.own_mod.update((vname, v))
                     if v != vname and v not in module_var_types:
                         module_var_types[v] = typ  # 原名入作用域: 引用点经 _rename 归一
                     p.var_ptr[0][vname] = 'ptr' in typ.lower() and not typ.rstrip().endswith('}')
@@ -2305,6 +2388,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
             ret_type = 'void'
             params, locals_, sig_types = [], [], []
             p.var_types = [dict(module_var_types)]  # 新作用域, 含模块级变量
+            p.own_fn = set()
             p.var_ptr = [{k: _is_ptr(t) and not t.rstrip().endswith('}')
                          for k, t in module_var_types.items()}]
             func_scope = set()  # 函数级已注册名 (参数/局部去重, 不含模块级)
@@ -2338,6 +2422,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                     params.append(p._decl(ptyp0, cn_r))
                                 func_scope.add(cn_r)
                                 p.var_types[0][cn_r] = typ
+                                p.own_fn.update((cn_r, cn))
                                 p.var_ptr[0][cn_r] = ptyp == 'void *' or \
                                     (_is_ptr(typ) and not typ.rstrip().endswith('}'))
                                 if cn_r != cn:
@@ -2405,6 +2490,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                 func_scope.add(cn_r)
                                 locals_.append(p._decl(typ, cn_r))
                                 p.var_types[0][cn_r] = typ
+                                p.own_fn.update((cn_r, cn))
                                 p.var_ptr[0][cn_r] = _is_ptr(typ) and not typ.rstrip().endswith('}')
                                 if cn_r != cn:
                                     p.var_types[0][cn] = typ
@@ -2486,6 +2572,8 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     out += typedefs
     for g in gvars:
         out.append(g + ';')
+    global _LAST_FOREIGN_REFS
+    _LAST_FOREIGN_REFS = set(p.foreign_refs)
     _LAST_GVARS.clear()
     _LAST_GVARS.update(g.rsplit(None, 1)[-1].strip('[]') for g in gvars if g.split())
     exported = exported or set()
