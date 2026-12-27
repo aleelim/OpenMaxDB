@@ -10,6 +10,8 @@ genhdr/*.h 后需重放本脚本. 幂等: 已打补丁的文件跳过.
   P2 ggg07.h (src/gg + genhdr + cc_shadow/gg): VARKEY_GG07 chr(255) → '\377'
      —— chr 是 Pascal 内建, C 侧无定义 (vak723)
   P3 genhdr/vsp001cc.h: C 侧 concom 镜像 shim (pc 族 include 链需要)
+  P4 vak27.h (genhdr + cc_shadow/ak): 变体记录 tak27_vdesc_scan_record 的 CASE 选择子
+     sc_reason —— ptoc 丢弃了带名选择子 (全库唯一一例), 源码有 CASE scan_record.sc_reason OF
 """
 import os, sys
 
@@ -59,6 +61,19 @@ def main():
             '#include "vsp001c.h"\n#endif\n')
         n += 1
         print('  P3 %s: shim 创建' % shim)
+    # P4 vak27 变体记录选择子
+    for p in (os.path.join(GENHDR, 'vak27.h'), os.path.join(SHADOW, 'ak', 'vak27.h')):
+        if patch_line(p, 'typedef struct                     tak27_vdesc_scan_record\n{\n    union\n',
+                      'typedef struct                     tak27_vdesc_scan_record\n{\n'
+                      '    tak27_vdesc_sc_reason sc_reason_F;   /* OpenMaxDB: CASE 选择子 (ptoc 丢弃) */\n'
+                      '    union\n'):
+            n += 1
+            print('  P4 %s: sc_reason 字段' % p)
+        if patch_line(p, '    /* accessor functions */\n    integer            &sc_index               ()',
+                      '    /* accessor functions */\n'
+                      '    tak27_vdesc_sc_reason &sc_reason ()  { return this->sc_reason_F; };\n'
+                      '    integer            &sc_index               ()'):
+            n += 1
     print('applied %d patches' % n)
 
 if __name__ == '__main__':
