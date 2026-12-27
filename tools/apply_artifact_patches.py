@@ -12,6 +12,11 @@ genhdr/*.h 后需重放本脚本. 幂等: 已打补丁的文件跳过.
   P3 genhdr/vsp001cc.h: C 侧 concom 镜像 shim (pc 族 include 链需要)
   P4 vak27.h (genhdr + cc_shadow/ak): 变体记录 tak27_vdesc_scan_record 的 CASE 选择子
      sc_reason —— ptoc 丢弃了带名选择子 (全库唯一一例), 源码有 CASE scan_record.sc_reason OF
+  P5 gkb05.h (genhdr + cc_shadow/kb): tkb05_KernelOid 在 C++ 下是 tgg92_KernelOid,
+     但 VDN Pascal 时代它就是 tgg00_OidSpace (两者互换着用), SAP 头的 kb51IsObjTransUsed 也取
+     tgg00_OidSpace& → VDN 线按 Pascal 时代的定义 (vkb50/vkb51/vkb52)
+  P6 gak68.h (genhdr + cc_shadow/ak): ptoc 把实数字面量拆开 (1.0 E + 38) → (1.0E+38)
+     —— 宏被展开的模块才报错 (vak680)
 """
 import os, sys
 
@@ -74,6 +79,20 @@ def main():
                       '    tak27_vdesc_sc_reason &sc_reason ()  { return this->sc_reason_F; };\n'
                       '    integer            &sc_index               ()'):
             n += 1
+    # P5 tkb05_KernelOid
+    old5 = ('#if defined (__cplusplus)\n\ntypedef tgg92_KernelOid            tkb05_KernelOid;\n\n'
+            '#else\n\ntypedef tgg00_OidSpace             tkb05_KernelOid;\n\n#endif')
+    new5 = ('/* OpenMaxDB: VDN 线按 Pascal 时代的定义 (与 tgg00_OidSpace 互换), 见 REVIVAL P5 */\n'
+            'typedef tgg00_OidSpace             tkb05_KernelOid;')
+    for p in (os.path.join(GENHDR, 'gkb05.h'), os.path.join(SHADOW, 'kb', 'gkb05.h')):
+        if patch_line(p, old5, new5):
+            n += 1
+            print('  P5 %s: tkb05_KernelOid' % p)
+    # P6 gak68.h 实数字面量
+    for p in (os.path.join(GENHDR, 'gak68.h'), os.path.join(SHADOW, 'ak', 'gak68.h')):
+        for a, b in (('(1.0 E + 38)', '(1.0E+38)'), ('(1.0 E + 18)', '(1.0E+18)')):
+            if patch_line(p, a, b + '   /* OpenMaxDB: ptoc 拆开了指数 */'):
+                n += 1
     print('applied %d patches' % n)
 
 if __name__ == '__main__':

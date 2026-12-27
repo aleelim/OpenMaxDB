@@ -437,6 +437,21 @@ def gen_c(name, base_includes=(), kernel=False):
                 hdr = tsrc.get(tok)
                 if hdr and hdr not in have_inc and hdr not in need:
                     need.append(hdr)
+        try:
+            tneed = vdnpas._TYPE_INC_NEED
+        except AttributeError:
+            tneed = {}
+        def _hdr_declares_type(hdr, name):
+            # typedef ... name; / ENUM_TYPE_MSP00 (name / SET_TYPE_MSP00 (name —— 不含前向声明 typedef struct X X;
+            return re.search(r'\btypedef\s+(?!struct\s+%s\s+%s\s*;)[^;]*\b%s\s*;'
+                             r'|(?:ENUM|SET)_TYPE_MSP00\s*\(\s*%s\b' % ((re.escape(name),) * 4),
+                             _hdr_text(hdr))
+        for tn, hdr in sorted(tneed.items()):
+            if hdr in have_inc or hdr in need or hdr == mod + '.h':
+                continue  # 自身的头不注入: 会与本模块的类型/前向声明重复, 且 SAP 原头 guard 缺 #endif (vin56)
+            if re.search(r'\b%s\s+\w+\s*[;,()\[]' % re.escape(tn), cpp) \
+                    and not any(_hdr_declares_type(h, tn) for h in have_inc):
+                need.append(hdr)  # genhdr 已有的枚举在声明里当类型用 (vsp41 zoned_type ← vsp40.h)
         for gname, hdr in sorted(esrc.items()):
             if hdr in have_inc or hdr in need:
                 continue
