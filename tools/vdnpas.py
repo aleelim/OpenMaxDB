@@ -15,12 +15,12 @@ PASCAL_KW = {'BEGIN', 'END', 'IF', 'THEN', 'ELSE', 'ELSIF', 'GOTO', 'WHILE',
              'DO', 'FOR', 'REPEAT', 'UNTIL', 'CASE', 'OF', 'WITH', 'VAR',
              'CONST', 'TYPE', 'PROCEDURE', 'FUNCTION', 'LABEL', 'AND', 'OR',
              'NOT', 'DIV', 'MOD', 'IN', 'NIL', 'TRUE', 'FALSE', 'SET',
-             'RECORD', 'ARRAY', 'PACKED', 'TO', 'DOWNTO', 'OTHERS', 'OTHERS'}
+             'RECORD', 'ARRAY', 'PACKED', 'TO', 'DOWNTO', 'OTHERS', 'OTHERWISE'}
 
 TOKEN_RE = re.compile(r'''    (?P<ws>\s+)
   | (?P<comment>\(\*.*?\*\)|\{.*?\})
   | (?P<str>'(?:[^'\\]|\\[0-9A-Fa-f]{2}|\\')*')
-  | (?P<num>\$[0-9A-Fa-f]+|\d+)
+  | (?P<num>\d+\.\d+|\$[0-9A-Fa-f]+|\d+)
   | (?P<id>[A-Za-z_][A-Za-z0-9_]*)
   | (?P<sym>:=|<=|>=|<>|\.\.|[-+*/=<>()\[\],;:^@&.])
 ''', re.X | re.S)
@@ -33,6 +33,7 @@ _LAST_GVARS = set()  # 最近一次 translate_module 的模块自身全局变量
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
 _ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
 _MOD_ARRAYS = {}    # 模块级 ARRAY 类型名 -> 元素类型 (chain 的 (*p)[i] 判定)
+_MOD_SETS = set()    # 模块级 SET OF 类型名 (集合判定用)
 _EXTERN_SRC = {}   # externPascal 全局变量名 -> 所在头文件 (include 注入)
 _EXTERN_FUNC = set()  # externPascal 无参函数名 (作值用需 ())
 
@@ -256,6 +257,40 @@ def _norm_type(t):
         t = t[6:].strip()
     return t
 
+def _balanced_outer(s):
+    """s 以 '(' 开头且该括号包住整个表达式 (中途不闭合到 0)。"""
+    depth = 0
+    for i, c in enumerate(s):
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth == 0:
+                return i == len(s.rstrip()) - 1
+    return False
+
+def _is_set_type(t):
+    """类型是否为 SAP 集合 (tsp00_Set / tsp00_SmallSet 模板, SET_TYPE_MSP00 宏,
+    或 typedef 链/模块级 SET OF 指向它们)。不用子串启发式:
+    'MAX_COLUMNOFFSETS' 里的 "sets" 曾让算术赋值被当成集合运算。"""
+    t = (t or '').strip()
+    if not t:
+        return False
+    if t in _MOD_SETS:
+        return True
+    cur = t
+    for _ in range(6):
+        cur = _norm_type(cur).replace('&', '').strip()
+        if re.search(r'tsp00_(Small)?Set\s*<', cur):
+            return True
+        if re.search(r'\b(SMALLSET_)?SET_TYPE_MSP00\s*\(', cur):
+            return True
+        nxt = _load_sap_members()[8].get(cur)
+        if not nxt or nxt == cur:
+            return False
+        cur = nxt
+    return False
+
 def _is_ptr(t):
     t = _norm_type(t)
     if not t:
@@ -472,7 +507,7 @@ class P:
 
     # ---- expression translation (tokens → C text until stop) ----
     EXPR_STOP_EXTRA = {'THEN', 'DO', 'ELSE', 'ELSIF', 'TO', 'DOWNTO', 'UNTIL',
-                       'END', ';'}
+                       'END', ';', 'OTHERWISE', 'OTHERS'}  # OTHERWISE: 无分号的 ELSE 分支后紧跟 (vgg03)
 
     def expr(self, stops=()):
         return self.parse_expr(stops=stops)
@@ -560,35 +595,40 @@ class P:
                         parts.append('(' + ' || '.join(conds) + ')')
                     else:
                         sset, self.pos = self.chain(self.pos)
-                        k3, v3 = self.tk()
-                        if k3 == 'sym' and v3 in ('+', '-') \
-                                and self.tk(1) == ('sym', '['):
-                            # x in (s ± [lits]) → includes ‖/&& 字面量链 (免临时)
-                            self.pos += 2
-                            elems = []
-                            while True:
-                                elems.append(self.expr(stops={',', ']'}))
-                                if self.accept(']'):
-                                    break
-                                if not self.accept(','):
-                                    break
-                            conds = []
-                            for e in elems:
-                                if '...' in e:
-                                    lo, hi = e.split('...', 1)
-                                    conds.append('((%s) >= (%s) && (%s) <= (%s))'
-                                                 % (lhs, lo.strip(), lhs, hi.strip()))
-                                else:
-                                    conds.append('(%s) == (%s)' % (lhs, e))
-                            lit_test = '(' + ' || '.join(conds) + ')'
-                            if v3 == '+':
-                                parts.append('((%s).includes(%s) || %s)'
-                                             % (sset, lhs, lit_test))
+                        # x in (s ± [lits] ± s2 ...) → includes/== 链 (免临时)
+                        pos_terms = ['(%s).includes(%s)' % (sset, lhs)]
+                        neg_terms = []
+                        while self.tk()[0] == 'sym' and self.tk()[1] in ('+', '-'):
+                            vop = self.tk()[1]
+                            save = self.pos
+                            self.pos += 1
+                            if self.tk() == ('sym', '['):
+                                self.pos += 1
+                                elems = []
+                                while True:
+                                    elems.append(self.expr(stops={',', ']'}))
+                                    if self.accept(']'):
+                                        break
+                                    if not self.accept(','):
+                                        break
+                                conds = []
+                                for e in elems:
+                                    if '...' in e:
+                                        lo, hi = e.split('...', 1)
+                                        conds.append('((%s) >= (%s) && (%s) <= (%s))'
+                                                     % (lhs, lo.strip(), lhs, hi.strip()))
+                                    else:
+                                        conds.append('(%s) == (%s)' % (lhs, e))
+                                term = '(' + ' || '.join(conds) + ')' if conds else 'false'
                             else:
-                                parts.append('((%s).includes(%s) && !%s)'
-                                             % (sset, lhs, lit_test))
-                            continue
-                        parts.append('(%s).includes(%s)' % (sset, lhs))
+                                o, self.pos = self.chain(self.pos)
+                                if not _is_set_type(self.last_type or ''):
+                                    self.pos = save  # 普通算术 +/-: 交还外层表达式
+                                    break
+                                term = '(%s).includes(%s)' % (o, lhs)
+                            (pos_terms if vop == '+' else neg_terms).append(term)
+                        parts.append('(' + ' || '.join(pos_terms)
+                                     + ''.join(' && !%s' % t for t in neg_terms) + ')')
                     continue
                 if v in ('AND', 'OR'):
                     parts.append('&&' if v == 'AND' else '||')
@@ -681,6 +721,47 @@ class P:
         return (cur or '').replace('&', '').replace('const', '').strip() or None
 
     @staticmethod
+    def _lit_elems(s):
+        """'[a, b]' → ['a', 'b']; 非字面量返回 None。"""
+        if not re.fullmatch(r'\[\s*.*\s*\]', s.strip()):
+            return None
+        return [e.strip() for e in s.strip()[1:-1].split(',') if e.strip()]
+
+    def _set_inter_empty(self, A, B, op):
+        """A * B (=|<>) [] → 交集判空表达式; 无法处理返回 None。
+        字面量参与时用 includes 链; 集合×集合用 A∩B = ∅ ⟺ A\\B = A
+        (tsp00_Set 有 intersectOf, SmallSet 没有; delSet + equal 两者都有)。"""
+        ne = (op == '!=')
+        ea, eb = self._lit_elems(A), self._lit_elems(B)
+
+        def lit_in(S, es):
+            if any('..' in e for e in es):
+                return None
+            cs = ['(%s).includes(%s)' % (S, e) for e in es]
+            return '(' + ' || '.join(cs) + ')' if cs else 'false'
+
+        if ea is not None and eb is None:
+            inner = lit_in(B, ea)
+        elif eb is not None and ea is None:
+            inner = lit_in(A, eb)
+        elif ea is not None and eb is not None:
+            cs = ['(%s) == (%s)' % (x, y) for x in ea for y in eb
+                  if '..' not in x and '..' not in y]
+            inner = '(' + ' || '.join(cs) + ')' if cs else 'false'
+        else:
+            T = self._chain_tail_type(A) or self._chain_tail_type(B) \
+                or (self.last_type or '')
+            T = (T or '').replace('&', '').strip()
+            if not _is_set_type(T):
+                return None
+            return ('__extension__ ({ %s _isa; %s _isb; %s _isx; _isa = (%s); _isb = (%s); '
+                    '_isx = _isa; _isa.delSet (_isb); %s(_isa.equal (_isx)); })'
+                    % (T, T, T, A, B, '!' if ne else ''))
+        if inner is None:
+            return None
+        return ('(%s)' if ne else '!(%s)') % inner
+
+    @staticmethod
     def _fuse_set_lits(parts):
         """操作数位置的集合字面量 '[', ..., ']' → 单 part '[ ... ]'."""
         fused, i = [], 0
@@ -713,21 +794,31 @@ class P:
         CMP = {'==', '!=', '<', '>', '<=', '>='}
         for _ in range(6):
             parts = self._fuse_set_lits(parts)
+            # 集合交集判空: A * B (==|!=) []  (vak663 / vak11)
+            for i in range(1, len(parts) - 3):
+                if parts[i] == '*' and parts[i + 2] in CMP \
+                        and re.fullmatch(r'\[\s*\]', parts[i + 3]):
+                    rep = self._set_inter_empty(parts[i - 1], parts[i + 1], parts[i + 2])
+                    if rep:
+                        parts[i - 1:i + 4] = [rep]
+                        break
             if len(parts) == 3 and parts[1] in CMP and \
                     re.fullmatch(r'[a-z]', parts[0] if parts[0] not in CMP else parts[2]):
                 return ' '.join(p for p in parts if p)
             for i, op in enumerate(parts):
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and re.fullmatch(r'\[\s*\]', parts[i + 1]):
+                    # 集合与空集比较。tsp00_Set/SmallSet 无用户构造函数, T() 的 data_IV
+                    # 未初始化, 不能拿默认构造对象当空集 → clear() 过的临时量
                     st = self._chain_tail_type(parts[i - 1]) \
                         or (self.last_type or '').replace('&', '').strip()
-                    st = st or (self.type_of(parts[i - 1].split()[0]) or '')
-                    if st and (st in _load_sap_members()[5]
-                               or 'tsp00_' in st or 'set' in st.lower()):
-                        st = st.replace('&', '').strip()
+                    st = (st or '').replace('&', '').strip() \
+                        or (self.type_of(parts[i - 1].split()[0]) or '')
+                    if _is_set_type(st):
                         parts[i - 1:i + 2] = [
-                            '(%s).equal(%s())' % (parts[i - 1], st)
-                            if op == '==' else '(! (%s).equal(%s()))' % (parts[i - 1], st)]
+                            '__extension__ ({ %s _ese; _ese.clear(); '
+                            '%s(%s).equal(_ese); })'
+                            % (st, '' if op == '==' else '!', parts[i - 1])]
                         break
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and (re.match(r'^".*"$', parts[i + 1])
@@ -747,16 +838,6 @@ class P:
                         if bn:
                             parts[i - 1:i + 2] = [
                                 '(memcmp(&( %s ), %s, %d) %s 0)' % (lhs, bl, bn, op)]
-                            break
-                    if re.fullmatch(r'\[\s*\]', parts[i + 1]):
-                        # 集合与空集比较 → .equal(T()) / !.equal(T())
-                        st = (self.last_type or '').replace('&', '').strip()
-                        st = st or (self.type_of(lhs.split()[0]) or '')
-                        if st and ('tsp00_' in st or 'set' in st.lower()):
-                            st = st.replace('&', '').strip()
-                            parts[i - 1:i + 2] = [
-                                '(%s).equal(%s())' % (parts[i - 1], st)
-                                if op == '==' else '(! (%s).equal(%s()))' % (parts[i - 1], st)]
                             break
                     call = ('(%s).rawEqual(%s)' % (lhs, parts[i + 1])
                             if op == '==' else
@@ -1134,6 +1215,9 @@ class P:
             k2, v2 = self.tk()
             if v2 == 'IF':
                 self.st_if(stops)
+            elif k2 == 'id' and v2 in ({'END', ';'} | set(stops)):
+                pass  # 空分支: ELSE 后直接跟 END (vak60)。只在 else 处放行——
+                      # 其他位置的垃圾输出是解析失步的报警, 不在 statement() 入口通用吞掉
             else:
                 self.statement({'END'} | set(stops))
             self.indent -= 1
@@ -1382,6 +1466,9 @@ class P:
                 ma = re.match(r'typedef\s+(.+?)\s+(\w+)\s*\[', tbody)
                 if ma:
                     _MOD_ARRAYS[ma.group(2)] = ma.group(1).strip()  # 模块级数组类型
+                ms = re.match(r'typedef\s+tsp00_(?:Small)?Set\s*<.*>\s*(\w+)\s*$', tbody)
+                if ms:
+                    _MOD_SETS.add(ms.group(1))  # 模块级 SET OF 类型
                 if tbody.startswith('typedef struct'):
                     # 模块 RECORD: 注册成员 (WITH 成员解析/链尾类型需要)
                     body = tbody[tbody.find('{') + 1: tbody.rfind('}')]
@@ -1791,6 +1878,9 @@ class P:
                 and '&' not in t and not a.startswith('(' + t) \
                 and not re.fullmatch(r'\w+', a):
             return '(%s)(%s)' % (t, a)
+        b0 = self._buf_arg(a, t)
+        if b0:
+            return b0
         if '&' in t:
             tval0 = t.replace('&', '').strip()
             if a.startswith('* '):
@@ -1832,6 +1922,21 @@ class P:
             return tn
         return a
 
+    def _buf_arg(self, a, t):
+        """VAR 缓冲区参数 (tsp00_MoveObj/tsp00_Buf, 或 void *) 收到裸名变量:
+        Pascal 传的是它的地址。指针类变量直接传, 其余 (集合/记录/串) 取址。
+        非缓冲区形参或非裸名返回 None。"""
+        if not re.fullmatch(r'\w+', a):
+            return None
+        if self._macro_str(a) is not None or a in _load_sap_members()[2]:
+            return None  # 宏名 (串常量) / 枚举值: 不是变量, 不能取地址
+        tb = _norm_type(t).replace('&', '').strip()
+        if t != 'void *' and tb not in _BUFFER_TYPES:
+            return None
+        if any(scope.get(a) for scope in self.var_ptr) or _is_ptr(self.type_of(a) or ''):
+            return None  # 已是指针: 隐式转 void* 即可
+        return '(tsp00_MoveObjPtr)(&%s)' % a
+
     def _ptr_casts(self, nv, sig):
         """指针形参: 显式 cast (@rec.field → MoveObjPtr 等).
         引用形参收到右值 (&x / 字面量 / cast) → 值临时变量. 返回 (args, tmps)."""
@@ -1847,6 +1952,10 @@ class P:
                     and not a.startswith('(' + t) \
                     and not re.fullmatch(r'\w+', a):
                 out.append('(%s)(%s)' % (t, a))
+                continue
+            b0 = self._buf_arg(a, t)
+            if b0:
+                out.append(b0)
                 continue
             tval0 = t.replace('&', '').strip()
             if '&' in t and re.fullmatch(r'\w+', a) \
@@ -1952,6 +2061,15 @@ class P:
                 ops.append(c)
                 start = i + 1
         segs.append(s[start:].strip())
+        # 开头的括号组: 左结合下 (A ± B) op C ≡ A ± B op C, 展开后统一处理
+        # (vak54: ( fileHandling_gg00 + [ x ] ) - [ y ])。非开头的括号组不动:
+        # A - (B - C) 展开会改变语义
+        if segs and segs[0].startswith('(') and _balanced_outer(segs[0]) \
+                and ops and any(re.fullmatch(r'\[\s*.*\s*\]', x) for x in segs):
+            inner_segs, inner_ops = P._set_split(None, segs[0][1:-1].strip())
+            if inner_ops:
+                segs = inner_segs + segs[1:]
+                ops = inner_ops + ops
         return segs, ops
 
     def _set_range_add(self, lhs, e):
@@ -2003,8 +2121,10 @@ class P:
         rhs_b = rhs.strip()
         # 集合运算: 统一处理 [lits] / 字面量±变量 / 多操作数 / 区间元素
         ltype0 = lhs_type or self.type_of(lhs) or ''
-        is_set = ('tsp00_SmallSet' in ltype0 or 'tsp00_Set' in ltype0
-                  or 'set' in ltype0.lower())
+        is_set = _is_set_type(ltype0)
+        # 右侧整体带括号: (A + [x]) → A + [x] (vak54 fileHandling_gg00 族)
+        while rhs_b.startswith('(') and _balanced_outer(rhs_b):
+            rhs_b = rhs_b[1:-1].strip()
         segs, ops = self._set_split(rhs_b)
         any_lit = bool(segs) and any(
             re.fullmatch(r'\[\s*.*\s*\]', s) for s in segs)
@@ -2038,7 +2158,7 @@ class P:
         if re.fullmatch(r'\[\s*.*?\s*\]', rhs.strip()):
             elems = [e.strip() for e in rhs.strip()[1:-1].split(',') if e.strip()]
             return lhs + '.clear()' + ''.join(f'.addElement({e})' for e in elems)
-        tsz = self.type_size_of(lhs)
+        tsz = self.type_size_of(lhs, lhs_type)
         if tsz:
             return f'memcpy({lhs}, {rhs}, {tsz})'
         if re.fullmatch(r'\w+', rhs) and rhs in self.const_sizes:
@@ -2091,9 +2211,17 @@ class P:
                 return scope[base]
         return None
 
-    def type_size_of(self, lhs):
-        """从 LHS 的类型名推导字节数 (SAP 命名: tsp00_C8→8, tsp_c2→2)."""
+    def type_size_of(self, lhs, lhs_type=''):
+        """从 LHS 的类型名推导字节数 (SAP 命名: tsp00_C8→8, tsp_c2→2).
+        优先用链尾类型 (字段自身的类型); 只认简单类型名——基变量若是内联
+        union/struct, 整段类型文本里随便一个 _C1 都会被捡到 (vak11 stemptype)。"""
         ltype = self.type_of(lhs)
+        if not (ltype and re.fullmatch(r'[\w:]+', ltype)):
+            # 基变量是内联 union/struct 时 type_of 返回整段文本, 其中任意一个 _C1
+            # 都会被当成尺寸 (vak11 stemptype)。只接受链尾类型本身就是 C<n> 串的情况,
+            # 否则不给尺寸 (不扩大 memcpy 的适用面: 字符串 memcpy 不拷长度字节)
+            lt2 = (lhs_type or '').replace('&', '').strip()
+            ltype = lt2 if re.fullmatch(r'tsp00_[Cc]\d+', lt2) else ''
         if ltype:
             m = re.search(r'_C(\d+)\b', ltype) or re.search(r'_c(\d+)\b', ltype)
             if m:

@@ -107,23 +107,28 @@ def pascal_params_to_c(params_text):
         part = part.strip()
         if not part:
             continue
-        m = re.match(r'^(VAR\s+)?(\w+)\s*:\s*(.+)$', part, re.S)
+        m = re.match(r'^(VAR\s+)?([\w\s,]+?)\s*:\s*(.+)$', part, re.S)
         if m:
             is_var = bool(m.group(1))
-            pname = m.group(2)
-            if pname in _CPP_KW or pname in vdnpas._load_sap_members()[6]:
-                pname += '_p'  # C++ 关键字或 SAP 宏名: 避免展开污染签名
-            ptype0 = vdnpas._c_param_type(m.group(3).strip(), is_var)
-            ptype = ptype0
-            if ptype.endswith(' &'):
-                ptype = ptype[:-2]  # 引用标记由下方统一加 &
-            if ptype == 'void *':
-                out.append(f'void *{pname}')
-            elif is_var:
-                out.append(f'{ptype} &{pname}')
-            else:
-                out.append(f'{ptype0} {pname}')  # 值传串/数组: ptocProto 也是引用
+            # 一个类型带多个名字 (VAR fn, next_fn : T): 每个名字一条参数。
+            # 旧正则只认单个名字, 整段被丢弃 → 声明少参数 (vbd01 b17succ_fdir)
+            for pname in [x.strip() for x in m.group(2).split(',') if x.strip()]:
+                out.append(_one_param(pname, m.group(3).strip(), is_var))
     return ', '.join(out)
+
+def _one_param(pname, ptype_pascal, is_var):
+    """单个 Pascal 参数 → C 参数文本 (ptocProto 惯例)。"""
+    if pname in _CPP_KW or pname in vdnpas._load_sap_members()[6]:
+        pname += '_p'  # C++ 关键字或 SAP 宏名: 避免展开污染签名
+    ptype0 = vdnpas._c_param_type(ptype_pascal, is_var)
+    ptype = ptype0
+    if ptype.endswith(' &'):
+        ptype = ptype[:-2]  # 引用标记由下方统一加 &
+    if ptype == 'void *':
+        return f'void *{pname}'
+    if is_var:
+        return f'{ptype} &{pname}'
+    return f'{ptype0} {pname}'  # 值传串/数组: ptocProto 也是引用
 
 _GSIGS = None
 _HDR_TEXT_CACHE = {}
@@ -174,9 +179,13 @@ def _global_sigs():
                 mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
                 if mm:
                     t0 = mm.group(1).strip()
-                    tl.append(t0 + (' &' if is_var
-                                    or _c_param_type(t0, False).endswith(' &')
-                                    else ''))
+                    # 名字表 (VAR fn, next_fn : T): 每个名字一项, 签名长度才与实参数对齐
+                    n_names = len([x for x in re.findall(r'\w+', s2[:mm.start()])
+                                   if x != 'VAR']) or 1
+                    entry = t0 + (' &' if is_var
+                                  or _c_param_type(t0, False).endswith(' &')
+                                  else '')
+                    tl.extend([entry] * n_names)
             cands.setdefault(m.group(1), []).append(tl)
     # 同名多签名 (跨模块 .use 不一致): 取参数最多者 (最完整)
     s = {k: max(v, key=len) for k, v in cands.items()}
@@ -257,9 +266,13 @@ def gen_c(name, base_includes=(), kernel=False):
                 mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
                 if mm:
                     t0 = mm.group(1).strip()
-                    tl.append(t0 + (' &' if is_var
-                                    or _c_param_type(t0, False).endswith(' &')
-                                    else ''))
+                    # 名字表 (VAR fn, next_fn : T): 每个名字一项, 签名长度才与实参数对齐
+                    n_names = len([x for x in re.findall(r'\w+', s2[:mm.start()])
+                                   if x != 'VAR']) or 1
+                    entry = t0 + (' &' if is_var
+                                  or _c_param_type(t0, False).endswith(' &')
+                                  else '')
+                    tl.extend([entry] * n_names)
             ext_sigs[m.group(1)] = tl  # 无参函数也注册 (作值用需 ()); VAR 形参标 &
         d_clean0 = re.sub(r'\(\*.*?\*\)', ' ', d, flags=re.S)
         exported = set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', d_clean0))
