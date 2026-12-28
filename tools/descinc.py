@@ -20,29 +20,35 @@ DEFS = DEFS_BASE + KERNEL_EXTRA  # legacy kernel-profile scan (batchcompile pari
 
 # --- concom emulation: vmake &if/&elsif/&else/&endif/&set control lines ---
 CC_VARS = {'OS': 'UNIX', 'OSSPEC': 'LINUX', 'MACH': 'Intel', 'BIT64': 'YES'}
-CC_CTRL_RE = re.compile(r'^[ \t]*&\s*(if|elsif|elif|else|endif|set)\b', re.M | re.I)
+# trace 不默认开: vpr01 的 trace 块引用全库无声明的 kapacount, vsp47 有 writeln —
+# SAP 生产构建 trace 是关的; 个别模块 (vak725: 声明在 &ifdef trace 内, 调用在
+# 守卫外) 由 genvdnc.TRACE_ON 白名单按模块开
+CC_CTRL_RE = re.compile(r'^[ \t]*&\s*(if|elsif|elif|else|endif|set|undef)\b', re.M | re.I)
 
 def cc_eval(expr):
+    # 控制行与变量名大小写不敏感 (源里有 & IFDEF TRACE 全大写形态); 值保持精确比较
+    ccv_lower = {k.lower(): v for k, v in CC_VARS.items()}
     e = expr.strip()
-    m = re.match(r'^(n?def)\s+(\w+)$', e)
+    m = re.match(r'^(n?def)\s+(\w+)$', e, re.I)
     if m:
-        d = m.group(2) in CC_VARS
-        return d if m.group(1) == 'def' else (not d)
-    m = re.match(r'^(\$\w+)\s+not\s+in\s+\[(.*?)\]$', e)
+        d = m.group(2).lower() in ccv_lower
+        return d if m.group(1).lower() == 'def' else (not d)
+    m = re.match(r'^(\$\w+)\s+not\s+in\s+\[(.*?)\]$', e, re.I)
     if m:
-        v = CC_VARS.get(m.group(1)[1:], '')
+        v = ccv_lower.get(m.group(1)[1:].lower(), '')
         return v not in [x.strip() for x in m.group(2).split()] if v else False
-    m = re.match(r'^(\$\w+)\s+in\s+\[(.*?)\]$', e)
+    m = re.match(r'^(\$\w+)\s+in\s+\[(.*?)\]$', e, re.I)
     if m:
-        v = CC_VARS.get(m.group(1)[1:], '')
+        v = ccv_lower.get(m.group(1)[1:].lower(), '')
         return v in [x.strip() for x in m.group(2).split()]
-    m = re.match(r'^(\$\w+)\s*(=|==|!=)\s*(\S+)$', e)
+    m = re.match(r'^(\$\w+)\s*(=|==|!=)\s*(\S+)$', e, re.I)
     if m:
-        v = CC_VARS.get(m.group(1)[1:], '')
+        v = ccv_lower.get(m.group(1)[1:].lower(), '')
         return (v == m.group(3)) if m.group(2) in ('=', '==') else (v != m.group(3))
-    m = re.match(r'^\$(\w+)$', e)
+    m = re.match(r'^\$(\w+)$', e, re.I)
     if m:
-        return bool(CC_VARS.get(m.group(1)))
+        v = ccv_lower.get(m.group(1)[1:].lower(), '')
+        return bool(v)
     return False
 
 def concom_text(text):
@@ -73,6 +79,12 @@ def concom_text(text):
                 m = re.match(r'set\s+(\w+)\s*=\s*(\S+)', ctrl, re.I)
                 if m:
                     CC_VARS[m.group(1)] = m.group(2)
+                continue
+            if low.startswith('undef'):
+                if stack[-1]:
+                    m = re.match(r'undef\s+(\w+)', ctrl, re.I)
+                    if m:
+                        out.append('#undef %s\n' % m.group(1))
                 continue
         if all(stack):
             out.append(line)

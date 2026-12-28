@@ -44,3 +44,4 @@
 
 
 #endif
+#endif /* OpenMaxDB P8: SAP guard 缺失 */

@@ -93,6 +93,38 @@ def main():
         for a, b in (('(1.0 E + 38)', '(1.0E+38)'), ('(1.0 E + 18)', '(1.0E+18)')):
             if patch_line(p, a, b + '   /* OpenMaxDB: ptoc 拆开了指数 */'):
                 n += 1
+    # P7 vak260.h: `typedef struct tsp00_MoveObjPtr tsp00_MoveObjPtr;` 非法 C++
+    # (tsp00_MoveObjPtr 已是 gsp00.h 的指针 typedef; B4 再生成时引入, 迭代 65 定型)
+    for p in (os.path.join(GENHDR, 'vak260.h'), os.path.join(SHADOW, 'ak', 'vak260.h')):
+        if patch_line(p, 'typedef struct tsp00_MoveObjPtr tsp00_MoveObjPtr;',
+                      '/* typedef struct tsp00_MoveObjPtr tsp00_MoveObjPtr;   OpenMaxDB P7: gsp00.h 已有指针 typedef, C++ 下非法 */'):
+            n += 1
+            print('  P7 %s: MoveObjPtr 重复 typedef' % p)
+    # P8 SAP 头 guard 缺 #endif (vin56/vut03) + gos00.h 裸 WIN32 include.
+    # vin52/vin57 的残缺 guard 故意不修: 泄漏行为在翻译线承重 (有类型靠泄漏可见,
+    # 修后 vin52 +8/vin57 +5 错), 它们本来零错误.
+    tail_mark = '#endif /* OpenMaxDB P8: SAP guard 缺失 */'
+    for mod, sub in (('vin56', 'in'), ('vut03', 'ut')):
+        for p in (os.path.join(SRC, sub, mod + '.h'),
+                  os.path.join(SHADOW, sub, mod + '.h'),
+                  os.path.join(GENHDR, mod + '.h')):
+            if os.path.isfile(p):
+                txt = open(p, errors='ignore').read()
+                if tail_mark not in txt:
+                    open(p, 'w', errors='ignore').write(txt.rstrip('\n') + '\n' + tail_mark + '\n')
+                    n += 1
+                    print('  P8 %s: 补 guard #endif' % p)
+    for p in (os.path.join(SRC, 'os', 'gos00.h'),
+              os.path.join(SHADOW, 'os', 'gos00.h'),
+              os.path.join(GENHDR, 'gos00.h')):
+        if patch_line(p, '#include <windows.h>',
+                      '#if defined(_WIN32)\n#include <windows.h>\n#endif   /* OpenMaxDB P8: Linux 侧无 windows.h */'):
+            n += 1
+            print('  P8 %s: windows.h 守卫' % p)
+        if patch_line(p, '#include  <process.h>',
+                      '#if defined(_WIN32)\n#include  <process.h>\n#endif   /* OpenMaxDB P8: Linux 侧无 process.h */'):
+            n += 1
+            print('  P8 %s: process.h 守卫' % p)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':

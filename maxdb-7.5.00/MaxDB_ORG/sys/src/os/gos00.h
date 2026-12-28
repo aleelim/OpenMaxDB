@@ -48,7 +48,9 @@
 #include  "gsp00.h"
 #include  "gsp100.h"
 
+#if defined(_WIN32)
 #include <windows.h>
+#endif   /* OpenMaxDB P8: Linux ä¾§æ—  windows.h */
 #include  <time.h>
 #include  <ctype.h>
 #include  <memory.h>
@@ -60,7 +62,9 @@
 #include  <limits.h>
 #include  <math.h>
 #include  <stdio.h>
+#if defined(_WIN32)
 #include  <process.h>
+#endif   /* OpenMaxDB P8: Linux ä¾§æ—  process.h */
 
 
 #include  "geo60.h"
@@ -960,12 +964,12 @@ DWORD           sql02_get_service_pack         ( void );
 //
 //        ReturnValue                         Meaning
 //        ----------------------------------------------------------------
-//        VER_SUITE_SMALLBUSINESS             Microsoft® Small Business Server is installed.  
-//        VER_SUITE_ENTERPRISE                Windows NT® Server Enterprise Edition is installed. 
-//        VER_SUITE_BACKOFFICE                Microsoft® BackOffice® components are installed. 
+//        VER_SUITE_SMALLBUSINESS             Microsoft Small Business Server is installed.  
+//        VER_SUITE_ENTERPRISE                Windows NT Server Enterprise Edition is installed. 
+//        VER_SUITE_BACKOFFICE                Microsoft BackOffice components are installed. 
 //        VER_SUITE_COMMUNICATIONS  
-//        VER_SUITE_TERMINAL                  Windows®-based Terminal Server is installed. 
-//        VER_SUITE_SMALLBUSINESS_RESTRICTED  Microsoft® Small Business Server is installed with 
+//        VER_SUITE_TERMINAL                  Windows-based Terminal Server is installed. 
+//        VER_SUITE_SMALLBUSINESS_RESTRICTED  Microsoft Small Business Server is installed with 
 //                                            the restrictive client license in force. 
 //
 #if defined (OSVERSIONINFOEX)

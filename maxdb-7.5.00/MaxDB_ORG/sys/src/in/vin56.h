@@ -142,3 +142,4 @@ struct tin56_TemplateDummy {
 
 
 #endif
+#endif /* OpenMaxDB P8: SAP guard 缺失 */

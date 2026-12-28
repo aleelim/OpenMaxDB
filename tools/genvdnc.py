@@ -43,12 +43,21 @@ def mfspl(name):
         return None
     os.makedirs(WORK, exist_ok=True)
     d, u, c = (os.path.join(WORK, name + x) for x in ('.def', '.use', '.cod'))
-    for f in (d, u, c):
+    # 原子写: 并行 worker 可能同时在 mfspl 同一依赖模块, 直接写目标会让
+    # 另一进程读到半截 .def (导出全局 extern 丢失). 先写临时名再 replace.
+    td, tu, tc = (os.path.join(WORK, '.tmp%d-%s%s' % (os.getpid(), name, x))
+                  for x in ('.def', '.use', '.cod'))
+    for f in (td, tu, tc):
         if os.path.exists(f):
             os.remove(f)
-    run([os.path.join(PGM, 'mfspl'), src, d, u, c])
-    if not os.path.isfile(c):
+    run([os.path.join(PGM, 'mfspl'), src, td, tu, tc])
+    if not os.path.isfile(tc):
+        for f in (td, tu, tc):
+            if os.path.exists(f):
+                os.remove(f)
         return None
+    for tmp, dst in ((td, d), (tu, u), (tc, c)):
+        os.replace(tmp, dst)
     parts = []
     for f in (d, u, c):
         parts.append(open(f, errors='ignore').read() if os.path.isfile(f) else '')
@@ -330,11 +339,19 @@ def _global_vars():
     _GVARS = v
     return v
 
+# 声明在 &ifdef trace 内而调用在守卫外的模块: 编译其 .use/.cod 时局部开 trace
+# (vpr01/vsp47 等的 trace 块不可编译, 全局开是错的 — 见 REVIVAL 迭代 65)
+TRACE_ON = {'vak725'}
+
 def gen_c(name, base_includes=(), kernel=False):
     """生成模块及依赖的 .cpp. 返回 (cpp_paths, externs, log)."""
     log = []
     acc = {}
-    collect(name, acc, vars_extra=({'kernel': 'YES'} if kernel else None))
+    ve = {'kernel': 'YES'} if kernel else None
+    if name in TRACE_ON:
+        ve = dict(ve or {})
+        ve['trace'] = 'YES'
+    collect(name, acc, vars_extra=ve)
     if acc.get(name) is None:
         return [], [], ['no VDN source for ' + name]
     os.makedirs(OUT, exist_ok=True)
@@ -458,6 +475,8 @@ def gen_c(name, base_includes=(), kernel=False):
             if re.search(r'\b%s\b' % gname, cpp) \
                     and not any(_hdr_declares(h, gname) for h in have_inc):
                 need.append(hdr)
+        # 宏常量出处注入已回退 (迭代 65): 宏名与普通标识符撞名, 拖入 22 个无关头
+        # (gos00k.h winsock 类连锁); vpr00 类需求由 desc 全局 inc 行 (GLOBAL_INC) 覆盖
         _eps = sorted(getattr(vdnpas, '_EXTERN_PROC_SRC', {}).items()) if SAPINJECT else []
         for pname, hdr in _eps:
             if pname not in ext_sigs or pname not in _hp \

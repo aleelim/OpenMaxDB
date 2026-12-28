@@ -19,6 +19,7 @@ PASCAL_KW = {'BEGIN', 'END', 'IF', 'THEN', 'ELSE', 'ELSIF', 'GOTO', 'WHILE',
 
 TOKEN_RE = re.compile(r'''    (?P<ws>\s+)
   | (?P<comment>\(\*.*?\*\)|\{.*?\})
+  | (?P<pp>\#[^\n]*)            # ppline: Pascal 无 #, 预处理行整行跳过
   | (?P<str>'(?:[^'\\]|\\[0-9A-Fa-f]{2}|\\')*')
   | (?P<num>\d+\.\d+(?:[eE][+-]?\d+)?|\$[0-9A-Fa-f]+|\d+[eE][+-]?\d+|\d+)
   | (?P<id>[A-Za-z_][A-Za-z0-9_]*)
@@ -35,6 +36,7 @@ _LAST_GVARS = set()  # 最近一次 translate_module 的模块自身全局变量
 _LAST_FOREIGN_REFS = set()  # 最近一次 translate_module 里被当作全局裸名发射的名字
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
 _TYPE_INC_NEED = {}  # 模块 TYPE 段跳过的类型名 -> 定义头 (声明里当类型用时要注入)
+_DEFINE_SRC = {}   # 头文件对象宏名 -> 所在头 (生成码引用未 include 的宏时要注入)
 _ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
 _MOD_ARRAYS = {}    # 模块级 ARRAY 类型名 -> 元素类型 (chain 的 (*p)[i] 判定)
 _MOD_SETS = set()    # 模块级 SET OF 类型名 (集合判定用)
@@ -169,10 +171,12 @@ def _load_sap_members():
             m = re.match(r'^\s*#define\s+(\w+)\s+(".*")\s*$', line)
             if m:
                 defines_str[m.group(1)] = m.group(2)
+                _DEFINE_SRC[m.group(1)] = _tsrc
                 continue
             m = def_re.match(line)
             if m:
                 defines[m.group(1)] = line
+                _DEFINE_SRC[m.group(1)] = _tsrc
             m = re.match(r'^\s*typedef\s+([\w:<>,\s]+?)\s*\*\s*(\w+)\s*;\s*$', line)
             if m:  # X *Y (指针 typedef): 目标带 * 保留指针信息
                 typedefs.add(m.group(2))
@@ -485,7 +489,7 @@ def tokenize(text):
         if not m:
             raise SyntaxError(f'lex error at {i}: {text[i:i+30]!r}')
         kind = m.lastgroup
-        if kind not in ('ws', 'comment'):
+        if kind not in ('ws', 'comment', 'pp'):
             v = m.group()
             if kind == 'id' and v.upper() in PASCAL_KW:
                 v = v.upper()  # 小写关键字源 (vkb71) → 统一大写匹配
@@ -518,6 +522,7 @@ class P:
         self.var_ptr = [{}]        # name → bool (pointer semantics)
         self.pos = 0
         self.toks = []
+        self.log = []              # 翻译期警告 (gen_c 侧收集)
 
     # ---- token helpers ----
     def tk(self, off=0):
@@ -929,8 +934,9 @@ class P:
             for i, op in enumerate(parts):
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and op in ('==', '!=') \
-                        and re.fullmatch(r'\[\s*.*\s*\]', parts[i + 1]):
-                    # 集合与字面量比较 (含空集)。tsp00_Set/SmallSet 无用户构造函数,
+                        and (re.fullmatch(r'\[\s*.*\s*\]', parts[i + 1])
+                             or _is_set_type(self._chain_tail_type(parts[i + 1]) or '')):
+                    # 集合与字面量/另一集合比较 (含空集)。tsp00_Set/SmallSet 无用户构造函数,
                     # T() 的 data_IV 未初始化 → 用 clear() 后按字面量填充的临时量
                     st = self._chain_tail_type(parts[i - 1]) \
                         or (self.last_type or '').replace('&', '').strip()
@@ -948,7 +954,7 @@ class P:
                                 # (A - B) = []  ⟺  A ⊆ B
                                 parts[i - 3:i + 2] = [
                                     '%s(%s).subsetOf(%s)' % ('!' if ne else '', A, B)]
-                            else:
+                            elif re.fullmatch(r'\[\s*.*\s*\]', parts[i + 1]):
                                 lb = self._set_lit_stmt('_ese', parts[i + 1], clear=True)
                                 parts[i - 3:i + 2] = [
                                     '__extension__ ({ %(t)s _s0; %(t)s _ese; '
@@ -957,12 +963,63 @@ class P:
                                     % {'t': st, 'A': A, 'B': B,
                                        'm': 'delSet' if sop == '-' else 'addSet',
                                        'lb': lb, 'n': '!' if ne else ''}]
+                            else:
+                                # 右侧也是集合变量: A ± B == C
+                                parts[i - 3:i + 2] = [
+                                    '__extension__ ({ %(t)s _s0; _s0 = (%(A)s); '
+                                    '_s0.%(m)s((%(B)s)); %(n)s_s0.equal(%(C)s); })'
+                                    % {'t': st, 'A': A, 'B': B,
+                                       'm': 'delSet' if sop == '-' else 'addSet',
+                                       'n': '!' if (op == '!=') else '', 'C': parts[i + 1]}]
                             break
-                        body = self._set_lit_stmt('_ese', parts[i + 1], clear=True)
-                        parts[i - 1:i + 2] = [
-                            '__extension__ ({ %s _ese; %s; '
-                            '%s(%s).equal(_ese); })'
-                            % (st, body, '' if op == '==' else '!', parts[i - 1])]
+                        # 括号包住的 (A ± B) 与集合比较 (vak684/vak690: 右侧可为集合变量);
+                        # parts 表示里括号是独立 token, 从 ')' 向回配对取组
+                        if parts[i - 1] == ')':
+                            depth = 0
+                            j = -1
+                            for k in range(i - 1, -1, -1):
+                                if parts[k] == ')':
+                                    depth += 1
+                                elif parts[k] == '(':
+                                    depth -= 1
+                                    if depth == 0:
+                                        j = k
+                                        break
+                            inner = parts[j + 1:i - 1] if j >= 0 else []
+                            if len(inner) == 3 and inner[1] in ('+', '-') \
+                                    and _is_set_type(self._chain_tail_type(inner[0]) or '') \
+                                    and _is_set_type(self._chain_tail_type(inner[2]) or ''):
+                                ne = (op == '!=')
+                                tset = self._chain_tail_type(inner[0]) or st
+                                if re.fullmatch(r'\[\s*.*\s*\]', parts[i + 1]):
+                                    lb = self._set_lit_stmt('_ese', parts[i + 1], clear=True)
+                                    parts[j:i + 2] = [
+                                        '__extension__ ({ %(t)s _s0; %(t)s _ese; '
+                                        '_s0 = (%(A)s); _s0.%(m)s((%(B)s)); %(lb)s; '
+                                        '%(n)s(_s0.equal(_ese)); })'
+                                        % {'t': tset, 'A': inner[0], 'B': inner[2],
+                                           'm': 'delSet' if inner[1] == '-' else 'addSet',
+                                           'lb': lb, 'n': '!' if ne else ''}]
+                                else:
+                                    parts[j:i + 2] = [
+                                        '__extension__ ({ %(t)s _s0; _s0 = (%(A)s); '
+                                        '_s0.%(m)s((%(B)s)); %(n)s_s0.equal(%(C)s); })'
+                                        % {'t': tset, 'A': inner[0], 'B': inner[2],
+                                           'm': 'delSet' if inner[1] == '-' else 'addSet',
+                                           'n': '!' if ne else '', 'C': parts[i + 1]}]
+                                break
+                        if re.fullmatch(r'\[\s*.*\s*\]', parts[i + 1]):
+                            body = self._set_lit_stmt('_ese', parts[i + 1], clear=True)
+                            parts[i - 1:i + 2] = [
+                                '__extension__ ({ %s _ese; %s; '
+                                '%s(%s).equal(_ese); })'
+                                % (st, body, '' if op == '==' else '!', parts[i - 1])]
+                        elif parts[i - 1] not in ('(', ')', '') \
+                                and _is_set_type(self._chain_tail_type(parts[i + 1]) or ''):
+                            # 平级集合变量比较: A == C → A.equal(C)
+                            parts[i - 1:i + 2] = [
+                                '%s(%s.equal(%s))' % ('' if op == '==' else '!',
+                                                      parts[i - 1], parts[i + 1])]
                         break
                 if op in CMP and op not in ('>', '>=') and 0 < i < len(parts) - 1 \
                         and '[' not in parts[i - 1] and '[' not in parts[i + 1]:
@@ -1419,6 +1476,26 @@ class P:
             self.skip_consts(); return
         if v == 'CASE':
             self.st_case(stops); return
+        if v.lower() in ('new', 'dispose') and self.tk(1)[1] == '(':
+            # new(p) → p = new <pointee>; (指针分配, vin021/vin02/vin56;
+            # malloc 回退需 stdlib.h — genvdnc 检测 malloc(sizeof 后补 include)
+            self.pos += 2
+            arg = self.expr(stops={')'})
+            self.pos += 1
+            if v.lower() == 'dispose':
+                self.w('delete %s;' % arg)
+                return
+            at = self._chain_tail_type(arg) or self.var_types.get(arg.split()[0], '')
+            pt = _deref_class(_norm_type(at)) if at else ''
+            if pt:
+                self.w('%s = new %s;' % (arg, pt))
+            elif at:
+                self.w('%s = (%s) malloc ( sizeof (*%s) );'
+                       % (arg, at.replace('&', '').strip(), arg.split()[0]))
+            else:
+                self.w('%s = 0; /* OpenMaxDB: new 无类型信息 */' % arg)
+                self.log.append('new: no type for %s' % arg)
+            return
         if v == 'GOTO':
             self.pos += 1
             lab = self.tk()[1]
@@ -1426,6 +1503,10 @@ class P:
             self.w('goto lab%s;' % lab)
             return
         if k == 'num' and self.tk(1)[1] == ':':  # '999 : stmt' → 标号
+            if self.tk(2)[1] == 'END':  # 体末空语句标号 (vin08 999: 后直接 END)
+                self.w('lab%s: ;' % v)
+                self.pos += 2
+                return
             self.w('lab%s:' % v)
             self.pos += 2
             self.statement(stops)

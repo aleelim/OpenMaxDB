@@ -52,6 +52,13 @@ def desc_includes(name):
 
 done = set()
 
+def _concom_scrub(hdr):
+    # ptoc/迭代输出可能残留源文件 concom 控制行 (&if/&undef, ven38a 类) — 统一清洗
+    import descinc
+    txt = open(hdr, errors='ignore').read()
+    if re.search(r'^[ \t]*&', txt, re.M):
+        open(hdr, 'w', errors='ignore').write(descinc.concom_text(txt))
+
 def generate(name):
     if name in done:
         return True
@@ -147,9 +154,11 @@ def generate(name):
                            + body + '\n#endif\n')
                 open(hdr, 'w').write(hdrtext)
                 sys.stderr.write('C-EXTRACT %s\n' % name)
+                _concom_scrub(hdr)
                 return True
         sys.stderr.write('FAIL %s: %s\n' % (name, (r.stderr or r.stdout).strip()[-200:]))
         return False
+    _concom_scrub(hdr)
     return True
 
 if __name__ == '__main__':
