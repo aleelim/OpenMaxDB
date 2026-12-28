@@ -125,6 +125,13 @@ def main():
                       '#if defined(_WIN32)\n#include  <process.h>\n#endif   /* OpenMaxDB P8: Linux 侧无 process.h */'):
             n += 1
             print('  P8 %s: process.h 守卫' % p)
+    # P7 vta02.h 同款: `typedef struct tsp00_MoveObj tsp00_MoveObj;` (gsp00.h 已有 typedef)
+    for p in (os.path.join(SRC, 'ta', 'vta02.h'), os.path.join(SHADOW, 'ta', 'vta02.h'),
+              os.path.join(GENHDR, 'vta02.h')):
+        if patch_line(p, 'typedef struct tsp00_MoveObj tsp00_MoveObj;',
+                      '/* typedef struct tsp00_MoveObj tsp00_MoveObj;   OpenMaxDB P7: gsp00.h 已有 typedef, C++ 下非法 */'):
+            n += 1
+            print('  P7 %s: MoveObj 重复 typedef' % p)
     # P9 hbd06.h: b06dump_bad_page 原型按 VDN 线惯例对齐 (SAP ptocProto 是 C++ 侧
     # const char*/void* 形态; VDN Pascal 调用方传 tsp00_C4/tbd_univ_ptr, 全库唯一
     # include 此头的是 vbd06, 其定义即 tbd_univ_ptr 形态 — 迭代 65 定型)

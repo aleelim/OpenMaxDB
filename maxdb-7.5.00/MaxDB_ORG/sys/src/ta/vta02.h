@@ -35,7 +35,7 @@
  *               T Y P E S                *
  ******************************************/
 
-typedef struct tsp00_MoveObj tsp00_MoveObj;
+/* typedef struct tsp00_MoveObj tsp00_MoveObj;   OpenMaxDB P7: gsp00.h 已有 typedef, C++ 下非法 */
 typedef tsp00_MoveObj             *t_moveobj_ptr;
 
 typedef struct                     states_td

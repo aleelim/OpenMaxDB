@@ -174,6 +174,16 @@ def _load_sap_members():
             if members:
                 class_map.setdefault(cname, set()).update(members)
         for line in txt.splitlines():
+            # 串类型宏 typedef: OLDPASCALSTRING/CSTRING/PASCALSTRING_TYPE_MSP00 (name, size)
+            # → typedef_target[name] = C++ 形态 (迭代 4 的 typedef 正则不识别带 '(' 的宏 typedef,
+            #   _STR_TYPES 的 typedef 链遍历因此断链 — vin09 tin_date_mask_string)
+            mst = re.match(r'^\s*typedef\s+((?:OLD)?(?:PASCAL|C)STRING)_TYPE_MSP00\s*\(\s*(\w+)\s*,\s*(\w+)\s*\)', line)
+            if mst:
+                _kind, _nm, _sz = mst.groups()
+                _cpp = {'OLDPASCALSTRING': 'tsp00_OldPascalString<%s>',
+                        'PASCALSTRING': 'tsp00_PascalString<%s>',
+                        'CSTRING': 'tsp00_CString<%s>'}[_kind] % _sz
+                typedef_target[_nm] = _cpp
             if '(' not in line:
                 m = fld_re.match(line)
                 if m:
@@ -267,6 +277,10 @@ def _load_sap_members():
     global _STR_TYPES
     _STR_TYPES = {'OldPascalString'}
     for n in list(typedef_target):
+        tgt0 = (typedef_target.get(n) or '')
+        if '*' in tgt0 or n.endswith('Ptr') or n.endswith('ptr'):
+            continue  # 指针形态不是串类: tsp00_MoveObjPtr=MoveObj* 入集合曾致
+                      # pointer.rawAssign 回归 (vak01/vak061, 迭代 67)
         cur, seen = n, 0
         while seen < 8:
             cur = typedef_target.get(cur)
@@ -455,8 +469,10 @@ def _elem_class(cls, _d=0):
         if m:
             return m.group(1).strip()  # 元素 (含指针元素 tsp00_Void*)
         # 非 typedef 指针: 追目标 (tsp00_MoveObj → tsp00_Void → operator[])
+        # 直接别名也追 (tsp_decimal_presentation → tsp00_DecimalPresentation, vsp44);
+        # 原守卫 `clean in tt` 要求目标也是 typedef 名, 值别名链在此断裂
         clean = _norm_type(tgt)
-        if clean in tt and clean != cls:
+        if clean != cls:
             return _elem_class(clean, _d + 1)
     low = cls.lower()
     if '*' in cls or low.endswith('ptr') or low.endswith('pointer'):
@@ -2274,6 +2290,14 @@ class P:
                         tdecl = t.replace('&', '').strip()
                         tmps.append('%s %s; %s.becomes(%s);' % (tdecl, tn, tn, av))
                         nv.append(tn)
+                    elif re.fullmatch(r'\[\s*.*?\s*\]', av) and t:
+                        # 集合字面量实参 → 临时集合 (vut07; has_str 路径此前缺此分支)
+                        tn = '_setp%d' % len(tmps)
+                        elems = [e.strip() for e in av[1:-1].split(',') if e.strip()]
+                        tdecl = t.replace('&', '').strip()
+                        tmps.append('%s %s; %s%s;' % (tdecl, tn, tn,
+                                    '.clear()' + ''.join('.addElement(%s)' % e for e in elems)))
+                        nv.append(tn)
                     else:
                         nv.append(av)
                 args_txt, tmps2 = self._ptr_casts(nv, sig)
@@ -2295,6 +2319,15 @@ class P:
                 and '&' not in t and not a.startswith('(' + t) \
                 and not re.fullmatch(r'\w+', a):
             return '(%s)(%s)' % (t, a)
+        if re.fullmatch(r'\[\s*.*?\s*\]', a) and t:
+            # 集合字面量实参 → 临时集合 (vut07: t14bufdisplay(..., [utds_minbuf, utds_display], ...);
+            # 必须在 '&' 引用分支之前 — 那里的字面量路径会把原样返回)
+            tn = '_setp%d' % len(tmps)
+            elems = [e.strip() for e in a[1:-1].split(',') if e.strip()]
+            tdecl = t.replace('&', '').strip()
+            tmps.append('%s %s; %s%s;' % (tdecl, tn, tn,
+                        '.clear()' + ''.join('.addElement(%s)' % e for e in elems)))
+            return tn
         if '&' in t:
             tval0 = t.replace('&', '').strip()
             if a.startswith('* '):
@@ -2311,6 +2344,11 @@ class P:
                     tmps.append('%s %s = *(%s *)&(%s);' % (tval0, tn, tval0, a))
                     return tn
                 return '(*%s)' % a  # 指针实参 → 引用形参: 解引用 (ptoc 惯例)
+            if '&' in t and tval0 in _CHAR_TYPES \
+                    and re.search(r'\[\s*[^\]]+\s*\]|\w+\s*\(\)|\.', a):
+                # VAR char 形参收异型字节左值 (teo00_Byte 等): 引用 cast
+                # (vin04/vin21 s30gad(uc_msg[1]); C++ 中 char& 不能绑 unsigned char&)
+                return '((%s &)(%s))' % (tval0, a)
             mstr = self._macro_str(a) if re.fullmatch(r'\w+', a) else None
             lit = mstr if mstr is not None else a
             strlit = lit.startswith('"') and (tval0 in _STR_TYPES
@@ -2333,6 +2371,15 @@ class P:
             tn = '_enump%d' % len(tmps)
             tdecl = t.replace('&', '').strip()
             tmps.append('%s %s; %s.becomes(%s);' % (tdecl, tn, tn, a))
+            return tn
+        if re.fullmatch(r'\[\s*.*?\s*\]', a) and t:
+            # 集合字面量实参 → 临时集合 (vut07: t14bufdisplay(..., [utds_minbuf, utds_display], ...);
+            # 与 assign 路径的 _setp0 分支同构 — 表达式级调用此前缺此分支)
+            tn = '_setp%d' % len(tmps)
+            elems = [e.strip() for e in a[1:-1].split(',') if e.strip()]
+            tdecl = t.replace('&', '').strip()
+            tmps.append('%s %s; %s%s;' % (tdecl, tn, tn,
+                        '.clear()' + ''.join('.addElement(%s)' % e for e in elems)))
             return tn
         return a
 
@@ -2404,6 +2451,12 @@ class P:
                     out.append(tn)
                 else:
                     out.append('(*%s)' % a)  # 指针实参 → 引用形参: 解引用
+                continue
+            if '&' in t and tval0 in _CHAR_TYPES \
+                    and re.search(r'\[\s*[^\]]+\s*\]|\w+\s*\(\)|\.', a):
+                # VAR char 形参收异型字节左值 (teo00_Byte 等): 引用 cast
+                # (vin04/vin21 s30gad(uc_msg[1]); C++ 中 char& 不能绑 unsigned char&)
+                out.append('((%s &)(%s))' % (tval0, a))
                 continue
             if re.fullmatch(r'\w+', a) and a in _load_sap_members()[2] \
                     and ('tsp00_SmallSet' in tval0 or 'tsp00_Set' in tval0):
@@ -2657,8 +2710,8 @@ class P:
                 and (self._chain_tail_type(lhs) or '') in _STR_TYPES:
             return f'{lhs}[0] = {rhs_b}'
         macro_val = self._macro_str(rhs_b) if re.fullmatch(r'\w+', rhs_b) else None
-        lt = _strip_qual(lhs_type)
-        lt_str = lt in _STR_TYPES
+        lt = _strip_qual(lhs_type) or _strip_qual(self._chain_tail_type(lhs) or '')
+        lt_str = lt in _STR_TYPES or bool(re.search(r'OldPascalString|tsp00_C\d+\b', lt))
         lt_gg = lt.startswith('tgg90') or lt.startswith('tgg91')
         if macro_val is not None:
             if lt_str and '[' not in lhs:
@@ -2685,6 +2738,16 @@ class P:
                 return f'{lhs} = {c1}'
             n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', m_str.group(1)[1:-1]))
             return f'memcpy({lhs}, {rhs}, {n})'
+        # 串类 := 裸名标识符 (宏或变量): OldPascalString 无 operator=(char*) — rawAssign
+        # (vin09 default_date_mask: 宏定义在 cpp 内层, _macro_str 不可见, rawAssign 同样成立)
+        # 排除: 指针形态类型 / 纯数字 / 解引用与括号 lhs (* p / (* p) — 基线的普通 = 经
+        # SAP operator= 本可编译, 包 rawAssign 反而破坏 (vak061 p^ := name))
+        if re.fullmatch(r'\w+', rhs_b) and lt_str and '[' not in lhs \
+                and not lhs.startswith('*') and '(' not in lhs \
+                and not re.fullmatch(r'[\dxXa-fA-F\$]+', rhs_b) \
+                and not _is_ptr(self._chain_tail_type(rhs_b) or '') \
+                and not (lt.endswith('Ptr') or lt.endswith('ptr') or '*' in lt):
+            return f'{lhs}.rawAssign({rhs_b})'
         if re.fullmatch(r'\[\s*.*?\s*\]', rhs.strip()):
             elems = [e.strip() for e in rhs.strip()[1:-1].split(',') if e.strip()]
             return lhs + '.clear()' + ''.join(f'.addElement({e})' for e in elems)
@@ -2838,6 +2901,15 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                 if k == 'id' and p.tk(1)[1] == ':':
                     vname = p._rename(v); p.pos += 2
                     typ = p.read_type(p)
+                    if '{' in typ:
+                        # 匿名记录 VAR: 字段注册为伪类 (vut12 utyp_map_c2 — 否则字段名
+                        # 撞枚举值 (ut) 时点链走裸名分支, '.' 被吞)
+                        _m = _load_sap_members()
+                        _pairs = getattr(p, '_last_record_fields', []) or []
+                        if _pairs:
+                            _m[4].setdefault(vname, set()).update(f for f, _t in _pairs)
+                            _m[7].setdefault(vname, {}).update(dict(_pairs))
+                            _m[9].setdefault(vname, set()).update(f for f, _t in _pairs if _t)
                     if vname not in emitted_gvars:  # VAR 段去重 (独立于 extern 导入表: 本模块定义优先)
                         emitted_gvars.add(vname)
                         gvars.append(p._decl(typ, vname))
@@ -2954,6 +3026,18 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                         if nxt == ':':
                             cur_names.append(v); p.pos += 2
                             typ = p.read_type(p)
+                            if '{' in typ:
+                                # 匿名记录局部 VAR: 字段注册为伪类 (vut12 utyp_map_c2 —
+                                # 字段名撞枚举值 (ut) 时点链走裸名分支, '.' 被吞)
+                                # 双键: 变量名 + 类型文本 (链处理 cur_class 用类型文本)
+                                _m = _load_sap_members()
+                                _pairs = getattr(p, '_last_record_fields', []) or []
+                                _keys = {_norm_type(typ)} | {p._rename(cn) for cn in cur_names}
+                                for _k in _keys:
+                                    if _pairs:
+                                        _m[4].setdefault(_k, set()).update(f for f, _t in _pairs)
+                                        _m[7].setdefault(_k, {}).update(dict(_pairs))
+                                        _m[9].setdefault(_k, set()).update(f for f, _t in _pairs if _t)
                             for cn in cur_names:
                                 cn_r = p._rename(cn)
                                 if cn_r in func_scope:
