@@ -61,6 +61,9 @@ def mfspl(name):
     parts = []
     for f in (d, u, c):
         parts.append(open(f, errors='ignore').read() if os.path.isfile(f) else '')
+    # mfspl 产物混有 C 风格注释 ('/* conversion function return codes */' 会被
+    # FUNCTION 声明扫描误捕出 'return' 过程名 — vpr00c); 注释不承载语义, 统一剥离
+    parts = tuple(re.sub(r'/\*.*?\*/', ' ', t, flags=re.S) for t in parts)
     return tuple(parts)
 
 def use_modules(use_text):

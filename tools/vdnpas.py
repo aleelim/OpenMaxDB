@@ -122,6 +122,19 @@ def _load_sap_members():
                         fields_pure.setdefault(cname, set()).add(args[0])
                         lbuf = []
                         continue
+                    sm = re.match(r'^(SET|SMALLSET)_VAR_MSP00\s*\(\s*(\w+)\s*,\s*(\w+)\s*,'
+                                  r'\s*(\w+)(?:\s*,\s*(\w+))?\s*\)', s2)
+                    if sm:
+                        # 字段级集合: SET_VAR_MSP00(var, elem, max, bytes) → tsp00_Set<...>
+                        # (vta01 states_td.debugging: 字段类型文本此前为空, 集合比较分支失效)
+                        if sm.group(1) == 'SET':
+                            ft = 'tsp00_Set<%s, %s, %s>' % (sm.group(3), sm.group(4), sm.group(5))
+                        else:
+                            ft = 'tsp00_SmallSet<%s, %s>' % (sm.group(3), sm.group(4))
+                        field_types.setdefault(cname, {})[sm.group(2)] = ft
+                        fields_pure.setdefault(cname, set()).add(sm.group(2))
+                        lbuf = []
+                        continue
                     mm = re.match(r'^([A-Z][A-Z0-9_]+)\s*\(\s*(\w+)', s2)
                     if mm and not ('&' in s2 or '()' in s2):
                         # 成员定义宏; 含 & / () 的是 accessor 返回类型 (ARRAY_TYPESTRING 族),
@@ -756,7 +769,14 @@ class P:
         """链文本逐段求类型: 变量/WITH 宿主类型 + 逐字段/_ACC_RT. None=未知.
         段里的下标先去掉 (cr_columns [i] → cr_columns), 字段是数组时下一步查元素的字段。"""
         # 下标换成标记 '[]' 再按 '.' 切 (下标表达式里也有 '.'); 带标记的段要取元素类型
-        text = re.sub(r'\[[^\]]*\]', '[]', text.strip())
+        # 剥括号要逐层 (vak681: mt_arr [jir_best_jstrat [_actual_table] . bjr_mtab_ind] —
+        # 单层正则会把内层 ] 先吃掉, 留下孤儿 ']' 使尾字段查不到)
+        text = text.strip()
+        prev = None
+        while prev != text and '[' in text:
+            prev = text
+            text = re.sub(r'\[[^\]\[]*\]', '\x00', text)
+        text = re.sub('\x00+', '\x00', text).replace('\x00', '[]')
         segs = re.split(r'\.|->', text)
         ids = [re.sub(r'[()*&]|\[\]', '', t).strip() for t in segs]
         idxed = ['[]' in t for t in segs]
@@ -1011,15 +1031,36 @@ class P:
                         if re.fullmatch(r'\[\s*.*\s*\]', parts[i + 1]):
                             body = self._set_lit_stmt('_ese', parts[i + 1], clear=True)
                             parts[i - 1:i + 2] = [
-                                '__extension__ ({ %s _ese; %s; '
+                                '__extension__ ({ __typeof__(%s) _ese; %s; '
                                 '%s(%s).equal(_ese); })'
-                                % (st, body, '' if op == '==' else '!', parts[i - 1])]
+                                % (parts[i - 1], body, '' if op == '==' else '!', parts[i - 1])]
                         elif parts[i - 1] not in ('(', ')', '') \
                                 and _is_set_type(self._chain_tail_type(parts[i + 1]) or ''):
                             # 平级集合变量比较: A == C → A.equal(C)
                             parts[i - 1:i + 2] = [
                                 '%s(%s.equal(%s))' % ('' if op == '==' else '!',
                                                       parts[i - 1], parts[i + 1])]
+                        break
+                if op in ('<', '<=', '>', '>=') and 0 < i < len(parts) - 1 \
+                        and self._is_set_chain(parts[i - 1]):
+                    # 集合关系: tsp00_Set 无 >=/< 运算符 — 子集语义展开
+                    # (vak681: A >= B → B.subsetOf(A); 严格形式补 not equal)
+                    A, B = parts[i - 1], parts[i + 1]
+                    k = i + 1
+                    # 嵌套下标的链会被拆段: 续段以 . / [ 开头时向前融合
+                    while k + 1 < len(parts) and re.match(r'^[.[]', parts[k + 1]):
+                        k += 1
+                        B += ' ' + parts[k]
+                    if self._is_set_chain(B):
+                        if op == '>=':
+                            new = '(%s).subsetOf(%s)' % (B, A)
+                        elif op == '<=':
+                            new = '(%s).subsetOf(%s)' % (A, B)
+                        elif op == '>':
+                            new = '((%s).subsetOf(%s) && !(%s).equal(%s))' % (B, A, A, B)
+                        else:
+                            new = '((%s).subsetOf(%s) && !(%s).equal(%s))' % (A, B, A, B)
+                        parts[i - 1:k + 1] = [new]
                         break
                 if op in CMP and op not in ('>', '>=') and 0 < i < len(parts) - 1 \
                         and '[' not in parts[i - 1] and '[' not in parts[i + 1]:
@@ -1760,6 +1801,8 @@ class P:
         if p.tk()[1] == '..':
             p.pos += 2  # 跳过 .. 和上界
             typ = 'tsp00_Int4'
+        elif '...' in typ:  # _fold_ranges 已折叠的子界 token (vin86: f : f1..f_down)
+            typ = 'tsp00_Int4'
         if typ.lower() in ('integer', 'boolean', 'char', 'real'):
             typ = typ.lower()  # Pascal 不区分大小写 (vak37 的 Integer)
         return typ
@@ -2160,6 +2203,11 @@ class P:
                     self.w('%s.becomes(%s);' % (vals[0], s1))
                     return
                 nv = list(vals)
+                # 标量 accessor 目的/源参: map_real() 返回 tsp00_Shortreal&, 无衰减 → 取址
+                # (数组 accessor map_c4() 原本能衰减, 取址后地址相同, memcpy(void*) 仍成立)
+                for _ai in (0, 1):
+                    if _ai < len(nv) and re.fullmatch(r'[\w .>\-]+\(\)', nv[_ai].strip()):
+                        nv[_ai] = '(char *)&(%s)' % nv[_ai].strip()
                 if _gg(tys[0]):
                     nv[0] = '(char *)&(%s)' % vals[0]
                 if len(tys) > 1 and _gg(tys[1]):
@@ -2449,6 +2497,12 @@ class P:
                 return m3.group(1)  # #define X "str" (cgg_special_file_version)
         return None
 
+    def _is_set_chain(self, s):
+        """链文本是集合类型的操作数 (排除括号/空 token)。"""
+        if s in ('(', ')', ''):
+            return False
+        return _is_set_type(self._chain_tail_type(s) or '')
+
     def _set_split(self, s):
         """顶层 ± 切分 ([]/() 深度外). 返回 (操作数列表, 操作符列表)."""
         segs, ops = [], []
@@ -2537,6 +2591,20 @@ class P:
         # 右侧整体带括号: (A + [x]) → A + [x] (vak54 fileHandling_gg00 族)
         while rhs_b.startswith('(') and _balanced_outer(rhs_b):
             rhs_b = rhs_b[1:-1].strip()
+        # 布尔 := 集合关系 (vak681): x := A >= B → B.subsetOf(A); tsp00_Set 无关系运算符
+        mr = re.match(r'^(.+?)\s(>=|<=|>|<)\s(.+)$', rhs_b)
+        if mr and _is_set_type(self._chain_tail_type(mr.group(1)) or '') \
+                and _is_set_type(self._chain_tail_type(mr.group(3)) or ''):
+            A2, op2, B2 = mr.groups()
+            if op2 == '>=':
+                new = '(%s).subsetOf(%s)' % (B2, A2)
+            elif op2 == '<=':
+                new = '(%s).subsetOf(%s)' % (A2, B2)
+            elif op2 == '>':
+                new = '((%s).subsetOf(%s) && !(%s).equal(%s))' % (B2, A2, A2, B2)
+            else:
+                new = '((%s).subsetOf(%s) && !(%s).equal(%s))' % (A2, B2, A2, B2)
+            return '%s = %s' % (lhs, new)
         segs, ops = self._set_split(rhs_b)
         any_lit = bool(segs) and any(
             re.fullmatch(r'\[\s*.*\s*\]', s) for s in segs)
@@ -2620,6 +2688,13 @@ class P:
         if re.fullmatch(r'\[\s*.*?\s*\]', rhs.strip()):
             elems = [e.strip() for e in rhs.strip()[1:-1].split(',') if e.strip()]
             return lhs + '.clear()' + ''.join(f'.addElement({e})' for e in elems)
+        # 标量赋值: 直接 = (tsp00_Shortreal/Longreal 等被 type_size_of 误走字节拷贝,
+        # memcpy(accessor(), ...) 的标量引用实参不能转 void* — vin35 map_real/map_c8)
+        lt0 = _strip_qual(self._chain_tail_type(lhs) or lhs_type or '')
+        if re.fullmatch(r'(tsp00_(Shortreal|Longreal|Int1|Int2|Int4|Byte)|integer|smallint|'
+                        r'pasbool|boolean|char|real|double)\b', lt0 or '') \
+                and '[' not in lhs:
+            return f'{lhs} = {rhs}'
         tsz = self.type_size_of(lhs, lhs_type)
         if tsz:
             return f'memcpy({lhs}, {rhs}, {tsz})'

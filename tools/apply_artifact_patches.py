@@ -125,6 +125,28 @@ def main():
                       '#if defined(_WIN32)\n#include  <process.h>\n#endif   /* OpenMaxDB P8: Linux 侧无 process.h */'):
             n += 1
             print('  P8 %s: process.h 守卫' % p)
+    # P9 hbd06.h: b06dump_bad_page 原型按 VDN 线惯例对齐 (SAP ptocProto 是 C++ 侧
+    # const char*/void* 形态; VDN Pascal 调用方传 tsp00_C4/tbd_univ_ptr, 全库唯一
+    # include 此头的是 vbd06, 其定义即 tbd_univ_ptr 形态 — 迭代 65 定型)
+    p9 = os.path.join(SRC, 'bd', 'hbd06.h')
+    for p in (p9, os.path.join(SHADOW, 'bd', 'hbd06.h'), os.path.join(GENHDR, 'hbd06.h')):
+        if not os.path.isfile(p):
+            continue
+        if patch_line(p, 'const char*              file_ext,',
+                      'tsp00_C4 &               file_ext,   /* OpenMaxDB P9: VDN 调用方传 tsp00_C4 */'):
+            n += 1
+            print('  P9 %s: file_ext 形参' % p)
+        if patch_line(p, 'void*                    buf_ptr,',
+                      'tbd_univ_ptr             buf_ptr,    /* OpenMaxDB P9: VDN 调用方传 tbd_univ_ptr */'):
+            n += 1
+            print('  P9 %s: buf_ptr 形参' % p)
+        txt = open(p, errors='ignore').read()
+        if 'tbd_univ_ptr' in txt and '#include "gbd00.h"' not in txt:
+            txt = txt.replace('#include "ggg00.h"',
+                              '#include "ggg00.h"\n#ifndef GBD00_H\n#include "gbd00.h"\n#endif   /* OpenMaxDB P9: tbd_univ_ptr 定义 */', 1)
+            open(p, 'w', errors='ignore').write(txt)
+            n += 1
+            print('  P9 %s: 补 gbd00.h include' % p)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':
