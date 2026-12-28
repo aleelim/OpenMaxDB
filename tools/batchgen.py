@@ -15,10 +15,17 @@ RES = '/tmp/opencode/batch_result.json'
 IDX = '/tmp/opencode/vdn_symbol_index.json'
 
 
+# 排除模块 (迭代 65/67 定性): 编译器代差墙, SAP 侧无 C++ 实现
+# - vos04u/vos38a: os 适配层, gos00k.h/CHAR 段为 Windows/IA64 专属 (vos38a desc &if IA64)
+# - vxt02: vxt02.h trace_record union 成员含非平凡拷贝赋值 (OldPascalString 系),
+#   C++03/g++11 不可编译; SAP 侧仅 Pascal 编译, 无 C++ 先例可循
+EXCLUDE = {'vos04u', 'vos38a', 'vxt02'}
+
+
 def vdn_modules():
     mods = [l.strip() for l in open('/tmp/opencode/v_impl_all.txt') if l.strip()]
     if mods:
-        return mods
+        return [m for m in mods if m not in EXCLUDE]
     mods = []
     for root, dirs, files in os.walk(SRC):
         dirs[:] = [d for d in dirs if d not in ('MaxDB_DEV',)]
@@ -104,7 +111,8 @@ def main():
     json.dump({r['mod']: r['syms'] for r in ok}, open(IDX, 'w'))
     zero = [r['mod'] for r in ok]
     open('/tmp/opencode/batch_zero.txt', 'w').write('\n'.join(sorted(zero)) + '\n')
-    print('DONE %d/%d zero-err, syms(union)=%d' % (len(ok), len(results), len(union)))
+    print('DONE %d/%d zero-err (排除 %d: %s), syms(union)=%d'
+          % (len(ok), len(results), len(EXCLUDE), ','.join(sorted(EXCLUDE)), len(union)))
     errs = sorted((r['err'], r['mod']) for r in results if r['err'] and r['err'] > 0)
     for n, m in errs[:30]:
         print('%5d %s' % (n, m))

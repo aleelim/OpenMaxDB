@@ -406,6 +406,8 @@ def _c_param_type(typ, is_var):
     """ptocProto 惯例: VAR buffer 类型 → void *; VAR 指针类型 → 引用;
     值传枚举包装 → _Param; 值传数组/字符串 → 引用 (ptocProto 的 arrayRefType)."""
     typ = (typ or '').strip()
+    if typ == 'sysint':
+        typ = 'tsp00_Int4'  # SAP-C RTE 机器字类型 (ven12a 汇编桩, 全库无 typedef)
     if is_var and typ in _BUFFER_TYPES:
         return 'void *'
     if is_var and _is_ptr(typ):
@@ -850,6 +852,23 @@ class P:
             cs = ['(%s).includes(%s)' % (S, e) for e in es]
             return '(' + ' || '.join(cs) + ')' if cs else 'false'
 
+        # 字面量含区间元素 ([vt_red..vt_light_blue]): includes 无法枚举 →
+        # 临时集 _ip0 = 字面量 (区间走 _set_range_add 循环), _ip0.delSet(B) 后
+        # 与原字面量副本比等: 不等 ⟺ 交集非空 (迭代 61 delSet+equal 同构)
+        ea_has_range = ea is not None and any('..' in e for e in ea)
+        eb_has_range = eb is not None and any('..' in e for e in eb)
+        if (ea_has_range or eb_has_range) and not (ea is not None and eb is not None):
+            Lt = A if ea is not None else B
+            Sx = B if ea is not None else A
+            t = self._chain_tail_type(Sx) or self._chain_tail_type(Lt) \
+                or 'tsp00_SmallSet<int, 8>'
+            lb0 = self._set_lit_stmt('_ip0', Lt, clear=True)
+            lb1 = self._set_lit_stmt('_ip1', Lt, clear=True)
+            return ('__extension__ ({ %(t)s _ip0; %(t)s _ip1; %(b0)s; %(b1)s; '
+                    '_ip0.delSet(%(S)s); %(res)s; })'
+                    % {'t': t, 'b0': lb0, 'b1': lb1, 'S': Sx,
+                       'res': '!(_ip0.equal(_ip1))' if ne else '(_ip0.equal(_ip1))'})
+
         if ea is not None and eb is None:
             inner = lit_in(B, ea)
         elif eb is not None and ea is None:
@@ -982,10 +1001,23 @@ class P:
                         # 左侧是集合表达式 A ± B (Pascal 的 = 比 - 低):
                         # found := required_priv - priv.priv_all_set = []
                         # 是 (A - B) = [], 不是 A - (B = []) (vak06)
-                        if i >= 3 and parts[i - 2] in ('+', '-') \
+                        if i >= 3 and parts[i - 2] in ('+', '-', '*') \
                                 and _is_set_type(self._chain_tail_type(parts[i - 3]) or ''):
                             A, sop, B = parts[i - 3], parts[i - 2], parts[i - 1]
                             ne = (op == '!=')
+                            if sop == '*':
+                                # (A * B) = C: 交集无 API — 仅 C==A / C==B 形态 → 子集判定
+                                # (vin59: att * attrs = att ⟺ att ⊆ attrs)
+                                Cx = re.sub(r'\s+', '', parts[i + 1])
+                                Ax = re.sub(r'\s+', '', A)
+                                Bx = re.sub(r'\s+', '', B)
+                                if Cx == Ax:
+                                    parts[i - 3:i + 2] = [
+                                        '%s(%s).subsetOf(%s)' % ('!' if ne else '', A, B)]
+                                elif Cx == Bx:
+                                    parts[i - 3:i + 2] = [
+                                        '%s(%s).subsetOf(%s)' % ('!' if ne else '', B, A)]
+                                break  # 其余形态无交集 API, 保持原文
                             if sop == '-' and re.fullmatch(r'\[\s*\]', parts[i + 1]):
                                 # (A - B) = []  ⟺  A ⊆ B
                                 parts[i - 3:i + 2] = [
@@ -1057,6 +1089,21 @@ class P:
                                 '%s(%s.equal(%s))' % ('' if op == '==' else '!',
                                                       parts[i - 1], parts[i + 1])]
                         break
+                if op in ('<', '<=', '>', '>=') and 0 < i < len(parts) - 1:
+                    la, lb2 = parts[i - 1], parts[i + 1]
+                    la_lit = bool(re.fullmatch(r'\[\s*.*?\s*\]', la))
+                    lb_lit = bool(re.fullmatch(r'\[\s*.*?\s*\]', lb2))
+                    # 字面量子集: [a,b] <= S → includes AND 链 (区间元素不支持, 保持原文)
+                    if (la_lit or lb_lit) and op in ('<=', '>='):
+                        litside = la if la_lit else lb2
+                        S = lb2 if la_lit else la
+                        if not ('..' in litside) and self._is_set_chain(S):
+                            elems = [e.strip() for e in litside[1:-1].split(',') if e.strip()]
+                            if elems:
+                                new = '(' + ' && '.join(
+                                    '(%s).includes(%s)' % (S, e) for e in elems) + ')'
+                                parts[i - 1:i + 2] = [new]
+                                break
                 if op in ('<', '<=', '>', '>=') and 0 < i < len(parts) - 1 \
                         and self._is_set_chain(parts[i - 1]):
                     # 集合关系: tsp00_Set 无 >=/< 运算符 — 子集语义展开
@@ -2714,23 +2761,32 @@ class P:
         lt_str = lt in _STR_TYPES or bool(re.search(r'OldPascalString|tsp00_C\d+\b', lt))
         lt_gg = lt.startswith('tgg90') or lt.startswith('tgg91')
         if macro_val is not None:
-            if lt_str and '[' not in lhs:
-                return f'{lhs}.rawAssign({rhs_b})'
+            lhx = lhs
+            if lhx.startswith('*') and '(' not in lhx:
+                lhx = '(%s)' % lhx  # 解引用 lhs → (* p).rawAssign (vkb38 同款)
+            if lt_str and '[' not in lhx:
+                return f'{lhx}.rawAssign({rhs_b})'
             if lt_gg:
-                return f'{lhs}.becomes({rhs_b})'  # gg90/gg91 类: SAP becomes 惯例
+                return f'{lhx}.becomes({rhs_b})'  # gg90/gg91 类: SAP becomes 惯例
             n = len(re.sub(r'\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.', 'X', macro_val[1:-1]))
-            return f'memcpy({lhs}, {rhs_b}, {n})'
+            return f'memcpy({lhx}, {rhs_b}, {n})'
+        lhx0 = lhs
+        if lhx0.startswith('*') and '(' not in lhx0:
+            lhx0 = '(%s)' % lhx0  # 解引用 lhs → (* p).rawAssign (vkb38)
         if re.fullmatch(r'(?:"(?:[^"\\]|\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.)+"\s*)+', rhs_b) \
-                and '[' not in lhs and '.' not in lhs \
+                and '[' not in lhx0 and '.' not in lhx0 \
                 and lt_str:
             # 串类 := 相邻字符串字面量 → rawAssign (SAP C++ 惯例, 支持多段拼接)
-            return f'{lhs}.rawAssign({rhs_b})'
+            return f'{lhx0}.rawAssign({rhs_b})'
         m_str = re.fullmatch(r'("(?:[^"\\]|\\x[0-9A-Fa-f]{2}|\\[0-7]{3}|\\.)+")', rhs.strip())
         if m_str:
-            if lt_str and '[' not in lhs:
-                return f'{lhs}.rawAssign({rhs})'
+            lhx = lhs
+            if lhx.startswith('*') and '(' not in lhx:
+                lhx = '(%s)' % lhx  # 解引用 lhs (* p) → (* p).rawAssign (vkb38)
+            if lt_str and '[' not in lhx:
+                return f'{lhx}.rawAssign({rhs})'
             if lt_gg:
-                return f'{lhs}.becomes({rhs})'
+                return f'{lhx}.becomes({rhs})'
             c1 = self._one_char(m_str.group(1))
             if c1 and (lt in _CHAR_TYPES or (self._chain_tail_type(lhs) or '') in _CHAR_TYPES
                        or lhs.rstrip().endswith(']')):
@@ -3033,6 +3089,10 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                 _m = _load_sap_members()
                                 _pairs = getattr(p, '_last_record_fields', []) or []
                                 _keys = {_norm_type(typ)} | {p._rename(cn) for cn in cur_names}
+                                # 数组-of-记录: 链处理经 _elem_class 取元素类型 (__DIMS__ 剥离后的文本)
+                                for _t2 in list(_keys):
+                                    if '__DIMS__' in _t2:
+                                        _keys.add(_t2.split('__DIMS__')[0].strip())
                                 for _k in _keys:
                                     if _pairs:
                                         _m[4].setdefault(_k, set()).update(f for f, _t in _pairs)
