@@ -154,6 +154,25 @@ def main():
             open(p, 'w', errors='ignore').write(txt)
             n += 1
             print('  P9 %s: 补 gbd00.h include' % p)
+    # P10 vak10.h (三处副本): `typedef ARRAY_TYPE_MSP00 (tak10_mblock_info,
+    # tsp00_MoveObjPtr, 5)` 是 B2 提取形态偏差 — 替换为正确的 ARRAY-of-RECORD
+    # typedef (头侧提供字段注册与正确类型; cpp 侧 _type_body 照常跳过 — 迭代 70)
+    _p10_old = 'typedef ARRAY_TYPE_MSP00 (         tak10_mblock_info, tsp00_MoveObjPtr, 5);'
+    _p10_new = ('typedef struct { tsp00_MoveObjPtr addr; tsp00_Int4 size; tsp00_Int4 len; } '
+                'tak10_mblock_info[5];   /* OpenMaxDB P10: 原宏 typedef 丢 RECORD 形态 */')
+    _p10_cmt = '/* typedef ARRAY_TYPE_MSP00 (tak10_mblock_info, ...)   OpenMaxDB P10: cpp 的 ARRAY-of-RECORD 正确定义为准 (迭代 70) */'
+    for p10 in (os.path.join(GENHDR, 'vak10.h'), os.path.join(SRC, 'ak', 'vak10.h'),
+                os.path.join(SHADOW, 'ak', 'vak10.h')):
+        if patch_line(p10, _p10_old, _p10_new):
+            n += 1
+            print('  P10 %s: 替换冲突 typedef' % p10)
+        elif os.path.isfile(p10):
+            txt = open(p10, errors='ignore').read()
+            if _p10_cmt in txt:
+                txt = txt.replace(_p10_cmt, _p10_new)
+                open(p10, 'w', errors='ignore').write(txt)
+                n += 1
+                print('  P10 %s: 注释版替换为正确 typedef' % p10)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':

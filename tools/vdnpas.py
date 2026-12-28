@@ -1965,6 +1965,8 @@ class P:
             if _h0:
                 _TYPE_INC_NEED[name] = _h0  # 定义头不在本 TU 的 include 链时需注入 (vsp41 zoned_type)
             return ''  # genhdr/ptoc00 头已有此 typedef: 跳过
+        # (迭代 70 试错: "自身 genhdr 副本豁免"解除全部 ~250 个模块的 typedef 跳过,
+        #  typedef 冲突全面爆发 290→217 — 已回滚; vak10 类改走 P10 头侧修正)
         if v == '(':
             p.pos += 1
             vals = []
@@ -2897,6 +2899,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     global _TYPE_INC_NEED
     _TYPE_INC_NEED = {}  # 按模块: 批处理 worker 是常驻进程, 不能带着上个模块的条目
     p = P(type_sizes)
+    p.mod_name = name  # 自身 genhdr 头 (C-EXTRACT) 里的同名 typedef 需豁免 (_type_body)
     if extern_sigs:
         p.proc_sigs.update(extern_sigs)
     p.imported_names = set(extern_vars or ())

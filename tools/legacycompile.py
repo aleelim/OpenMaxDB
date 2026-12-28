@@ -45,38 +45,11 @@ def cc_eval(expr):
     return False
 
 def concom_text(text):
-    out, stack, taken = [], [True], [False]
-    for line in text.splitlines(True):
-        st = line.lstrip()
-        if st.startswith('&'):
-            ctrl = st[1:].strip()
-            if ctrl.startswith('if'):
-                act = stack[-1] and cc_eval(ctrl[2:])
-                stack.append(act); taken.append(act)
-                continue
-            if ctrl.startswith('elsif'):
-                if taken[-1]:
-                    stack[-1] = False
-                elif stack[-2]:
-                    stack[-1] = taken[-1] = cc_eval(ctrl[5:])
-                continue
-            if ctrl.startswith('else'):
-                if stack[-2]:
-                    stack[-1] = not taken[-1]; taken[-1] = True
-                continue
-            if ctrl.startswith('endif'):
-                stack.pop(); taken.pop()
-                continue
-            if ctrl.startswith('set') and stack[-1]:
-                m = re.match(r'set\s+(\w+)\s*=\s*(\S+)', ctrl)
-                if m:
-                    CC_VARS[m.group(1)] = m.group(2)
-                continue
-        if all(stack):
-            out.append(line)
-    return ''.join(out)
+    # 委托 descinc (单一事实源; 本地旧副本缺 &undef 处理曾致 ven38a 回归, 迭代 70)
+    import descinc
+    return descinc.concom_text(text)
 
-CC_CTRL_RE = re.compile(r'^[ \t]*&(if|elsif|else|endif|set)\b', re.M)
+CC_CTRL_RE = re.compile(r'^[ \t]*&(if|elsif|else|endif|set|undef)\b', re.M)
 
 def concom_file(path):
     """Return path to concom-processed copy if the file has vmake control lines."""

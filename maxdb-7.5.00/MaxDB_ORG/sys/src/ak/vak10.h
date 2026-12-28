@@ -98,7 +98,7 @@ typedef struct                     tak10cache_header
 #endif
 
 } tak10cache_header;
-typedef ARRAY_TYPE_MSP00 (         tak10_mblock_info, tsp00_MoveObjPtr, 5);
+typedef struct { tsp00_MoveObjPtr addr; tsp00_Int4 size; tsp00_Int4 len; } tak10_mblock_info[5];   /* OpenMaxDB P10: 原宏 typedef 丢 RECORD 形态 */
 
 
 #endif
