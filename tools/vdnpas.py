@@ -699,16 +699,41 @@ class P:
                                 break
                         conds = []
                         for e in elems:
-                            if '...' in e:
-                                lo, hi = e.split('...', 1)
+                            lo_hi = re.split(r'\s*\.{2,3}\s*', e)
+                            if len(lo_hi) == 2:
                                 conds.append('((%s) >= (%s) && (%s) <= (%s))'
-                                             % (lhs, lo.strip(), lhs, hi.strip()))
+                                             % (lhs, lo_hi[0], lhs, lo_hi[1]))
                             else:
                                 conds.append('(%s) == (%s)' % (lhs, e))
                         parts.append('(' + ' || '.join(conds) + ')')
                     else:
                         sset, self.pos = self.chain(self.pos)
                         # x in (s ± [lits] ± s2 ...) → includes/== 链 (免临时)
+                        # s 里有未翻译的区间字面量 ([vt_enter..vt_cmd_key] * S, vin57):
+                        # g++ 把 [a...b] 当 lambda → 临时集包装 (类型取最后一个
+                        # 集合操作数 — 括号表达式 chain_tail 解析不了)
+                        rngs = re.findall(r'\[\s*[^\[\]]*\.\.[^\[\]]*\]', sset)
+                        if rngs:
+                            # x in ([区间] * S) ⟺ x∈区间 ∧ x∈S — 合取直出,
+                            # 免临时集免积 (Set/SmallSet 实例化不同无 operator*, vin57)
+                            conds3 = []
+                            s3 = sset
+                            for L3 in rngs:
+                                lo_hi3 = re.split(r'\s*\.{2,3}\s*', L3[1:-1].strip())
+                                if len(lo_hi3) == 2:
+                                    conds3.append(
+                                        '((int)(%s) >= (int)(%s) && (int)(%s) <= (int)(%s))'
+                                        % (lhs, lo_hi3[0], lhs, lo_hi3[1]))
+                                s3 = s3.replace(L3, '', 1)
+                            s3 = re.sub(r'\(\s*\*\s*', '(', s3)
+                            s3 = re.sub(r'\s*\*\s*\)', ')', s3).strip()
+                            s3 = re.sub(r'^[\s*+\-]+|[\s*+\-]+$', '', s3)
+                            if s3.startswith('(') and s3.endswith(')'):
+                                s3 = s3[1:-1].strip()
+                            if s3 and s3 != '*':
+                                conds3.append('(%s).includes(%s)' % (s3, lhs))
+                            parts.append('(' + ' && '.join(conds3) + ')')
+                            continue
                         pos_terms = ['(%s).includes(%s)' % (sset, lhs)]
                         neg_terms = []
                         while self.tk()[0] == 'sym' and self.tk()[1] in ('+', '-'):
@@ -726,10 +751,10 @@ class P:
                                         break
                                 conds = []
                                 for e in elems:
-                                    if '...' in e:
-                                        lo, hi = e.split('...', 1)
+                                    lo_hi = re.split(r'\s*\.{2,3}\s*', e)
+                                    if len(lo_hi) == 2:
                                         conds.append('((%s) >= (%s) && (%s) <= (%s))'
-                                                     % (lhs, lo.strip(), lhs, hi.strip()))
+                                                     % (lhs, lo_hi[0], lhs, lo_hi[1]))
                                     else:
                                         conds.append('(%s) == (%s)' % (lhs, e))
                                 term = '(' + ' || '.join(conds) + ')' if conds else 'false'
@@ -1015,6 +1040,21 @@ class P:
                 # 单字母 lhs 多是 char 局部; 但集合字面量比较要走下面的集合分支 (vak22 的 p)
                 return ' '.join(p for p in parts if p)
             for i, op in enumerate(parts):
+                if op in ('==', '!=') and 0 < i < len(parts) - 1 \
+                        and re.fullmatch(r'\[\s*.*\s*\]', parts[i - 1]) \
+                        and re.fullmatch(r'\[\s*.*\s*\]', parts[i + 1]):
+                    # 双字面量集合相等 [a,b] == [c,d] (vak562): 集合无序, 任一匹配
+                    # 按对配链 (每左元素存在某右元素相等); 免类型推断
+                    ea2 = self._lit_elems(parts[i - 1])
+                    eb2 = self._lit_elems(parts[i + 1])
+                    if ea2 and eb2:
+                        inner = ' && '.join(
+                            '(' + ' || '.join('(%s) == (%s)' % (x, y) for y in eb2) + ')'
+                            for x in ea2)
+                        parts[i - 1:i + 2] = ['(%s)' % inner if op == '=='
+                                              else '!(%s)' % inner]
+                        hit = True
+                        break
                 if op in CMP and 0 < i < len(parts) - 1 \
                         and op in ('==', '!=') \
                         and (re.fullmatch(r'\[\s*.*\s*\]', parts[i + 1])
@@ -1121,11 +1161,22 @@ class P:
                     la, lb2 = parts[i - 1], parts[i + 1]
                     la_lit = bool(re.fullmatch(r'\[\s*.*?\s*\]', la))
                     lb_lit = bool(re.fullmatch(r'\[\s*.*?\s*\]', lb2))
-                    # 字面量子集: [a,b] <= S → includes AND 链 (区间元素不支持, 保持原文)
+                    # 字面量子集: [a,b] <= S → includes AND 链;
+                    # 区间元素 ([vt_pf01..vt_pf12], vin50) 无法枚举 → 临时集
+                    # 填充 (_set_range_add 循环) 后 subsetOf (迭代 65 临时集同构)
                     if (la_lit or lb_lit) and op in ('<=', '>='):
                         litside = la if la_lit else lb2
                         S = lb2 if la_lit else la
-                        if not ('..' in litside) and self._is_set_chain(S):
+                        if '..' in litside and self._is_set_chain(S):
+                            t = self._chain_tail_type(S) \
+                                or 'tsp00_SmallSet<int, 8>'
+                            fill = self._set_lit_stmt('_ip2', litside, clear=True)
+                            new = ('__extension__ ({ %(t)s _ip2; %(fill)s; '
+                                   '(_ip2.subsetOf(%(S)s)); })'
+                                   % {'t': t, 'fill': fill, 'S': S})
+                            parts[i - 1:i + 2] = [new]
+                            break
+                        if self._is_set_chain(S):
                             elems = [e.strip() for e in litside[1:-1].split(',') if e.strip()]
                             if elems:
                                 new = '(' + ' && '.join(
@@ -2359,12 +2410,13 @@ class P:
             if sig and any(_is_strlit(a) for a in vals):
                 tmps, nv = [], []
                 for vi, av in enumerate(vals):
+                    t0 = (sig[vi] if vi < len(sig) else '').replace('&', '').strip()
                     t = sig[vi] if vi < len(sig) else ''
                     sv = _is_strlit(av)
-                    if sv is not None and (t in _STR_TYPES
-                            or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', t)):
+                    if sv is not None and (t0 in _STR_TYPES
+                            or re.match(r'tsp\d*_[Cc]\d+$|OldPascalString', t0)):
                         tn = '_strtmp%d' % len(tmps)
-                        tmps.append('%s %s; %s.rawAssign(%s)' % (t, tn, tn, sv))
+                        tmps.append('%s %s; %s.rawAssign(%s)' % (t0, tn, tn, sv))
                         nv.append(tn)
                     elif (re.fullmatch(r'\w+', av) and av in enumc_set
                             and t and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t)
@@ -2412,6 +2464,18 @@ class P:
             tmps.append('%s %s; %s%s;' % (tdecl, tn, tn,
                         '.clear()' + ''.join('.addElement(%s)' % e for e in elems)))
             return tn
+        m_su = re.fullmatch(r'(.+?)\s*\+\s*(\[[^\[\]]*\])\s*', a) \
+            or re.fullmatch(r'\s*(\[[^\[\]]*\])\s*\+\s*(.+)', a)
+        if m_su and _is_set_type(_strip_qual(t)):
+            # 集合并集实参 scan + [lit] (vxt07): 装配成临时集 (Set 无 operator+,
+            # addSet 拷贝一侧 + 字面量 addElement); 语句表达式就地求值
+            ts0 = _strip_qual(t)
+            X2, L2 = (m_su.group(1).strip(), m_su.group(2)) \
+                if not m_su.group(1).lstrip().startswith('[') \
+                else (m_su.group(2).strip(), m_su.group(1))
+            fill2 = self._set_lit_stmt('_sp0', L2, clear=True)
+            return ('__extension__ ({ %s _sp0; _sp0 = (%s); %s; _sp0 })'
+                    % (ts0, X2, fill2))
         if '&' in t:
             tval0 = t.replace('&', '').strip()
             if a.startswith('* '):
@@ -2576,6 +2640,20 @@ class P:
                 tmps.append('%s %s; %s.becomes(%s);' % (tval, tn, tn, a))
                 out.append(tn)
                 continue
+            tval = t.replace('&', '').strip()
+            m_su = re.fullmatch(r'(.+?)\s*\+\s*(\[[^\[\]]*\])\s*', a) \
+                or re.fullmatch(r'\s*(\[[^\[\]]*\])\s*\+\s*(.+)', a)
+            if m_su and '&' in t and _is_set_type(tval0):
+                # 集合并集实参 scan + [lit] (vxt07): Set 无 operator+,
+                # 临时集 addSet(集合侧) + 字面量 addElement
+                X2, L2 = (m_su.group(1).strip(), m_su.group(2)) \
+                    if not m_su.group(1).lstrip().startswith('[') \
+                    else (m_su.group(2).strip(), m_su.group(1))
+                tn = '_refp%d' % len(tmps)
+                fill2 = self._set_lit_stmt(tn, L2, clear=True)
+                tmps.append('%s %s; %s = (%s); %s;' % (tval0, tn, tn, X2, fill2))
+                out.append(tn)
+                continue
             if '&' in t and re.fullmatch(r'[\w\.\(\)\-\s>\[\]]+', a_m):
                 rt = self._chain_tail_type(a_m)
                 # 左值 (裸名/链) 且类型与引用形参不同: Pascal 不严格的按位复用
@@ -2632,6 +2710,9 @@ class P:
             m3 = re.search(r'#define\s+\w+\s+("[^"]*")\s*$', v)
             if m3:
                 return m3.group(1)  # #define X "str" (cgg_special_file_version)
+            if re.fullmatch(r'\w+', v.strip()):
+                # 模块 CONST 的值是裸宏名 (c_pfkey_none = bsp_c8, vta14): 继续沿链
+                return self._macro_str(v.strip(), depth + 1)
         return None
 
     def _is_set_chain(self, s):
@@ -2786,6 +2867,25 @@ class P:
             and _norm_type(ltype0) != _norm_type(rt_set) else None
         if pa and not segs[1:]:
             e, mx = pa
+            # rhs 里有未翻译区间字面量 ([vt_enter..vt_cmd_key] * S, vin57):
+            # x ∈ 区间∩S ⟺ _si∈区间 ∧ S.includes(_si) — 合取直出免临时集
+            rngs2 = re.findall(r'\[\s*[^\[\]]*\.\.[^\[\]]*\]', rhs_b)
+            conds2, sub2 = [], rhs_b
+            for L2 in rngs2:
+                lo_hi2 = re.split(r'\s*\.{2,3}\s*', L2[1:-1].strip())
+                if len(lo_hi2) == 2:
+                    conds2.append('((_si) >= (int)(%s) && (_si) <= (int)(%s))'
+                                  % (lo_hi2[0], lo_hi2[1]))
+                sub2 = sub2.replace(L2, '', 1)
+            sub2 = re.sub(r'\(\s*\*\s*', '(', sub2)
+            sub2 = re.sub(r'\s*\*\s*\)', ')', sub2).strip()
+            sub2 = re.sub(r'^[\s*+\-]+|[\s*+\-]+$', '', sub2)
+            if sub2.startswith('(') and sub2.endswith(')'):
+                sub2 = sub2[1:-1].strip()
+            if conds2 and sub2 and sub2 != '*':
+                return ('{ int _si; %s.clear(); for (_si = 0; _si <= %s; _si++) '
+                        'if ((%s) && (%s).includes((%s)_si)) %s.addElement((%s)_si); }'
+                        % (lhs, mx, ' && '.join(conds2), sub2, e, lhs, e))
             return ('{ int _si; %s.clear(); for (_si = 0; _si <= %s; _si++) '
                     'if ((%s).includes((%s)_si)) %s.addElement((%s)_si); }'
                     % (lhs, mx, rhs_b, e, lhs, e))
