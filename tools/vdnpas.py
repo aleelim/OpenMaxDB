@@ -431,10 +431,45 @@ def _deref_class(t):
 
 _BUFFER_TYPES = ('tsp00_MoveObj', 'tsp00_Buf')
 
+# SAP Pascal basetypes 的 C++ 名映射 (源树内无 Pascal 侧声明, ptocProto 经 .typ 链解析;
+# VDN 线只见 .use 文本 → 显式别名表, vsp10a/vsp32a)
+_TYPE_ALIASES = {'moveobject': 'tsp00_MoveObj', 'takcachebuf': 'tsp00_TakCacheBuf',
+                 'c_table': 'tsp00_Ctable', 'lcomp_result': 'tsp00_LcompResult'}
+
+_TYPE_INTRINSICS = ('char', 'integer', 'boolean', 'real')
+
+def _canonical_type(t):
+    """类型名归一: SAP 别名 + 头文件 typedef 大小写不敏感回退 (Pascal 语义).
+    内建名 (char/integer/...) 短路 — 不得被同名异大小写的头 typedef 劫持."""
+    t = (t or '').strip()
+    if not t or not re.fullmatch(r'[A-Za-z_]\w*', t):
+        return t
+    if t.lower() in _TYPE_ALIASES:
+        return _TYPE_ALIASES[t.lower()]
+    if t.lower() in _TYPE_INTRINSICS:
+        return t.lower()
+    tt = _load_sap_members()[8]
+    if t in tt:
+        return t
+    lowmap = getattr(_canonical_type, '_lowmap', None)
+    if lowmap is None or getattr(_canonical_type, '_n', 0) != len(tt):
+        lowmap = {}
+        for k in tt:
+            lowmap.setdefault(k.lower(), k)
+        _canonical_type._lowmap = lowmap
+        _canonical_type._n = len(tt)
+    hit = lowmap.get(t.lower())
+    if hit:
+        tgt = _norm_type(tt.get(hit, '') or '')
+        if re.fullmatch(r'[A-Za-z_]\w*', tgt):
+            return tgt  # int4→INT4→tsp00_Int4: 给 C++ 侧名 (INT4 所在头未必被 include)
+        return hit
+    return t
+
 def _c_param_type(typ, is_var):
     """ptocProto 惯例: VAR buffer 类型 → void *; VAR 指针类型 → 引用;
     值传枚举包装 → _Param; 值传数组/字符串 → 引用 (ptocProto 的 arrayRefType)."""
-    typ = (typ or '').strip()
+    typ = _canonical_type((typ or '').strip())
     if typ == 'sysint':
         typ = 'tsp00_Int4'  # SAP-C RTE 机器字类型 (ven12a 汇编桩, 全库无 typedef)
     if is_var and typ in _BUFFER_TYPES:
@@ -1998,6 +2033,11 @@ class P:
             return '%s__DIMS__%s' % (et, dim)
         typ = p.tk()[1]
         p.pos += 1
+        if typ in ('-', '+') and p.tk()[0] == 'num':
+            # 匿名子界带符号下界 (vin40 text_sign : -1 .. +1): 消费到声明结束, 类型给 Int4
+            while p.tk()[0] != 'eof' and not (p.tk()[0] == 'sym' and p.tk()[1] in (';', ')')):
+                p.pos += 1
+            typ = 'tsp00_Int4'
         if p.tk()[1] == '..':
             p.pos += 2  # 跳过 .. 和上界
             typ = 'tsp00_Int4'
@@ -2005,7 +2045,7 @@ class P:
             typ = 'tsp00_Int4'
         if typ.lower() in ('integer', 'boolean', 'char', 'real'):
             typ = typ.lower()  # Pascal 不区分大小写 (vak37 的 Integer)
-        return typ
+        return _canonical_type(typ)
 
     _CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short', 'true', 'false',
                'signed', 'unsigned', 'void', 'union', 'enum', 'new', 'delete',
@@ -3255,7 +3295,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                     p.pos += 1
                 p.accept(')')
             if p.accept(':'):
-                ret_type = p.tk()[1]; p.pos += 1  # FUNCTION 返回类型
+                ret_type = _canonical_type(p.tk()[1]); p.pos += 1  # FUNCTION 返回类型 (vsp10a sp10a24 : int4)
             p.proc_sigs[fname] = sig_types
             while p.accept(';'):
                 pass
