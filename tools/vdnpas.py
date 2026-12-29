@@ -36,6 +36,7 @@ _LAST_GVARS = set()  # 最近一次 translate_module 的模块自身全局变量
 _LAST_FOREIGN_REFS = set()  # 最近一次 translate_module 里被当作全局裸名发射的名字
 _TYPEDEF_SRC = {}  # typedef 名 -> 所在头文件 (include 注入)
 _TYPE_INC_NEED = {}  # 模块 TYPE 段跳过的类型名 -> 定义头 (声明里当类型用时要注入)
+_ANON_ENUMS = []  # 匿名枚举局部 VAR 的值 (vkb51 ReqKind : (tab_req, row_req, nil_req)): 发射为模块级 enum
 _DEFINE_SRC = {}   # 头文件对象宏名 -> 所在头 (生成码引用未 include 的宏时要注入)
 _ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
 _MOD_ARRAYS = {}    # 模块级 ARRAY 类型名 -> 元素类型 (chain 的 (*p)[i] 判定)
@@ -874,6 +875,21 @@ class P:
                 return m.group(1)
             if indexed and _is_ptr(t) and re.match(r'tsp00_Array\s*<\s*([\w:]+)', _norm_type(tgt)):
                 return re.match(r'tsp00_Array\s*<\s*([\w:]+)', _norm_type(tgt)).group(1)
+            if indexed and _is_ptr(t):
+                # 指针→数组名→tsp00_Array<E>: 多跳解到元素 (vsp82 subcode_ptr^ [i],
+                # 元素是 tsp8_subcode_ptr; 单跳 target 只是数组名, 提不出元素)
+                cur2, hops = _norm_type(t), 0
+                while hops < 4:
+                    m2 = re.match(r'tsp00_Array\s*<\s*([\w:]+)',
+                                  _norm_type(mem8.get(cur2) or ''))
+                    if m2:
+                        return m2.group(1)
+                    nxt2 = _deref_class(cur2)
+                    if nxt2 == cur2:
+                        break
+                    cur2 = nxt2
+                    hops += 1
+                return t
             return t
         cur = _elem(cur, idxed[0])
         for n, seg in enumerate(ids[1:]):
@@ -1339,6 +1355,19 @@ class P:
                 imported_only = v in self.imported_names \
                     and v not in self.own_mod and v not in self.own_fn
                 break
+        else:
+            # Pascal 大小写不敏感: 精确拼写未声明时按声明侧拼写引用 (vkb51:
+            # 参数 Tab, 使用点 tab^ — 发射 tab 才是未声明)
+            vlow = v.lower()
+            for scope in reversed(self.var_ptr):
+                hit = next((k2 for k2 in scope if k2.lower() == vlow), None)
+                if hit:
+                    v = hit
+                    ptr = scope[hit]
+                    is_local = True
+                    imported_only = hit in self.imported_names \
+                        and hit not in self.own_mod and hit not in self.own_fn
+                    break
         if imported_only:
             vw0 = v + '_p' if v in self._CPP_KW else v
             for _pfx, _ip, typ in reversed(self.with_stack):
@@ -1538,6 +1567,14 @@ class P:
                     # p^[i] → (*p)[i]: 解引用交给 '[' 分支的 wrap
                     ptr = True
                     deref_seen = True
+                    # ^ARRAY-of-X 指针: cur_class 先解到数组类型, [i] 的元素类型才
+                    # 能从 tsp00_Array<E> 提取 (vsp82 subcode_ptr^ [i] := @..., 元素
+                    # 是 tsp8_subcode_ptr; 不解则 _is_ptr 短路, cast 拿到整个数组指针)
+                    tgt0 = _deref_class(cur_class)
+                    if tgt0 != cur_class and re.match(
+                            r'tsp00_Array\s*<',
+                            _load_sap_members()[8].get(_norm_type(tgt0), '') or ''):
+                        cur_class = tgt0
                     j += 1
                 elif as_prefix and nxt in ('DO', ';', 'END', ','):
                     ptr = True
@@ -1903,6 +1940,15 @@ class P:
             if rec_pairs:
                 _load_sap_members()[7].setdefault(styp, {}).update(dict(rec_pairs))  # 链尾类型可查 (vak262)
             return styp
+        if v == '(':  # 匿名枚举局部 (vkb51 ReqKind : (tab_req, row_req, nil_req)):
+            # 值提升为模块级 enum 常量 (发射期), 变量类型给 int
+            p.pos += 1
+            while p.tk()[1] != ')' and p.tk()[0] != 'eof':
+                if p.tk()[0] == 'id':
+                    _ANON_ENUMS.append(p.tk()[1])
+                p.pos += 1
+            p.accept(')')
+            return 'int'
         if v == '^':
             p.pos += 1
             return p.tk()[1] + ' *'
@@ -2252,11 +2298,16 @@ class P:
         return '%s %s' % (ftyp, fname)
 
     def _fold_ranges(self):
-        """X .. Y → 'X...Y' 单 token (CASE 子界; '..' 仅此用途)."""
+        """X .. Y → 'X...Y' 单 token (CASE 子界; '..' 仅此用途).
+        链上下文不折 (vin05: sel [i].column .. sel [i].fend 的界是 WITH 字段链 —
+        折叠把 hi 界吞进单 token, 链前缀 hg. 在折叠边界丢失 → 未声明)."""
         toks, out, i = self.toks, [], 0
         while i < len(toks):
             if (i + 2 < len(toks) and toks[i][0] in ('id', 'str')
-                    and toks[i + 1][1] == '..' and toks[i + 2][0] in ('id', 'str')):
+                    and toks[i + 1][1] == '..' and toks[i + 2][0] in ('id', 'str')
+                    and (not out or out[-1] != ('sym', '.'))
+                    and (i + 3 >= len(toks)
+                         or toks[i + 3] not in (('sym', '.'), ('sym', '[')))):
                 out.append(('id', toks[i][1] + '...' + toks[i + 2][1]))
                 i += 3
             else:
@@ -2568,6 +2619,10 @@ class P:
                 return None  # 宏名 (串常量) / 枚举值: 不是变量, 不能取地址
             if any(scope.get(a) for scope in self.var_ptr) or _is_ptr(self.type_of(a) or ''):
                 return None  # 已是指针: 隐式转 void* 即可
+            # 同类型左值直传: 'X &' 引用形参收同类型变量裸绑即可 (vsp82 sqlfreadp:
+            # (tsp00_Buf *)(&buf) 是右值, 绑不上 tsp00_Buf&)
+            if '&' in t and _norm_type(self.type_of(a) or '') == tb:
+                return a
             # cast 类型必须是指针: 签名 'tsp00_Buf &' 是引用形式, 取址后要转成 'tsp00_Buf *'
             ct = t if untyped else tb + ' *'
             return '(%s)(&%s)' % (ct, a)
@@ -3052,6 +3107,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     """mfspl .cod (CONST/PROCEDURE sections) → C++ text."""
     global _TYPE_INC_NEED
     _TYPE_INC_NEED = {}  # 按模块: 批处理 worker 是常驻进程, 不能带着上个模块的条目
+    _ANON_ENUMS.clear()  # 同上: 匿名枚举值不能跨模块累积
     p = P(type_sizes)
     p.mod_name = name  # 自身 genhdr 头 (C-EXTRACT) 里的同名 typedef 需豁免 (_type_body)
     if extern_sigs:
@@ -3343,6 +3399,16 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
     for cn, cv in consts.items():
         out.append(f'#define {cn} {cv}' if not cv.startswith('"') else f'#define {cn} {cv}')
     out += typedefs
+    if _ANON_ENUMS:
+        # 匿名枚举局部提升的常量: 已在头文件 enumc/本模块 const 的跳过 (重定义冲突)
+        mem0 = _load_sap_members()
+        vals = []
+        for ev in _ANON_ENUMS:
+            if ev not in vals and ev not in mem0[2] and ev not in consts \
+                    and ev not in p.consts:
+                vals.append(ev)
+        if vals:
+            out.append('enum { %s };' % ', '.join(vals))
     for g in gvars:
         out.append(g + ';')
     global _LAST_FOREIGN_REFS
