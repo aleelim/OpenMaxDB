@@ -1435,7 +1435,19 @@ class P:
             if k2 == 'sym' and v2 == '.':
                 fld = self.toks[j + 1][1]
                 if fld in self._CPP_KW:
-                    fld += '_p'  # 字段名是 C++ 关键字: 声明处已改名
+                    # 字段名撞 C++ 保留字: 声明侧统一改名 _p。例外 = exit/main/abs
+                    # 这类 libc 名 — SAP 头里是合法字段名 (vin05 help_global.exit),
+                    # 字段确在 cur_class 时保持原名; 真关键字 (int/void…) 任何头都
+                    # 不可能作字段名, 注册表命中也是 Pascal 侧记录 (vut12 int 变体),
+                    # 一律改名与声明侧一致
+                    m0 = _load_sap_members()
+                    n0 = _norm_type(cur_class)
+                    registered0 = fld in m0[7].get(n0, {}) or fld in m0[9].get(n0, set())
+                    if fld in ('exit', 'main', 'abs'):
+                        if not registered0:
+                            fld += '_p'
+                    else:
+                        fld += '_p'
                 if fld in _CI_GG:
                     # gg90/gg91 类下 ciN_gg00 就是父对象本身 (SAP C++ 无此成员), 但类的非只读
                     # operator[] 被注释掉了 → 按 tsp00_CN 引用访问 (vak73/vak37/vkb64)
@@ -2511,6 +2523,13 @@ class P:
                     a2 = a[1:].strip() if a.startswith('&') else a
                     tmps.append('%s %s = *(%s *)&(%s);' % (tval, tn, tval, a2))
                 return tn
+            if re.fullmatch(r'[\w\.\(\)\-\s>\[\]]+', a):
+                # 左值类型与引用形参不同 (tsp00_PageNo 实参 → tsp00_Uint4&, vkb39):
+                # 与 _ptr_casts 的同款分支对称 — Pascal 不严格, 引用 cast
+                rt0 = self._chain_tail_type(a)
+                if rt0 and (not _is_ptr(rt0) or _is_ptr(tval0)) \
+                        and _resolve_t(rt0) != _resolve_t(tval0):
+                    return '(%s &)(%s)' % (tval0, a)
             return a
         if re.fullmatch(r'\w+', a) and a in _load_sap_members()[2] \
                 and not re.match(r'(integer|tsp00_Int\d|boolean|tsp00_Bool|char\b|tsp00_C\d)', t) \

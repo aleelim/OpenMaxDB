@@ -225,7 +225,7 @@ def pascal_params_to_c(params_text):
         part = part.strip()
         if not part:
             continue
-        m = re.match(r'^(VAR\s+)?([\w\s,]+?)\s*:\s*(.+)$', part, re.S)
+        m = re.match(r'^(VAR\s+)?([\w\s,]+?)\s*:\s*(.+)$', part, re.S | re.I)
         if m:
             is_var = bool(m.group(1))
             # 一个类型带多个名字 (VAR fn, next_fn : T): 每个名字一条参数。
