@@ -173,6 +173,34 @@ def _load_sap_members():
                 i += 1
             if members:
                 class_map.setdefault(cname, set()).update(members)
+        # 匿名 ARRAY-of-RECORD 头 typedef (P10 形态): 名字进 typedefs → cpp 侧
+        # _type_body 同名豁免 (头侧已修正为前提, 迭代 70); 成员双键注册 (typedef 名
+        # + 结构体全文 — chain 下标经 _MOD_ARRAYS/_elem_class 落到哪个键都要能查到),
+        # 否则 cpp 豁免后字段类型无出处 (vak10 mblock_info.addr 丢 cast, 迭代 71)
+        for m2 in re.finditer(r'typedef\s+struct\s*\{([^{}]*)\}\s*(\w+)\s*\[[^;]*;', txt):
+            aname = m2.group(2)
+            typedefs.add(aname)
+            body2 = m2.group(1).strip()
+            skey = 'struct { %s }' % body2
+            if aname not in typedef_target:
+                typedef_target[aname] = skey
+            mm7, fp7 = {}, set()
+            for seg in body2.split(';'):
+                seg = seg.strip()
+                if not seg:
+                    continue
+                lm = re.search(r'([\w:<>,\s&*]+?)\s*&?\s*(\w+)\s*(\[[^\]]*\])?\s*$', seg)
+                if lm and lm.group(2) and '(' not in seg:
+                    ty = lm.group(1).strip()
+                    if lm.group(3):
+                        ty = ty + ' __DIMS__' + lm.group(3)
+                    mm7[lm.group(2)] = ty
+                    fp7.add(lm.group(2))
+            if mm7:
+                for rk in (aname, skey):
+                    class_map.setdefault(rk, set()).update(mm7)
+                    field_types.setdefault(rk, {}).update(mm7)
+                    fields_pure.setdefault(rk, set()).update(fp7)
         for line in txt.splitlines():
             # 串类型宏 typedef: OLDPASCALSTRING/CSTRING/PASCALSTRING_TYPE_MSP00 (name, size)
             # → typedef_target[name] = C++ 形态 (迭代 4 的 typedef 正则不识别带 '(' 的宏 typedef,
@@ -1937,9 +1965,16 @@ class P:
                             ft2[lm.group(2)] = ty
                             fp2.add(lm.group(2))
                     if members:
-                        mem4[4].setdefault(name, set()).update(members)
-                        mem4[7].setdefault(name, {}).update(ft2)
-                        mem4[9].setdefault(name, set()).update(fp2)
+                        # 双键注册: chain 下标经 _MOD_ARRAYS 取到的 cur_class 是
+                        # 元素结构体全文 (匿名 RECORD 数组), 字段豁免/类型传播按
+                        # 该键查询 — 只注册 typedef 名会让 .pos 类枚举值名字落
+                        # 裸名分支丢点 (vak10 used_blocks[ix].pos, 迭代 71)
+                        for rk in {name} | {_MOD_ARRAYS.get(name, '').strip()}:
+                            if not rk:
+                                continue
+                            mem4[4].setdefault(rk, set()).update(members)
+                            mem4[7].setdefault(rk, {}).update(ft2)
+                            mem4[9].setdefault(rk, set()).update(fp2)
         # 前向引用: Ptr = ^T; T = RECORD ... END; → 先声明 struct T, 记录用具名 struct (vak260)
         rec_re = re.compile(r'^typedef struct \{(.*)\} (\w+);$')
         for i, td in enumerate(typedefs):
@@ -3182,7 +3217,8 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
             elif re.fullmatch(r'-?\s*\$?[0-9A-Fa-f]+|true|false|".*"|'
                               r'\(?-?\s*\$?[0-9A-Fa-f]+\s*[+*/-]\s*\$?[0-9A-Fa-f]+\)?', _cvs):
                 _cty = 'const char * const' if _cvs.startswith('"') else 'const int'
-                _ls.append('%s %s = %s' % (_cty, _cn, _cvs))
+                # 先于其它局部: VAR 段数组界可引用本过程 CONST (vak10 stack, 迭代 71)
+                _ls.insert(0, '%s %s = %s' % (_cty, _cn, _cvs))
             else:
                 consts.setdefault(_cn, _cv)  # 多值非字面量: 退回模块级 (旧惯例)
     for cn, cv in consts.items():

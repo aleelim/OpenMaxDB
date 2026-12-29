@@ -173,6 +173,17 @@ def main():
                 open(p10, 'w', errors='ignore').write(txt)
                 n += 1
                 print('  P10 %s: 注释版替换为正确 typedef' % p10)
+    # P11 hak10.h (src + cc_shadow): a10IncopyTableInit 原型把 VAR 参数 tableid
+    # 标了 const — 与 Pascal 源 (VAR, 非输入型) 和 VDN 定义签名冲突, C++ 下
+    # conflicting declaration (迭代 71). 定义侧为准, 去掉 const.
+    _p11_old = '    const tgg00_Surrogate  VAR_ARRAY_REF  tableid,\n' \
+               '    integer                              colCount);'
+    _p11_new = '    tgg00_Surrogate  VAR_ARRAY_REF  tableid,   /* OpenMaxDB P11: VAR 参非 const */\n' \
+               '    integer                              colCount);'
+    for p11 in (os.path.join(SRC, 'ak', 'hak10.h'), os.path.join(SHADOW, 'ak', 'hak10.h')):
+        if patch_line(p11, _p11_old, _p11_new):
+            n += 1
+            print('  P11 %s: 去 a10IncopyTableInit tableid const' % p11)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':
