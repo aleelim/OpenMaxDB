@@ -122,6 +122,14 @@ _HDR_PROTOS = None
 SAPPROTO = os.environ.get('VDN_SAPPROTO', '0') == '1'   # 调用点以 SAP 头原型为准
 SAPINJECT = os.environ.get('VDN_SAPINJECT', '0') == '1'  # 自动补 include 声明该过程的 SAP 头
 
+# VDN C++ TU 需要、desc inc= (Pascal 语义) 不提供的前置头 (同款模式见 descinc.
+# TU_PREPEND_INCLUDES)。vkb7x 包络族: 经 hak01→vak001 用 tsp1_* 类型, C++ 定义在
+# vsp001.h (含 tak_param_spec_ptr ← tsp1_param_spec_list, 迭代 76)
+VDN_PREPEND_INCLUDES = {
+    'vkb73': ['vsp001.h'], 'vkb74': ['vsp001.h'],
+    'vkb720': ['vsp001.h'], 'vkb721': ['vsp001.h'],
+}
+
 def _types_known(tl):
     """原型里的类型是否都在 VDN 类型体系内 (可安全注入 VDN TU)。"""
     mem = vdnpas._load_sap_members()
@@ -423,6 +431,7 @@ def gen_c(name, base_includes=(), kernel=False):
             incs, _defs = descinc.tu_inc_def(mod + '.cpp')
         except Exception:
             incs = []
+        incs = VDN_PREPEND_INCLUDES.get(mod, []) + incs
         if not incs:
             # desc 无条目 → 模块所在目录 .com 的全局 inc 行
             try:

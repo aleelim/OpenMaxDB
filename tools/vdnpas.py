@@ -153,11 +153,11 @@ def _load_sap_members():
                         if mtype.startswith('const '):
                             mtype = mtype[6:].strip()
                         field_types.setdefault(cname, {})[mname] = mtype
-                        if lm.group(2):  # 单行定义 (含 return 体) = accessor
-                            fields_pure.setdefault(cname, set())
-                            accessor_mem.setdefault(cname, set()).add(mname)
-                        else:
-                            fields_pure.setdefault(cname, set()).add(mname)
+                        # `name ()` / `name () const` 结尾的行都是 accessor (体在行内或
+                        # 下一行) — 不可能是纯数据字段; fields_pure 曾把多行体 accessor
+                        # 误归纯字段, is_acc 排除后丢 () (vpr10 descnew)
+                        fields_pure.setdefault(cname, set())
+                        accessor_mem.setdefault(cname, set()).add(mname)
                     else:
                         lm = re.search(r'(\w+)\s*;\s*$', seg)
                         if lm and '(' not in seg.split(lm.group(1))[-1]:
@@ -327,7 +327,9 @@ def _norm_type(t):
     t = (t or '').strip()
     while t.startswith('const '):
         t = t[6:].strip()
-    return t
+    # 尾部 const 同样是限定符: const 重载 accessor 的返回类型带 `const` 结尾
+    # (vpr10 tpr_sqlld * const → _deref_class 失败, 链类型全盲)
+    return re.sub(r'\s+const$', '', t)
 
 def _balanced_outer(s):
     """s 以 '(' 开头且该括号包住整个表达式 (中途不闭合到 0)。"""
@@ -1651,10 +1653,21 @@ class P:
                 out.append('[' + ']['.join(idxs) + ']')
                 j = self.pos
                 if _is_ptr(cur_class):
-                    # 元素本身是指针 (tak00_colinfo_ptr 族): 保留指针身份
-                    ptr = True
-                    self.last_chain_ptrtype = cur_class
-                    continue
+                    # 指针→数组 typedef (tpr_sqlspldptr → tpr_sqlspldarr*): [i] 的
+                    # 元素是数组元素类 — cur_class 先解到数组名, 落下方元素提取
+                    # (vpr10 ldsp [i].descnew 曾停在指针名上, accessor 丢 ())
+                    # 普通类指针 (tak00_colinfo_ptr → columninfo*): 元素保留指针身份
+                    tgt1 = _norm_type(_load_sap_members()[8].get(_norm_type(cur_class), '') or '')
+                    m1 = re.match(r'([\w:]+)\s*\*$', tgt1)
+                    if m1:
+                        arr1 = _load_sap_members()[8].get(m1.group(1), '') or ''
+                        if re.match(r'tsp00_Array\s*<', _norm_type(arr1)):
+                            cur_class = m1.group(1)
+                    if _is_ptr(cur_class):
+                        # 元素本身是指针 (tak00_colinfo_ptr 族): 保留指针身份
+                        ptr = True
+                        self.last_chain_ptrtype = cur_class
+                        continue
                 arr_t = _load_sap_members()[8].get(_norm_type(cur_class), '')
                 m_arr = re.match(r'tsp00_Array<\s*([\w:]+)', arr_t) if arr_t else None
                 if m_arr or _norm_type(cur_class) in _MOD_ARRAYS:
@@ -1998,6 +2011,12 @@ class P:
             if '...' in e0:  # 子界已被 _fold_ranges 折成 'lo...hi' (vak51 kw_set)
                 return 'tsp00_SmallSet<int, %s>' % e0.split('...', 1)[1].strip()
             e0 = _c_type_name(e0)
+            # SET OF <Enum 包装> → 元素取裸 _Enum, max 取包装模板的 maxVal (SAP 惯例:
+            # tsp00_SmallSet<tak_changetype_Enum, ...>, vak642 number_set/vak544 filter_set)
+            tgt = _load_sap_members()[8].get(e0, '')
+            m = re.match(r'tsp00_Enum<\s*([\w:]+)\s*,\s*([\w:]+)', tgt or '')
+            if m:
+                return 'tsp00_SmallSet<%s, %s>' % (m.group(1), m.group(2))
             if e0.lower() == 'char':
                 # SAP ptoc00: SET OF char → SET_TYPE_MSP00(unsigned char,255,33)
                 return 'tsp00_Set<unsigned char, 255, 33>'
@@ -2233,6 +2252,10 @@ class P:
             if '...' in e0:  # 子界已被 _fold_ranges 折成 'lo...hi'
                 return 'typedef tsp00_SmallSet<int, %s> %s' % (e0.split('...', 1)[1].strip(), name)
             e0 = _c_type_name(e0)
+            tgt = _load_sap_members()[8].get(e0, '')
+            m = re.match(r'tsp00_Enum<\s*([\w:]+)\s*,\s*([\w:]+)', tgt or '')
+            if m:
+                return 'typedef tsp00_SmallSet<%s, %s> %s' % (m.group(1), m.group(2), name)
             if e0.lower() == 'char':
                 # SAP ptoc00: SET OF char → SET_TYPE_MSP00(unsigned char,255,33)
                 return 'typedef tsp00_Set<unsigned char, 255, 33> %s' % name
@@ -2579,6 +2602,16 @@ class P:
             fill2 = self._set_lit_stmt('_sp0', L2, clear=True)
             return ('__extension__ ({ %s _sp0; _sp0 = (%s); %s; _sp0 })'
                     % (ts0, X2, fill2))
+        m_sm = re.fullmatch(r'(.+?)\s*-\s*(\[[^\[\]]*\])\s*', a)
+        if m_sm and _is_set_type(_strip_qual(t)):
+            # 集合差实参 S - [lits] (vkb720 fileHandling_gg00 - [hsCollisionTest]):
+            # 表达式位置无 operator- → 临时集 delSet (与上方 + 分支同构)
+            ts0 = _strip_qual(t)
+            X3, L3 = m_sm.group(1).strip(), m_sm.group(2)
+            body3 = ''.join('.delSet(%s)' % e.strip()
+                            for e in L3[1:-1].split(',') if e.strip())
+            return ('__extension__ ({ %s _sp0; _sp0 = (%s); _sp0%s; _sp0 })'
+                    % (ts0, X3, body3))
         if '&' in t:
             tval0 = t.replace('&', '').strip()
             if a.startswith('* '):
@@ -2729,6 +2762,19 @@ class P:
                 continue
             mstr0 = self._macro_str(a) if re.fullmatch(r'\w+', a) else None
             a_m = mstr0 if mstr0 is not None else a
+            tval = t.replace('&', '').strip()
+            m_sm = re.fullmatch(r'(.+?)\s*-\s*(\[[^\[\]]*\])\s*', a)
+            if m_sm and '&' in t and _is_set_type(tval0):
+                # 集合差实参 S - [lits] (vkb720 fileHandling_gg00 - [hsCollisionTest]):
+                # Set 无 operator-, '()' in a 兜底分支会带着未翻译的 `- [x]` 包装
+                # → 临时集 delSet (与下方 + 分支同构); 必须先于 '()' 兜底
+                tn = '_refp%d' % len(tmps)
+                X3, L3 = m_sm.group(1).strip(), m_sm.group(2)
+                dels3 = ''.join('.delElement(%s)' % e.strip()
+                                for e in L3[1:-1].split(',') if e.strip())
+                tmps.append('%s %s; %s = (%s); %s%s;' % (tval0, tn, tn, X3, tn, dels3))
+                out.append(tn)
+                continue
             if '&' in t and (a_m.startswith('&') or a_m.startswith('"')
                              or a_m.startswith('(')
                              or '()' in a_m
@@ -2755,6 +2801,18 @@ class P:
                 out.append(tn)
                 continue
             tval = t.replace('&', '').strip()
+            m_sm = re.fullmatch(r'(.+?)\s*-\s*(\[[^\[\]]*\])\s*', a)
+            if m_sm and '&' in t and _is_set_type(tval0):
+                # 集合差实参 S - [lits] (vkb720 fileHandling_gg00 - [hsCollisionTest]):
+                # Set 无 operator-, '()' in a 兜底分支会带着未翻译的 `- [x]` 包装
+                # → 临时集 delSet (与下方 + 分支同构)
+                tn = '_refp%d' % len(tmps)
+                X3, L3 = m_sm.group(1).strip(), m_sm.group(2)
+                dels3 = ''.join('.delElement(%s)' % e.strip()
+                                for e in L3[1:-1].split(',') if e.strip())
+                tmps.append('%s %s; %s = (%s); %s%s;' % (tval0, tn, tn, X3, tn, dels3))
+                out.append(tn)
+                continue
             m_su = re.fullmatch(r'(.+?)\s*\+\s*(\[[^\[\]]*\])\s*', a) \
                 or re.fullmatch(r'\s*(\[[^\[\]]*\])\s*\+\s*(.+)', a)
             if m_su and '&' in t and _is_set_type(tval0):
