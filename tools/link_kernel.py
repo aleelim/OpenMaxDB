@@ -269,7 +269,7 @@ def main():
                 tried += 1
                 if o:
                     added += 1
-                if tried >= 12:
+                if tried >= 120:
                     break
         if not added:
             break

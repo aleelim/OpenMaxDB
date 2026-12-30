@@ -1,3 +1,5 @@
+#ifndef OPENMAXDB_GUARD_SAPDB_RUNTIME_RTE_ACTIVEDATABASE_HPP
+#define OPENMAXDB_GUARD_SAPDB_RUNTIME_RTE_ACTIVEDATABASE_HPP
 /*!---------------------------------------------------------------------
   @file           RTE_ActiveDatabase.hpp
   @author         JoergM, RobinW
@@ -204,3 +206,5 @@ private:
 /*===========================================================================*
  *  END OF CODE                                                              *
  *===========================================================================*/
+
+#endif /* OPENMAXDB_GUARD_SAPDB_RUNTIME_RTE_ACTIVEDATABASE_HPP */

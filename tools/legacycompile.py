@@ -198,7 +198,7 @@ for f in sorted(os.listdir(DESC)):
             WILD.append((bare, INC_MAP[bare], DEF_MAP[bare]))
 
 def resolve_inc(name):
-    if not name.endswith(('.h', '.hpp')):
+    if not name.endswith(('.h', '.hpp', '.cpp', '.c')):
         name += '.h'
     p = findex.get(name) or findex.get(os.path.basename(name))
     if p is None and '/' in name:
@@ -223,8 +223,10 @@ if os.environ.get('LEGACY_DEBUG'):
 TU_DEFS = {
     'OMS_DbpError': ['-DOMS_IMPLEMENTATION'],
     'LVC_LoadLibrary': ['-DOMS_IMPLEMENTATION'],
+    'vcn90': ['-D_VSP009C_'],
 }
 TU_PREPEND = {
+    'vcn90': ['gsp09.h'],
     'vkb521': ['gak00.h', 'vsp001.h'], 'vkb522': ['gak00.h', 'vsp001.h'],
     'vkb391': ['SAPDB/Logging/Log_Types.hpp'],
     'vkb560': ['SAPDB/Logging/Log_Types.hpp', 'SAPDB/Logging/Log_Transaction.hpp'],

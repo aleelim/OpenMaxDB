@@ -1,3 +1,5 @@
+#ifndef OPENMAXDB_GUARD_SAPDB_RUNTIME_RTE_DBREGISTER_HPP
+#define OPENMAXDB_GUARD_SAPDB_RUNTIME_RTE_DBREGISTER_HPP
 /*!---------------------------------------------------------------------
   @file           RTE_DBRegister.hpp
   @author         JoergM, RobinW
@@ -182,3 +184,5 @@ void RTE_FillErrListFromXError(SAPDBErr_MessageList &errList,tsp9_rte_xerror* xe
 /*===========================================================================*
  *  END OF CODE                                                              *
  *===========================================================================*/
+
+#endif /* OPENMAXDB_GUARD_SAPDB_RUNTIME_RTE_DBREGISTER_HPP */
