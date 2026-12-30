@@ -23,9 +23,7 @@ def build_archives(spec, have_obj, extras):
     os.makedirs(ARCH, exist_ok=True)
     archives, direct = [], []
     for g in spec['group_order']:
-        if g == 'liveCache':
-            print('cut group excluded: liveCache')
-            continue
+        # liveCache 组在规格内且 TU 现已可编译 (迭代 79 shim), 不再排除
         objs = []
         for t in spec['groups'].get(g, []):
             o = have_obj.get(t)
@@ -80,7 +78,8 @@ def chase_candidates(symbol):
                         '--include=*.c'], capture_output=True, text=True, errors='ignore')
 # dbmsrv/kernel-startup modules never belong in a client target; pa/ is the
 # precompiler/ODBC layer (DWORD/WINDOWS types) — same for the others
-    CUT = ('/Oms/', '/LVCSimulator/', '/CppSQL/', '/liveCache/', '/pc/', '/pr/',
+    # liveCache/Oms 组在 kernel.shm 规格内 (22 模块) — 不再排除 (迭代 79)
+    CUT = ('/LVCSimulator/', '/pc/', '/pr/',
            '/wd/', '/Studio/', '/WebDAV/', '/Scripting/', '/DBanalyzer/',
            '/ContentStorage/', '/ls/', '/pa/', 'NTService', 'NTAWE', '/bw/',
            'livecachetypes.h', 'ilivecachesink')
@@ -270,12 +269,12 @@ def main():
                 tried += 1
                 if o:
                     added += 1
-                if tried >= 4:
+                if tried >= 12:
                     break
         if not added:
             break
         direct, archives = build_archives(spec, have_obj, extras)
-        r, undef = link(direct, archives, spec['syslibs'])
+        r, undef = link(direct + extras, archives, spec['syslibs'])
         print('link round %d: rc=%d undefined=%d (compiled %d new)' %
               (round_i, r.returncode, len(undef), added))
     print('FINAL: rc=%d undefined=%d' % (r.returncode, len(undef)))

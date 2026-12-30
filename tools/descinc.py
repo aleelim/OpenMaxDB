@@ -247,7 +247,31 @@ COMP_CACHE = json.load(open(COMP_CACHE_FILE)) if os.path.isfile(COMP_CACHE_FILE)
 
 # desc include context that cn.com's wildcard lines don't provide (verified
 # empirically per TU; gsp09.h defines _VSP009C_ overloads + tsp9_rte_xerror)
+TU_DEFS_MAP = {
+    'SAPDB/Oms/OMS_DbpError.cpp': ['-DOMS_IMPLEMENTATION'],
+    'SAPDB/liveCache/LVC_LoadLibrary.cpp': ['-DOMS_IMPLEMENTATION'],
+}
 TU_PREPEND_INCLUDES = {
+    'kb/vkb521.cpp': ['gak00.h', 'vsp001.h'],
+    'kb/vkb522.cpp': ['gak00.h', 'vsp001.h'],
+    'kb/vkb391.cpp': ['SAPDB/Logging/Log_Types.hpp'],
+    'kb/vkb560.cpp': ['SAPDB/Logging/Log_Types.hpp', 'SAPDB/Logging/Log_Transaction.hpp'],
+    'bd/vbd401.cpp': ['gbd300.h', 'gbd600.h'],
+    'bd/vbd495.cpp': ['gbd500.h', 'hbd400.h'],
+    'bd/vbd930.cpp': ['gbd900.h', 'gbd920.h'],
+    'gg/vgg999.cpp': ['SAPDB/Logging/Log_Types.hpp', 'gak00.h', 'vsp001.h'],
+    'bd/vbd04.cpp': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'eo/veo38.cpp': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'SAPDB/SystemViews/SysView_OMSLocks.cpp': ['gak00.h', 'ggg04.h', 'hak01.h', 'gbd00.h', 'vsp001.h'],
+    'SAPDB/SystemViews/SysView_SysViewBase.cpp': ['gak00.h', 'ggg04.h', 'hak01.h', 'gbd00.h', 'vsp001.h'],
+    'SAPDB/SystemViews/SysView_PascalTableObj.cpp': ['gak00.h', 'ggg04.h', 'hak01.h', 'gbd00.h', 'vsp001.h'],
+    'SAPDB/SystemViews/SysView_MemoryHolders.cpp': ['gak00.h', 'ggg04.h', 'hak01.h', 'gbd00.h', 'vsp001.h'],
+    'SAPDB/liveCache/LVC_Dispatcher.cpp': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'SAPDB/liveCache/LVC_InProcDispatcher.cpp': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'SAPDB/liveCache/LVC_LoadLibrary.cpp': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'SAPDB/liveCache/LVC_DispatcherParams.cpp': ['gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'SAPDB/liveCache/LVC_KernelInterfaceInstance.cpp': ['gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'SAPDB/liveCache/MemoryManagement/LVCMem_Allocator.cpp': ['new.h', 'gak00.h', 'ggg04.h', 'hak01.h'],
     'cn/vcn10.cpp': ['gsp09.h'],
     'cn/vcn10-cli.cpp': ['gsp09.h'],
     'cn/vcn31.cpp': ['ggg00.h', 'gkb00.h'],
@@ -256,7 +280,6 @@ TU_PREPEND_INCLUDES = {
     'cn/vcn80.cpp': ['gsp09.h'],
     'cn/vcn90.cpp': ['gsp09.h'],
     'eo/veo950.c': ['heo95.h'],
-    'gg/vgg999.cpp': ['SAPDB/Logging/Log_Types.hpp'],
     'SAPDB/DBM/Srv/Backup/Label/DBMSrvBLabel_Label.cpp': ['ggg00.h', 'gkb00.h'],
 }
 
@@ -274,6 +297,9 @@ def resolve_inc(name):
         m = os.path.join(CC_DIR, os.path.relpath(p, SRC))
         if os.path.isfile(m):
             return m
+    sh = os.path.join('/tmp/opencode/shims', os.path.basename(name))
+    if os.path.isfile(sh):
+        return sh  # IDL shim (livecachetypes/ilivecachesink/ilivecachespec, 迭代 79)
     return p
 
 def compile_tu(relpath, extra_defines=None, kernel_profile=True):
@@ -298,7 +324,13 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
     os.makedirs(OBJ_NEW, exist_ok=True)
     obj = os.path.join(OBJ_NEW, objname + '.o')
 
-    prepend = TU_PREPEND_INCLUDES.get(relpath, PREPEND_CACHE.get(relpath, []))
+    # PASCAL_BASE 基座先行 (tak00_PrivilegeSet 等 typedef 依赖 gsp00_2 宏, 迭代 79)
+    pre = TU_PREPEND_INCLUDES.get(relpath)
+    if pre is not None:
+        prepend = PASCAL_BASE + pre
+    else:
+        prepend = PREPEND_CACHE.get(relpath, [])
+    comp0_base += TU_DEFS_MAP.get(relpath, [])
 
     def _includes(prepend):
         extra = []

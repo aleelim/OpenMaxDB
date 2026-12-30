@@ -97,7 +97,7 @@ for root, dirs, files in os.walk(SRC):
 mir_dirs = []
 for root, dirs, files in os.walk(CC_DIR):
     mir_dirs.append(root)
-incdirs = ['-I' + CC_DIR, '-I' + SHADOW] + ['-I' + d for d in sorted(mir_dirs)] + \
+incdirs = ['-I' + CC_DIR, '-I' + SHADOW, '-I/tmp/opencode/shims'] + ['-I' + d for d in sorted(mir_dirs)] + \
     ['-I' + SRC, '-I' + os.path.join(SRC, 'SAPDB')]
 for sub in sorted(os.listdir(os.path.join(SRC, 'SAPDB'))):
     p = os.path.join(SRC, 'SAPDB', sub)
@@ -209,6 +209,9 @@ def resolve_inc(name):
         m = os.path.join(CC_DIR, rel)
         if os.path.lexists(m):
             return m
+    sh = os.path.join('/tmp/opencode/shims', os.path.basename(name))
+    if os.path.isfile(sh):
+        return sh  # IDL shim (livecachetypes/ilivecachesink/ilivecachespec, 迭代 79)
     return p
 
 os.makedirs(OBJ, exist_ok=True)
@@ -217,13 +220,30 @@ if os.environ.get('LEGACY_DEBUG'):
     for m in os.environ['LEGACY_DEBUG'].split(','):
         print('DEBUG', m, 'INC:', INC_MAP.get(m), 'DEF:', DEF_MAP.get(m), 'disabled:', m in DISABLED)
     sys.exit(0)
+TU_DEFS = {
+    'OMS_DbpError': ['-DOMS_IMPLEMENTATION'],
+    'LVC_LoadLibrary': ['-DOMS_IMPLEMENTATION'],
+}
 TU_PREPEND = {
     'vkb521': ['gak00.h', 'vsp001.h'], 'vkb522': ['gak00.h', 'vsp001.h'],
     'vkb391': ['SAPDB/Logging/Log_Types.hpp'],
-    'vkb560': ['SAPDB/Logging/Log_Types.hpp'],
+    'vkb560': ['SAPDB/Logging/Log_Types.hpp', 'SAPDB/Logging/Log_Transaction.hpp'],
     'vbd401': ['gbd300.h', 'gbd600.h'],
     'vbd495': ['gbd500.h', 'hbd400.h'],
     'vbd930': ['gbd900.h', 'gbd920.h'],
+    'LVCMem_Allocator': ['new.h', 'gak00.h', 'ggg04.h', 'hak01.h'],
+    'LVCMem_Allocator': ['new.h', 'gak00.h', 'ggg04.h', 'hak01.h'],
+    'vgg999': ['SAPDB/Logging/Log_Types.hpp', 'gak00.h', 'vsp001.h'],
+    'vbd04': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'veo38': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'SysView_OMSLocks': ['gak00.h', 'ggg04.h', 'hak01.h', 'gbd00.h', 'vsp001.h'],
+    'SysView_SysViewBase': ['gak00.h', 'ggg04.h', 'hak01.h', 'gbd00.h', 'vsp001.h'],
+    'SysView_PascalTableObj': ['gak00.h', 'ggg04.h', 'hak01.h', 'gbd00.h', 'vsp001.h'],
+    'LVC_Dispatcher': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'LVC_InProcDispatcher': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'LVC_LoadLibrary': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'LVC_DispatcherParams': ['gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
+    'LVC_KernelInterfaceInstance': ['gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
 }
 
 def run_compile():
@@ -259,12 +279,14 @@ def run_compile():
                 if fnmatch.fnmatch(mod, pat):
                     inc_list, def_list = il, dl
                     break
-        for d in (def_list or []):
+        for d in (def_list or []) + TU_DEFS.get(mod, []):
             comp.append(d)
         extra = []
         # 前置头 (desc inc= 缺失的类型上下文, 同 VDN 线 VDN_PREPEND_INCLUDES 模式):
-        # 必须 -include 在其它头之前 (vak001.h 用 tak00_PrivilegeSet 等, gak00 要先行)
-        for h in TU_PREPEND.get(mod, []):
+        # PASCAL_BASE 基座先行 (tak00_PrivilegeSet 等 typedef 依赖 gsp00_2 宏),
+        # 再 TU 专属头, 最后 desc inc= 清单
+        import descinc as _dc
+        for h in _dc.PASCAL_BASE + TU_PREPEND.get(mod, []):
             p = resolve_inc(h)
             if p:
                 extra += ['-include', p]
