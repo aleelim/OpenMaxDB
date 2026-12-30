@@ -123,6 +123,18 @@ def _load_sap_members():
                         fields_pure.setdefault(cname, set()).add(args[0])
                         lbuf = []
                         continue
+                    sm2 = re.match(r'^((?:OLD)?(?:PASCAL|C)STRING)_VAR_MSP00\s*\(\s*(\w+)\s*,\s*(\w+)\s*\)', s2)
+                    if sm2:
+                        # 串类字段宏 (vpr00 sqlext): 类型进 field_types, rawAssign 判定有据
+                        _kind2, _nm2, _sz2 = sm2.groups()
+                        _cpp2 = {'OLDPASCALSTRING': 'tsp00_OldPascalString<%s>',
+                                 'PASCALSTRING': 'tsp00_PascalString<%s>',
+                                 'CSTRING': 'tsp00_CString<%s>'}[_kind2] % _sz2
+                        members.add(_nm2)
+                        field_types.setdefault(cname, {})[_nm2] = _cpp2
+                        fields_pure.setdefault(cname, set()).add(_nm2)
+                        lbuf = []
+                        continue
                     sm = re.match(r'^(SET|SMALLSET)_VAR_MSP00\s*\(\s*(\w+)\s*,\s*(\w+)\s*,'
                                   r'\s*(\w+)(?:\s*,\s*(\w+))?\s*\)', s2)
                     if sm:
@@ -220,7 +232,7 @@ def _load_sap_members():
                 m = enum_re.match(line)
                 if m:
                     enumc.add(m.group(1))
-            m = re.match(r'^\s*#define\s+(\w+)\s+(".*")\s*$', line)
+            m = re.match(r'^\s*#define\s+(\w+)\s+(".*")\s*(?:/\*.*?\*/)?\s*$', line)
             if m:
                 defines_str[m.group(1)] = m.group(2)
                 _DEFINE_SRC[m.group(1)] = _tsrc
@@ -1075,12 +1087,13 @@ class P:
                 if j2 >= 1 and parts[j2 - 1] == '(' and parts[j2 + 1] == ')':
                     parts[j2 - 1:j2 + 2] = ['(' + parts[j2] + ')']
                     continue
-                if parts[j2] == '(' and j2 + 3 <= len(parts) - 1 \
-                        and parts[j2 + 3] == ')' \
+                if parts[j2] == '(' and j2 + 2 < len(parts) \
+                        and parts[j2 + 2] == ')' \
                         and parts[j2 + 1].lstrip().startswith(('*', '&')):
                     # (* X) / (& X) 单操作数组 → 整体成 part (取地址/解引用的形状
                     # 才能被比较守卫与类型解析看见, vak06)
-                    parts[j2:j2 + 4] = ['(' + parts[j2 + 1] + ')']
+                    parts[j2:j2 + 3] = ['(' + parts[j2 + 1] + ')']
+                    j2 = max(0, j2 - 1)  # 新 part 与前驱 '& ' 的组合可能成立 (&(* x))
                     continue
                 if parts[j2] == '&' and j2 + 1 < len(parts) \
                         and re.fullmatch(r'\([^()]*\)', parts[j2 + 1]):
@@ -2678,6 +2691,7 @@ class P:
         a = av.strip()
         if not t or not a:
             return a
+
         if '(*' in t and re.fullmatch(r'\w+', a):
             return a  # 函数指针形参收函数名: 名字到指针隐式衰减, cast 反而坏形
         b0 = self._buf_arg(a, t)  # 先于 cast: 无类型缓冲区参数要的是地址
@@ -3310,7 +3324,7 @@ class P:
             return m.group(1)
         return None
 
-def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None, exported=None, extern_vars=None, proc_rets=None):
+def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None, exported=None, extern_vars=None, proc_rets=None, sap_param_types=None):
     """mfspl .cod (CONST/PROCEDURE sections) → C++ text."""
     global _TYPE_INC_NEED
     _TYPE_INC_NEED = {}  # 按模块: 批处理 worker 是常驻进程, 不能带着上个模块的条目
@@ -3322,6 +3336,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
         p.proc_sigs.update(extern_sigs)
     p.imported_names = set(extern_vars or ())
     p.proc_rets = dict(proc_rets or {})  # 过程返回类型 (call^.fld 的 accessor 判定, vkb71)
+    p.sap_param_types = sap_param_types or {}  # 定义跟随 SAP 原型的形参 C 类型 (迭代 79)
     # 本模块声明的变量名: 模块变量 (全模块) 与 参数/局部 (仅当前函数) 分开记——
     # 别的过程里声明过同名参数, 不能让这个过程里的同名导入全局被当成本地变量
     p.own_mod = set()
@@ -3446,7 +3461,10 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                             typ = p.read_type(p)
                             for cn in cur_names:
                                 cn_r = p._rename(cn)
-                                ptyp0 = _c_param_type(typ, cur_var)
+                                typ2 = (p.sap_param_types.get(fname, {}) or {}).get(cn) or typ
+                                if typ2 is not typ:
+                                    typ2 = re.sub(r'&', '', typ2).strip()  # & 不入类型登记 (set/串判定)
+                                ptyp0 = _c_param_type(typ2, cur_var)
                                 ptyp = ptyp0
                                 if ptyp.endswith(' &'):
                                     ptyp = ptyp[:-2]  # 引用标记由下方统一加 &
@@ -3458,7 +3476,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                 else:
                                     params.append(p._decl(ptyp0, cn_r))
                                 func_scope.add(cn_r)
-                                p.var_types[0][cn_r] = typ
+                                p.var_types[0][cn_r] = typ2
                                 p.own_fn.update((cn_r, cn))
                                 if ptyp0.endswith('_Param'):
                                     p.enum_val_params.add(cn_r)

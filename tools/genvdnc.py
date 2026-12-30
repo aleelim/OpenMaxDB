@@ -139,6 +139,12 @@ def _def_sigs():
     _DEF_SIGS = out
     return out
 _HDR_PROTOS = None
+_HDR_PROTO_PARAMS = {}
+
+def _hdr_proto_params():
+    """SAP 头原型参数 (typ, name) 对 — 定义跟随 SAP 原型用 (迭代 79)."""
+    _hdr_protos()
+    return _HDR_PROTO_PARAMS
 
 # 实验性机制, 默认关闭 (迭代 62 在 37 个模块上回归, 二分确认全部出自这里)。
 # 方向是对的: .use 的 Pascal 签名与 SAP 实际 C 原型会不一致 (s30eq: VAR a,b : tsp00_C3
@@ -197,7 +203,7 @@ def _hdr_protos():
                 j += 1
             if depth or ';' not in txt[j:j + 4]:
                 continue  # 不是原型 (函数体等)
-            tl = []
+            tl, pairs = [], []
             for seg in txt[i:j - 1].split(','):  # C 原型用逗号分隔参数
                 toks = seg.split()
                 if not toks:
@@ -210,8 +216,10 @@ def _hdr_protos():
                 if 'VAR_VALUE_REF' in toks or 'VAR_ARRAY_REF' in toks:
                     typ += ' &'
                 tl.append(typ)
+                pairs.append((typ, toks[-1].lstrip('&')))
             if tl:
                 here.append((name, tl))
+                _HDR_PROTO_PARAMS.setdefault(name, pairs)
         # 注入是按文件进行的: 文件里只要有一个原型用到 VDN 体系外的类型
         # (hkb560.h 的 Log_IOSequenceNo), 整个头就不能注入 → 其原型一概不收录
         if all(_types_known(tl) for _n, tl in here):
@@ -436,6 +444,8 @@ TRACE_ON = {'vak725'}
 # — vpc14 族按 PREPSTMT-ON 编译 (PREPSTMT-OFF 变体引用了只在该变体声明的变量,
 # Pascal 侧不可能这样编译, 迭代 78)
 CC_VARS_EXTRA = {'vpc14': {'PREPSTMT': 'YES'}}
+# 定义跟随 SAP 原型的确认清单 (体已逐模块验证编译干净):
+CONFIRMED_SWAP_PROCS = {'kb51IsObjTransUsed', 'k71inv_col_select', 'k71join_comparison'}
 
 _PTOC_H = '/work/maxdb/maxdb-buildtools/sys/src/base/ptoc/include/ptoc.h'
 _PTOC_MACRO_RETS = None
@@ -533,10 +543,27 @@ def gen_c(name, base_includes=(), kernel=False):
         merged_vars.update(ext_vars.get(mod, {}))
         _rets = dict(_ptoc_macro_rets())
         _rets.update({k: v[1] for k, v in _def_sigs().items() if v[1] != 'void'})
+        def _norm_sig_t(t):
+            return re.sub(r'\s+', '', t.replace('&', ''))
+        # 定义跟随 SAP 原型仅对确认清单开放: swap 改变形参 C 类型, 体内语义
+        # (set/串/字节访问判定) 按 Pascal 类型翻译 — 盲目 swap 会让 41 个模块
+        # 体内类型失配 (迭代 79 全量回守)。清单内 = 体已逐模块验证。
+        _spt = {}
+        for _sn, _pairs in _hdr_proto_params().items():
+            if _sn not in CONFIRMED_SWAP_PROCS:
+                continue
+            _sig0 = merged_sigs.get(_sn)
+            if _sig0 is None or len(_sig0) != len(_pairs):
+                continue  # 无可比签名 (非本模块导入) → 不动
+            if all(_norm_sig_t(t5) == _norm_sig_t(s5)
+                   for (t5, _n5), s5 in zip(_pairs, _sig0)):
+                continue  # 签名已一致: 无冲突
+            _spt[_sn] = list(_pairs)
         cpp = vdnpas.translate_module(concat, mod, extern_sigs=merged_sigs,
                                       exported=exported,
                                       extern_vars=merged_vars,
-                                      proc_rets=_rets)
+                                      proc_rets=_rets,
+                                      sap_param_types={k: dict(v) for k, v in _spt.items()} if _spt else {})
         # desc inc= 列表 → 类型头 include 注入 (tak/ggg 等类型来源)
         try:
             import descinc
@@ -628,6 +655,46 @@ def gen_c(name, base_includes=(), kernel=False):
                 seen_fc.add(nm4)
             keep.append(l)
         cpp = '\n'.join(keep)
+
+        # 导出过程定义跟随 SAP 头原型 (迭代 79: vkb71 k71inv_col_select 族 —
+        # ptocProto 对个别参数重定型 tsp00_KeyAddr→tsp00_KeyPtr / boolean→pasbool,
+        # 定义不改则 conflicting declaration 永不闭合; 参数名 ptocProto 保持不变,
+        # 函数体不受影响)。仅当声明头在本 TU 的 include 集里 (冲突真实存在)。
+        _hparams = _hdr_proto_params()
+        lines3 = cpp.split('\n')
+        for li, l3 in enumerate(lines3):
+            m5 = re.match(r'extern "C" [\w:<>\s]+?\s(\w+)\s*\(', l3)
+            if not m5 or m5.group(1) not in _spt:
+                continue
+            nm5 = m5.group(1)
+            if not any(_hdr_declares(h, nm5) for h in have_inc):
+                continue
+            # 参数表: 从行内首个 '(' 到 ' {' / ');' 前的配对 ')' (括号感知)
+            p0 = l3.index('(')
+            depth, p1 = 0, p0
+            for ch5 in l3[p0:]:
+                depth += ch5 == '('
+                depth -= ch5 == ')'
+                if depth == 0:
+                    break
+                p1 += 1
+            new_params = ', '.join('%s %s' % (t5, n5) for t5, n5 in _spt[nm5])
+            lines3[li] = l3[:p0 + 1] + new_params + l3[p1:]
+            # 形参变 void * 的: 体内 `* pn` 解引用失效 → 裸指针直传 (被调方 SAP
+            # 原型同为指针; kb71comparison(sel, op, workbuf, * buf1, ...) 族)
+            void_ps = [n5 for t5, n5 in _spt[nm5]
+                       if re.search(r'void\s+\*', t5)]
+            if void_ps:
+                for lj in range(li + 1, len(lines3)):
+                    l7 = lines3[lj]
+                    if re.match(r'extern "C" [\w:<>\s]+?\s\w+\s*\(', l7) or \
+                            re.match(r'static [\w:<>\s]+?\s\w+\s*\(', l7):
+                        break
+                    n7 = l7
+                    for pn7 in void_ps:
+                        n7 = re.sub(r'\*\s*\b%s\b' % re.escape(pn7), pn7, n7)
+                    lines3[lj] = n7
+        cpp = '\n'.join(lines3)
 
         if incs:
             inc_lines = '\n'.join('#include "%s"'
