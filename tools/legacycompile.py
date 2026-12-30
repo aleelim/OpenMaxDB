@@ -109,7 +109,8 @@ for d in sorted(os.listdir(SRC)):
         incdirs.append('-I' + p)
 
 DEFS = ['-DREL30', '-DLINUX', '-DX86_64', '-DSAG', '-DBIT64', '-DSAPDB_FAST',
-        '-DASSERTION_FAST_CODE', '-DKERNEL', '-DSOCKETS', '-DUSE_KGS']
+        '-DASSERTION_FAST_CODE', '-DKERNEL', '-DSOCKETS', '-DUSE_KGS',
+        '-D_GNU_SOURCE']  # O_DIRECT/CLK_TCK 等 POSIX 扩展 (现代 glibc 需显式)
 BASE_CPP = ['g++', '-std=c++03', '-fpermissive', '-w', '-c', '-O0'] + incdirs + DEFS
 BASE_C = ['gcc', '-std=gnu89', '-w', '-c', '-O0'] + incdirs + DEFS
 
