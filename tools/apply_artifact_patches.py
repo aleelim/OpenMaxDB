@@ -17,8 +17,12 @@ genhdr/*.h 后需重放本脚本. 幂等: 已打补丁的文件跳过.
      tgg00_OidSpace& → VDN 线按 Pascal 时代的定义 (vkb50/vkb51/vkb52)
   P6 gak68.h (genhdr + cc_shadow/ak): ptoc 把实数字面量拆开 (1.0 E + 38) → (1.0E+38)
      —— 宏被展开的模块才报错 (vak680)
+  P12 vsp00c.h / vsp001c.h (genhdr + cc_shadow/sp): 定义体挂 !__cplusplus 守卫
+     —— C 兼容头的 char 基类型/tsp1_* struct 与 gsp00.h/vsp001.h 的 C++ 定义冲突
+     (pc 族 ~11 模块 × ~16 错); C++ TU 用 gsp00/vsp001 侧, C TU (无 __cplusplus) 不受影响
+     —— 守卫在 TU 级 include 序下生效, 幂等 (迭代 77)
 """
-import os, sys
+import os, re, sys
 
 GENHDR = '/tmp/opencode/genhdr'
 SHADOW = '/tmp/opencode/cc_shadow'
@@ -184,6 +188,28 @@ def main():
         if patch_line(p11, _p11_old, _p11_new):
             n += 1
             print('  P11 %s: 去 a10IncopyTableInit tableid const' % p11)
+    # P12 vsp00c.h / vsp001c.h (genhdr + cc_shadow/sp): 定义体挂 !__cplusplus
+    # 守卫 — C 兼容头的 char 基类型 / tsp1_* struct 与 gsp00.h / vsp001.h 的
+    # C++ 定义冲突 (pc 族 ~11 模块 × ~16 错, 迭代 77)。C TU 不受影响。
+    for p12h in ('vsp00c.h', 'vsp001c.h'):
+        for base in (GENHDR, os.path.join(SHADOW, 'sp')):
+            p12 = os.path.join(base, p12h)
+            if not os.path.isfile(p12):
+                continue
+            txt = open(p12, errors='ignore').read()
+            if 'OpenMaxDB P12' in txt:
+                continue  # 已打
+            m12 = re.search(r'#define\s+\w+_H\s*\n', txt)
+            if not m12:
+                print('  MISS guard-line: %s' % p12)
+                continue
+            ins = m12.end()
+            txt = (txt[:ins]
+                   + '#if !defined(__cplusplus) /* OpenMaxDB P12: C++ TU 用 gsp00/vsp001 的同名定义 */\n'
+                   + txt[ins:].rstrip('\n') + '\n#endif /* OpenMaxDB P12 */\n')
+            open(p12, 'w', errors='ignore').write(txt)
+            n += 1
+            print('  P12 %s: 定义体挂 !__cplusplus 守卫' % p12)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':

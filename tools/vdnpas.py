@@ -1988,6 +1988,36 @@ class P:
             if rec_pairs:
                 _load_sap_members()[7].setdefault(styp, {}).update(dict(rec_pairs))  # 链尾类型可查 (vak262)
             return styp
+        if v == 'PROCEDURE':  # 过程类型参数 (vpc14b: PROCEDURE next_symbol (VAR p1: ...))
+            p.pos += 1
+            if p.tk()[0] == 'id' and p.tk(1)[1] == '(':
+                p.pos += 1  # 过程名 (实参名在参数表侧, 类型内名字仅装饰)
+            inner = []
+            if p.accept('('):
+                cur_names, cur_var, cur_type = [], False, ''
+                while p.tk()[1] != ')' and p.tk()[0] != 'eof':
+                    k2, v2 = p.tk()
+                    if v2 == ';':
+                        for cn in cur_names:
+                            inner.append(self._decl(
+                                _c_param_type(cur_type, cur_var), cn))
+                        cur_names, cur_var, cur_type = [], False, ''
+                        p.pos += 1
+                        continue
+                    if v2 == 'VAR':
+                        cur_var = True
+                        p.pos += 1
+                        continue
+                    if k2 == 'id' and p.tk(1)[1] == ':':
+                        cur_names.append(v2)
+                        p.pos += 2
+                        cur_type = self.read_type(p)
+                        continue
+                    p.pos += 1
+                p.accept(')')
+            for cn in cur_names:
+                inner.append(self._decl(_c_param_type(cur_type, cur_var), cn))
+            return 'void (*__FPNAME__)(%s)' % ', '.join(inner)
         if v == '(':  # 匿名枚举局部 (vkb51 ReqKind : (tab_req, row_req, nil_req)):
             # 值提升为模块级 enum 常量 (发射期), 变量类型给 int
             p.pos += 1
@@ -2352,7 +2382,10 @@ class P:
         return '(%s) - (%s) + 1' % (hi, lo)
 
     def _decl(self, ftyp, fname):
-        """声明拼接: 含 __DIMS__ 的数组类型把维度移到名后."""
+        """声明拼接: 含 __DIMS__ 的数组类型把维度移到名后; __FPNAME__ 是函数
+        指针类型的名字占位 (vpc14b 过程类型参数, read_type 生成)."""
+        if '__FPNAME__' in ftyp:
+            return ftyp.replace('__FPNAME__', fname)
         if fname in self._CPP_KW:
             fname += '_p'  # 记录字段名是 C++ 关键字 (a58_strat 的 enum 字段)
         if '__DIMS__' in ftyp:
@@ -2574,6 +2607,8 @@ class P:
         a = av.strip()
         if not t or not a:
             return a
+        if '(*' in t and re.fullmatch(r'\w+', a):
+            return a  # 函数指针形参收函数名: 名字到指针隐式衰减, cast 反而坏形
         b0 = self._buf_arg(a, t)  # 先于 cast: 无类型缓冲区参数要的是地址
         if b0:
             return b0
@@ -2724,6 +2759,9 @@ class P:
             c1 = self._one_char(a) if t.replace('&', '').strip() in _CHAR_TYPES else None
             if c1:
                 out.append(c1)  # Pascal 单字符串传给 char 形参
+                continue
+            if '(*' in t and re.fullmatch(r'\w+', a):
+                out.append(a)  # 函数指针形参收函数名: 隐式衰减, cast 反而坏形
                 continue
             # 裸名实参: 类型已知且与形参指针类型不同时也要 cast (@(p^) 折叠后的 p, vbd37)
             plain_bad = bool(re.fullmatch(r'\w+', a) and self.type_of(a)
@@ -3310,6 +3348,24 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                         cur_var = True; p.pos += 1; continue
                     if v == ';':
                         p.pos += 1; continue
+                    if v == 'PROCEDURE' and p.tk(1)[0] == 'id' \
+                            and p.tk(2)[1] == '(':
+                        # 过程类型形式参数 (vpc14b: PROCEDURE next_symbol (VAR p1: ...)):
+                        # 形参名 = 内层过程名, 定义发函数指针 (体里 fp(args) 直接可调)
+                        fpname = p.tk(1)[1]
+                        ftyp = p.read_type(p)
+                        fpname_r = p._rename(fpname)
+                        params.append(ftyp.replace('__FPNAME__', fpname_r))
+                        func_scope.add(fpname_r)
+                        p.var_types[0][fpname_r] = 'void *'
+                        p.own_fn.update((fpname_r, fpname))
+                        p.var_ptr[0][fpname_r] = False
+                        if fpname_r != fpname:
+                            p.var_types[0][fpname] = 'void *'
+                            p.var_ptr[0][fpname] = False
+                        sig_types.append('void *')
+                        cur_names, cur_var = [], False
+                        continue
                     if k == 'id':
                         nxt = p.tk(1)[1]
                         if nxt == ':':

@@ -113,6 +113,31 @@ _CPP_KW = {'int', 'float', 'double', 'char', 'bool', 'long', 'short', 'true', 'f
            'compl', 'bitand', 'bitor', 'asm', 'wchar_t', 'exit', 'main', 'abs'}
 
 _DEF_GVARS = None
+_DEF_SIGS = None
+
+def _def_sigs():
+    """各模块 .def Define 段的导出过程: 名字 -> Pascal 参数文本 (属主接口声明).
+    vpc14b 只在形式参数位提到 next_symbol (vpc14 的属主过程), 本模块 .use 无
+    声明文本 → extern 没有出处 (迭代 77). 与 _def_globals 同源: .def 优先于 .use."""
+    global _DEF_SIGS
+    if _DEF_SIGS is not None:
+        return _DEF_SIGS
+    out = {}
+    for f in glob.glob('/tmp/opencode/genimpl/work/*.def'):
+        try:
+            txt = open(f, errors='ignore').read()
+        except OSError:
+            continue
+        txt = re.sub(r'\(\*.*?\*\)', ' ', txt, flags=re.S)
+        for m in re.finditer(r'(?:PROCEDURE|FUNCTION)\s+(\w+)\s*'
+                             r'((?:\(([^()]*(?:\([^()]*\)[^()]*)*)\))?)'
+                             r'\s*(:\s*(\w+))?', txt, re.S):
+            nm = m.group(1)
+            if nm in out:
+                continue  # 首个声明为准 (concom 变体的重复声明)
+            out[nm] = (m.group(3) or '', m.group(5) or 'void')
+    _DEF_SIGS = out
+    return out
 _HDR_PROTOS = None
 
 # 实验性机制, 默认关闭 (迭代 62 在 37 个模块上回归, 二分确认全部出自这里)。
@@ -124,10 +149,14 @@ SAPINJECT = os.environ.get('VDN_SAPINJECT', '0') == '1'  # 自动补 include 声
 
 # VDN C++ TU 需要、desc inc= (Pascal 语义) 不提供的前置头 (同款模式见 descinc.
 # TU_PREPEND_INCLUDES)。vkb7x 包络族: 经 hak01→vak001 用 tsp1_* 类型, C++ 定义在
-# vsp001.h (含 tak_param_spec_ptr ← tsp1_param_spec_list, 迭代 76)
+# vsp001.h (含 tak_param_spec_ptr ← tsp1_param_spec_list, 迭代 76)。
+# vkb05/61/71/75 转换缓存族: 经 hak01→vak001 用 tak00_colinfo_ptr/cak00_maxsources/
+# tak00_PrivilegeSet, C++ 定义在 gak00.h (迭代 77)
 VDN_PREPEND_INCLUDES = {
     'vkb73': ['vsp001.h'], 'vkb74': ['vsp001.h'],
     'vkb720': ['vsp001.h'], 'vkb721': ['vsp001.h'],
+    'vkb05': ['gak00.h', 'ggg92.h'], 'vkb61': ['gak00.h'],
+    'vkb71': ['gak00.h'], 'vkb75': ['gak00.h'],
 }
 
 def _types_known(tl):
@@ -191,6 +220,29 @@ def _hdr_protos():
     _HDR_PROTOS = protos
     return protos
 
+def _pascal_sig_to_types(params_text):
+    """Pascal 参数文本 → C 类型列表 (call-点包装的 sig 形态, 与 ext_sigs 同构)."""
+    tl = []
+    if not params_text:
+        return tl
+    for seg in _split_params(params_text):
+        s2 = seg.strip()
+        m_fp = re.match(r'^PROCEDURE\s+(\w+)?\s*\((.*)\)\s*$', s2, re.S | re.I)
+        if m_fp:
+            tl.append('void (*)(%s)' % pascal_params_to_c(m_fp.group(2)))
+            continue
+        is_var = s2.startswith('VAR')
+        mm = re.search(r':\s*([\w<>,\s]+?)\s*$', s2)
+        if mm:
+            t0 = mm.group(1).strip()
+            n_names = len([x for x in re.findall(r'\w+', s2[:mm.start()])
+                           if x != 'VAR']) or 1
+            entry = t0 + (' &' if is_var
+                          or _c_param_type(t0, False).endswith(' &')
+                          else '')
+            tl.extend([entry] * n_names)
+    return tl
+
 def _def_globals():
     """各模块 .def VAR 段的导出全局: 名字 -> C 类型文本 (与 read_type 同一约定, 数组带 __DIMS__)。
     跨模块引用这些全局时据此补 extern (vak44 用 vak40 的 a40yes_no); 此前只索引了 .use。"""
@@ -226,12 +278,39 @@ def _def_globals():
     _DEF_GVARS = out
     return out
 
+def _split_params(params_text):
+    """';' 切分参数段, 括号深度 0 才切 (过程类型参数的内层 ';' 不切, vpc14b)."""
+    out, buf, depth = [], '', 0
+    for ch in params_text:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        if ch == ';' and depth == 0:
+            out.append(buf)
+            buf = ''
+        else:
+            buf += ch
+    if buf.strip():
+        out.append(buf)
+    return out
+
 def pascal_params_to_c(params_text):
     """'val : tsp00_Int4; VAR dest : tsp00_C4' → 'tsp00_Int4 val, tsp00_C4 &dest'"""
     out = []
-    for part in params_text.split(';'):
+    for part in _split_params(params_text.strip().strip(';')):
         part = part.strip()
         if not part:
+            continue
+        m_fp = re.match(r'^PROCEDURE\s+(\w+)?\s*\((.*)\)\s*$', part, re.S | re.I)
+        if m_fp:
+            # 过程类型参数 (vpc14b: PROCEDURE next_symbol (VAR p1: ...; p3: integer))
+            # → 函数指针, 内层参数走同一映射
+            inner = pascal_params_to_c(m_fp.group(2))
+            pname = m_fp.group(1) or ''
+            if pname in _CPP_KW or pname in vdnpas._load_sap_members()[6]:
+                pname += '_p'
+            out.append('void (*%s)(%s)' % (pname, inner))
             continue
         m = re.match(r'^(VAR\s+)?([\w\s,]+?)\s*:\s*(.+)$', part, re.S | re.I)
         if m:
@@ -293,7 +372,7 @@ def _global_sigs():
             continue
         u_clean = re.sub(r'\(\*.*?\*\)', ' ', u, flags=re.S)
         u_clean = re.sub(r'\{.*?\}', ' ', u_clean, flags=re.S)
-        for m in re.finditer(r'(?:PROCEDURE|FUNCTION)\s+(\w+)\s*((?:\(([^)]*)\))?)',
+        for m in re.finditer(r'(?:PROCEDURE|FUNCTION)\s+(\w+)\s*((?:\(([^()]*(?:\([^()]*\)[^()]*)*)\))?)',
                              u_clean, re.S):
             tl = []
             for seg in re.split(r';', m.group(2) or ''):
@@ -388,7 +467,7 @@ def gen_c(name, base_includes=(), kernel=False):
                 ev[em.group(1)] = em.group(2).strip()
         ext_vars[mod] = ev
         ext_sigs = {}
-        for m in re.finditer(r'(?:PROCEDURE|FUNCTION)\s+(\w+)\s*((?:\(([^)]*)\))?)',
+        for m in re.finditer(r'(?:PROCEDURE|FUNCTION)\s+(\w+)\s*((?:\(([^()]*(?:\([^()]*\)[^()]*)*)\))?)',
                              u_clean0, re.S):
             tl = []
             for seg in re.split(r';', m.group(2) or ''):
@@ -419,6 +498,11 @@ def gen_c(name, base_includes=(), kernel=False):
         exported |= set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', u_clean0))
         merged_sigs = dict(_global_sigs())
         merged_sigs.update(ext_sigs)
+        for _dk, _dv in _def_sigs().items():
+            # 只补缺: .def 的过程签名不覆盖 .use/_global (vpc14b p05up2casebuf 的
+            # .use 形态与实参类型更贴, def 覆盖曾致 buffer 取址误判)
+            if _dk not in merged_sigs:
+                merged_sigs[_dk] = _pascal_sig_to_types(_dv[0])
         merged_vars = dict(_global_vars())
         merged_vars.update(_def_globals())  # .def 是属主的声明, 优先于 .use 文本
         merged_vars.update(ext_vars.get(mod, {}))
@@ -529,12 +613,22 @@ def gen_c(name, base_includes=(), kernel=False):
         if mod == name:
             u_clean = re.sub(r'\(\*.*?\*\)', ' ', u, flags=re.S)  # 剥 Pascal 注释
             u_clean = re.sub(r'\{.*?\}', ' ', u_clean, flags=re.S)
-            for m in re.finditer(r'(PROCEDURE|FUNCTION)\s+(\w+)\s*(\(([^)]*)\))?\s*(:\s*(\w+))?', u_clean, re.S):
+            for m in re.finditer(r'(PROCEDURE|FUNCTION)\s+(\w+)\s*(\(([^()]*(?:\([^()]*\)[^()]*)*)\))?\s*(:\s*(\w+))?', u_clean, re.S):
                 fname = m.group(2)
                 params = m.group(4) or ''
                 params_c = pascal_params_to_c(params)
                 ret = m.group(6) if m.group(1) == 'FUNCTION' and m.group(6) else 'void'
                 pending_externs.append(f'{ret} {fname}({params_c});')
+            # .def 属主过程被本模块引用 (仅形式参数位提到的 next_symbol 族):
+            # 本模块 .use 无声明文本, extern 以属主 .def 签名补发 (迭代 77)
+            exported_self = set(re.findall(r'(?:PROCEDURE|FUNCTION)\s+(\w+)', d_clean0))
+            for dn, (dparams, dret) in _def_sigs().items():
+                if dn in exported_self or dn in ext_sigs:
+                    continue  # 属主自己的导出 / 本模块 .use 已有文本
+                if not re.search(r'\b%s\b' % dn, cpp):
+                    continue  # 本模块没引用
+                params_c = pascal_params_to_c(dparams)
+                pending_externs.append(f'{dret} {dn}({params_c});')
             # .use VAR 段 → 外部全局变量声明 (跳过 PROCEDURE 段内的参数 VAR)
             uparts = re.split(r'(-{5,}|PROCEDURE)', u_clean)
             for k in range(0, len(uparts), 2):
