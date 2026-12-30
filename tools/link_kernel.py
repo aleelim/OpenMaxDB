@@ -51,6 +51,8 @@ def build_archives(spec, have_obj, extras):
     return direct, archives
 
 def link(direct, archives, syslibs):
+    with open('/tmp/opencode/last_link_cmd.txt', 'w') as cf:
+        cf.write(' '.join(direct + archives) + '\n')
     r = subprocess.run(['g++', '-o', OUT] + direct +
                        ['-Wl,--start-group'] + archives + ['-Wl,--end-group'] +
                        syslibs + ['-lpthread', '-lrt', '-lm', '-lcrypt'],
@@ -286,4 +288,5 @@ def main():
     if os.path.isfile(OUT):
         print('EXECUTABLE:', OUT, os.path.getsize(OUT))
 
-main()
+if __name__ == '__main__':
+    main()
