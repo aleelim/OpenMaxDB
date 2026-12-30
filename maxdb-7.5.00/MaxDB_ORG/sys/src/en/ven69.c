@@ -32,6 +32,7 @@
 #define MOD__ "ven69.c:"
 
 #include "gen00.h"
+#include <unistd.h>
 #include "heo00.h"
 &ifndef  APPLIC
 #include "geo50_0.h" /* nocheck */
@@ -74,7 +75,7 @@ struct tms                      timbuf ;
 &ifdef  APPLIC
 (void) times ( & timbuf );
 cputim_begin = ( timbuf.tms_utime + timbuf.tms_stime ) *
-						( 1000 / CLK_TCK );
+						( 1000 / sysconf (_SC_CLK_TCK) );
 &else   APPLIC
 ten50_UKT_Control               * this_ukt = THIS_UKT_CTRL;
 (void) times ( & timbuf );
@@ -87,7 +88,7 @@ if ( taskid != this_ukt->curr_task->index )
  }
 
 this_ukt->curr_task->cputim = ( timbuf.tms_utime + timbuf.tms_stime ) *
-						( 1000 / CLK_TCK );
+						( 1000 / sysconf (_SC_CLK_TCK) );
 DBG1 (( MF__,"vcinit: returning \n" ));
 &endif  APPLIC
 }
@@ -106,7 +107,7 @@ struct tms                      timbuf ;
 &ifdef  APPLIC
 (void) times ( & timbuf );
 * pTime = ( timbuf.tms_utime + timbuf.tms_stime ) *
-			 ( 1000 / CLK_TCK ) - cputim_begin ;
+			 ( 1000 / sysconf (_SC_CLK_TCK) ) - cputim_begin ;
 &else   APPLIC
 ten50_UKT_Control               * this_ukt = THIS_UKT_CTRL;
 (void) times ( & timbuf );
@@ -119,7 +120,7 @@ if ( taskid != this_ukt->curr_task->index )
   }
 
 * pTime = ( timbuf.tms_utime + timbuf.tms_stime ) *
-			 ( 1000 / CLK_TCK ) - this_ukt->curr_task->cputim ;
+			 ( 1000 / sysconf (_SC_CLK_TCK) ) - this_ukt->curr_task->cputim ;
 
 DBG1 (( MF__,"vccheck: returning \n" ));
 &endif  APPLIC

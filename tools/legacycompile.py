@@ -198,7 +198,7 @@ for f in sorted(os.listdir(DESC)):
             WILD.append((bare, INC_MAP[bare], DEF_MAP[bare]))
 
 def resolve_inc(name):
-    if not name.endswith('.h'):
+    if not name.endswith(('.h', '.hpp')):
         name += '.h'
     p = findex.get(name) or findex.get(os.path.basename(name))
     if p is None and '/' in name:
@@ -217,60 +217,83 @@ if os.environ.get('LEGACY_DEBUG'):
     for m in os.environ['LEGACY_DEBUG'].split(','):
         print('DEBUG', m, 'INC:', INC_MAP.get(m), 'DEF:', DEF_MAP.get(m), 'disabled:', m in DISABLED)
     sys.exit(0)
-clean, errs = [], collections.OrderedDict()
+TU_PREPEND = {
+    'vkb521': ['gak00.h', 'vsp001.h'], 'vkb522': ['gak00.h', 'vsp001.h'],
+    'vkb391': ['SAPDB/Logging/Log_Types.hpp'],
+    'vkb560': ['SAPDB/Logging/Log_Types.hpp'],
+    'vbd401': ['gbd300.h', 'gbd600.h'],
+    'vbd495': ['gbd500.h', 'hbd400.h'],
+    'vbd930': ['gbd900.h', 'gbd920.h'],
+}
 
-def classify(stderr):
-    for m in WIN_MARKERS:
-        if m in stderr:
+def run_compile():
+    clean, errs = [], collections.OrderedDict()
+
+    def classify(stderr):
+        for m in WIN_MARKERS:
+            if m in stderr:
+                return 'windows-only (cut per REVIVAL §3)'
+        if re.search(r'unknown type name ‘(LONG|DWORD|PHANDLE|HANDLE|BOOL|WINAPI)’', stderr):
             return 'windows-only (cut per REVIVAL §3)'
-    if re.search(r'unknown type name ‘(LONG|DWORD|PHANDLE|HANDLE|BOOL|WINAPI)’', stderr):
-        return 'windows-only (cut per REVIVAL §3)'
-    if 'This Module is NMP' in stderr:
-        return 'platform-excluded (NMP/Reliant Unix only)'
-    for g in ('livecachetypes.h', 'sqlcatype.h', 'hsp02.h', 'gsp02.h'):
-        if g in stderr:
-            return 'missing generated header'
-    fm = re.search(r'error: (.+)', stderr)
-    if fm:
-        key = re.sub(r"'[^']*'", "X", fm.group(1))[:70]
-        return key
-    return 'other (non-zero rc)'
+        if 'This Module is NMP' in stderr:
+            return 'platform-excluded (NMP/Reliant Unix only)'
+        for g in ('livecachetypes.h', 'sqlcatype.h', 'hsp02.h', 'gsp02.h'):
+            if g in stderr:
+                return 'missing generated header'
+        fm = re.search(r'error: (.+)', stderr)
+        if fm:
+            key = re.sub(r"'[^']*'", "X", fm.group(1))[:70]
+            return key
+        return 'other (non-zero rc)'
 
-for path in tus[:limit]:
-    mod = os.path.basename(path)[:-4]
-    if mod in DISABLED:
-        errs.setdefault('disabled in desc (-NO)', []).append(path)
-        continue
-    comp = BASE_CPP if path.endswith('.cpp') else BASE_C
-    base_len = len(comp)
-    inc_list, def_list = INC_MAP.get(mod), DEF_MAP.get(mod)
-    if inc_list is None:
-        for pat, il, dl in WILD:
-            if fnmatch.fnmatch(mod, pat):
-                inc_list, def_list = il, dl
-                break
-    for d in (def_list or []):
-        comp.append(d)
-    extra = []
-    for h in (inc_list or []):
-        p = resolve_inc(h)
-        if p:
-            extra += ['-include', p]
-    src_path = os.path.join(CC_DIR, os.path.relpath(path, SRC))
-    if not os.path.lexists(src_path):
-        src_path = concom_file(path)  # fallback: process TU in place of mirror
-    obj = os.path.join(OBJ, os.path.relpath(path, SRC).replace('/', '_')[:-4] + '.o')
-    r = subprocess.run(comp + extra + [src_path, '-o', obj], capture_output=True, text=True,
-                       errors='ignore')
-    if r.returncode == 0 and not r.stderr.count('error:'):
-        clean.append(path)
-    else:
-        errs.setdefault(classify(r.stderr), []).append(path)
+    for path in tus[:limit]:
+        mod = os.path.basename(path)[:-4]
+        if mod in DISABLED:
+            errs.setdefault('disabled in desc (-NO)', []).append(path)
+            continue
+        comp = BASE_CPP if path.endswith('.cpp') else BASE_C
+        base_len = len(comp)
+        inc_list, def_list = INC_MAP.get(mod), DEF_MAP.get(mod)
+        if inc_list is None:
+            for pat, il, dl in WILD:
+                if fnmatch.fnmatch(mod, pat):
+                    inc_list, def_list = il, dl
+                    break
+        for d in (def_list or []):
+            comp.append(d)
+        extra = []
+        # 前置头 (desc inc= 缺失的类型上下文, 同 VDN 线 VDN_PREPEND_INCLUDES 模式):
+        # 必须 -include 在其它头之前 (vak001.h 用 tak00_PrivilegeSet 等, gak00 要先行)
+        for h in TU_PREPEND.get(mod, []):
+            p = resolve_inc(h)
+            if p:
+                extra += ['-include', p]
+        for h in (inc_list or []):
+            p = resolve_inc(h)
+            if p:
+                extra += ['-include', p]
+        src_path = os.path.join(CC_DIR, os.path.relpath(path, SRC))
+        if not os.path.lexists(src_path):
+            src_path = concom_file(path)  # fallback: process TU in place of mirror
+        obj = os.path.join(OBJ, os.path.relpath(path, SRC).replace('/', '_')[:-4] + '.o')
+        r = subprocess.run(comp + extra + [src_path, '-o', obj], capture_output=True, text=True,
+                           errors='ignore')
+        if os.environ.get('DUMP_CMD') and mod in os.environ['DUMP_CMD'].split(','):
+            with open('/tmp/opencode/dump_%s.txt' % mod, 'w', errors='ignore') as df:
+                df.write(' '.join(comp + extra) + '\n' + src_path + '\n=== stderr ===\n' + r.stderr[:3000])
+        if r.returncode == 0 and not r.stderr.count('error:'):
+            clean.append(path)
+        else:
+            errs.setdefault(classify(r.stderr), []).append(path)
 
-nerr = sum(len(v) for v in errs.values())
-print('clean=%d error=%d' % (len(clean), nerr))
-for k, v in sorted(errs.items(), key=lambda kv: -len(kv[1]))[:20]:
-    print('%4d x %s  e.g. %s' % (len(v), k, os.path.relpath(v[0], SRC)))
-json.dump({'clean': clean,
-           'errs': {k: [os.path.relpath(p, SRC) for p in v] for k, v in errs.items()}},
-          open('/tmp/opencode/b5_legacy_report.json', 'w'), indent=1)
+    nerr = sum(len(v) for v in errs.values())
+    print('clean=%d error=%d' % (len(clean), nerr))
+    for k, v in sorted(errs.items(), key=lambda kv: -len(kv[1]))[:20]:
+        print('%4d x %s  e.g. %s' % (len(v), k, os.path.relpath(v[0], SRC)))
+    json.dump({'clean': clean,
+               'errs': {k: [os.path.relpath(p, SRC) for p in v] for k, v in errs.items()}},
+              open('/tmp/opencode/b5_legacy_report.json', 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    run_compile()

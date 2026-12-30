@@ -264,7 +264,7 @@ TU_PREPEND_INCLUDES = {
 CHASE_SKIP_BASENAMES = {'vcn12dbm'}
 
 def resolve_inc(name):
-    if not name.endswith('.h'):
+    if not name.endswith(('.h', '.hpp')):
         name += '.h'
     p = findex.get(name) or findex.get(os.path.basename(name))
     if p is None and '/' in name:

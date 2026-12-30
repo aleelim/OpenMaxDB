@@ -308,12 +308,12 @@ SAPDB_Bool ckb521_SQLLockReader::ReadCollisions()
     
         k52acc_objcoll_entry (*ObjCollGlobPtr, CurrCollision, CurrObjColl);
 
-        if (!gg06IsNilOid (CurrObjColl->objcOid_kb05))
+        if (!gg06IsNilOid ((tgg92_KernelOid &)(CurrObjColl->objcOid_kb05)))
         {
         
             // ------- Obj collisions -----------
             
-            AddObjToList (CurrObjColl->objcLockTransIndex_kb05, CurrObjColl->objcOid_kb05, !IsRequest);
+            AddObjToList (CurrObjColl->objcLockTransIndex_kb05, (tgg92_KernelOid &)(CurrObjColl->objcOid_kb05), !IsRequest);
 
             ReqCnt = 0;
             CurrReq = CurrObjColl->objcFirstReq_kb05;
@@ -325,7 +325,7 @@ SAPDB_Bool ckb521_SQLLockReader::ReadCollisions()
             
                 // ------- Requests ----------------
             
-                AddObjToList (CurrReq, CurrObjColl->objcOid_kb05, IsRequest);
+                AddObjToList (CurrReq, (tgg92_KernelOid &)(CurrObjColl->objcOid_kb05), IsRequest);
 
                 k52acc_objreq_entry (*ObjCollGlobPtr, CurrReq, ReqEntry);
                 CurrReq = ReqEntry->objrNextReq_kb05;
