@@ -216,8 +216,10 @@ cbd600_Node::bd600DelRecordSpace (tsp00_Int4 RecIndex)
         m_TrError = e_data_page_corrupted;
         g01opmsg (sp3p_knldiag, sp3m_error,	bd600c2DataPageCorrupted_csp03, 
             csp3_n_btree, "Data page corrupted     ", m_pNode->nd_id());
-        b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd',
-            FILE_EXT_COR_BD00, m_pNode->nd_id(), m_pNode, 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = m_pNode;
+        b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, m_pNode->nd_id(), _p14_univ, 1); } }
         b06write_filename_and_root (m_Current.curr_tree_id);
 		return;
 	}
@@ -814,8 +816,10 @@ cbd600_Node::bd600Dump (tsp00_Int4 ErrorId, const char *MsgText /*tsp00_C24*/) c
 		return;
 
     g01opmsg (sp3p_knldiag, sp3m_error,	ErrorId, csp3_n_btree, MsgText, m_pNode->nd_id());
-    b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd', FILE_EXT_COR_BD00,
-		m_pNode->nd_id(), m_pNode, 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+      tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = m_pNode;
+    b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, m_pNode->nd_id(), _p14_univ, 1); } }
 }
 
 

@@ -1093,8 +1093,9 @@ bd93_NewContObjFromThisPage (tbd_current_tree        &Current,                  
             << " first free pos: " << pPage->nd_first_free_obj()
             << " page dumped into: d" 
             << pPage->nd_id() << ".obj"; 
-        b06dump_bad_page (Current.curr_trans->trTaskId_gg00,'d', ".obj", pPage->nd_id(), 
-            (void *) NptrsBody.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsBody.np_ptr());
+        b06dump_bad_page (Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, pPage->nd_id(), _p14_univ, 1); }
 
         if ( bd92ObjPosIsValid (pPage->nd_first_free_obj(), pPage->nd_first_obj(), pPage->nd_obj_frame_len()))
             TrError = e_wrong_object_state;

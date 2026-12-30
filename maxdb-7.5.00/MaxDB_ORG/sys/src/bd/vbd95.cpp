@@ -906,8 +906,9 @@ bd95RollforwardObj_NewObj (tgg00_TransContext       &Trans,
                             << "page dumped into: d" 
                             << NptrsPage.np_ptr()->nd_id() << ".obj"; 
 
-                        b06dump_bad_page (Trans.trTaskId_gg00,'d', ".obj", NptrsPage.np_ptr()->nd_id(), 
-                            (void *) NptrsPage.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+                          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage.np_ptr());
+                        b06dump_bad_page (Trans.trTaskId_gg00, 'd', _p14_ext, NptrsPage.np_ptr()->nd_id(), _p14_univ, 1); }
                         g01abort (csp3_bd_msg, csp3_n_obj, "bd95RollFwdOID    root: ", pPage->nd_root());
                     }
                     pNextFreeObjPos = &(NptrsPage.bd910ObjFramePtr (*pNextFreeObjPos)->objHeader_bd900.ohdNextFreeObj_gg92);
@@ -976,8 +977,9 @@ bd95RollforwardObj_NewObj (tgg00_TransContext       &Trans,
                         << "page dumped into: d" 
                         << NptrsPage.np_ptr()->nd_id() << ".obj"; 
 
-                    b06dump_bad_page (Trans.trTaskId_gg00,'d', ".obj", NptrsPage.np_ptr()->nd_id(), 
-                        (void *) NptrsPage.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+                      tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage.np_ptr());
+                    b06dump_bad_page (Trans.trTaskId_gg00, 'd', _p14_ext, NptrsPage.np_ptr()->nd_id(), _p14_univ, 1); }
                     g01abort (csp3_bd_msg, csp3_n_obj, "bd95RollFwdOID    root: ", pPage->nd_root());
                 }
                 //SAPDBERR_ASSERT_STATE (NptrsPage.bd910ObjFramePtr (*pNextFreeObjPos)->objHeader_bd900.ohdState_gg92 == obsFree_egg00);
@@ -1262,9 +1264,9 @@ bd95RemovePageFromObjFile (tgg00_TransContext       &Trans,
                         << "page dumped into: d" 
                         << NptrsPage2.np_ptr()->nd_id() << ".obj"; 
                 }
-                b06dump_bad_page (Trans.trTaskId_gg00,'d', ".obj", 
-                    NptrsPage2.np_ptr()->nd_id(), 
-                    (void *) NptrsPage2.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+                  tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage2.np_ptr());
+                b06dump_bad_page (Trans.trTaskId_gg00, 'd', _p14_ext, NptrsPage2.np_ptr()->nd_id(), _p14_univ, 1); }
                 eo670_CTraceStack();
                 g01abort (csp3_bd_msg, csp3_n_obj, 
                     "bd95RmvPagFObjFil: Pno: ", NptrsPage2.np_ptr()->nd_id());
@@ -1301,9 +1303,9 @@ bd95RemovePageFromObjFile (tgg00_TransContext       &Trans,
                     << "page dumped into: d" 
                     << NptrsPage2.np_ptr()->nd_id() << ".obj"; 
             }
-            b06dump_bad_page (Trans.trTaskId_gg00,'d', ".obj", 
-                NptrsPage2.np_ptr()->nd_id(), 
-                (void *) NptrsPage2.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+              tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage2.np_ptr());
+            b06dump_bad_page (Trans.trTaskId_gg00, 'd', _p14_ext, NptrsPage2.np_ptr()->nd_id(), _p14_univ, 1); }
             eo670_CTraceStack();
             g01abort (csp3_bd_msg, csp3_n_obj, 
                 "bd95RmvPagFObjFil: Pno: ", NptrsPage2.np_ptr()->nd_id());
@@ -1335,9 +1337,9 @@ bd95RemovePageFromObjFile (tgg00_TransContext       &Trans,
                         << " page dumped into: d" 
                         << NptrsPage2.np_ptr()->nd_id() << ".obj"; 
                 }
-                b06dump_bad_page (Trans.trTaskId_gg00,'d', ".obj", 
-                    NptrsPage2.np_ptr()->nd_id(), 
-                    (void *) NptrsPage2.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+                  tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage2.np_ptr());
+                b06dump_bad_page (Trans.trTaskId_gg00, 'd', _p14_ext, NptrsPage2.np_ptr()->nd_id(), _p14_univ, 1); }
                 eo670_CTraceStack();
                 g01abort (csp3_bd_msg, csp3_n_obj, 
                     "bd95RmvPagFObjFil: Pno: ", NptrsPage2.np_ptr()->nd_id());

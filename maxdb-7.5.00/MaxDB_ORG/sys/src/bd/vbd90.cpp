@@ -1315,8 +1315,9 @@ bd90GetObjConsistent (tbd_current_tree  &Current,            //[inp\out]
             << OId.gg92GetPno() <<".obj)"; 
         cbd910_PrimObjDataNode   NptrsPage (Current, OId.gg92GetPno(), nr_for_read);
         if( TrError != e_ok) return;
-        b06dump_bad_page (Current.curr_trans->trTaskId_gg00,'d', ".obj", 
-            NptrsPage.np_ptr()->nd_id(), (void *) NptrsPage.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage.np_ptr());
+        b06dump_bad_page (Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, NptrsPage.np_ptr()->nd_id(), _p14_univ, 1); }
         TrError = e_too_old_oid;
     }
 }
@@ -1506,8 +1507,9 @@ bd90GetObjConsistentWithLock (tbd_current_tree  &Current,            //[inp\out]
             << " (vers " << OId.gg92GetFrameVers() << ")"
             << " (page dumped to file d" 
             << OId.gg92GetPno() <<".obj)"; 
-        b06dump_bad_page (Current.curr_trans->trTaskId_gg00,'d', ".obj", 
-            NptrsPage.np_ptr()->nd_id(), (void *) NptrsPage.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage.np_ptr());
+        b06dump_bad_page (Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, NptrsPage.np_ptr()->nd_id(), _p14_univ, 1); }
         TrError = e_too_old_oid;
     }
 }
@@ -3679,7 +3681,9 @@ bd90_GetObjBody   (
         << " PNo:" <<  pPage->nd_id() << " (page dumped to file:" << pPage->nd_id() << "d)"
         << " OID=" << OId.gg92GetPno() << "." << OId.gg92GetPos()
         << " (vers " << OId.gg92GetFrameVers() << ")";
-        b06dump_bad_page (Trans.trTaskId_gg00,'d', ".obj", pPage->nd_id(), (void *) pPage, 1); //PTS 1107471 AK 09/08/2000
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) pPage);
+        b06dump_bad_page (Trans.trTaskId_gg00, 'd', _p14_ext, pPage->nd_id(), _p14_univ, 1); } //PTS 1107471 AK 09/08/2000
         TrError = e_wrong_object_version;  //e_buffer_limit PTS 1114891 FF 2002-03-15 ;
         return;
     }
@@ -3766,8 +3770,9 @@ bd90_NewObjFromThisPage (tbd_current_tree         &Current,
             << " page dumped into: d" 
             << pPage->nd_id() << ".obj"; 
 
-        b06dump_bad_page (Current.curr_trans->trTaskId_gg00,'d', ".obj", pPage->nd_id(), 
-            (void *) NptrsPage.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage.np_ptr());
+        b06dump_bad_page (Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, pPage->nd_id(), _p14_univ, 1); }
         if ( bd92ObjPosIsValid (pPage->nd_first_free_obj(), pPage->nd_first_obj(), pPage->nd_obj_frame_len()))
             TrError = e_wrong_object_state;
         else
@@ -4155,8 +4160,9 @@ bd90_GetConsistentObjImage (tbd_current_tree        &Current,       //[in/out]
                     << " (vers " << OId.gg92GetFrameVers() << ")"
                     << " (page dumped to file d" 
                     << OId.gg92GetPno() <<".obj)"; 
-                b06dump_bad_page (Current.curr_trans->trTaskId_gg00,'d', ".obj", NptrsPage.np_ptr()->nd_id(), 
-                    (void *) NptrsPage.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+                  tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage.np_ptr());
+                b06dump_bad_page (Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, NptrsPage.np_ptr()->nd_id(), _p14_univ, 1); }
             }
             else
             {
@@ -4221,8 +4227,9 @@ bd90_GetConsistentObjImage (tbd_current_tree        &Current,       //[in/out]
                     << " (vers " << OId.gg92GetFrameVers() << ")"
                     << " (page dumped to file d" 
                     << OId.gg92GetPno() <<".obj)"; 
-                b06dump_bad_page (Current.curr_trans->trTaskId_gg00,'d', ".obj", 
-                    NptrsPage.np_ptr()->nd_id(), (void *) NptrsPage.np_ptr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(".obj");
+                  tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = (tbd_nodeptr)((void *) NptrsPage.np_ptr());
+                b06dump_bad_page (Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, NptrsPage.np_ptr()->nd_id(), _p14_univ, 1); }
             }
             else
             {

@@ -106,5 +106,8 @@ void Data_Page::Dump() const
 
     vgetpid(taskid);
 
-    b06dump_bad_page (taskid, 'p', FILE_EXT_COR_BD00, GetPageID(), const_cast<tbd_nodeptr>(NodePtr()), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+      tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = const_cast<tbd_nodeptr>(NodePtr());
+    b06dump_bad_page (taskid, 'p', _p14_ext, GetPageID(), _p14_univ, 1); } }
 }

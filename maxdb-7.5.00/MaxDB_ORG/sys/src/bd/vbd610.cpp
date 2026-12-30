@@ -165,8 +165,10 @@ cbd600_Node::bd610_AddPosition (tsp00_Int4 RecPos,
             m_TrError = e_data_page_corrupted;
             g01opmsg (sp3p_knldiag, sp3m_error, gbd610c1DataPageCorrupted_csp03,
                 csp3_n_btree, "Pointerlist inconsistent", RecIndex);
-            b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd',
-                FILE_EXT_COR_BD00, m_pNode->nd_id(), m_pNode, 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+              tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = m_pNode;
+            b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, m_pNode->nd_id(), _p14_univ, 1); } }
             b06write_filename_and_root (m_Current.curr_tree_id);
             return;
         }
@@ -197,8 +199,10 @@ cbd600_Node::bd610_DelPosition (tsp00_Int4 RecIndex)
         m_TrError = e_data_page_corrupted;
         g01opmsg (sp3p_knldiag, sp3m_error, gbd610c2DataPageCorrupted_csp03,
             csp3_n_btree, "Data page is empty      ", RecIndex);
-        b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd',
-            FILE_EXT_COR_BD00, m_pNode->nd_id(), m_pNode, 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = m_pNode;
+        b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, m_pNode->nd_id(), _p14_univ, 1); } }
         b06write_filename_and_root (m_Current.curr_tree_id);
 	}
     else
@@ -215,8 +219,10 @@ cbd600_Node::bd610_DelPosition (tsp00_Int4 RecIndex)
 			m_TrError = e_data_page_corrupted;
             g01opmsg (sp3p_knldiag, sp3m_error, gbd610c3DataPageCorrupted_csp03,
             csp3_n_btree, "Pointerlist is corrupted", RecIndex);
-			b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd',
-				FILE_EXT_COR_BD00, m_pNode->nd_id(), m_pNode, 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+			  tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = m_pNode;
+			b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, m_pNode->nd_id(), _p14_univ, 1); } }
             b06write_filename_and_root (m_Current.curr_tree_id);
 #           if COMPILEMODE_MEO00 >= SLOW_MEO00 
 			bd600PrintPointerList();
@@ -403,8 +409,10 @@ cbd600_Node::bd610_DelHighIndexPositions (tsp00_Int4 NumDeletedRecords)
         m_TrError = e_data_page_corrupted;
         g01opmsg (sp3p_knldiag, sp3m_error, gbd610c4DataPageCorrupted_csp03,
             csp3_n_btree, "Data page is empty  ", NumDeletedRecords);
-        b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd',
-            FILE_EXT_COR_BD00, m_pNode->nd_id(), m_pNode, 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = m_pNode;
+        b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, m_pNode->nd_id(), _p14_univ, 1); } }
         b06write_filename_and_root (m_Current.curr_tree_id);
 	}
     else
@@ -424,8 +432,10 @@ cbd600_Node::bd610_DelHighIndexPositions (tsp00_Int4 NumDeletedRecords)
             m_TrError = e_data_page_corrupted;
             g01opmsg (sp3p_knldiag, sp3m_error, gbd610c5DataPageCorrupted_csp03,
                 csp3_n_btree, "Pointerlist is corrupted", MoveLen);
-            b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd',
-                FILE_EXT_COR_BD00, m_pNode->nd_id(), m_pNode, 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+              tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = m_pNode;
+            b06dump_bad_page (m_Current.curr_trans->trTaskId_gg00, 'd', _p14_ext, m_pNode->nd_id(), _p14_univ, 1); } }
             b06write_filename_and_root (m_Current.curr_tree_id);
 #           if COMPILEMODE_MEO00 >= SLOW_MEO00 
             bd600PrintPointerList();

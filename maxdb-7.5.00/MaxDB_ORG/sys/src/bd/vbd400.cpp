@@ -1736,8 +1736,10 @@ bd400_SubRootUnderflow (cbd300_InvCurrent &InvCurrent,
                   csp3_n_btree, "SubRoot                 ", SubTreeRootNode.bd600GetId());
         g01opmsg (sp3p_knldiag, sp3m_error, bd600c1DataPageCorrupted_csp03,
                   csp3_n_btree, "NewRecLen               ", NewRecLen);
-        b06dump_bad_page (InvCurrent.curr_trans->trTaskId_gg00, 'd',
-                          FILE_EXT_COR_BD00, LeafNode.bd600GetId(), LeafNode.bd600GetNodePtr(), 1);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+{ tsp00_C4 _p14_ext; _p14_ext.rawAssign(FILE_EXT_COR_BD00);
+          tbd_univ_ptr _p14_univ; _p14_univ.nodeaddr() = LeafNode.bd600GetNodePtr();
+        b06dump_bad_page (InvCurrent.curr_trans->trTaskId_gg00, 'd', _p14_ext, LeafNode.bd600GetId(), _p14_univ, 1); } }
         b06write_filename_and_root (InvCurrent.curr_tree_id);
     }
 }

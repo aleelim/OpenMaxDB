@@ -210,6 +210,17 @@ def main():
             open(p12, 'w', errors='ignore').write(txt)
             n += 1
             print('  P12 %s: 定义体挂 !__cplusplus 守卫' % p12)
+    # P13 Data_Page.cpp (cc_shadow/SAPDB 镜像): SAP C++ 调用方向 P9 后的
+    # tsp00_C4& 形参传字面量 FILE_EXT_COR_BD00 — 字面量绑不上引用, 经 C4 临时
+    _p13_old = ("    b06dump_bad_page (taskid, 'p', FILE_EXT_COR_BD00, GetPageID(), "
+                "const_cast<tbd_nodeptr>(NodePtr()), 1);")
+    _p13_new = ("    { tsp00_C4 _p13_ext; _p13_ext.rawAssign(FILE_EXT_COR_BD00); "
+                "b06dump_bad_page (taskid, 'p', _p13_ext, GetPageID(), "
+                "const_cast<tbd_nodeptr>(NodePtr()), 1); }")
+    if patch_line(os.path.join(SHADOW, 'SAPDB', 'DataAccess', 'Data_Page.cpp'),
+                  _p13_old, _p13_new):
+        n += 1
+        print('  P13 Data_Page.cpp: C4 临时传 file_ext')
     print('applied %d patches' % n)
 
 if __name__ == '__main__':
