@@ -234,6 +234,7 @@ TU_PREPEND = {
     'LVCMem_Allocator': ['new.h', 'gak00.h', 'ggg04.h', 'hak01.h'],
     'LVCMem_Allocator': ['new.h', 'gak00.h', 'ggg04.h', 'hak01.h'],
     'vgg999': ['SAPDB/Logging/Log_Types.hpp', 'gak00.h', 'vsp001.h'],
+    'vgg06': ['ggg92.h'],
     'vbd04': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
     'veo38': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
     'SysView_OMSLocks': ['gak00.h', 'ggg04.h', 'hak01.h', 'gbd00.h', 'vsp001.h'],

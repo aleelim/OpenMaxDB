@@ -260,6 +260,7 @@ TU_PREPEND_INCLUDES = {
     'bd/vbd495.cpp': ['gbd500.h', 'hbd400.h'],
     'bd/vbd930.cpp': ['gbd900.h', 'gbd920.h'],
     'gg/vgg999.cpp': ['SAPDB/Logging/Log_Types.hpp', 'gak00.h', 'vsp001.h'],
+    'gg/vgg06.cpp': ['ggg92.h'],
     'bd/vbd04.cpp': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
     'eo/veo38.cpp': ['ilivecachespec.h', 'gak00.h', 'gbd00.h', 'ggg04.h', 'vsp001.h'],
     'SAPDB/SystemViews/SysView_OMSLocks.cpp': ['gak00.h', 'ggg04.h', 'hak01.h', 'gbd00.h', 'vsp001.h'],
