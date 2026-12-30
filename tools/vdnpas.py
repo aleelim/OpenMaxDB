@@ -20,7 +20,7 @@ PASCAL_KW = {'BEGIN', 'END', 'IF', 'THEN', 'ELSE', 'ELSIF', 'GOTO', 'WHILE',
 TOKEN_RE = re.compile(r'''    (?P<ws>\s+)
   | (?P<comment>\(\*.*?\*\)|\{.*?\})
   | (?P<pp>\#[^\n]*)            # ppline: Pascal 无 #, 预处理行整行跳过
-  | (?P<str>'(?:[^'\\]|\\[0-9A-Fa-f]{2}|\\')*')
+  | (?P<str>'(?:\\[0-9A-Fa-f]{2}|\\|[^'\\]|'')*')
   | (?P<num>\d+\.\d+(?:[eE][+-]?\d+)?|\$[0-9A-Fa-f]+|\d+[eE][+-]?\d+|\d+)
   | (?P<id>[A-Za-z_][A-Za-z0-9_]*)
   | (?P<sym>:=|<=|>=|<>|\.\.|[-+*/=<>()\[\],;:^@&.])
@@ -436,7 +436,9 @@ _BUFFER_TYPES = ('tsp00_MoveObj', 'tsp00_Buf')
 # SAP Pascal basetypes 的 C++ 名映射 (源树内无 Pascal 侧声明, ptocProto 经 .typ 链解析;
 # VDN 线只见 .use 文本 → 显式别名表, vsp10a/vsp32a)
 _TYPE_ALIASES = {'moveobject': 'tsp00_MoveObj', 'takcachebuf': 'tsp00_TakCacheBuf',
-                 'c_table': 'tsp00_Ctable', 'lcomp_result': 'tsp00_LcompResult'}
+                 'c_table': 'tsp00_Ctable', 'lcomp_result': 'tsp00_LcompResult',
+                 'tgg_st_entry_addr': 'tgg00_StEntryAddr',
+                 'tsp_moveobj_ptr': 'tsp00_MoveObjPtr'}
 
 _TYPE_INTRINSICS = ('char', 'integer', 'boolean', 'real')
 
@@ -826,6 +828,7 @@ class P:
                     # 有签名的函数调用 (RHS 侧): 参数包装 → g++ 语句表达式
                     if self.tk()[1] == '(':
                         base0 = txt.split()[0].split('.')[0].split('->')[0].strip()
+                        self._last_call_base = base0
                         sig0 = self.proc_sigs.get(base0)
                         if sig0:
                             args, self.pos, vals, tys = self.call_args(self.pos, stops)
@@ -834,6 +837,28 @@ class P:
                                 nv.append(self._wrap_arg(
                                     av, sig0[vi] if vi < len(sig0) else '', tmps))
                             call = '%s(%s)' % (txt, ', '.join(nv))
+                            if self.tk() == ('sym', '[') or \
+                                    (self.tk() == ('sym', '^') and self.tk(1) == ('sym', '[')):
+                                # ptoc 指针宏调用结果的 [i] (^ [i]) 是字节访问 (vkb71
+                                # s35add_moveobj_ptr(...) [1] / (...)^ [1]; void* 索引在
+                                # C++ 非法) — 剥 ^ 按 ((char *)call)[i] 发
+                                rt1 = _strip_qual(_canonical_type(
+                                    getattr(self, 'proc_rets', {}).get(base0, '') or '')) \
+                                    if getattr(self, 'proc_rets', None) else ''
+                                if rt1 and _is_ptr(rt1) \
+                                        and _deref_class(rt1) in ('tsp00_Void', 'tsp00_MoveObj'):
+                                    self.pos += 1 + (1 if self.tk() == ('sym', '^') else 0)
+                                    idxs = []
+                                    while True:
+                                        idx = self.expr(stops={',', ']'})
+                                        idxs.append(idx)
+                                        if self.accept(']'):
+                                            break
+                                        if not self.accept(','):
+                                            break
+                                    parts.append('((char *)(%s))[%s]'
+                                                 % (call, ']['.join(idxs)))
+                                    continue
                             if tmps:
                                 parts.append('__extension__ ({ %s %s; })'
                                              % (' '.join(tmps), call))
@@ -854,7 +879,21 @@ class P:
                 elif v == '@':
                     parts.append('&')
                 elif v == '^':
-                    parts.append('')  # 解引用并入链
+                    if self.tk(1)[1] == '.' and self.tk(2)[0] == 'id':
+                        # call^.fld: 链在调用处断裂 (parse_expr 的 call 分支) —
+                        # 指针解引用 + 按返回类型的 accessor 判定 (vkb71 s35inc_st ^ .eop_out;
+                        # s35inc_st 是 ptoc.h 指针运算宏, 返回类型取宏首 cast)
+                        self.pos += 2  # 越过 '^' '.' → fld (循环尾推进再越过 fld)
+                        fld = self.tk()[1]
+                        ret0 = getattr(self, 'proc_rets', {}).get(
+                            getattr(self, '_last_call_base', None) or '', '')
+                        dc = _deref_class(_strip_qual(_canonical_type(ret0))) if ret0 else ''
+                        mem1 = _load_sap_members()
+                        is_acc = fld in mem1[4].get(_norm_type(dc), set()) \
+                            and fld not in mem1[9].get(_norm_type(dc), set())
+                        parts.append('->' + fld + ('()' if is_acc else ''))
+                    else:
+                        parts.append('')  # 解引用并入链
                 else:
                     parts.append(v)
             else:
@@ -1029,6 +1068,25 @@ class P:
         CMP = {'==', '!=', '<', '>', '<=', '>='}
         for _ in range(6):
             parts = self._fuse_set_lits(parts)
+            # ( X ) 单段括号组折叠: 括号独立成 part 时比较分支看到 ')' 而非链 —
+            # '[' 守卫失效误发 rawCompare、char 转换看不见链尾 ']' (vpc16)
+            j2 = 0
+            while j2 < len(parts) - 1:
+                if j2 >= 1 and parts[j2 - 1] == '(' and parts[j2 + 1] == ')':
+                    parts[j2 - 1:j2 + 2] = ['(' + parts[j2] + ')']
+                    continue
+                if parts[j2] == '(' and j2 + 3 <= len(parts) - 1 \
+                        and parts[j2 + 3] == ')' \
+                        and parts[j2 + 1].lstrip().startswith(('*', '&')):
+                    # (* X) / (& X) 单操作数组 → 整体成 part (取地址/解引用的形状
+                    # 才能被比较守卫与类型解析看见, vak06)
+                    parts[j2:j2 + 4] = ['(' + parts[j2 + 1] + ')']
+                    continue
+                if parts[j2] == '&' and j2 + 1 < len(parts) \
+                        and re.fullmatch(r'\([^()]*\)', parts[j2 + 1]):
+                    parts[j2:j2 + 2] = ['&' + parts[j2 + 1]]  # @ ( * X ) → &(...)
+                    continue
+                j2 += 1
             # 集合交集判空: A * B (==|!=) []  (vak663 / vak11)
             hit = False
             for i in range(1, len(parts) - 3):
@@ -1302,9 +1360,10 @@ class P:
                     break
                 if op in ('==', '!=') and 0 < i < len(parts) - 1 \
                         and not re.match(r'^".*"$', parts[i + 1]) \
-                        and not parts[i - 1].lstrip().startswith(('*', '(&', '(*')) \
-                        and not parts[i + 1].lstrip().startswith(('*', '(&', '(*')):
-                    # *p / (*p) / &x 是解引用/取地址后的表达式, 链类型不代表它 (vak28)
+                        and not parts[i - 1].lstrip().startswith(('*', '(*')) \
+                        and not parts[i + 1].lstrip().startswith(('*', '(*')):
+                    # *p / (*p) 是解引用后的对象值, 链类型不代表它 (vak28);
+                    # &x / (&x) 是指针值 (vak06: &(*part_ptr) == a_data_ptr 要 cast)
                     ta = self._chain_tail_type(parts[i - 1])
                     tb = self._chain_tail_type(parts[i + 1])
                     if ta and tb and _is_ptr(ta) and _is_ptr(tb) \
@@ -1320,7 +1379,10 @@ class P:
                             lit0 = self._macro_str(lit0) or lit0
                         c1 = self._one_char(lit0)
                         oth = parts[o_side]
-                        if c1 and (oth.rstrip().endswith(']') or '(*' in oth
+                        oth_t = oth.strip()
+                        if oth_t.startswith('(') and oth_t.endswith(')'):
+                            oth_t = oth_t[1:-1].strip()  # ( chain ) 折叠形态剥括号看链尾
+                        if c1 and (oth_t.endswith(']') or '(*' in oth_t
                                    or self._str_nonstr(oth)
                                    or (self._chain_tail_type(oth) or '') in _CHAR_TYPES):
                             # Pascal 单字符串与字符比较: "D" → 'D' (vak06 tablen[1] = "D" 曾是指针比较)
@@ -1451,7 +1513,10 @@ class P:
                 if chosen is None:
                     chosen = unknown_layer  # 无正匹配才落到最近的未知层
 
-                if chosen:
+                ren0 = getattr(self, '_anon_enum_renames', None)
+                if ren0 and v in ren0:
+                    base = ren0[v]  # 撞名匿名枚举局部值: 引用同步改名 (vpc10)
+                elif chosen:
                     m0 = _load_sap_members()
                     nc0 = _norm_type(chosen[2] or '')
                     is_acc0 = self.tk(1)[1] != '(' and \
@@ -2019,11 +2084,17 @@ class P:
                 inner.append(self._decl(_c_param_type(cur_type, cur_var), cn))
             return 'void (*__FPNAME__)(%s)' % ', '.join(inner)
         if v == '(':  # 匿名枚举局部 (vkb51 ReqKind : (tab_req, row_req, nil_req)):
-            # 值提升为模块级 enum 常量 (发射期), 变量类型给 int
+            # 值提升为模块级 enum 常量 (发射期), 变量类型给 int;
+            # 与头 enumc/本模块 const 撞名的值改名隔离 — 解析期即登记
+            # (chain 在函数体翻译期就要查改名表; 丢弃会让 case 标签重复, vpc10)
             p.pos += 1
             while p.tk()[1] != ')' and p.tk()[0] != 'eof':
                 if p.tk()[0] == 'id':
-                    _ANON_ENUMS.append(p.tk()[1])
+                    ev = p.tk()[1]
+                    if ev not in p._anon_enum_renames \
+                            and (ev in _load_sap_members()[2] or ev in p.consts):
+                        p._anon_enum_renames[ev] = ev + '_l'
+                    _ANON_ENUMS.append(ev)
                 p.pos += 1
             p.accept(')')
             return 'int'
@@ -3239,16 +3310,18 @@ class P:
             return m.group(1)
         return None
 
-def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None, exported=None, extern_vars=None):
+def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None, exported=None, extern_vars=None, proc_rets=None):
     """mfspl .cod (CONST/PROCEDURE sections) → C++ text."""
     global _TYPE_INC_NEED
     _TYPE_INC_NEED = {}  # 按模块: 批处理 worker 是常驻进程, 不能带着上个模块的条目
     _ANON_ENUMS.clear()  # 同上: 匿名枚举值不能跨模块累积
     p = P(type_sizes)
+    p._anon_enum_renames = {}  # 撞名局部枚举值 → 改名 (chain 引用侧同步)
     p.mod_name = name  # 自身 genhdr 头 (C-EXTRACT) 里的同名 typedef 需豁免 (_type_body)
     if extern_sigs:
         p.proc_sigs.update(extern_sigs)
     p.imported_names = set(extern_vars or ())
+    p.proc_rets = dict(proc_rets or {})  # 过程返回类型 (call^.fld 的 accessor 判定, vkb71)
     # 本模块声明的变量名: 模块变量 (全模块) 与 参数/局部 (仅当前函数) 分开记——
     # 别的过程里声明过同名参数, 不能让这个过程里的同名导入全局被当成本地变量
     p.own_mod = set()
@@ -3554,13 +3627,14 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
         out.append(f'#define {cn} {cv}' if not cv.startswith('"') else f'#define {cn} {cv}')
     out += typedefs
     if _ANON_ENUMS:
-        # 匿名枚举局部提升的常量: 已在头文件 enumc/本模块 const 的跳过 (重定义冲突)
+        # 发射: 引用侧改名已在解析期登记 (_anon_enum_renames); 改名后仍撞则跳过
         mem0 = _load_sap_members()
         vals = []
         for ev in _ANON_ENUMS:
-            if ev not in vals and ev not in mem0[2] and ev not in consts \
-                    and ev not in p.consts:
-                vals.append(ev)
+            ren = p._anon_enum_renames.get(ev, ev)
+            if ren in vals or ren in mem0[2] or ren in consts or ren in p.consts:
+                continue
+            vals.append(ren)
         if vals:
             out.append('enum { %s };' % ', '.join(vals))
     for g in gvars:

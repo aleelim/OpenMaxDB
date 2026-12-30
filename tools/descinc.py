@@ -36,11 +36,15 @@ def cc_eval(expr):
     m = re.match(r'^(\$\w+)\s+not\s+in\s+\[(.*?)\]$', e, re.I)
     if m:
         v = ccv_lower.get(m.group(1)[1:].lower(), '')
-        return v not in [x.strip() for x in m.group(2).split()] if v else False
+        return v not in [x.strip().rstrip(',').strip()
+                         for x in m.group(2).split(',')] if v else False
     m = re.match(r'^(\$\w+)\s+in\s+\[(.*?)\]$', e, re.I)
     if m:
         v = ccv_lower.get(m.group(1)[1:].lower(), '')
-        return v in [x.strip() for x in m.group(2).split()]
+        # 列表是逗号分隔 (vpc16 $OS in [ UNIX, OS2, WIN32 ]): 空白切分留尾逗号,
+        # 恒 False → 分支被静默剥离
+        return v in [x.strip().rstrip(',').strip()
+                     for x in m.group(2).split(',')]
     m = re.match(r'^(\$\w+)\s*(=|==|!=)\s*(\S+)$', e, re.I)
     if m:
         v = ccv_lower.get(m.group(1)[1:].lower(), '')
@@ -72,7 +76,9 @@ def concom_text(text):
                 if stack[-2]:
                     stack[-1] = not taken[-1]; taken[-1] = True
                 continue
-            if low.startswith('endif'):
+            if low.startswith('endif') or re.match(r'end\b', low):
+                # SAP concom 终结符有 &endif / &end 两种变体 (vpc14 混用):
+                # 只认 endif 时 &end 不弹栈, 后续块在失衡深度上误判
                 stack.pop(); taken.pop()
                 continue
             if low.startswith('set') and stack[-1]:

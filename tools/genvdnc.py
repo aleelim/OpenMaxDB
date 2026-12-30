@@ -432,6 +432,28 @@ def _global_vars():
 # 声明在 &ifdef trace 内而调用在守卫外的模块: 编译其 .use/.cod 时局部开 trace
 # (vpr01/vsp47 等的 trace 块不可编译, 全局开是错的 — 见 REVIVAL 迭代 65)
 TRACE_ON = {'vak725'}
+# 按模块 concom 变量: SAP 自身的 C 孪生文件 vpc14Fetch.c 第 42 行 #define PREPSTMT
+# — vpc14 族按 PREPSTMT-ON 编译 (PREPSTMT-OFF 变体引用了只在该变体声明的变量,
+# Pascal 侧不可能这样编译, 迭代 78)
+CC_VARS_EXTRA = {'vpc14': {'PREPSTMT': 'YES'}}
+
+_PTOC_H = '/work/maxdb/maxdb-buildtools/sys/src/base/ptoc/include/ptoc.h'
+_PTOC_MACRO_RETS = None
+
+def _ptoc_macro_rets():
+    """ptoc.h 指针运算宏的返回类型 (首 cast): s35inc_st → tgg_st_entry_addr 等."""
+    global _PTOC_MACRO_RETS
+    if _PTOC_MACRO_RETS is None:
+        out = {}
+        try:
+            txt = open(_PTOC_H, errors='ignore').read()
+        except OSError:
+            txt = ''
+        for m in re.finditer(r'#define\s+(\w+)\s*\([^)]*\)\s*\\\s*\n\s*\(\(\s*([\w:]+)\s*\)',
+                             txt):
+            out.setdefault(m.group(1), m.group(2))
+        _PTOC_MACRO_RETS = out
+    return _PTOC_MACRO_RETS
 
 def gen_c(name, base_includes=(), kernel=False):
     """生成模块及依赖的 .cpp. 返回 (cpp_paths, externs, log)."""
@@ -441,6 +463,9 @@ def gen_c(name, base_includes=(), kernel=False):
     if name in TRACE_ON:
         ve = dict(ve or {})
         ve['trace'] = 'YES'
+    for k2, v2 in CC_VARS_EXTRA.get(name, {}).items():
+        ve = dict(ve or {})
+        ve[k2] = v2
     collect(name, acc, vars_extra=ve)
     if acc.get(name) is None:
         return [], [], ['no VDN source for ' + name]
@@ -506,9 +531,12 @@ def gen_c(name, base_includes=(), kernel=False):
         merged_vars = dict(_global_vars())
         merged_vars.update(_def_globals())  # .def 是属主的声明, 优先于 .use 文本
         merged_vars.update(ext_vars.get(mod, {}))
+        _rets = dict(_ptoc_macro_rets())
+        _rets.update({k: v[1] for k, v in _def_sigs().items() if v[1] != 'void'})
         cpp = vdnpas.translate_module(concat, mod, extern_sigs=merged_sigs,
                                       exported=exported,
-                                      extern_vars=merged_vars)
+                                      extern_vars=merged_vars,
+                                      proc_rets=_rets)
         # desc inc= 列表 → 类型头 include 注入 (tak/ggg 等类型来源)
         try:
             import descinc
