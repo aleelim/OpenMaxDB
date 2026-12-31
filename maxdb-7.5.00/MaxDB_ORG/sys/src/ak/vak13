@@ -5418,7 +5418,7 @@ WITH acv, a11v, viewscanpar DO
                 THEN
                     a07_b_put_error (acv, e_too_long_record, 1);
                 (*ENDIF*) 
-                colind := cnextind;
+                colind := a_p_arr1.pbasep^.sbase.bcolumn[colind]^.cnextind;
                 END;
             (*ENDWITH*) 
         (*ENDWHILE*) 
@@ -5442,17 +5442,17 @@ WITH acv, a11v, viewscanpar DO
         (*ENDWITH*) 
         END;
     (*ENDIF*) 
-    IF  a_returncode = 0
+    IF  acv.a_returncode = 0
     THEN
         BEGIN
-        a11sort (a_p_arr1.pbasep^.sbase);
+        a11sort (acv.a_p_arr1.pbasep^.sbase);
         (* PTS 1111576 E.Z. *)
-        IF  a_returncode = 0
+        IF  acv.a_returncode = 0
         THEN
             ak13pk_index_drop (acv, a11v, old_p, viewscanpar,
                   ext_map, key_cnt, key_cols, indexname, index_treeid);
         (*ENDIF*) 
-        IF  a_returncode = 0
+        IF  acv.a_returncode = 0
         THEN
             BEGIN
             dummy := 0;
@@ -5460,24 +5460,24 @@ WITH acv, a11v, viewscanpar DO
                   old_p, map, ext_map, NIL, dummy, index_treeid);
             END;
         (*ENDIF*) 
-        IF  a_returncode = 0
+        IF  acv.a_returncode = 0
         THEN
             ak13pk_create_index (acv, a11v, old_p, viewscanpar,
                   indexname, indexid);
         (*ENDIF*) 
         END;
     (*ENDIF*) 
-    IF  a_returncode = 0
+    IF  acv.a_returncode = 0
     THEN
         BEGIN
         mod_colset := [];
         ak13copy_table_records (acv, a11v, mod_colset, old_p,
               ext_map, NOT c_modify_index, indexid);
-        IF  a_returncode = 0
+        IF  acv.a_returncode = 0
         THEN
             BEGIN
             qual.del_colno := 0;
-            a10_del_tab_sysinfo (acv, a1tableid,
+            a10_del_tab_sysinfo (acv, a11v.a1tableid,
                   qual, false, b_err);
             IF  b_err <> e_ok
             THEN
@@ -5489,10 +5489,10 @@ WITH acv, a11v, viewscanpar DO
     (* force a11end_create table to insert *)
     (* new base records                    *)
     (*ENDIF*) 
-    a1sort   := true;
+    a11v.a1sort   := true;
     a11end_create_table (acv, a11v);
     IF  (indexname <> a01_il_b_identifier) AND
-        (a_returncode = 0)
+        (acv.a_returncode = 0)
     THEN (* create unique index substituting the primary key *)
         ak13pk_unique_index (acv, a11v, old_p, indexname);
     (*ENDIF*) 
