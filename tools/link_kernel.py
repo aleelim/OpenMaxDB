@@ -57,6 +57,8 @@ def link(direct, archives, syslibs):
                        ['-Wl,--start-group'] + archives + ['-Wl,--end-group'] +
                        syslibs + ['-lpthread', '-lrt', '-lm', '-lcrypt'],
                        capture_output=True, text=True, errors='ignore')
+    with open('/tmp/opencode/last_ld_stderr.txt', 'w', errors='ignore') as lf:
+        lf.write(r.stderr[-200000:])
     undef = sorted(set(re.findall(r'undefined reference to [`\']([^\' ]+)', r.stderr)))
     return r, undef
 
@@ -246,17 +248,16 @@ def main():
         for sym in undef:
             if sym == 'main':
                 continue  # comes from the spec's own main module; never chase
+            # C++ 重整名先 demangle (chase_candidates 的 grep/`::` 切分都需要可读名)
+            sym_c = subprocess.run(['c++filt', sym], capture_output=True,
+                                   text=True).stdout.strip()
             tried = 0
-            for cand in chase_candidates(sym):
+            for cand in chase_candidates(sym_c):
                 rel = os.path.relpath(cand, descinc.SRC)
                 if rel in compiled:
                     continue
-                # kernel-only TU (desc marks USE_KGS): cannot link in a client
-                # target — its kgs/UKT dependencies don't exist client-side
-                _, dl = descinc.tu_inc_def(rel)
-                if any('USE_KGS' in d for d in dl):
-                    compiled[rel] = (None, 'kernel-only (USE_KGS)')
-                    continue
+                # USE_KGS 不再跳过: 内核链接目标本就含 kgs (该跳过逻辑是
+                # dbmcli 客户端目标的, 内核 chase 照搬曾把 DBM/Cli 族全部跳掉, 迭代 84)
                 o = compile_and_store(rel)
                 tried += 1
                 if o:
