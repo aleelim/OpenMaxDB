@@ -1179,6 +1179,11 @@ class P:
                         and parts[i + 2].startswith('*'):
                     parts[i:i + 4] = [parts[i + 2][1:].strip()]
                     break
+            # & * X → X (无括号形态, vxt08 ADR(pChunk^); void* 的 &* 非法但恒等) (P38b)
+            for i in range(len(parts) - 2):
+                if parts[i] == '&' and parts[i + 1] == '*':
+                    parts[i:i + 3] = [parts[i + 2]]
+                    break
             if len(parts) == 3 and parts[1] in CMP and \
                     re.fullmatch(r'[a-z]', parts[0] if parts[0] not in CMP else parts[2]) \
                     and not re.fullmatch(r'\[.*\]', parts[2]):
@@ -3577,8 +3582,11 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
             is_forward = False
             save_pos = p.pos
             proc_consts = {}
-            if p.accept('CONST'):
-                # 过程级 CONST 段 (k54upd_templog 家族): 不识别则整个过程被当 forward 丢弃
+            # P38 (迭代 91): 声明段循环 — CONST/TYPE/LABEL 任意序、VAR 前后皆可
+            # (vkb78 kb78nu_to_char_number: params→LABEL→CONST→VAR→BEGIN;
+            #  kb78uni_trans: params→VAR→CONST→LABEL→BEGIN)
+            def _p38_const():
+                p.pos += 1
                 while True:
                     k, v = p.tk()
                     if k == 'eof' or v in ('BEGIN', 'PROCEDURE', 'FUNCTION',
@@ -3597,12 +3605,24 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                 p.const_sizes[cname] = len(val.replace('\\000', 'X'))
                         continue
                     p.pos += 1
+            def _p38_label():
+                p.pos += 1
+                while p.tk()[0] != 'eof' and p.tk()[1] not in (
+                        'BEGIN', 'PROCEDURE', 'FUNCTION', 'TYPE', 'VAR',
+                        'CONST', 'LABEL'):
+                    p.pos += 1
             while True:
+                if p.tk()[1] == 'CONST':
+                    _p38_const()
+                    continue
                 if p.tk()[1] == 'TYPE':
                     # 过程级 TYPE 段 (ak13modify_default 的局部枚举 tcheck): 复用模块级
                     # mod_type (它自跳 TYPE; 枚举值入 consts/typedef 登记) — 缺此分支
                     # VAR/BEGIN 均不匹配, 整个过程被当 forward 静默丢体 (P31, 迭代 91)
                     p.mod_type(p, typedefs)
+                    continue
+                if p.tk()[1] == 'LABEL':
+                    _p38_label()
                     continue
                 break
             if p.accept('VAR'):
@@ -3653,6 +3673,18 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                             p.pos += 1
                         continue
                     p.pos += 1
+            # P38: VAR 之后仍可有 CONST/LABEL/TYPE 段 (kb78uni_trans)
+            while True:
+                if p.tk()[1] == 'CONST':
+                    _p38_const()
+                    continue
+                if p.tk()[1] == 'TYPE':
+                    p.mod_type(p, typedefs)
+                    continue
+                if p.tk()[1] == 'LABEL':
+                    _p38_label()
+                    continue
+                break
             params_s = ', '.join(params) if params else 'void'
             if not p.accept('BEGIN'):
                 is_forward = True  # 无体声明 (.def 前向声明)
@@ -3680,6 +3712,7 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
             p.func_result = (fname, result_var, ret_type) if result_var else None
             p.block({'END', 'PROCEDURE', 'FUNCTION'})
             body = '\n'.join(p.out)
+            body = re.sub(r'&\s*\*\s*', '', body)  # P38b: ADR(p^) → p (&*p ≡ p, void* 的 &* 非法)
             p.accept('END')
             p.func_result = None
             if result_var:

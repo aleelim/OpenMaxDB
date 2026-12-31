@@ -48,7 +48,7 @@ typedef enum tak16_set__Enum
 } tak16_set__Enum;
 typedef tak16_set__Enum tak16_set__Param;
 typedef SMALLSET_TYPE_MSP00 (      tak16_set, tak16_set__Enum, is_1_to_1);
-typedef ARRAY_TYPE_MSP00 (         tak16_colinfo, tsp00_Int2, MAX_COL_PER_TAB_GG00);
+typedef struct { tsp00_Int2 tabno; tsp00_Int2 colno; tsp00_Int2 extno; tsp00_Int2 exttabno; } tak16_colinfo[(MAX_COL_PER_TAB_GG00) + 1];   /* OpenMaxDB P36: ptoc00 丢 RECORD 形态 (vak16 a16 视图族) */
 
 
 #endif
