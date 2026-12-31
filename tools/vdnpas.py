@@ -2437,7 +2437,8 @@ class P:
                     if toks[j][0] == 'id' and j + 1 < len(toks) \
                             and toks[j + 1][1] == '=' \
                             and _SAP_MEMBERS is not None \
-                            and toks[j][1] not in _SAP_MEMBERS[6]:
+                            and toks[j][1] not in _SAP_MEMBERS[6] \
+                            and len(toks[j][1]) > 2:
                         _SAP_MEMBERS[6][toks[j][1]] = ''
                         self.consts.setdefault(toks[j][1], None)
                     j += 1
@@ -3450,7 +3451,8 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                         p.consts[cname] = val
                         _LAST_CONSTS[cname] = val  # 本模块常量 (extern skip 判定用)
                         if _SAP_MEMBERS is not None:
-                            _SAP_MEMBERS[6][cname] = val  # 覆盖 prescan 的空占位: 参数改名/宏串可见
+                            if len(cname) > 2:
+                                _SAP_MEMBERS[6][cname] = val  # 覆盖 prescan 的空占位: 参数改名/宏串可见 (P38c: 短名不入全局)
                         if val.startswith('"'):
                             p.const_sizes[cname] = len(val.replace('\\\\000', 'X'))
                     continue
