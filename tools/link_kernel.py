@@ -55,7 +55,7 @@ def link(direct, archives, syslibs):
         cf.write(' '.join(direct + archives) + '\n')
     r = subprocess.run(['g++', '-o', OUT] + direct +
                        ['-Wl,--start-group'] + archives + ['-Wl,--end-group'] +
-                       syslibs + ['-lpthread', '-lrt', '-lm', '-lcrypt'],
+                       syslibs + ['-lpthread', '-lrt', '-lm', '-lcrypt', '-lncurses'],
                        capture_output=True, text=True, errors='ignore')
     with open('/tmp/opencode/last_ld_stderr.txt', 'w', errors='ignore') as lf:
         lf.write(r.stderr[-200000:])

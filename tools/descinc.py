@@ -248,6 +248,7 @@ COMP_CACHE = json.load(open(COMP_CACHE_FILE)) if os.path.isfile(COMP_CACHE_FILE)
 # desc include context that cn.com's wildcard lines don't provide (verified
 # empirically per TU; gsp09.h defines _VSP009C_ overloads + tsp9_rte_xerror)
 TU_DEFS_MAP = {
+    'sp/vsp100.cpp': ['-DVSP100_CPP'],   # P100 版本宏须在任何 gsp100.h 首含前定义 (迭代 90)
     'SAPDB/Oms/OMS_DbpError.cpp': ['-DOMS_IMPLEMENTATION'],
     'SAPDB/liveCache/LVC_LoadLibrary.cpp': ['-DOMS_IMPLEMENTATION'],
     'SAPDB/CppSQL/SQL_.cpp': ['-DSQLCLS_IMPL', '-DOMS_IMPLEMENTATION'],
