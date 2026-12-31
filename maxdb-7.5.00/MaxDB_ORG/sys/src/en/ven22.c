@@ -38,6 +38,15 @@
 #include "heo01.h"
 #include "hsp77.h"
 
+/* OpenMaxDB P41b: ven22 与 veo60k/ven60 大段同体 (SAP 源复制) — 重名函数
+   全模块宏重命名 (定义+内部调用一致), 外部接口 en22MessageOutputCall 保留 */
+#define eo60k_Message        ven22_eo60k_Message
+#define sql60c_msg_6         ven22_sql60c_msg_6
+#define sql60c_msg_7         ven22_sql60c_msg_7
+#define sql60c_msg_8         ven22_sql60c_msg_8
+#define sql60c_msg_9         ven22_sql60c_msg_9
+#define sql60kc_msg          ven22_sql60kc_msg
+
 #include	<stdarg.h>
 #include <time.h>
 #include "RunTime/System/RTESys_Time.h"
