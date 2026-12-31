@@ -161,6 +161,11 @@ def main():
     src2tok = {info['src']: tok for tok, info in spec['have'].items()}
     have_obj = {}   # token -> obj (spec members, lazily compiled)
     extras = []     # chased objects outside the spec
+    # legacy C 层 clean 对象全量入池 (archive 按需拉取, 不会强制引入未用成员;
+    # cn90/ven54/DBMCli 等定义 TU 曾因符号 chase 不中而长期缺席, 迭代 87)
+    for _lo in sorted(glob.glob('/tmp/opencode/legacy_obj/*.o')):
+        if _lo not in extras:
+            extras.append(_lo)
     compiled = {}   # relpath -> (obj|None, stderr)
 
     def compile_and_store(rel):
