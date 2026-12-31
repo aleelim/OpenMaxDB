@@ -410,6 +410,26 @@ def main():
         open(p23, 'w', errors='ignore').write(txt)
         n += 1
         print('  P23 %s: sql57k Windows 原型守卫' % p23)
+    # P36 vak16.h (genhdr + cc_shadow/ak + src/ak): ARRAY OF RECORD 被 ptoc00
+    # 误生成为 ARRAY OF tsp00_Int2 (P17 同款) — Pascal 真身 4×tsp00_Int2 字段
+    _p36_old = 'typedef ARRAY_TYPE_MSP00 (         tak16_colinfo, tsp00_Int2, MAX_COL_PER_TAB_GG00);'
+    _p36_new = ('typedef struct { tsp00_Int2 tabno; tsp00_Int2 colno; tsp00_Int2 extno; '
+                'tsp00_Int2 exttabno; } tak16_colinfo[(MAX_COL_PER_TAB_GG00) + 1];   '
+                '/* OpenMaxDB P36: ptoc00 丢 RECORD 形态 (vak16 a16 视图族) */')
+    for p36 in (os.path.join(GENHDR, 'vak16.h'), os.path.join(SHADOW, 'ak', 'vak16.h'),
+                os.path.join(SRC, 'ak', 'vak16.h')):
+        if patch_line(p36, _p36_old, _p36_new):
+            n += 1
+            print('  P36 %s: tak16_colinfo RECORD 形态修正' % p36)
+    # P37 vak664.h (genhdr + cc_shadow/ak): sli_info 嵌套 ARRAY OF RECORD 被
+    # ptoc00 压成 ARRAY OF tsp00_Int4 (P17/P36 同款)
+    _p37_old = '    ARRAY_VAR_MSP00 (         sli_info, tsp00_Int4, MAX_COL_PER_TAB_GG00 - 0 + 1);'
+    _p37_new = ('    struct { tsp00_Int4 sli_pos; tsp00_Int4 sli_len; } '
+                'sli_info[(MAX_COL_PER_TAB_GG00) + 1];   /* OpenMaxDB P37: ptoc00 丢嵌套 RECORD (vak664) */')
+    for p37 in (os.path.join(GENHDR, 'vak664.h'), os.path.join(SHADOW, 'ak', 'vak664.h')):
+        if patch_line(p37, _p37_old, _p37_new):
+            n += 1
+            print('  P37 %s: sli_info 嵌套 RECORD 修正' % p37)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':

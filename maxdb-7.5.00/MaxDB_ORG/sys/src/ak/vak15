@@ -2490,7 +2490,7 @@ PROCEDURE
             VAR viewscanpar  : tak_save_viewscan_par);
  
 CONST
-      c_exit_loop = -2;
+      c15_exit_loop_21 = -2;
  
 TYPE
       tak15_commandtype = (create_view, create_synonym, grant, table_info);
@@ -2782,11 +2782,11 @@ THEN
                                 len := len - a01char_size;
                                 END
                             ELSE
-                                pos := c_exit_loop;
+                                pos := c15_exit_loop_21;
                             (*ENDIF*) 
                         (*ENDWHILE*) 
-                        IF  ( pos = c_exit_loop ) OR
-                            (( pos <> c_exit_loop) AND
+                        IF  ( pos = c15_exit_loop_21 ) OR
+                            (( pos <> c15_exit_loop_21) AND
                             ( NOT (
                             a01is_whitespace_char(acv.a_cmd_part^.sp1p_buf,
                             len - (a01char_size - 1) ) OR
@@ -3360,7 +3360,7 @@ FUNCTION
             VAR a41v : tak40_show_glob) : boolean;
  
 CONST
-      c_exit_loop = csp_maxint2;
+      c15_exit_loop_25 = csp_maxint2;
  
 VAR
       b_err        : tgg00_BasisError;
@@ -3388,7 +3388,7 @@ THEN
                     (vtttableid[2] <> sysdd_tab_id[2])
                 THEN
                     BEGIN
-                    ix := c_exit_loop;
+                    ix := c15_exit_loop_25;
                     ak15is_level1_catalog_tab := false;
                     END
                 ELSE

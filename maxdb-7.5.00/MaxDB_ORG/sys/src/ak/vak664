@@ -459,7 +459,7 @@ WITH acv, a_scv DO
             THEN
                 IF  a_cmd_part^.sp1p_buf[pos - 1] = '"'
                 THEN
-                    pos := pos - oi_char_size;
+                    pos := pos - oi_ptr.oi^.oi_char_size;
                 (*ENDIF*) 
             (*ENDIF*) 
             found := false;
@@ -541,7 +541,7 @@ WITH acv, a_scv DO
                                 ooi_len := sc_sylength
                             ELSE
                                 ooi_len := sc_sylength +
-                                      2 * oi_char_size;
+                                      2 * oi_ptr.oi^.oi_char_size;
                             (*ENDIF*) 
                             a01_next_symbol (acv);
                             IF  sc_symb = s_point
@@ -786,7 +786,7 @@ WITH acv DO
                 THEN (* consider inserted closing bracket of qual *)
                     BEGIN
                     qual_end_pos := c_unknown_end_pos;
-                    offset       := offset + oi_char_size
+                    offset       := offset + oi_ptr.oi^.oi_char_size
                     END;
                 (*ENDIF*) 
                 IF  oi_info[oi_index].ooi_colno <>
@@ -1529,7 +1529,7 @@ WITH acv DO
                 ELSE
                     oi_char_size := 1;
                 (*ENDIF*) 
-                oi_tabid      := ofromtableid;
+                oi_tabid      := dmli.d_tabarr[d_acttabindex].ofromtableid;
                 oi_sublevel   := d_subcount;
                 oi_start_node := d_act_node;
                 oi_cmd_no     := a_max_intern_select - 1;

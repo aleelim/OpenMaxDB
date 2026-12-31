@@ -28,6 +28,12 @@ void *s35add_moveobj_ptr (void *addr, tsp00_Int4 pos)
     return (char *)addr + pos;
 }
 
+/* vak92 的变体: tgg00_VoidPtr 语义, 同为指针 + 字节偏移 (P26 补) */
+void *s35add_addr1 (void *addr, tsp00_Int4 pos)
+{
+    return (char *)addr + pos;
+}
+
 boolean s35gt_bufaddr (void *addr1, void *addr2)
 {
     return (char *)addr1 > (char *)addr2;

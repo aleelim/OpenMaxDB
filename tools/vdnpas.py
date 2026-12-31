@@ -2245,6 +2245,10 @@ class P:
                 if tbody.startswith('typedef enum'):
                     # 本模块局部枚举类型名: st_for 的 INC 改写判定用 (P31b, 迭代 91)
                     self._enum_typedef_names = getattr(self, '_enum_typedef_names', set()) | {name}
+                if '[' in tbody or 'tsp00_Array' in tbody:
+                    # 本模块数组 typedef 名: 赋值 memcpy 判定用 (P36b, 迭代 91;
+                    # vak16 tak16_mantory / tak16_keyextno 行与整组拷贝)
+                    self._array_typedef_names = getattr(self, '_array_typedef_names', set()) | {name}
                 p.typedef_seen = getattr(p, 'typedef_seen', set()) | {name}
                 ma = re.match(r'typedef\s+(.+?)\s+(\w+)\s*\[', tbody)
                 if ma:
@@ -3135,6 +3139,12 @@ class P:
     def assign_text(self, lhs, rhs, lhs_type='', lhs_ptr=False, lhs_ptrtype=''):
         """赋值: 字符数组/记录 → memcpy; 指针类型裸名 LHS → 显式 cast; 标量 → =."""
         rhs_b = rhs.strip()
+        # 同基数组行拷贝 (P36b): X[i] = X[j] → memcpy (Pascal 数组行赋值;
+        # 行类型在链上衰减成标量, 通用数组分支看不到 — 用文本模式兜底)
+        m_row = re.match(r'^([A-Za-z_]\w*)\s*\[([^]]*)\]\s*=\s*([A-Za-z_]\w*)\s*\[',
+                         lhs.strip() + ' = ' + rhs_b)
+        if m_row and m_row.group(1) == m_row.group(3):
+            return 'memcpy(%s, %s, sizeof(%s))' % (lhs, rhs, lhs)
         # 集合运算: 统一处理 [lits] / 字面量±变量 / 多操作数 / 区间元素
         # type_of 对链只给宿主记录类型; 数组元素的集合要逐段求 (vak06 priv_col[i])
         ltype0 = lhs_type or ''
@@ -3290,6 +3300,9 @@ class P:
         # 落到 type_size_of 会发 memcpy(sign, minus_sign, 1) — enum 不能转 void*)
         if lt in getattr(self, '_enum_typedef_names', ()) and re.fullmatch(r'\w+', rhs_b):
             return f'{lhs} = {rhs}'
+        # 本模块数组 typedef 变量整组拷贝 (P36b: vak16 _init_mantory = link_info.lmantory)
+        if lt in getattr(self, '_array_typedef_names', ()) and '[' not in lhs:
+            return 'memcpy(%s, %s, sizeof(%s))' % (lhs, rhs, lhs)
         tsz = self.type_size_of(lhs, lhs_type)
         if tsz:
             return f'memcpy({lhs}, {rhs}, {tsz})'
@@ -3333,6 +3346,13 @@ class P:
                 and 'tsp00_Enum' in str(mem2[8][et]):
             # 枚举包装赋值: region := rgnData_egg00 → region.becomes(...)
             return '%s.becomes(%s)' % (lhs, rhs)
+        # 数组行/整组赋值 (Pascal 数组拷贝): C 数组不可 = → memcpy (P36b, 迭代 91;
+        # vak16 a16keyextno[_i] = a16keyextno[_j], _init_mantory = link_info.lmantory)
+        _lt_arr = lt if isinstance(lt, str) else ''
+        if ('[' in _lt_arr or 'tsp00_Array' in _lt_arr
+                or '[' in (self._chain_tail_type(lhs) or '')) \
+                and '(' not in lhs.split('[')[0]:
+            return 'memcpy(%s, %s, sizeof(%s))' % (lhs, rhs, lhs)
         return f'{lhs} = {rhs}'
 
     def type_of(self, lhs):

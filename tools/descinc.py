@@ -262,6 +262,7 @@ TU_DEFS_MAP = {
     'SAPDB/CppSQL/SQL_ErrorHandler.cpp': ['-DSQLCLS_IMPL'],
 }
 TU_PREPEND_INCLUDES = {
+    'gg/vgg942.cpp': ['SAPDB/Logging/Log_Types.hpp'],   # hgg999 的 Log_IOSequenceNo (迭代 91)
     'kb/vkb521.cpp': ['gak00.h', 'vsp001.h'],
     'kb/vkb522.cpp': ['gak00.h', 'vsp001.h'],
     'kb/vkb391.cpp': ['SAPDB/Logging/Log_Types.hpp'],

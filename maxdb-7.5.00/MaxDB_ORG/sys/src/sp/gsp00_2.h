@@ -310,6 +310,11 @@ class tsp00_Set      /* @see http://p26326/Entwicklung/C-Style/commonDeclaration
     TSP00_SET          &intersectOf (const TSP00_SET& op1, const TSP00_SET& op2);
     TSP00_SET          &xorOf       (const TSP00_SET& op1, const TSP00_SET& op2);
 
+    /* OpenMaxDB P35: Pascal 集合运算符 (同 tsp00_SmallSet) */
+    TSP00_SET            operator *  (const TSP00_SET &otherSet) const;
+    TSP00_SET            operator +  (const TSP00_SET &otherSet) const;
+    TSP00_SET            operator -  (const TSP00_SET &otherSet) const;
+
     static TSP00_SET    build (int argc, ...);
 };
 
@@ -341,6 +346,12 @@ class tsp00_SmallSet      /* @see http://p26326/Entwicklung/C-Style/commonDeclar
     TSP00_SMALLSET     &diffOf      (const TSP00_SMALLSET& op1, const TSP00_SMALLSET& op2);
     TSP00_SMALLSET     &intersectOf (const TSP00_SMALLSET& op1, const TSP00_SMALLSET& op2);
     TSP00_SMALLSET     &xorOf       (const TSP00_SMALLSET& op1, const TSP00_SMALLSET& op2);
+
+    /* OpenMaxDB P35: Pascal 集合运算 * 交集 / + 并集 / - 差集 → 运算符
+       (vak16 的 tak00_PrivilegeSet * tak00_PrivilegeSet 等; ptoc 直译运算符) */
+    TSP00_SMALLSET       operator *  (const TSP00_SMALLSET &otherSet) const;
+    TSP00_SMALLSET       operator +  (const TSP00_SMALLSET &otherSet) const;
+    TSP00_SMALLSET       operator -  (const TSP00_SMALLSET &otherSet) const;
 
     static TSP00_SMALLSET build (int argc, ...);
 };
@@ -917,7 +928,33 @@ inline TSP00_SET &TSP00_SET::intersectOf (const TSP00_SET& op1, const TSP00_SET&
     {
         this->data_IV [i] = op1.data_IV [i] & op2.data_IV [i];
     }
+
     return *this;
+}
+
+/* OpenMaxDB P35: Pascal 集合运算符 (交集/并集/差集) — 大集合版 */
+template<class EnumType, int maxVal_TV, int bytesRequired_TV>
+inline TSP00_SET TSP00_SET::operator * (const TSP00_SET& otherSet) const
+{
+    TSP00_SET result;
+    result.intersectOf (*this, otherSet);
+    return result;
+}
+
+template<class EnumType, int maxVal_TV, int bytesRequired_TV>
+inline TSP00_SET TSP00_SET::operator + (const TSP00_SET& otherSet) const
+{
+    TSP00_SET result;
+    result.sumOf (*this, otherSet);
+    return result;
+}
+
+template<class EnumType, int maxVal_TV, int bytesRequired_TV>
+inline TSP00_SET TSP00_SET::operator - (const TSP00_SET& otherSet) const
+{
+    TSP00_SET result;
+    result.diffOf (*this, otherSet);
+    return result;
 }
 
 template<class EnumType, int maxVal_TV, int bytesRequired_TV>
@@ -1081,6 +1118,34 @@ inline TSP00_SMALLSET &TSP00_SMALLSET::xorOf (
 {
     this->data_IV = op1.data_IV ^ op2.data_IV;
     return *this;
+}
+
+/* OpenMaxDB P35: Pascal 集合运算符 (交集/并集/差集) */
+template<class EnumType, int maxVal_TV>
+inline TSP00_SMALLSET TSP00_SMALLSET::operator * (
+   const TSP00_SMALLSET& otherSet) const
+{
+    TSP00_SMALLSET result;
+    result.intersectOf (*this, otherSet);
+    return result;
+}
+
+template<class EnumType, int maxVal_TV>
+inline TSP00_SMALLSET TSP00_SMALLSET::operator + (
+   const TSP00_SMALLSET& otherSet) const
+{
+    TSP00_SMALLSET result;
+    result.sumOf (*this, otherSet);
+    return result;
+}
+
+template<class EnumType, int maxVal_TV>
+inline TSP00_SMALLSET TSP00_SMALLSET::operator - (
+   const TSP00_SMALLSET& otherSet) const
+{
+    TSP00_SMALLSET result;
+    result.diffOf (*this, otherSet);
+    return result;
 }
 
 template<class EnumType, int maxVal_TV>
