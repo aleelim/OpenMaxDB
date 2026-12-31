@@ -23,7 +23,7 @@ TOKEN_RE = re.compile(r'''    (?P<ws>\s+)
   | (?P<str>'(?:\\[0-9A-Fa-f]{2}|\\|[^'\\]|'')*')
   | (?P<num>\d+\.\d+(?:[eE][+-]?\d+)?|\$[0-9A-Fa-f]+|\d+[eE][+-]?\d+|\d+)
   | (?P<id>[A-Za-z_][A-Za-z0-9_]*)
-  | (?P<sym>:=|<=|>=|<>|\.\.|[-+*/=<>()\[\],;:^@&.])
+  | (?P<sym>:=|<=|>=|<>|\.\.|[-+*/%=<>()\[\],;:^@&.])
 ''', re.X | re.S)
 
 _SAP_MEMBERS = None
@@ -3695,7 +3695,10 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                 proc_consts_map.append((fname, dict(proc_consts), locals_))
                 for cn2, cv2 in proc_consts.items():
                     if _SAP_MEMBERS is not None:
-                        _SAP_MEMBERS[6][cn2] = cv2  # 名字可见 (值以发射期为准)
+                        if len(cn2) > 2:
+                            _SAP_MEMBERS[6][cn2] = cv2  # 名字可见 (值以发射期为准)
+                            # P38c: 短名 (<=2 字符) 不入全局宏表 — 单字母过程常量 't'
+                            # 会毒化后续所有模块的 _rename (vkb71 t→t_p 16 符号回归)
             if is_forward:
                 forwards.append((fname, params_s, ret_type))
                 p.out = []
