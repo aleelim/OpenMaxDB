@@ -859,6 +859,10 @@ class P:
                         base0 = txt.split()[0].split('.')[0].split('->')[0].strip()
                         self._last_call_base = base0
                         sig0 = self.proc_sigs.get(base0)
+                        import os as _o9
+                        if _o9.environ.get('VDN_DBG') and base0 == 'kb50IsValidCollisionEntry':
+                            import sys as _s9
+                            print('DBG call base0=%r sig0=%r' % (base0, sig0), file=_s9.stderr)
                         if sig0:
                             args, self.pos, vals, tys = self.call_args(self.pos, stops)
                             tmps, nv = [], []
@@ -2708,6 +2712,10 @@ class P:
         a = av.strip()
         if not t or not a:
             return a
+        import os as _o
+        if _o.environ.get('VDN_DBG') and a == 'Oid':
+            import sys as _s
+            print('DBG wrap a=%r t=%r' % (a, t), file=_s.stderr)
 
         if '(*' in t and re.fullmatch(r'\w+', a):
             return a  # 函数指针形参收函数名: 名字到指针隐式衰减, cast 反而坏形
@@ -2788,6 +2796,17 @@ class P:
                 # 左值类型与引用形参不同 (tsp00_PageNo 实参 → tsp00_Uint4&, vkb39):
                 # 与 _ptr_casts 的同款分支对称 — Pascal 不严格, 引用 cast
                 rt0 = self._chain_tail_type(a)
+                # P5/ptocSynonym 双类型世界: Oid 的 tgg92/tgg00 两套 C++ 名并存,
+                # 翻译器类型登记 (Pascal 侧) 与 C++ 定义侧可能各执一名 — mappable
+                # 类对 (SAP CHECK_MAPPABLE 认证) 直接引用 cast (vkb51)
+                if rt0 and tval0:
+                    _rr = _strip_qual(_canonical_type(_resolve_t(rt0)))
+                    _rv = _strip_qual(_canonical_type(_resolve_t(tval0)))
+                    _sp_r = _strip_qual(_canonical_type(rt0))
+                    _sp_v = _strip_qual(_canonical_type(tval0))
+                    # 同一底层类型但 C++ 拼写不同: 引用绑不上 → cast (vkb51 Oid)
+                    if _rr == _rv and _sp_r != _sp_v:
+                        return '(%s &)(%s)' % (tval0, a)
                 if rt0 and (not _is_ptr(rt0) or _is_ptr(tval0)) \
                         and _resolve_t(rt0) != _resolve_t(tval0):
                     return '(%s &)(%s)' % (tval0, a)
