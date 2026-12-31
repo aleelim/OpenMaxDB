@@ -61,7 +61,7 @@ typedef enum tverify_operation__Enum
 } tverify_operation__Enum;
 typedef tverify_operation__Enum tverify_operation__Param;
 typedef SMALLSET_TYPE_MSP00 (      tverify_operation, tverify_operation__Enum, verify_length);
-typedef ARRAY_TYPE_MSP00 (         tak13ext_mapping, tak00_colinfo_ptr, c_max_ext_map);
+typedef struct { tak00_colinfo_ptr em_old_colp; tak00_colinfo_ptr em_new_colp; } tak13ext_mapping[c_max_ext_map + 1];   /* OpenMaxDB P17: 原宏 typedef 丢 RECORD 形态 (vak13) */
 
 
 #endif

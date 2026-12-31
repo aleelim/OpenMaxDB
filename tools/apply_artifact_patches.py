@@ -237,6 +237,16 @@ def main():
             open(p15, 'w', errors='ignore').write(t15n)
             n += 1
             print('  P15 %s: SET OF Char 字段 → tsp00_Set<unsigned char>' % p15)
+    # P17 vak13.h (genhdr + cc_shadow/ak + src/ak): tak13ext_mapping ARRAY-of-RECORD
+    # 被 ptoc00 误生成为指针数组 (同 P10/vak10 模式) → 头侧修正为 struct 数组 (迭代 85)
+    _p17_old = 'typedef ARRAY_TYPE_MSP00 (         tak13ext_mapping, tak00_colinfo_ptr, c_max_ext_map);'
+    _p17_new = ('typedef struct { tak00_colinfo_ptr em_old_colp; tak00_colinfo_ptr em_new_colp; } '
+                'tak13ext_mapping[c_max_ext_map + 1];   /* OpenMaxDB P17: 原宏 typedef 丢 RECORD 形态 (vak13) */')
+    for p17 in (os.path.join(GENHDR, 'vak13.h'), os.path.join(SHADOW, 'ak', 'vak13.h'),
+                os.path.join(SRC, 'ak', 'vak13.h')):
+        if patch_line(p17, _p17_old, _p17_new):
+            n += 1
+            print('  P17 %s: tak13ext_mapping RECORD 形态修正' % p17)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':
