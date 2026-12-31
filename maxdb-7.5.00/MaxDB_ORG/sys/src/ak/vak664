@@ -702,16 +702,16 @@ WITH acv DO
         WITH oi_ptr.oi^ DO
             BEGIN
             oi_optimize := true;
-            a06_get_priv  (acv, oi_base_p, oi_priv);
-            IF  r_sel in oi_priv.priv_all_set
+            a06_get_priv  (acv, oi_ptr.oi^.oi_base_p, oi_ptr.oi^.oi_priv);
+            IF  r_sel in oi_ptr.oi^.oi_priv.priv_all_set
             THEN
-                oi_priv.priv_sel_set := a01fullset;
+                oi_ptr.oi^.oi_priv.priv_sel_set := a01fullset;
             (*ENDIF*) 
-            FOR ix := 1 TO oi_base_p^.sbase.bmaxcol DO
-                IF  ix in oi_priv.priv_sel_set
+            FOR ix := 1 TO oi_ptr.oi^.oi_base_p^.sbase.bmaxcol DO
+                IF  ix in oi_ptr.oi^.oi_priv.priv_sel_set
                 THEN
                     BEGIN
-                    a06extcolno (oi_base_p^.sbase, ix, col_ptr);
+                    a06extcolno (oi_ptr.oi^.oi_base_p^.sbase, ix, col_ptr);
                     IF  NOT (ctinvisible in col_ptr^.ccolpropset)
                     THEN
                         oi_maxcol := ix
@@ -833,7 +833,7 @@ WITH acv DO
                 ELSE
                     WITH oi_info[oi_index], tree_info DO
                         BEGIN
-                        oi_in_sel_list := false;
+                        oi_ptr.oi^.oi_in_sel_list := false;
                         ak664substitute (acv, oi_ptr.oi^,
                               ti_from_start, ti_from_end - ti_from_start + 1,
                               view_segm, offset);
@@ -1525,9 +1525,9 @@ WITH acv DO
                 BEGIN
                 IF  g01unicode
                 THEN
-                    oi_char_size := 2
+                    oi_ptr.oi^.oi_char_size := 2
                 ELSE
-                    oi_char_size := 1;
+                    oi_ptr.oi^.oi_char_size := 1;
                 (*ENDIF*) 
                 oi_tabid      := dmli.d_tabarr[d_acttabindex].ofromtableid;
                 oi_sublevel   := d_subcount;
@@ -1543,12 +1543,12 @@ WITH acv DO
                     ooi_pos := a_ap_tree^[table_node].n_pos;
                     IF  a_cmd_part^.sp1p_buf[ooi_pos-1] = '"'
                     THEN
-                        ooi_pos := ooi_pos - oi_char_size;
+                        ooi_pos := ooi_pos - oi_ptr.oi^.oi_char_size;
                     (*ENDIF*) 
                     start_pos := a_ap_tree^[end_node].n_pos;
                     IF  a_cmd_part^.sp1p_buf[start_pos-1] = '"'
                     THEN
-                        start_pos := start_pos - oi_char_size;
+                        start_pos := start_pos - oi_ptr.oi^.oi_char_size;
                     (*ENDIF*) 
                     a_scv.sc_newpos := start_pos;
                     a01_next_symbol (acv);

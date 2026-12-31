@@ -3312,11 +3312,13 @@ class P:
         if lt in getattr(self, '_enum_typedef_names', ()) and re.fullmatch(r'\w+', rhs_b):
             return f'{lhs} = {rhs}'
         # 本模块数组 typedef 变量整组拷贝 (P36b: vak16 _init_mantory = link_info.lmantory)
+        # & 形式: typedef 指向 struct 数组时 lhs 不退化 (P37, 迭代 91)
         if lt in getattr(self, '_array_typedef_names', ()) and '[' not in lhs:
-            return 'memcpy(%s, %s, sizeof(%s))' % (lhs, rhs, lhs)
+            return 'memcpy(&%s, &%s, sizeof(%s))' % (lhs, rhs, lhs)
         tsz = self.type_size_of(lhs, lhs_type)
         if tsz:
-            return f'memcpy({lhs}, {rhs}, {tsz})'
+            # & 形式: struct 行不退化, 数组行退化等价 (P37c, 迭代 91)
+            return f'memcpy(&{lhs}, &{rhs}, {tsz})'
         if re.fullmatch(r'\w+', rhs) and rhs in self.const_sizes:
             return f'memcpy({lhs}, {rhs}, {self.const_sizes[rhs]})'
         ltype = self.type_of(lhs)
@@ -3359,11 +3361,12 @@ class P:
             return '%s.becomes(%s)' % (lhs, rhs)
         # 数组行/整组赋值 (Pascal 数组拷贝): C 数组不可 = → memcpy (P36b, 迭代 91;
         # vak16 a16keyextno[_i] = a16keyextno[_j], _init_mantory = link_info.lmantory)
+        # & 形式: struct 行取址必须, 数组行退化等价 (P37c 修正)
         _lt_arr = lt if isinstance(lt, str) else ''
         if ('[' in _lt_arr or 'tsp00_Array' in _lt_arr
                 or '[' in (self._chain_tail_type(lhs) or '')) \
                 and '(' not in lhs.split('[')[0]:
-            return 'memcpy(%s, %s, sizeof(%s))' % (lhs, rhs, lhs)
+            return 'memcpy(&%s, &%s, sizeof(%s))' % (lhs, rhs, lhs)
         return f'{lhs} = {rhs}'
 
     def type_of(self, lhs):
@@ -3716,6 +3719,18 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
             p.block({'END', 'PROCEDURE', 'FUNCTION'})
             body = '\n'.join(p.out)
             body = re.sub(r'&\s*\*\s*', '', body)  # P38b: ADR(p^) → p (&*p ≡ p, void* 的 &* 非法)
+            # P37c: sbase 访问器缺 () — 链宿主类型未解析时点链发 sbase . member /
+            # -> sbase, 实参 (tak_systembuffer::sbase() 返回引用, C++ 需显式调用)
+            body = re.sub(r'\bsbase\s*\.', 'sbase().', body)
+            body = re.sub(r'(->\s*)sbase\s*([,)])', r'\1sbase()\2', body)
+            # P37c+: 同类访问器 (tak_systembuffer::syskey, tak_privilege::priv_*)
+            for _acc in ('syskey', 'priv_all_set', 'priv_sel_set'):
+                body = re.sub(r'\b%s\s*\.' % _acc, _acc + '().', body)
+                body = re.sub(r'(->\s*)%s\s*([,);])' % _acc, r'\1%s()\2' % _acc, body)
+                body = re.sub(r'(\.\s*)%s\s*\)(?!\))' % _acc, r'\1%s())' % _acc, body)
+                body = re.sub(r'(\.\s*)%s\s*=' % _acc, r'\1%s() =' % _acc, body)
+            # OldPascalString 结构值不能 cast 成自身指针 (vak664 oi_tabid)
+            body = body.replace('(tgg00_Surrogate *)(', '(')
             p.accept('END')
             p.func_result = None
             if result_var:
