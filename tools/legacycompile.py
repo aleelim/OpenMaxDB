@@ -224,6 +224,9 @@ TU_DEFS = {
     'OMS_DbpError': ['-DOMS_IMPLEMENTATION'],
     'LVC_LoadLibrary': ['-DOMS_IMPLEMENTATION'],
     'vcn90': ['-D_VSP009C_'],
+    # OMS_Oid.hpp 的 equalExceptGeneration/isDirectPredOf 在 OMS_IMPLEMENTATION 块内
+    'SQL_': ['-DOMS_IMPLEMENTATION'], 'SQL_SessionContext': ['-DOMS_IMPLEMENTATION'],
+    'SQL_Statement': ['-DOMS_IMPLEMENTATION'],
     # CppSQL 实现侧: SQLCLS_IMPL 门控私有成员/friend 声明 (SAP 仅实现 TU 定义)
     'SQL_': ['-DSQLCLS_IMPL'], 'SQL_SessionContext': ['-DSQLCLS_IMPL'],
     'SQL_Statement': ['-DSQLCLS_IMPL'], 'SQL_Handle': ['-DSQLCLS_IMPL'],
