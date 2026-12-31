@@ -161,10 +161,10 @@ def main():
     src2tok = {info['src']: tok for tok, info in spec['have'].items()}
     have_obj = {}   # token -> obj (spec members, lazily compiled)
     extras = []     # chased objects outside the spec
-    # 三池全量入链: legacy_obj + vdnobj 的全部 clean 对象 + chase 新编译的
-    # (archive 按需拉取, 未用成员不会强制引入; cn90/DBMCli/ven54 等
-    #  定义 TU 曾因 chase 不中而长期缺席, 迭代 87-88)
-    for _pool in ('/tmp/opencode/legacy_obj', '/tmp/opencode/vdnobj'):
+    # 三池全量入链: legacy_obj + vdnobj + linkobj 的全部 clean 对象 + chase 新编译的
+    # (archive 按需拉取, 未用成员不会强制引入; cn90/DBMCli/ven54/vsp77/sp81 等
+    #  定义 TU 曾因 chase 不中而长期缺席, 迭代 87-90)
+    for _pool in ('/tmp/opencode/legacy_obj', '/tmp/opencode/vdnobj', '/tmp/opencode/linkobj'):
         for _o in sorted(glob.glob(_pool + '/*.o')):
             if _o not in extras:
                 extras.append(_o)
@@ -252,7 +252,7 @@ def main():
     print('pool start: %d direct objects, %d archives' % (len(have_obj), len(archives)))
     r, undef = link(direct, archives, spec['syslibs'])
     print('link round 0: rc=%d undefined=%d' % (r.returncode, len(undef)))
-    for round_i in range(1, 2):  # 迭代 88: 全池入链后 chase 净负效应 (调用点 TU 拉入新依赖) — 单轮全池链接
+    for round_i in range(1, 1):  # 迭代 90: chase 全禁 — 全池 round 0 = 真实缺口 (206), chase 轮编译调用点 TU 反而引入 392 噪音
         if not undef:
             break
         added = 0
