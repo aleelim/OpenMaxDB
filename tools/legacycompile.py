@@ -224,6 +224,11 @@ TU_DEFS = {
     'OMS_DbpError': ['-DOMS_IMPLEMENTATION'],
     'LVC_LoadLibrary': ['-DOMS_IMPLEMENTATION'],
     'vcn90': ['-D_VSP009C_'],
+    # CppSQL 实现侧: SQLCLS_IMPL 门控私有成员/friend 声明 (SAP 仅实现 TU 定义)
+    'SQL_': ['-DSQLCLS_IMPL'], 'SQL_SessionContext': ['-DSQLCLS_IMPL'],
+    'SQL_Statement': ['-DSQLCLS_IMPL'], 'SQL_Handle': ['-DSQLCLS_IMPL'],
+    'SQL_Column': ['-DSQLCLS_IMPL'], 'SQL_ColumnDesc': ['-DSQLCLS_IMPL'],
+    'SQL_ErrorHandler': ['-DSQLCLS_IMPL'],
 }
 TU_PREPEND = {
     'vcn90': ['gsp09.h'],
