@@ -50,6 +50,71 @@
 
 #if defined(_WIN32)
 #include <windows.h>
+#else
+#ifndef _CHAR
+#define _CHAR
+typedef unsigned char CHAR; /* OpenMaxDB P19: en/gen00.h 同款 */
+#endif
+typedef unsigned long DWORD;   /* OpenMaxDB P19: windows.h 替代类型 */
+typedef void *PVOID;
+typedef void *HANDLE;
+typedef int BOOL;
+typedef int INT;
+#define MAX_PATH 260
+#define __cdecl
+#define _System
+#define VOID void
+#ifndef _ULONG
+#define _ULONG
+typedef unsigned long ULONG; /* OpenMaxDB P19g: gen00.h 同款 */
+#endif
+typedef unsigned long APIRET;  /* OpenMaxDB P19b: 存活原型需要的 Windows 名 */
+typedef char *PSZ;
+typedef char *PCHAR;
+typedef unsigned long *PULONG;
+typedef unsigned short *PUSHORT;
+typedef int *PINT;
+typedef unsigned char *PUCHAR;
+typedef void *HKEY;   /* OpenMaxDB P19c: registry/Security opaque 名 */
+typedef void *PHKEY;
+typedef void *PSECURITY_ATTRIBUTES;
+typedef void *PSECURITY_DESCRIPTOR;
+typedef struct { int nLength; void *lpSecurityDescriptor; int bInheritHandle; } SECURITY_ATTRIBUTES;
+typedef void **PPVOID;
+typedef int *PBOOL;
+typedef void **PHANDLE;
+typedef void **LPHANDLE;
+typedef unsigned long *LPDWORD;
+typedef unsigned long *PDWORD;
+typedef char *LPSTR;
+typedef const char *LPCSTR;
+typedef unsigned short WORD;
+typedef unsigned short *PWORD;
+typedef void *LPVOID;  /* OpenMaxDB P19d: 最后一轮 Windows 名 */
+typedef unsigned long TID;
+typedef unsigned long PID;
+typedef char PATHNAME[261];
+typedef unsigned short USHORT;
+typedef void *PTOKEN_USER;
+typedef void *PTOKEN_GROUPS;
+typedef void *PTOKEN_PRIVILEGES;
+typedef void *HANDLETABLE;
+typedef void *LPOVERLAPPED;
+typedef unsigned long SERVICE_STATUS_HANDLE;
+typedef void *PTOKEN_DEFAULT_DACL;  /* OpenMaxDB P19e: 收尾 */
+typedef void *SC_HANDLE;
+typedef long (*PMSGFUNCTYPE)(char *MessageString);
+typedef void *FILE_SEGMENT_ELEMENT;
+typedef short SHORT;
+typedef void *HEV;
+typedef char C40C[41];
+typedef char C8C[9];
+typedef char C256[256];
+typedef char C64C[65];
+typedef void *OVERLAPPED;  /* OpenMaxDB P19f */
+typedef char IPC_BASE_OBJ_NAME[70];
+typedef IPC_BASE_OBJ_NAME *PIPC_BASE_OBJ_NAME;
+typedef void *LPEXCEPTION_POINTERS;
 #endif   /* OpenMaxDB P8: Linux 侧无 windows.h */
 #include  <time.h>
 #include  <ctype.h>
@@ -720,20 +785,38 @@
 #define OS_OS2                  4
 #define OS_WIN32                3
 
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          C40C[41] ;
+#endif /* OpenMaxDB P21 */
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          tsp2_devnamec [ ALIGN_4BYTE_EO00(sizeof(tsp00_VFilename)+1) ];
+#endif /* OpenMaxDB P21 */
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          C8C[9] ;
+#endif /* OpenMaxDB P21 */
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          C256[256] ;
+#endif /* OpenMaxDB P21 */
 
 typedef tsp00_C64                       C64 ;
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          C64C [ sizeof ( tsp00_C64 ) + 1 ] ;
+#endif /* OpenMaxDB P21 */
 
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          VF_FILENAMEC [ sizeof ( tsp00_VFilename ) + 1 ] ;
+#endif /* OpenMaxDB P21 */
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          tsp_knl_identifierC [ sizeof ( tsp00_KnlIdentifier ) + 1 ];
+#endif /* OpenMaxDB P21 */
 typedef tsp00_NodeId                  SQL_NODEID;
 typedef tsp00_DbName                  SQL_DBNAME;
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          SQL_NODEIDC[ sizeof(tsp00_NodeId) + 1 ] ;
+#endif /* OpenMaxDB P21 */
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          SQL_DBNAMEC[ sizeof(tsp00_DbName) + 1 ] ;
+#endif /* OpenMaxDB P21 */
 typedef tsp00_TaskId                  PROCESS_ID ;
 typedef tsp00_RegionId                REGION_ID;
 typedef tsp00_RteCommRec              RTE_COMM_REC ;
@@ -761,7 +844,9 @@ typedef short*                  PINT2;
 typedef unsigned short          UINT2;
 typedef tsp00_Int4                INT4;
 typedef INT4*                   PINT4;
+#if defined(_WIN32) /* OpenMaxDB P22: gen00.h BIT64 侧权威 */
 typedef unsigned long           UINT4;
+#endif /* OpenMaxDB P22 */
 typedef float                   FLOAT4;
 typedef double                  FLOAT8;
 typedef FLOAT8                  tsp00_Longreal ;
@@ -774,6 +859,7 @@ typedef FLOAT8                  tsp00_Longreal ;
 
 
 
+#if defined(_WIN32) /* OpenMaxDB P22: Windows/OS2 API 块 */
 typedef DWORD                         APIRET;
 typedef PVOID                         *PPVOID;
 typedef DWORD                         TID, *PTID;
@@ -781,12 +867,20 @@ typedef DWORD                         PID, *PPID;
 typedef HANDLE                        HEV, *PHEV;
 typedef VOID                          ( __cdecl * SIGNALFUNCTYPE )( INT SigType );
 typedef VOID _System                  (*PFNEXITLIST)(ULONG);
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          IPC_BASE_OBJ_NAME[70];
+#endif /* OpenMaxDB P21 */
 typedef IPC_BASE_OBJ_NAME             *PIPC_BASE_OBJ_NAME;
-typedef EXCEPTION_RECORD              EXCEPTION_REC;
+#if defined(_WIN32) /* OpenMaxDB P20: Windows 结构体 */
+typedef EXCEPTION_RECORD EXCEPTION_REC;
 typedef EXCEPTION_RECORD              EXCEPTION_REPORT_REC;
+#endif /* OpenMaxDB P20 */
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          PATHNAME[MAX_PATH + 1];
+#endif /* OpenMaxDB P21 */
+#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */
 typedef CHAR                          SERVICE_DISPLAY_NAME[MAX_PATH + 1];
+#endif /* OpenMaxDB P21 */
 typedef DWORD                         QWORD[2];
 
 typedef LONG                           ( *PMSGFUNCTYPE )( char * MessageString );
@@ -794,6 +888,7 @@ typedef EXCEPTION_REC                  *PEXCEPTION_REC;
 typedef EXCEPTION_REPORT_REC           *PEXCEPTION_REPORT_REC;
 typedef ULONG                          COMMHANDLE;
 typedef COMMHANDLE                     *PCOMMHANDLE;
+#endif /* OpenMaxDB P22 */
 
 
 //

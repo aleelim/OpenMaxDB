@@ -121,7 +121,11 @@ def main():
     for p in (os.path.join(SRC, 'os', 'gos00.h'),
               os.path.join(SHADOW, 'os', 'gos00.h'),
               os.path.join(GENHDR, 'gos00.h')):
-        if patch_line(p, '#include <windows.h>',
+        # 迭代 90: P19 规范块含 P8 注释即视为已打 (P8/P19 同区, 否则互踩)
+        already = False
+        if os.path.isfile(p):
+            already = 'OpenMaxDB P8: Linux 侧无 windows.h' in open(p, errors='ignore').read()
+        if not already and patch_line(p, '#include <windows.h>',
                       '#if defined(_WIN32)\n#include <windows.h>\n#endif   /* OpenMaxDB P8: Linux 侧无 windows.h */'):
             n += 1
             print('  P8 %s: windows.h 守卫' % p)
@@ -247,6 +251,165 @@ def main():
         if patch_line(p17, _p17_old, _p17_new):
             n += 1
             print('  P17 %s: tak13ext_mapping RECORD 形态修正' % p17)
+    # P18 os/gos00k.h: 网络包含 <winsock.h> 无 UNIX 分支 (快照的 os/ 是 Windows 侧头)
+    # → Linux 侧换标准 UNIX 网络头 (fd_set/sockaddr/inet; veo15/vos38/vos50k/vos81)
+    _p18_old = '#include         <winsock.h>'
+    _p18_new = ('#if defined(_WIN32)\n#include         <winsock.h>\n'
+                '#else\n#include <sys/types.h>\n#include <sys/socket.h>\n'
+                '#include <netinet/in.h>\n#include <arpa/inet.h>\n#include <netdb.h>\n'
+                '#include <sys/select.h>\n'
+                '#endif   /* OpenMaxDB P18: Linux 侧 UNIX 网络头 */')
+    for p18 in (os.path.join(SRC, 'os', 'gos00k.h'), os.path.join(SHADOW, 'os', 'gos00k.h')):
+        if patch_line(p18, _p18_old, _p18_new):
+            n += 1
+            print('  P18 %s: winsock → UNIX 网络头' % p18)
+    # P19 os/gos00.h: windows.h 侧类型在 Linux 缺失; P8 守卫掉 windows.h 后
+    # DWORD/PVOID/HANDLE/BOOL 等 typedef 落空 (veo15/vos04/vos10u)
+    # 迭代 90: 先规范化 windows.h 守卫区 (重复补丁会叠加 #else), 再整体重写
+    _CANON = ('#if defined(_WIN32)\n#include <windows.h>\n#else\n'
+              '#ifndef _CHAR\n#define _CHAR\n'
+              'typedef unsigned char CHAR; /* OpenMaxDB P19: en/gen00.h 同款 */\n'
+              '#endif\n'
+              'typedef unsigned long DWORD;   /* OpenMaxDB P19: windows.h 替代类型 */\n'
+              'typedef void *PVOID;\n'
+              'typedef void *HANDLE;\n'
+              'typedef int BOOL;\n'
+              'typedef int INT;\n'
+              '#define MAX_PATH 260\n'
+              '#define __cdecl\n'
+              '#define _System\n'
+              '#define VOID void\n'
+              '#ifndef _ULONG\n#define _ULONG\ntypedef unsigned long ULONG; /* OpenMaxDB P19g: gen00.h 同款 */\n#endif\n'
+              'typedef unsigned long APIRET;  /* OpenMaxDB P19b: 存活原型需要的 Windows 名 */\n'
+              'typedef char *PSZ;\n'
+              'typedef char *PCHAR;\n'
+              'typedef unsigned long *PULONG;\n'
+              'typedef unsigned short *PUSHORT;\n'
+              'typedef int *PINT;\n'
+              'typedef unsigned char *PUCHAR;\n'
+              'typedef void *HKEY;   /* OpenMaxDB P19c: registry/Security opaque 名 */\n'
+              'typedef void *PHKEY;\n'
+              'typedef void *PSECURITY_ATTRIBUTES;\n'
+              'typedef void *PSECURITY_DESCRIPTOR;\n'
+              'typedef struct { int nLength; void *lpSecurityDescriptor; int bInheritHandle; } SECURITY_ATTRIBUTES;\n'
+              'typedef void **PPVOID;\n'
+              'typedef int *PBOOL;\n'
+              'typedef void **PHANDLE;\n'
+              'typedef void **LPHANDLE;\n'
+              'typedef unsigned long *LPDWORD;\n'
+              'typedef unsigned long *PDWORD;\n'
+              'typedef char *LPSTR;\n'
+              'typedef const char *LPCSTR;\n'
+              'typedef unsigned short WORD;\n'
+              'typedef unsigned short *PWORD;\n'
+              'typedef void *LPVOID;  /* OpenMaxDB P19d: 最后一轮 Windows 名 */\n'
+              'typedef unsigned long TID;\n'
+              'typedef unsigned long PID;\n'
+              'typedef char PATHNAME[261];\n'
+              'typedef unsigned short USHORT;\n'
+              'typedef void *PTOKEN_USER;\n'
+              'typedef void *PTOKEN_GROUPS;\n'
+              'typedef void *PTOKEN_PRIVILEGES;\n'
+              'typedef void *HANDLETABLE;\n'
+              'typedef void *LPOVERLAPPED;\n'
+              'typedef unsigned long SERVICE_STATUS_HANDLE;\n'
+              'typedef void *PTOKEN_DEFAULT_DACL;  /* OpenMaxDB P19e: 收尾 */\n'
+              'typedef void *SC_HANDLE;\n'
+              'typedef long (*PMSGFUNCTYPE)(char *MessageString);\n'
+              'typedef void *FILE_SEGMENT_ELEMENT;\n'
+              'typedef short SHORT;\n'
+              'typedef void *HEV;\n'
+              'typedef char C40C[41];\n'
+              'typedef char C8C[9];\n'
+              'typedef char C256[256];\n'
+              'typedef char C64C[65];\n'
+              'typedef void *OVERLAPPED;  /* OpenMaxDB P19f */\n'
+              'typedef char IPC_BASE_OBJ_NAME[70];\n'
+              'typedef IPC_BASE_OBJ_NAME *PIPC_BASE_OBJ_NAME;\n'
+              'typedef void *LPEXCEPTION_POINTERS;\n'
+              '#endif   /* OpenMaxDB P8: Linux 侧无 windows.h */')
+    _ANCHOR = '#endif   /* OpenMaxDB P8: Linux 侧无 windows.h */'
+    for p19 in (os.path.join(SRC, 'os', 'gos00.h'), os.path.join(SHADOW, 'os', 'gos00.h')):
+        txt = open(p19, errors='ignore').read() if os.path.isfile(p19) else ''
+        if not txt:
+            continue
+        if txt.count(_ANCHOR) != 1 or txt.count('#include <windows.h>') != 1:
+            # 迭代 90: 重复补丁残留 → 定位 windows.h 守卫区整体重写
+            i_w = txt.find('#include <windows.h>')
+            start = txt.rfind('#if defined(_WIN32)', 0, i_w)
+            while txt[:start].endswith('#if defined(_WIN32)\n'):
+                start -= len('#if defined(_WIN32)\n')
+            ends = [m.end() for m in re.finditer(re.escape(_ANCHOR), txt)]
+            txt = txt[:start] + _CANON + txt[ends[-1]:]
+            open(p19, 'w', errors='ignore').write(txt)
+            print('  P19 %s: windows.h 守卫区规范化重写' % p19)
+        elif 'OpenMaxDB P19b' not in txt:
+            txt = txt.replace(_ANCHOR, _CANON[len('#if defined(_WIN32)\n#include <windows.h>\n'):], 1)
+            open(p19, 'w', errors='ignore').write(txt)
+            print('  P19 %s: windows.h 替代类型块补齐' % p19)
+    # P20 os/gos00.h: EXCEPTION_RECORD 是 Windows 结构体, Linux 侧无法替代 → 守卫
+    for p20 in (os.path.join(SRC, 'os', 'gos00.h'), os.path.join(SHADOW, 'os', 'gos00.h')):
+        txt = open(p20, errors='ignore').read() if os.path.isfile(p20) else ''
+        if 'OpenMaxDB P20' in txt:
+            continue
+        if 'EXCEPTION_REC' not in txt:
+            continue
+        t20 = re.sub(r'typedef +EXCEPTION_RECORD +EXCEPTION_REC;',
+                     '#if defined(_WIN32) /* OpenMaxDB P20: Windows 结构体 */\ntypedef EXCEPTION_RECORD EXCEPTION_REC;', txt)
+        t20 = re.sub(r'(typedef +EXCEPTION_RECORD +EXCEPTION_REPORT_REC;)',
+                     r'\1\n#endif /* OpenMaxDB P20 */', t20)
+        if t20 != txt:
+            open(p20, 'w', errors='ignore').write(t20)
+            n += 1
+            print('  P20 %s: EXCEPTION_RECORD 守卫' % p20)
+    # P21 os/gos00.h: `typedef CHAR ...` 数组族与 en/gen00.h 的 char 基同名 typedef
+    # 冲突 (UNIX 侧 gen00.h 是权威定义) → CHAR 行挂 _WIN32 守卫
+    for p21 in (os.path.join(SRC, 'os', 'gos00.h'), os.path.join(SHADOW, 'os', 'gos00.h')):
+        txt = open(p21, errors='ignore').read() if os.path.isfile(p21) else ''
+        if 'OpenMaxDB P21' in txt or not txt:
+            continue
+        t21, nsub = re.subn(r'(^typedef CHAR .*$)',
+                            '#if defined(_WIN32) /* OpenMaxDB P21: gen00.h 侧 char 基同名 */\n\\1\n#endif /* OpenMaxDB P21 */',
+                            txt, flags=re.M)
+        if nsub:
+            open(p21, 'w', errors='ignore').write(t21)
+            n += 1
+            print('  P21 %s: %d 行 CHAR typedef 守卫' % (p21, nsub))
+    # P22 os/gos00.h: APIRET..PCOMMHANDLE Windows/OS2 块与 gen00.h 的 UINT4/SIGNALFUNCTYPE
+    # 冲突 (UNIX 权威在 gen00.h) → 块整体挂 _WIN32 守卫
+    for p22 in (os.path.join(SRC, 'os', 'gos00.h'), os.path.join(SHADOW, 'os', 'gos00.h')):
+        txt = open(p22, errors='ignore').read() if os.path.isfile(p22) else ''
+        if 'OpenMaxDB P22' in txt or not txt:
+            continue
+        m = re.search(r'(?s)(typedef +DWORD +APIRET;.*?typedef +COMMHANDLE +\*PCOMMHANDLE;)', txt)
+        if not m:
+            print('  P22 %s: 锚点未找到' % p22)
+            continue
+        t22 = txt.replace(m.group(1),
+                          '#if defined(_WIN32) /* OpenMaxDB P22: Windows/OS2 API 块 */\n'
+                          + m.group(1) + '\n#endif /* OpenMaxDB P22 */')
+        t22 = t22.replace('typedef unsigned long           UINT4;',
+                          '#if defined(_WIN32) /* OpenMaxDB P22: gen00.h BIT64 侧权威 */\n'
+                          'typedef unsigned long           UINT4;\n#endif /* OpenMaxDB P22 */', 1)
+        open(p22, 'w', errors='ignore').write(t22)
+        n += 1
+        print('  P22 %s: Windows/OS2 块守卫' % p22)
+    # P23 os/gos00k.h: sql57k_pmalloc/pfree Windows 变体原型 (gen57.h 权威) → 守卫
+    for p23 in (os.path.join(SRC, 'os', 'gos00k.h'), os.path.join(SHADOW, 'os', 'gos00k.h')):
+        txt = open(p23, errors='ignore').read() if os.path.isfile(p23) else ''
+        if 'OpenMaxDB P23' in txt or not txt:
+            continue
+        m = re.search(r'externC LONG +sql57k_pmalloc +\(.*?\);', txt, re.S)
+        m2 = re.search(r'externC LONG +sql57k_pfree +\(.*?\);', txt, re.S)
+        if not (m and m2):
+            print('  P23 %s: 锚点未找到' % p23)
+            continue
+        blk = ('#if defined(_WIN32) /* OpenMaxDB P23: Windows 变体, gen57.h 权威 */\n'
+               + m.group(0) + '\n' + m2.group(0) + '\n#endif /* OpenMaxDB P23 */')
+        txt = txt[:m.start()] + blk + txt[m2.end():]
+        open(p23, 'w', errors='ignore').write(txt)
+        n += 1
+        print('  P23 %s: sql57k Windows 原型守卫' % p23)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':

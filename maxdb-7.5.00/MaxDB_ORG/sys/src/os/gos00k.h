@@ -46,7 +46,16 @@
 // |   NETWORK INCLUDES   ('fd_set', 'struct sockaddr' ... )       |
 // +===============================================================+
 //
+#if defined(_WIN32)
 #include         <winsock.h>
+#else
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <netdb.h>
+#include <sys/select.h>
+#endif   /* OpenMaxDB P18: Linux 侧 UNIX 网络头 */
 
 //
 // +===============================================================+
@@ -1480,6 +1489,7 @@ externC VOID           sql54k_dev0_devi_crash_cleanup   ( TID                  C
 externC VOID           sql55k_free_regions              ( PUKT_CTRL_REC        pUKT );
 
 
+#if defined(_WIN32) /* OpenMaxDB P23: Windows 变体, gen57.h 权威 */
 externC LONG           sql57k_pmalloc                   ( ULONG   ulLine,
                                                           PSZ     pszModuleName,
                                                           PPVOID  ppMemory,
@@ -1487,6 +1497,7 @@ externC LONG           sql57k_pmalloc                   ( ULONG   ulLine,
 externC LONG           sql57k_pfree                     ( ULONG   ulLine,
                                                           PSZ     pszModuleName,
                                                           PVOID   pMemory );
+#endif /* OpenMaxDB P23 */
 externC LONG           sql57k_alloc_vnewbuf_pool        ( VOID );
 externC LONG           sql57k_alloc_vallocat_pool       ( VOID );
 
