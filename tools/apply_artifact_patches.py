@@ -221,6 +221,22 @@ def main():
                   _p13_old, _p13_new):
         n += 1
         print('  P13 Data_Page.cpp: C4 临时传 file_ext')
+    # P15 vin19.h (genhdr + cc_shadow/in): SET OF Char 字段的 Char_Enum 全库无定义
+    # (ptoc C-EXTRACT 用了幻影枚举) → tsp00_Set<unsigned char, 255, 33> (迭代 81)
+    import re as _re15
+    for p15 in (os.path.join(GENHDR, 'vin19.h'), os.path.join(SHADOW, 'in', 'vin19.h')):
+        if not os.path.isfile(p15):
+            continue
+        t15 = open(p15, errors='ignore').read()
+        if 'OpenMaxDB P15' in t15:
+            continue
+        t15n = _re15.sub(r'SET_VAR_MSP00 \(\s*(\w+),\s*Char_Enum,\s*255,\s*33\);',
+                         r'/* OpenMaxDB P15: Char_Enum 全库无定义 */ tsp00_Set<unsigned char, 255, 33> \1;',
+                         t15)
+        if t15n != t15:
+            open(p15, 'w', errors='ignore').write(t15n)
+            n += 1
+            print('  P15 %s: SET OF Char 字段 → tsp00_Set<unsigned char>' % p15)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':

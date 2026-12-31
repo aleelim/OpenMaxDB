@@ -4,6 +4,7 @@
 #ifndef VSP001C_H
 #define VSP001C_H
 
+#if !defined(__cplusplus) /* OpenMaxDB P12: C++ TU 用 gsp00/vsp001 的同名定义 */
 /*PRETTY */
 /*
  * ptoc00 0.9.5
@@ -810,3 +811,4 @@ typedef  tsp1_param_spec tsp1_param_spec_list[ csp_maxvariables ] ;
  
 
 #endif
+#endif /* OpenMaxDB P12 */

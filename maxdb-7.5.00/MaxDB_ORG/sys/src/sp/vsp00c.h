@@ -4,6 +4,7 @@
 #ifndef VSP00C_H
 #define VSP00C_H
 
+#if !defined(__cplusplus) /* OpenMaxDB P12: C++ TU 用 gsp00/vsp001 的同名定义 */
 /*PRETTY*/
  
 /*
@@ -747,3 +748,4 @@ typedef  struct tsp_dcom_paraminfo_parms {
 
 
 #endif
+#endif /* OpenMaxDB P12 */
