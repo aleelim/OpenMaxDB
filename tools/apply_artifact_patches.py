@@ -430,6 +430,20 @@ def main():
         if patch_line(p37, _p37_old, _p37_new):
             n += 1
             print('  P37 %s: sli_info 嵌套 RECORD 修正' % p37)
+    # P42 Kernel_MigrationMatrix.hpp (src 侧): PERSINFO:COMMA_FORMATED 占位
+    # 直接落值 — include 走 raw src 头 (路径前缀 include 绕过 cc_shadow 镜像),
+    # Kernel_Version(<PERSINFO:...>) 宏展开后 = Kernel_Version(0) = NULL 指针
+    # → 静态构造 SIGSEGV (M2 首崩)
+    _p42_path = os.path.join(SRC, 'SAPDB', 'KernelCommon', 'Kernel_MigrationMatrix.hpp')
+    if os.path.isfile(_p42_path):
+        t42 = open(_p42_path, errors='ignore').read()
+        if 'PERSINFO:' in t42:
+            import re as _re
+            t42 = _re.sub(r'<PERSINFO:[^>]*:COMMA_FORMATED>', '7, 5, 0, 0', t42)
+            t42 = _re.sub(r'<PERSINFO:[^>]+>', '0', t42)
+            open(_p42_path, 'w', errors='ignore').write(t42)
+            n += 1
+            print('  P42 %s: PERSINFO 占位落值' % _p42_path)
     print('applied %d patches' % n)
 
 if __name__ == '__main__':

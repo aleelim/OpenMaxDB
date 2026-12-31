@@ -139,7 +139,12 @@ for root, dirs, files in os.walk(SRC):
         if CC_CTRL_RE.search(text):
             text = concom_text(text)
         if PLACEHOLDER_RE.search(text):
-            text = PLACEHOLDER_RE.sub('0', text)  # setbuildinfo.pl emu
+            # setbuildinfo.pl emu — P42 (M2, 迭代 91): COMMA_FORMATED 的 PERSINFO 是
+            # Kernel_Version(VersionNumbers) 的版本号元组实参, 替 0 会变成
+            # Kernel_Version(0) = NULL CompactVersionString* → 静态构造 SIGSEGV
+            # (Kernel_MigrationMatrix m_ChangeInfos 首崩)
+            text = PLACEHOLDER_RE.sub(
+                lambda m: '7, 5, 0, 0' if ':COMMA_FORMATED' in m.group(0) else '0', text)
         # atomic write: concurrent descinc imports could interleave writes and
         # leave truncated copies behind (mtime check would then skip forever)
         tmp = dst + ('.%d.tmp' % os.getpid())
