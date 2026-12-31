@@ -687,6 +687,10 @@ class P:
             k, v = self.tk()
             if k == 'eof':
                 break
+            import os as _od
+            if _od.environ.get('VDN_DBG') and v == 'THEN':
+                import sys as _s2
+                print('DBG-THEN depth=%d pos=%d parts=%r' % (depth, self.pos, ' '.join(parts)[:120]), file=_s2.stderr)
             if depth == 0:
                 if k == 'id' and (v in self.EXPR_STOP_EXTRA or v in stops):
                     break
@@ -759,7 +763,18 @@ class P:
                                 conds.append('(%s) == (%s)' % (lhs, e))
                         parts.append('(' + ' || '.join(conds) + ')')
                     else:
-                        sset, self.pos = self.chain(self.pos)
+                        paren = self.tk() == ('sym', '(')
+                        paren_close_pending = False
+                        if paren:
+                            # x in ( SET ): 括号裹集合 — 剥括号后取链
+                            # (vak685: chain 起点在 '(' 把括号当链文本, sset 位置
+                            #  错乱 → 括号失衡 → 整模块原文倾倒)
+                            self.pos += 1
+                            sset, self.pos = self.chain(self.pos)
+                            # accept 失败 (= '+' 等) 时闭括号悬挂, ± 循环后补消费
+                            paren_close_pending = not self.accept(')')
+                        else:
+                            sset, self.pos = self.chain(self.pos)
                         # x in (s ± [lits] ± s2 ...) → includes/== 链 (免临时)
                         # s 里有未翻译的区间字面量 ([vt_enter..vt_cmd_key] * S, vin57):
                         # g++ 把 [a...b] 当 lambda → 临时集包装 (类型取最后一个
@@ -817,6 +832,8 @@ class P:
                                     break
                                 term = '(%s).includes(%s)' % (o, lhs)
                             (pos_terms if vop == '+' else neg_terms).append(term)
+                        if paren_close_pending and self.tk() == ('sym', ')'):
+                            self.pos += 1  # IN 裹括号闭合 (accept 在 '+' 失败未消费)
                         parts.append('(' + ' || '.join(pos_terms)
                                      + ''.join(' && !%s' % t for t in neg_terms) + ')')
                     continue
