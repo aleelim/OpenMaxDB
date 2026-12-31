@@ -250,6 +250,13 @@ COMP_CACHE = json.load(open(COMP_CACHE_FILE)) if os.path.isfile(COMP_CACHE_FILE)
 TU_DEFS_MAP = {
     'SAPDB/Oms/OMS_DbpError.cpp': ['-DOMS_IMPLEMENTATION'],
     'SAPDB/liveCache/LVC_LoadLibrary.cpp': ['-DOMS_IMPLEMENTATION'],
+    'SAPDB/CppSQL/SQL_.cpp': ['-DSQLCLS_IMPL', '-DOMS_IMPLEMENTATION'],
+    'SAPDB/CppSQL/SQL_SessionContext.cpp': ['-DSQLCLS_IMPL', '-DOMS_IMPLEMENTATION'],
+    'SAPDB/CppSQL/SQL_Statement.cpp': ['-DSQLCLS_IMPL', '-DOMS_IMPLEMENTATION'],
+    'SAPDB/CppSQL/SQL_Handle.cpp': ['-DSQLCLS_IMPL'],
+    'SAPDB/CppSQL/SQL_Column.cpp': ['-DSQLCLS_IMPL'],
+    'SAPDB/CppSQL/SQL_ColumnDesc.cpp': ['-DSQLCLS_IMPL'],
+    'SAPDB/CppSQL/SQL_ErrorHandler.cpp': ['-DSQLCLS_IMPL'],
 }
 TU_PREPEND_INCLUDES = {
     'kb/vkb521.cpp': ['gak00.h', 'vsp001.h'],
