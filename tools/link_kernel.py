@@ -161,16 +161,22 @@ def main():
     src2tok = {info['src']: tok for tok, info in spec['have'].items()}
     have_obj = {}   # token -> obj (spec members, lazily compiled)
     extras = []     # chased objects outside the spec
-    # legacy C 层 clean 对象全量入池 (archive 按需拉取, 不会强制引入未用成员;
-    # cn90/ven54/DBMCli 等定义 TU 曾因符号 chase 不中而长期缺席, 迭代 87)
-    for _lo in sorted(glob.glob('/tmp/opencode/legacy_obj/*.o')):
-        if _lo not in extras:
-            extras.append(_lo)
+    # 三池全量入链: legacy_obj + vdnobj 的全部 clean 对象 + chase 新编译的
+    # (archive 按需拉取, 未用成员不会强制引入; cn90/DBMCli/ven54 等
+    #  定义 TU 曾因 chase 不中而长期缺席, 迭代 87-88)
+    for _pool in ('/tmp/opencode/legacy_obj', '/tmp/opencode/vdnobj'):
+        for _o in sorted(glob.glob(_pool + '/*.o')):
+            if _o not in extras:
+                extras.append(_o)
     compiled = {}   # relpath -> (obj|None, stderr)
 
     def compile_and_store(rel):
         if rel in compiled:
             return compiled[rel][0]
+        import os as _od
+        if _od.environ.get('VDN_DBG') and 'RequestWriter' in rel:
+            import sys as _s
+            print('DBG store compiling', rel, file=_s.stderr)
         o, err = descinc.compile_tu(rel, kernel_profile=True)
         compiled[rel] = (o, err)
         if o:
@@ -246,7 +252,7 @@ def main():
     print('pool start: %d direct objects, %d archives' % (len(have_obj), len(archives)))
     r, undef = link(direct, archives, spec['syslibs'])
     print('link round 0: rc=%d undefined=%d' % (r.returncode, len(undef)))
-    for round_i in range(1, 40):
+    for round_i in range(1, 2):  # 迭代 88: 全池入链后 chase 净负效应 (调用点 TU 拉入新依赖) — 单轮全池链接
         if not undef:
             break
         added = 0
