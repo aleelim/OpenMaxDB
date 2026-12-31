@@ -358,7 +358,9 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
         attempts = [('g++', ['-std=c++03', '-fpermissive'], prepend),
                     ('g++', ['-std=c++03', '-fpermissive'], PASCAL_BASE)]
     else:
-        gcc_flags = ['-std=gnu89', '-Dstrings']
+        gcc_flags = ['-std=gnu89', '-Dstrings', '-fcommon']
+        # -fcommon (P40, 迭代 91): SAP 时代 GCC 默认合并 common symbol;
+        # 新 GCC (-fno-common) 下 sp81CodePage 等tentative 全局在多 TU 重复 → 链接错
         attempts = [('gcc', gcc_flags, prepend),
                     ('gcc', gcc_flags, PASCAL_BASE),
                     ('g++', ['-std=c++03', '-fpermissive'], prepend),

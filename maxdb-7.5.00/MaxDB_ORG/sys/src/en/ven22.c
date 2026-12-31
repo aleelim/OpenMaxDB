@@ -342,6 +342,10 @@ va_list				args )
  * ===========================================================================
  */
 
+/* OpenMaxDB P41: sqldbgwrite/sqlerrwrite/sqlwngwrite/sqldbg_modinfo_write 与
+   ven60.c 完全同体 (SAP 源复制) — kernel 链接 ven60 版, 此处排除定义 */
+#if 0 /* P41: ven60 版进 kernel, 此处排除 (VEN60_IN_KERNEL 未定义) */
+
 /**VARARGS1*/
 /*PRINTFLIKE1*/
 #undef MF__
@@ -403,6 +407,8 @@ va_list                         args ;
 	sql22_n_msg ( ModuleInfo , text , args );
 	va_end ( args );
 }
+
+#endif /* !VEN60_IN_KERNEL */
 
 /*
  * ==================================================================

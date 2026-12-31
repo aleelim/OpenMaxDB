@@ -167,6 +167,10 @@ def main():
     for _pool in ('/tmp/opencode/legacy_obj', '/tmp/opencode/vdnobj', '/tmp/opencode/linkobj'):
         for _o in sorted(glob.glob(_pool + '/*.o')):
             if _o not in extras:
+                # P40: SAPDB_PascalMoveClient 是客户端 TU — Kernel 侧已有同符号定义
+                # (PascalMoveKernel.cpp), 双入池 = multiple definition
+                if 'PascalMoveClient' in _o:
+                    continue
                 extras.append(_o)
     compiled = {}   # relpath -> (obj|None, stderr)
 
