@@ -108,7 +108,13 @@ def main():
         union.update(r['syms'] or [])
     summary = {r['mod']: {'err': r['err']} for r in results}
     json.dump(summary, open(RES, 'w'), indent=0)
-    json.dump({r['mod']: r['syms'] for r in ok}, open(IDX, 'w'))
+    # 合并而非覆盖: 局部跑 (指定模块) 不能清掉其它模块的符号 (chase 依赖全量索引)
+    try:
+        prev = json.load(open(IDX))
+    except Exception:
+        prev = {}
+    prev.update({r['mod']: r['syms'] for r in ok})
+    json.dump(prev, open(IDX, 'w'))
     zero = [r['mod'] for r in ok]
     open('/tmp/opencode/batch_zero.txt', 'w').write('\n'.join(sorted(zero)) + '\n')
     print('DONE %d/%d zero-err (排除 %d: %s), syms(union)=%d'
