@@ -250,8 +250,20 @@ def main():
             for cand in chase_candidates(sym):
                 rel = os.path.relpath(cand, descinc.SRC)
                 if rel in compiled:
-                    tried += 1
                     continue
+                # kernel-only TU (desc marks USE_KGS): cannot link in a client
+                # target — its kgs/UKT dependencies don't exist client-side
+                _, dl = descinc.tu_inc_def(rel)
+                if any('USE_KGS' in d for d in dl):
+                    compiled[rel] = (None, 'kernel-only (USE_KGS)')
+                    continue
+                o = compile_and_store(rel)
+                tried += 1
+                if o:
+                    added += 1
+                    break  # 该符号已闭合 (候选按定义可能性排序)
+                if tried >= 120:
+                    break
             # VDN fallback: 符号在 0 错误 VDN 模块的导出符号里
             vmod = vdn_for_symbol(sym)
             if vmod:
@@ -260,19 +272,6 @@ def main():
                     extras.append(o)
                     added += 1
                     print('   VDN chase:', sym, '->', vmod)
-                # kernel-only TU (desc marks USE_KGS): cannot link in a client
-                # target — its kgs/UKT dependencies don't exist client-side
-                _, dl = descinc.tu_inc_def(rel)
-                if any('USE_KGS' in d for d in dl):
-                    compiled[rel] = (None, 'kernel-only (USE_KGS)')
-                    tried += 1
-                    continue
-                o = compile_and_store(rel)
-                tried += 1
-                if o:
-                    added += 1
-                if tried >= 120:
-                    break
         if not added:
             break
         direct, archives = build_archives(spec, have_obj, extras)
