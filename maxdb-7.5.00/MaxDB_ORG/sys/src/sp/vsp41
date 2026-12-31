@@ -1857,12 +1857,12 @@ CONST
       ebcdic_nibble    = 15;
  
 TYPE
-      zoned_type = (
-            z_no_separate_sign,
-            z_sep_trailing_plus,
-            z_sep_trailing_minus,
-            z_sep_leading_plus,
-            z_sep_leading_minus);
+      z41type = (
+            z41_no_sep,
+            z41_trail_plus,
+            z41_trail_minus,
+            z41_lead_plus,
+            z41_lead_minus);
  
 VAR
       i            : integer;
@@ -1870,7 +1870,7 @@ VAR
       zoned_minus  : integer;
       zoned_dig    : integer;
       zoned_flag   : integer;
-      zoned_format : zoned_type;
+      zoned_format : z41type;
       f_nibble     : integer;
  
 BEGIN
@@ -1907,57 +1907,57 @@ THEN
         (dest [ slen ] = chr (csp_ascii_blank)) OR
         (dest [ slen ] = chr (ascii_plus))
     THEN
-        zoned_format := z_sep_trailing_plus
+        zoned_format := z41_trail_plus
     ELSE
         IF  (dest [ slen ] = chr (ebcdic_minus)) OR
             (dest [ slen ] = chr (ascii_minus))
         THEN
-            zoned_format := z_sep_trailing_minus
+            zoned_format := z41_trail_minus
         ELSE
             IF  (dest  [1]  = chr (ebcdic_plus)) OR
                 (dest  [1]  = chr (csp_ebcdic_blank)) OR
                 (dest  [1]  = chr (csp_ascii_blank)) OR
                 (dest  [1]  = chr (ascii_plus))
             THEN
-                zoned_format := z_sep_leading_plus
+                zoned_format := z41_lead_plus
             ELSE
                 IF  (dest  [1]  = chr (ebcdic_minus)) OR
                     (dest  [1]  = chr (ascii_minus))
                 THEN
-                    zoned_format := z_sep_leading_minus
+                    zoned_format := z41_lead_minus
                 ELSE
-                    zoned_format := z_no_separate_sign;
+                    zoned_format := z41_no_sep;
                 (*ENDIF*) 
             (*ENDIF*) 
         (*ENDIF*) 
     (*ENDIF*) 
 (*ENDIF*) 
 IF  (slen = ZONED_MXSP00 - 1) AND (res = num_ok) AND
-    (zoned_format = z_no_separate_sign)
+    (zoned_format = z41_no_sep)
 THEN
     res := num_invalid;
 (*ENDIF*) 
 IF  (slen = 1) AND (res = num_ok) AND
-    (zoned_format <> z_no_separate_sign)
+    (zoned_format <> z41_no_sep)
 THEN
     res := num_invalid;
 (*ENDIF*) 
 IF  res = num_ok
 THEN
     CASE zoned_format OF
-        z_sep_trailing_minus :
+        z41_trail_minus :
             BEGIN
             slen := slen - 1;
             zoned_dig := ord (dest [ slen] ) MOD 16;
             dest [ slen ] := chr (zoned_minus + zoned_dig);
             END;
-        z_sep_trailing_plus :
+        z41_trail_plus :
             BEGIN
             slen := slen - 1;
             zoned_dig := ord (dest [ slen] ) MOD 16;
             dest [ slen ] := chr (zoned_plus + zoned_dig);
             END;
-        z_sep_leading_minus :
+        z41_lead_minus :
             BEGIN
             slen := slen - 1;
             FOR i := 1 TO slen DO
@@ -1966,7 +1966,7 @@ THEN
             zoned_dig := ord (dest [ slen] ) MOD 16;
             dest [ slen ] := chr (zoned_minus + zoned_dig);
             END;
-        z_sep_leading_plus :
+        z41_lead_plus :
             BEGIN
             slen := slen - 1;
             FOR i := 1 TO slen DO
@@ -1975,7 +1975,7 @@ THEN
             zoned_dig := ord (dest [ slen] ) MOD 16;
             dest [ slen ] := chr (zoned_plus + zoned_dig);
             END;
-        z_no_separate_sign :
+        z41_no_sep :
             IF  ord (dest [ slen] ) DIV 16 = f_nibble
             THEN
                 BEGIN

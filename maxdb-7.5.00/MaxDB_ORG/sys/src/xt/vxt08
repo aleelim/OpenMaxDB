@@ -1359,7 +1359,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_1 = RECORD
             reason         : tsp00_Uint1;
             additionalInfo : tsp00_Uint1;
             filler2        : tsp00_Int2;
@@ -1368,7 +1368,7 @@ TYPE
  
 VAR
       d            : display_state_type;
-      pAction      : ^t_action;
+      pAction      : ^t_action_1;
  
 BEGIN
 d.cur_column := 1;          (* copy all parameters to parameter block *)
@@ -1390,7 +1390,7 @@ WITH d.file_pos DO
     END;
 (*ENDWITH*) 
 pAction := @(buf[d.bufpos]);
-IF  d.bufsize - d.bufoffset < sizeof(t_action)
+IF  d.bufsize - d.bufoffset < sizeof(t_action_1)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -1442,7 +1442,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_2 = RECORD
             commitDate : tsp00_Uint4;
             commitTime : tsp00_Uint4;
       END;
@@ -1450,7 +1450,7 @@ TYPE
  
 VAR
       d            : display_state_type;
-      pAction      : ^t_action;
+      pAction      : ^t_action_2;
  
 BEGIN
 d.cur_column := 1;          (* copy all parameters to parameter block *)
@@ -1472,7 +1472,7 @@ WITH d.file_pos DO
     END;
 (*ENDWITH*) 
 pAction := @(buf[d.bufpos]);
-IF  d.bufsize - d.bufoffset < sizeof(t_action)
+IF  d.bufsize - d.bufoffset < sizeof(t_action_2)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -1511,7 +1511,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_3 = RECORD
             undostopsequence : tsp00_Int4;
             redostopsequence : tsp00_Int4;
       END;
@@ -1519,7 +1519,7 @@ TYPE
  
 VAR
       d            : display_state_type;
-      pAction      : ^t_action;
+      pAction      : ^t_action_3;
  
 BEGIN
 d.cur_column := 1;          (* copy all parameters to parameter block *)
@@ -1541,7 +1541,7 @@ WITH d.file_pos DO
     END;
 (*ENDWITH*) 
 pAction := @(buf[d.bufpos]);
-IF  d.bufsize - d.bufoffset < sizeof(t_action)
+IF  d.bufsize - d.bufoffset < sizeof(t_action_3)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -1579,7 +1579,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_4 = RECORD
             fileno                : tgg00_ObjFileNo;
             forVarObjects         : boolean;
             createSeveralKeyFiles : boolean;
@@ -1591,7 +1591,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_4;
  
 BEGIN
 d.cur_column := 1;          (* copy all parameters to parameter block *)
@@ -1613,7 +1613,7 @@ WITH d.file_pos DO
     END;
 (*ENDWITH*) 
 pAction := @(buf[d.bufpos]);
-IF  d.bufsize - d.bufoffset < sizeof(t_action)
+IF  d.bufsize - d.bufoffset < sizeof(t_action_4)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -1658,7 +1658,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_5 = RECORD
             oid              : tgg00_OidSpace;
             fileno           : tgg00_ObjFileNo;
             bodySize         : tsp00_Uint2;
@@ -1670,7 +1670,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_5;
  
 BEGIN
 d.cur_column := 1;          (* copy all parameters to parameter block *)
@@ -1692,7 +1692,7 @@ WITH d.file_pos DO
     END;
 (*ENDWITH*) 
 pAction := @(buf[d.bufpos]);
-IF  d.bufsize - d.bufoffset < sizeof(t_action)
+IF  d.bufsize - d.bufoffset < sizeof(t_action_5)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -1766,7 +1766,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_6 = RECORD
             actionCount          : tsp00_Uint4;
             totalLengthOfActions : tsp00_Uint4;
       END;
@@ -1784,7 +1784,7 @@ TYPE
  
 VAR
       d           : display_state_type;
-      pAction     : ^t_action;
+      pAction     : ^t_action_6;
       pActionHead : ^t_actionhead;
       sumLength   : tsp00_Int4;
  
@@ -1808,7 +1808,7 @@ WITH d.file_pos DO
     END;
 (*ENDWITH*) 
 pAction := @(buf[d.bufpos]);
-IF  d.bufsize - d.bufoffset < sizeof(t_action)
+IF  d.bufsize - d.bufoffset < sizeof(t_action_6)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -1888,7 +1888,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_7 = RECORD
             imagelen   : tsp00_Uint4;
             keylen     : tsp00_Uint2;
             newreclen  : tsp00_Uint2;
@@ -1900,7 +1900,7 @@ TYPE
  
 VAR
       d         : display_state_type;
-      pAction   : ^t_action;
+      pAction   : ^t_action_7;
       fileid    : tgg00_FileId;
  
 BEGIN
@@ -1922,7 +1922,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_7)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -1948,7 +1948,7 @@ ELSE
         xt08output_line (d);
         d.disp_line := d.term^.blankline;
         d.line_len  := 0;
-        d.bufpos    := buf_offset + 1 + sizeof(t_action) + cgg_rec_key_offset;
+        d.bufpos    := buf_offset + 1 + sizeof(t_action_7) + cgg_rec_key_offset;
         IF  pAction^.keylen-cgg_rec_key_offset > c_trunc_key_length
         THEN
             xt08put_hex (d, 'key (trunc) ', c_trunc_key_length)
@@ -1984,7 +1984,7 @@ ELSE
         IF  pAction^.colmaplen > 0
         THEN
             xt08edit_display_ColumnMap (term, prot, scan, buf, buf_size,
-                  buf_offset + sizeof(t_action) + xt08aligned (pAction^.keylen),
+                  buf_offset + sizeof(t_action_7) + xt08aligned (pAction^.keylen),
                   pAction^.colmaplen, pfkey)
         ELSE
             xt08output_line (d);
@@ -2017,7 +2017,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_8 = RECORD
             imagelen    : tsp00_Uint4;
             keyOrRecLen : tsp00_Uint4;
             invdesclen  : tsp00_Uint4;
@@ -2027,7 +2027,7 @@ TYPE
  
 VAR
       d            : display_state_type;
-      pAction      : ^t_action;
+      pAction      : ^t_action_8;
       fileid       : tgg00_FileId;
       sname        : tsp00_Sname;
       pRecKey      : ^tgg00_Rec;
@@ -2053,7 +2053,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_8)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2068,7 +2068,7 @@ ELSE
     BEGIN
     pAction              := @(buf[d.bufpos]);
     fileid.fileName_gg00 := pAction^.filename;
-    recKeyOffset         := buf_offset + xt08aligned(sizeof(t_action));
+    recKeyOffset         := buf_offset + xt08aligned(sizeof(t_action_8));
     pRecKey              := @(buf[recKeyOffset+1]);
     IF  containsRecord
         AND
@@ -2149,7 +2149,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_9 = RECORD
             imagelen     : tsp00_Uint4;
             invdesclen   : tsp00_Uint4;
             srcfilename  : tgg00_Filename;
@@ -2159,7 +2159,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_9;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -2181,7 +2181,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_9)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2208,11 +2208,11 @@ ELSE
         THEN
             BEGIN
             xt08edit_display_InvDescMap (term, prot, scan, buf, buf_size,
-                  buf_offset + sizeof(t_action) + 1,
+                  buf_offset + sizeof(t_action_9) + 1,
                   pAction^.invdesclen, pfkey);
             xt08edit_display_InvDescMap (term, prot, scan, buf, buf_size,
-                  buf_offset + sizeof(t_action) + pAction^.invdesclen + 1,
-                  pAction^.imagelen - sizeof(t_action) - pAction^.invdesclen, pfkey);
+                  buf_offset + sizeof(t_action_9) + pAction^.invdesclen + 1,
+                  pAction^.imagelen - sizeof(t_action_9) - pAction^.invdesclen, pfkey);
             END;
         (*ENDIF*) 
         END
@@ -2249,7 +2249,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_10 = RECORD
             filename       : tgg00_Filename;
             oldfiletypeset : tgg00_FiletypeSet;
             newfiletypeset : tgg00_FiletypeSet;
@@ -2258,7 +2258,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_10;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -2280,7 +2280,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_10)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2331,7 +2331,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_11 = RECORD
             filename    : tgg00_Filename;
             fileversion : tgg91_FileVersion;
             filetypeset : tgg00_FiletypeSet;
@@ -2340,7 +2340,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_11;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -2362,7 +2362,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_11)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2413,7 +2413,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_12 = RECORD
 &     if defined FDIR_DEV
             tabfilename : tgg00_Filename;
 &           endif
@@ -2426,7 +2426,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_12;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -2448,7 +2448,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_12)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2477,7 +2477,7 @@ ELSE
         IF  pAction^.invdesclen > 0
         THEN
             xt08edit_display_InvDescMap (term, prot, scan,
-                  buf, buf_size, buf_offset + sizeof(t_action) + 1,
+                  buf, buf_size, buf_offset + sizeof(t_action_12) + 1,
                   pAction^.invdesclen, pfkey);
         (*ENDIF*) 
         END
@@ -2523,7 +2523,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_13 = RECORD
             filename    : tgg00_Filename;
             fileversion : tgg91_FileVersion;
             filetypeset : tgg00_FiletypeSet;
@@ -2535,7 +2535,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_13;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -2557,7 +2557,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_13)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2611,7 +2611,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_14 = RECORD
             oldfilename    : tgg00_Filename;
             newfilename    : tgg00_Filename;
             newfileversion : tgg91_FileVersion;
@@ -2620,7 +2620,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_14;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -2642,7 +2642,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_14)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2702,7 +2702,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_15 = RECORD
             filename       : tgg00_Filename;
             newlongcnt     : tsp00_Int4;
             newfileversion : tgg91_FileVersion;
@@ -2711,7 +2711,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_15;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -2733,7 +2733,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_15)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2792,7 +2792,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_16 = RECORD
             filename  : tgg00_Filename;
             leafnodes : tsp00_Int4;
       END;
@@ -2800,7 +2800,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_16;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -2822,7 +2822,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_16)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2876,7 +2876,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_17 = RECORD
             srcfilename        : tgg00_Filename;
             dstfilename        : tgg00_Filename;
             dstversion         : tsp00_Int4;
@@ -2889,7 +2889,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_17;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -2911,7 +2911,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_17)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -2971,7 +2971,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_18 = RECORD
             blobname        : tgg00_Filename;
             auxblobfilename : tgg00_Filename;
             newblobversion  : tsp00_Int4;
@@ -2983,7 +2983,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_18;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -3005,7 +3005,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_18)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3068,7 +3068,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_19 = RECORD
             blobname        : tgg00_Filename;
             auxblobfilename : tgg00_Filename;
             newblobversion  : tsp00_Int4;
@@ -3080,7 +3080,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_19;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -3102,7 +3102,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_19)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3165,7 +3165,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_20 = RECORD
             blobname        : tgg00_Filename;
             blobversion     : tsp00_Int4;
             newtruncbloblen : tsp00_Uint4;
@@ -3174,7 +3174,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_20;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -3196,7 +3196,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_20)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3255,7 +3255,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_21 = RECORD
             imagelength  : tsp00_Uint4;
             buflength    : tsp00_Uint4;
             insertoffset : tsp00_Uint4;
@@ -3265,7 +3265,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_21;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -3287,7 +3287,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_21)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3346,7 +3346,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_22 = RECORD
             filename      : tgg00_Filename;
             lastkeylength : tsp00_Uint2;
             filler1       : tsp00_Int2;
@@ -3356,7 +3356,7 @@ TYPE
  
 VAR
       d         : display_state_type;
-      pAction   : ^t_action;
+      pAction   : ^t_action_22;
       fileid    : tgg00_FileId;
       keylength : tsp00_Int4;
  
@@ -3379,7 +3379,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_22)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3442,14 +3442,14 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_23 = RECORD
             filename      : tgg00_Filename;
       END;
  
  
 VAR
       d         : display_state_type;
-      pAction   : ^t_action;
+      pAction   : ^t_action_23;
       fileid    : tgg00_FileId;
  
 BEGIN
@@ -3471,7 +3471,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_23)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3520,7 +3520,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_24 = RECORD
             filename      : tgg00_Filename;
             auxfilename   : tgg00_Filename;
       END;
@@ -3528,7 +3528,7 @@ TYPE
  
 VAR
       d         : display_state_type;
-      pAction   : ^t_action;
+      pAction   : ^t_action_24;
       fileid    : tgg00_FileId;
  
 BEGIN
@@ -3550,7 +3550,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_24)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3605,7 +3605,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_25 = RECORD
             filename : tgg00_Filename;
             readonly : boolean;
             filler1  : boolean;
@@ -3615,7 +3615,7 @@ TYPE
  
 VAR
       d         : display_state_type;
-      pAction   : ^t_action;
+      pAction   : ^t_action_25;
       fileid    : tgg00_FileId;
  
 BEGIN
@@ -3637,7 +3637,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_25)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3799,7 +3799,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_26 = RECORD
             surrogate : tgg00_Surrogate;
             syskey    : tgg00_Surrogate;
       END;
@@ -3807,7 +3807,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_26;
  
 BEGIN
 d.cur_column := 1;          (* copy all parameters to parameter block *)
@@ -3828,7 +3828,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_26)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3881,7 +3881,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_27 = RECORD
             tabfilename : tgg00_Filename;
             invfilename : tgg00_Filename;
             indexid     : tsp00_Uint4;
@@ -3890,7 +3890,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_27;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -3912,7 +3912,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_27)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;
@@ -3972,7 +3972,7 @@ PROCEDURE
  
 TYPE
  
-      t_action = RECORD
+      t_action_28 = RECORD
             index   : tgg00_Surrogate;
             fromtab : tgg00_Surrogate;
             totab   : tgg00_Surrogate;
@@ -3981,7 +3981,7 @@ TYPE
  
 VAR
       d       : display_state_type;
-      pAction : ^t_action;
+      pAction : ^t_action_28;
       fileid  : tgg00_FileId;
  
 BEGIN
@@ -4003,7 +4003,7 @@ WITH d.file_pos DO
     utfp_pages_per_block := 1
     END;
 (*ENDWITH*) 
-IF  buf_size - buf_offset < sizeof(t_action)
+IF  buf_size - buf_offset < sizeof(t_action_28)
 THEN
     BEGIN
     d.disp_line := d.term^.blankline;

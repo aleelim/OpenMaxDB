@@ -2943,7 +2943,7 @@ PROCEDURE
  
 TYPE
  
-      t_entry = RECORD
+      t_entry_1 = RECORD
             length     : tsp00_Int4;
             sequence   : tsp00_Int4;
             iosequence : tsp00_Int4;
@@ -2962,7 +2962,7 @@ VAR
       entryLength      : tsp00_Int4;
       entryCount       : tsp00_Int4;
       currentEntryPos  : tsp00_Int2;
-      pEntry           : ^t_entry;
+      pEntry           : ^t_entry_1;
       ln               : tsp00_Line;
       node             : tbd_nodeptr;
  
@@ -3041,7 +3041,7 @@ THEN
         ELSE
             x04afterimagehead_display (term, protfile, scan,
                   buf, buf_size,
-                  currentEntryPos-1  + sizeof(t_entry),
+                  currentEntryPos-1  + sizeof(t_entry_1),
                   entryLength, pEntry^.iosequence,
                   pfkey, ln, ln_len, err);
         (*ENDIF*) 
@@ -3181,7 +3181,7 @@ PROCEDURE
  
 TYPE
  
-      t_entry = RECORD
+      t_entry_2 = RECORD
             root      : tsp00_Int4;
             last      : tsp00_Int4;
             transno   : tgg91_TransNo;
@@ -3198,7 +3198,7 @@ VAR
       current_entry    : tsp00_Int4;
       ln               : tsp00_Line;
       node             : tbd_nodeptr;
-      pEntry           : ^t_entry;
+      pEntry           : ^t_entry_2;
  
 BEGIN
 pfkey    := pf_none;
@@ -3297,7 +3297,7 @@ PROCEDURE
  
 TYPE
  
-      t_entry = RECORD
+      t_entry_3 = RECORD
             root            : tsp00_Int4;
             last            : tsp00_Int4;
             oldesttransno   : tgg91_TransNo;
@@ -3314,7 +3314,7 @@ VAR
       current_entry    : tsp00_Int4;
       ln               : tsp00_Line;
       node             : tbd_nodeptr;
-      pEntry           : ^t_entry;
+      pEntry           : ^t_entry_3;
  
 BEGIN
 pfkey    := pf_none;

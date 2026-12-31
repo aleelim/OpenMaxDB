@@ -1947,8 +1947,9 @@ class P:
                 break
         vpt = _c_param_type(vtype, False) if vtype else ''
         if vpt and ('_Param' in vpt or 'tsp00_Enum' in str(
-                _load_sap_members()[8].get(vpt, ''))):
-            # 枚举循环变量: ++ 不可用 → 显式赋值
+                _load_sap_members()[8].get(vpt, ''))
+                or vpt in getattr(self, '_enum_typedef_names', ())):
+            # 枚举循环变量: ++ 不可用 → 显式赋值 (P31b: 本模块局部枚举也覆盖)
             step = ' = (%s)((%s) %s 1)' % (vpt, var, '-' if downto else '+')
         else:
             step = '--' if downto else '++'
@@ -2241,6 +2242,9 @@ class P:
             tbody = self._type_body(p, name)
             if tbody:
                 typedefs.append(tbody + ';')
+                if tbody.startswith('typedef enum'):
+                    # 本模块局部枚举类型名: st_for 的 INC 改写判定用 (P31b, 迭代 91)
+                    self._enum_typedef_names = getattr(self, '_enum_typedef_names', set()) | {name}
                 p.typedef_seen = getattr(p, 'typedef_seen', set()) | {name}
                 ma = re.match(r'typedef\s+(.+?)\s+(\w+)\s*\[', tbody)
                 if ma:
@@ -3281,6 +3285,10 @@ class P:
         if re.fullmatch(r'(tsp00_(Shortreal|Longreal|Int1|Int2|Int4|Byte)|integer|smallint|'
                         r'pasbool|boolean|char|real|double)\b', lt0 or '') \
                 and '[' not in lhs:
+            return f'{lhs} = {rhs}'
+        # 局部枚举类型变量 := 枚举值/同名枚举 → 直接 = (P31d: vsp82 sign_type,
+        # 落到 type_size_of 会发 memcpy(sign, minus_sign, 1) — enum 不能转 void*)
+        if lt in getattr(self, '_enum_typedef_names', ()) and re.fullmatch(r'\w+', rhs_b):
             return f'{lhs} = {rhs}'
         tsz = self.type_size_of(lhs, lhs_type)
         if tsz:
