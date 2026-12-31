@@ -3563,6 +3563,14 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
                                 p.const_sizes[cname] = len(val.replace('\\000', 'X'))
                         continue
                     p.pos += 1
+            while True:
+                if p.tk()[1] == 'TYPE':
+                    # 过程级 TYPE 段 (ak13modify_default 的局部枚举 tcheck): 复用模块级
+                    # mod_type (它自跳 TYPE; 枚举值入 consts/typedef 登记) — 缺此分支
+                    # VAR/BEGIN 均不匹配, 整个过程被当 forward 静默丢体 (P31, 迭代 91)
+                    p.mod_type(p, typedefs)
+                    continue
+                break
             if p.accept('VAR'):
                 cur_names = []
                 while True:

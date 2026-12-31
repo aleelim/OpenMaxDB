@@ -279,3 +279,65 @@ const SAP_UC *NiAddrToStrStatic (const NI_NODEADDR *pNodeAddr, SAP_BOOL useIPv4F
     ni_addr_buf[i] = 0;
     return ni_addr_buf;
 }
+
+/* --- P28b: Saprouter 路由串解析 (geo401.h 原型, 实现 TU veo401 缺席) ----
+   路由串格式: /H<host>/S<service>/W<password> (可多级中转);
+   目标 DB 节点 = 最后一个 /H 段。 */
+static const char *ni_route_last_seg (const char *s, const char tag)
+{
+    const char *last = NULL;
+    if (!s) return NULL;
+    while ((s = strchr (s, '/')) != NULL) {
+        if (s[1] == tag)
+            last = s;
+        ++s;
+    }
+    return last;
+}
+
+int eo40NiIsSaprouterSring (char *StrToCheck)
+{
+    return (StrToCheck != NULL && strncmp (StrToCheck, "/H", 2) == 0);
+}
+
+int eo40NiExtractDBNodeFromSaprouterSring (char *SaprouterString, tsp00_NodeIdc VAR_ARRAY_REF ServerNode)
+{
+    const char *seg, *p;
+    size_t n;
+    if (!SaprouterString || !ServerNode) return 0;
+    memset (ServerNode, 0, sizeof(tsp00_NodeIdc) + 1);
+    seg = ni_route_last_seg (SaprouterString, 'H');
+    if (!seg) return 0;
+    p = seg + 2;                                  /* 跳过 "/H" */
+    while (*p == ' ') ++p;
+    n = 0;
+    while (p[n] && p[n] != '/' && p[n] != ' ') ++n;
+    if (n == 0) return 0;
+    if (n > sizeof(tsp00_NodeIdc) - 1) n = sizeof(tsp00_NodeIdc) - 1;
+    memcpy (ServerNode, p, n);
+    return 1;
+}
+
+int eo40NiExtractServiceFromSaprouterSring (char *SaprouterString, unsigned short *Service)
+{
+    const char *seg, *p;
+    char sname[64];
+    size_t n;
+    struct servent *se;
+    if (!SaprouterString || !Service) return 0;
+    seg = ni_route_last_seg (SaprouterString, 'S');
+    if (!seg) return 0;
+    p = seg + 2;
+    while (*p == ' ') ++p;
+    n = 0;
+    while (p[n] && p[n] != '/' && p[n] != ' ') ++n;
+    if (n == 0 || n >= sizeof(sname)) return 0;
+    memcpy (sname, p, n);
+    sname[n] = '\0';
+    *Service = (unsigned short)atoi (sname);
+    if (*Service == 0) {
+        se = getservbyname (sname, "tcp");
+        if (se) *Service = ntohs (se->s_port);
+    }
+    return 1;
+}

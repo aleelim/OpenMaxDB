@@ -12,7 +12,9 @@ OBJ_LEGACY = '/tmp/opencode/legacy_obj'
 OBJ_NEW = '/tmp/opencode/linkobj'
 
 DEFS_BASE = ['-DREL30', '-DLINUX', '-DX86_64', '-DSAG', '-DBIT64', '-DSAPDB_FAST',
-             '-DASSERTION_FAST_CODE']
+             '-DASSERTION_FAST_CODE', '-D_REENTRANT']
+# -D_REENTRANT: SAP Linux 构建必备 (veo07.c 整文件包在 #if defined(_REENTRANT)
+# 里 — 缺它 = 空对象零错误静默病; glibc 线程安全声明也依赖它, 迭代 91)
 # kernel-target-only flags: applying them to client TUs activates kernel-only
 # code paths (kgs references etc.) that cannot link in client executables
 KERNEL_EXTRA = ['-DKERNEL', '-DUSE_KGS', '-DSOCKETS', '-DLINUX']

@@ -1783,7 +1783,7 @@ void *sqlgettls(tsp00_Int4 hKey)
 
 void sqlcreatesem (teo07_ThreadSemaphore* sem,
                    tsp00_Int4 initval,
-                   tsp00_ErrTextc errtext,
+                   tsp00_ErrTextc VAR_ARRAY_REF errtext,   /* OpenMaxDB P31c: 与 heo07.h 原型一致 */
                    teo07_ThreadErr* ok)
 {
 #undef MF__
@@ -2149,10 +2149,9 @@ static void eo07_CreateThread( tsp00_Int4 StackSize,
         || EINVAL == pthread_attr_setstackaddr(&attr,pThreadObj->StackAddr + StackSize ) )
 #endif
       {
-        /* PTS 1109531 Workaround due to bug (4MB Limit) in pthread_attr_setstacksize() pthread-0.9.so */
-        attr.__stacksize = StackSize;
-        attr.__stackaddr = pThreadObj->StackAddr + StackSize;
-        attr.__stackaddr_set = 1;
+        /* OpenMaxDB P31b: 现代 glibc 的 pthread_attr_t union 无 __stacksize/
+           __stackaddr 私有成员 — LinuxThreads 时代 workaround 不可编译.
+           setstacksize/setstackaddr 已于上方调用; EINVAL 时保持默认栈属性. */
       }
 #elif defined (LINUX) && defined(HAS_NPTL)
       /* Non Single Unix Extension pthread_attr_setstack available... */
