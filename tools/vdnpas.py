@@ -2248,7 +2248,11 @@ class P:
                 if '[' in tbody or 'tsp00_Array' in tbody:
                     # 本模块数组 typedef 名: 赋值 memcpy 判定用 (P36b, 迭代 91;
                     # vak16 tak16_mantory / tak16_keyextno 行与整组拷贝)
-                    self._array_typedef_names = getattr(self, '_array_typedef_names', set()) | {name}
+                    # 判定收紧: 名字后直接跟 [ 才是数组 typedef — 含数组字段的
+                    # struct (tak_colsort 族) 不是 (P36b 修正, 迭代 91b)
+                    if re.search(re.escape(name) + r'\s*\[', tbody) or \
+                            re.search(r'tsp00_Array\s*<[^>]*>\s*' + re.escape(name) + r'\b', tbody):
+                        self._array_typedef_names = getattr(self, '_array_typedef_names', set()) | {name}
                 p.typedef_seen = getattr(p, 'typedef_seen', set()) | {name}
                 ma = re.match(r'typedef\s+(.+?)\s+(\w+)\s*\[', tbody)
                 if ma:
@@ -3141,10 +3145,12 @@ class P:
         rhs_b = rhs.strip()
         # 同基数组行拷贝 (P36b): X[i] = X[j] → memcpy (Pascal 数组行赋值;
         # 行类型在链上衰减成标量, 通用数组分支看不到 — 用文本模式兜底)
-        m_row = re.match(r'^([A-Za-z_]\w*)\s*\[([^]]*)\]\s*=\s*([A-Za-z_]\w*)\s*\[',
-                         lhs.strip() + ' = ' + rhs_b)
+        # 整串匹配 (收紧): RHS 恰为 X[j], 防止吃掉集合差 X[i] = X[j] - [lit]
+        m_row = re.fullmatch(r'([A-Za-z_]\w*)\s*\[([^]]*)\]\s*=\s*([A-Za-z_]\w*)\s*\[([^]]*)\]',
+                             lhs.strip() + ' = ' + rhs_b)
         if m_row and m_row.group(1) == m_row.group(3):
-            return 'memcpy(%s, %s, sizeof(%s))' % (lhs, rhs, lhs)
+            # & 对数组行 (退化) 与 struct 行 (取址) 都正确 (P36b 修正)
+            return 'memcpy(&%s, &%s, sizeof(%s))' % (lhs, rhs, lhs)
         # 集合运算: 统一处理 [lits] / 字面量±变量 / 多操作数 / 区间元素
         # type_of 对链只给宿主记录类型; 数组元素的集合要逐段求 (vak06 priv_col[i])
         ltype0 = lhs_type or ''
