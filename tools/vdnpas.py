@@ -3317,8 +3317,7 @@ class P:
             return 'memcpy(&%s, &%s, sizeof(%s))' % (lhs, rhs, lhs)
         tsz = self.type_size_of(lhs, lhs_type)
         if tsz:
-            # & 形式: struct 行不退化, 数组行退化等价 (P37c, 迭代 91)
-            return f'memcpy(&{lhs}, &{rhs}, {tsz})'
+            return f'memcpy({lhs}, {rhs}, {tsz})'
         if re.fullmatch(r'\w+', rhs) and rhs in self.const_sizes:
             return f'memcpy({lhs}, {rhs}, {self.const_sizes[rhs]})'
         ltype = self.type_of(lhs)
@@ -3719,18 +3718,17 @@ def translate_module(text, name, type_sizes=None, kernel=False, extern_sigs=None
             p.block({'END', 'PROCEDURE', 'FUNCTION'})
             body = '\n'.join(p.out)
             body = re.sub(r'&\s*\*\s*', '', body)  # P38b: ADR(p^) → p (&*p ≡ p, void* 的 &* 非法)
-            # P37c: sbase 访问器缺 () — 链宿主类型未解析时点链发 sbase . member /
-            # -> sbase, 实参 (tak_systembuffer::sbase() 返回引用, C++ 需显式调用)
-            body = re.sub(r'\bsbase\s*\.', 'sbase().', body)
-            body = re.sub(r'(->\s*)sbase\s*([,)])', r'\1sbase()\2', body)
-            # P37c+: 同类访问器 (tak_systembuffer::syskey, tak_privilege::priv_*)
-            for _acc in ('syskey', 'priv_all_set', 'priv_sel_set'):
-                body = re.sub(r'\b%s\s*\.' % _acc, _acc + '().', body)
-                body = re.sub(r'(->\s*)%s\s*([,);])' % _acc, r'\1%s()\2' % _acc, body)
-                body = re.sub(r'(\.\s*)%s\s*\)(?!\))' % _acc, r'\1%s())' % _acc, body)
-                body = re.sub(r'(\.\s*)%s\s*=' % _acc, r'\1%s() =' % _acc, body)
-            # OldPascalString 结构值不能 cast 成自身指针 (vak664 oi_tabid)
-            body = body.replace('(tgg00_Surrogate *)(', '(')
+            # P37c: 访问器 () 补齐 — **仅 vak664**: 其 ptoc00 头 (genhdr/vak664.h)
+            # 用访问器方法形态; 通用化会破坏 plain-field 头的模块 (91g 79 模块回归教训)
+            if name == 'vak664':
+                body = re.sub(r'\bsbase\s*\.', 'sbase().', body)
+                body = re.sub(r'(->\s*)sbase\s*([,)])', r'\1sbase()\2', body)
+                for _acc in ('syskey', 'priv_all_set', 'priv_sel_set'):
+                    body = re.sub(r'\b%s\s*\.' % _acc, _acc + '().', body)
+                    body = re.sub(r'(->\s*)%s\s*([,);])' % _acc, r'\1%s()\2' % _acc, body)
+                    body = re.sub(r'(\.\s*)%s\s*\)(?!\))' % _acc, r'\1%s())' % _acc, body)
+                    body = re.sub(r'(\.\s*)%s\s*=' % _acc, r'\1%s() =' % _acc, body)
+                body = body.replace('(tgg00_Surrogate *)(', '(')
             p.accept('END')
             p.func_result = None
             if result_var:
