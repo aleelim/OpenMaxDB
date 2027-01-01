@@ -492,3 +492,16 @@ PAGE_SIZE → frames → (当前) ak_cache_init.
   + 卷配置 + KERNELVERSION 匹配 + PAGE_SIZE 8192 + NO_OF_REGIONS 无效已删)
 - 资产: omx_util (utility 连接客户端, 已验证内核回复链路),
   link_omx_util.py, boot_p53.sh, relink_p53.sh, clean_restart.sh
+
+
+## P53g (会话收尾): 稳定性状态与下一步
+- 运行目录测试: /db2/wrk/testdb 启动 (knldiag 路径一致) → 11s 崩溃依旧 → cwd 无关
+- 崩溃签名: pc=0 (NULL 函数指针调用), 崩溃线程栈清零 (无法回溯), ~11s 定时,
+  gdb 下减速不复现 (时序依赖); 其他线程均在正常等待态
+  (SemaphoreTimeoutThread sleep(0) 自旋可疑)
+- 下会话优先:
+  1. SemaphoreTimeoutThread 自旋 + Console timeout list 初始化核查
+  2. gdb 硬件断点抓 NULL 表写
+  3. 翻译器其余过程参数/函数指针惯例点
+- 仓库清理: 误提交的 knldiag*.old 已删 (本次 commit)
+- 参数文件 284 记录为准; gen_paramfile.py 已过时 (PAGE_SIZE=1 错误源头)
