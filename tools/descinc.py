@@ -332,7 +332,11 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
         src = os.path.join(CC_DIR, base) if os.path.isfile(os.path.join(CC_DIR, base)) \
             else concom_file(os.path.join(SRC, relpath))
     comp0_base = incdirs
-    comp0_base += DEFS_BASE + (KERNEL_EXTRA if kernel_profile else [])
+    comp0_base += DEFS_BASE + (KERNEL_EXTRA if kernel_profile is True else [])
+    if kernel_profile == 'lzu':
+        # SAP -k 变体: 内核结构类型可见 (KERNEL_LZU → geo50_0.h 自定义 KERNEL),
+        # 不加 SOCKETS/USE_KGS 内核链接面 — cons/xcons 类诊断客户端用它读 KGS 布局
+        comp0_base += ['-DKERNEL_LZU']
     ilist, defs = tu_inc_def(relpath)
     comp0_base += (defs or []) + (extra_defines or [])
     # fix object name: [:-4] corrupted .c files (stripped 2 extra chars)

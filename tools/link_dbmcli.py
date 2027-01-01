@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import descinc
 
 ARCH = '/tmp/opencode/arch'
+spec_target_needs_kgs_filter = True
 OUT = '/tmp/opencode/dbmcli'
 
 def obj_for(relpath):
@@ -28,7 +29,7 @@ def build_archives(spec, have_obj, extras):
             o = have_obj.get(t)
             if not o:
                 continue
-            if g != 'direct':
+            if g != 'direct' and spec_target_needs_kgs_filter:
                 nm = subprocess.run(['nm', o], capture_output=True, text=True, errors='ignore')
                 if re.search(r'^\s*U kgs\s*$', nm.stdout, re.M):
                     skipped.append(t)
@@ -106,9 +107,10 @@ def chase_candidates(symbol):
     return hits[:4]
 
 def main():
-    global OUT
+    global OUT, spec_target_needs_kgs_filter
     target = sys.argv[1] if len(sys.argv) > 1 else 'dbmcli'
     OUT = '/tmp/opencode/' + target
+    spec_target_needs_kgs_filter = (target != 'cons')
     spec = json.load(open('/tmp/opencode/%s_resolved.json' % target))
     src2tok = {info['src']: tok for tok, info in spec['have'].items()}
     have_obj = {}   # token -> obj (spec members, lazily compiled)
@@ -118,9 +120,10 @@ def main():
     def compile_and_store(rel):
         if rel in compiled:
             return compiled[rel][0]
-        o, err = descinc.compile_tu(rel, kernel_profile=False)
+        prof = 'lzu' if target == 'cons' else False
+        o, err = descinc.compile_tu(rel, kernel_profile=prof)
         compiled[rel] = (o, err)
-        if o and target != 'kernel':
+        if o and target not in ('kernel', 'cons'):
             # 客户端目标: 引用 kgs 的对象 = 内核专属 TU (chase 误入内核依赖树,
             # 其自身未定义引用级联放大) — 弃用, 其引用方另行 shim/cut
             nm = subprocess.run(['nm', o], capture_output=True, text=True, errors='ignore')
@@ -183,7 +186,7 @@ def main():
         print('  ', u)
     json.dump({'undefined': undef,
                'compile_fail': sorted(k for k, v in compiled.items() if not v[0])},
-              open('/tmp/opencode/dbmcli_link_report.json', 'w'), indent=1)
+              open('/tmp/opencode/%s_link_report.json' % target, 'w'), indent=1)
     if os.path.isfile(OUT):
         print('EXECUTABLE:', OUT, os.path.getsize(OUT))
 
