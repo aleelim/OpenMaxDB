@@ -331,7 +331,7 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
         base = re.sub(r'-[a-z]+(\.c(pp)?)$', r'\1', relpath)
         src = os.path.join(CC_DIR, base) if os.path.isfile(os.path.join(CC_DIR, base)) \
             else concom_file(os.path.join(SRC, relpath))
-    comp0_base = incdirs
+    comp0_base = list(incdirs)  # 拷贝! 原地 += 会把前一 TU 的 -D 泄漏给后所有 TU (P46 幽灵: lzu 的 KERNEL_LZU 污染后续 client 编译)
     comp0_base += DEFS_BASE + (KERNEL_EXTRA if kernel_profile is True else [])
     if kernel_profile == 'cons':
         # cons/xcons 客户端: 无内核面但 NI/网络层需 SOCKETS (ven23/ven42/ven43 的
@@ -389,6 +389,8 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
     last_err = None
     for comp_name, std_flags, prep in attempts:
         comp = [comp_name] + std_flags + ['-w', '-c', '-O0'] + comp0_base
+        if 'veo420' in relpath and os.environ.get('VEO420_DEBUG'):
+            print('CMD: %s' % ' '.join(comp + _includes(prep) + [src, '-o', obj]), flush=True)
         r = subprocess.run(comp + _includes(prep) + [src, '-o', obj],
                            capture_output=True, text=True, errors='ignore')
         last_err = r.stderr
