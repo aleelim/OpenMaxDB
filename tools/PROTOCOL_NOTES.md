@@ -97,3 +97,50 @@ void*     ci_compack            // rte_header 地址
 - -m<shmid>          共享内存段 ID
 - -s<semid>          信号量 ID
 - TESTDB             数据库信息 (长度前缀格式)
+
+
+## 连接包格式 (gen003.h:164, RTE_CONPKT_SIZE = 24 + sizeof(rte_connect_packet))
+
+写 FIFO-CONSOLE 的包 = [rte_header 24B] + [rte_connect_packet]
+
+### rte_connect_packet (紧跟 rte_header 之后):
+```
+tsp00_C2      cp_mess_code           // 字符码/交换
+tsp00_Int2    cp_connect_length      // 本包长度 (不含 rte_header)
+tsp00_Uint1   cp_service_type        // 服务类型
+tsp00_Uint1   cp_os_type             // 操作系统类型
+tsp00_Uint1   cp_filler1             // 对齐
+tsp00_Uint1   cp_filler2             // 对齐
+tsp00_Int4    cp_max_segment_size    // 最大段大小
+tsp00_Int4    cp_max_data_size       // 最大数据大小 (含 min reply)
+tsp00_Int4    cp_packet_size         // 包大小 (来自 XParam)
+tsp00_Int4    cp_min_reply_size      // 最小回复大小
+tsp00_C8      cp_server_db           // 8 字节
+tsp00_C8      cp_client_db           // 8 字节
+tsp00_C256    cp_var_part            // 选项区 (sql42_put_* 写入)
+```
+
+### RTE_CONPKT_MINSIZ = RTE_CONPKT_SIZE - sizeof(tsp00_C256)
+### = 24 + sizeof(rte_connect_packet) - 256
+
+### REQUESTOR 处理流程 (ven84.c:168 e84_RecvConpkt):
+1. 先读 RTE_CONPKT_MINSIZ (最小包)
+2. 确定实际长度 (从 cp_connect_length)
+3. 读完剩余部分 (cp_var_part)
+4. 调用 e84_request(header) 处理
+
+### REQUESTOR e84_request (ven84.c:238):
+1. sql42_extract_conpkt → 解析 rte_header 字段
+2. sql42_get_int4(header, OPT_PKTCNT, &pktcnt)
+3. sql42_get_int4(header, OPT_PID, &lpid)
+4. sql42_get_int4(header, OPT_SEMID, &semid)
+5. sql42_get_int4(header, OPT_SHMID, &shmid)
+6. sql42_get_string(header, OPT_FIFO, file) → 打开回复 FIFO
+7. 检查 KGS->state (SERVER_COLD/STANDBY/WARM 才接受)
+8. e84_find_free_task → 找空闲 US 任务
+9. e84_accept → 接受连接
+
+### 内核状态值 (geo00_2.h):
+SERVER_UNKOWN=0, OFFLINE=20, STARTING=21, ADMIN=22, STANDBY=23, ONLINE=24
+SERVER_COLD = SERVER_ADMIN = 22
+SERVER_WARM = SERVER_ONLINE = 24
