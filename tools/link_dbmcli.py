@@ -208,6 +208,7 @@ def main():
         r, undef = link(direct, archives, spec['syslibs'])
         print('link round %d: rc=%d undefined=%d (compiled %d new)' %
               (round_i, r.returncode, len(undef), added))
+    open('/tmp/opencode/%s_ld.log' % target, 'w').write(r.stderr[-20000:])
     print('FINAL: rc=%d undefined=%d' % (r.returncode, len(undef)))
     for u in undef[:40]:
         print('  ', u)
