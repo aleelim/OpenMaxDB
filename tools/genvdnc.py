@@ -269,20 +269,43 @@ def _def_globals():
         # VAR year : integer 也当成了导出全局 → 给无关模块发出伪 extern
         m = re.match(r'\s*VAR\b(.*?)(?=\b(?:PROCEDURE|FUNCTION|TYPE|CONST|BEGIN)\b|$)',
                      txt, flags=re.S)
-        if not m:
-            continue
-        varseg = m.group(1)
-        for em in re.finditer(r'(\w+)\s*:\s*([^;]+);', varseg):
-            gn, pty = em.group(1), em.group(2).strip()
-            if gn in out or not pty:
-                continue
-            try:
-                pp = vdnpas.P(None)
-                pp.toks = vdnpas.tokenize(pty)
-                pp._fold_ranges()
-                out[gn] = pp.read_type(pp)
-            except Exception:
-                continue
+
+        def _collect(varseg):
+            for em in re.finditer(r'(\w+)\s*:\s*([^;]+);', varseg):
+                gn, pty = em.group(1), em.group(2).strip()
+                if gn in out or not pty:
+                    continue
+                try:
+                    pp = vdnpas.P(None)
+                    pp.toks = vdnpas.tokenize(pty)
+                    pp._fold_ranges()
+                    out[gn] = pp.read_type(pp)
+                except Exception:
+                    continue
+
+        if m:
+            _collect(m.group(1))
+        # P53: 模块级 VAR 也可能在过程之后 (vgg01 的 g01hashprime) — 括号深度 0
+        # 的 VAR 关键字都收 (过程头/过程局部的 VAR 在括号或过程体内, 不会误收:
+        # 过程体的 VAR 在 BEGIN..END 内, .def 只含头与模块级段, 无过程体)
+        i2 = 0
+        depth2 = 0
+        n2 = len(txt)
+        while i2 < n2:
+            ch = txt[i2]
+            if ch == '(':
+                depth2 += 1
+            elif ch == ')':
+                depth2 -= 1
+            elif depth2 == 0 and txt.startswith('VAR', i2) \
+                    and (i2 == 0 or not (txt[i2 - 1].isalnum() or txt[i2 - 1] == '_')) \
+                    and (i2 + 3 >= n2 or not (txt[i2 + 3].isalnum() or txt[i2 + 3] == '_')):
+                m2 = re.match(
+                    r'VAR\b\s*(.*?)(?=\b(?:PROCEDURE|FUNCTION|TYPE|CONST|BEGIN)\b|$)',
+                    txt[i2:], flags=re.S)
+                if m2:
+                    _collect(m2.group(1))
+            i2 += 1
     _DEF_GVARS = out
     return out
 
@@ -748,6 +771,7 @@ def gen_c(name, base_includes=(), kernel=False):
                     ty = em.group(2).strip()
                     if '__DIMS__' in ty:
                         base, dim = ty.split('__DIMS__', 1)
+                        dim = dim.split('|BASES=')[0]  # P53: 下标基附注不进 C 数组尺寸
                         ext = 'extern %s %s%s;' % (base.strip(), gn, dim)
                     else:
                         ext = 'extern %s %s;' % (ty, gn)
@@ -790,7 +814,7 @@ def gen_c(name, base_includes=(), kernel=False):
         ty2 = ty2.strip()
         if '__DIMS__' in ty2:
             b2, dim2 = ty2.split('__DIMS__', 1)
-            dim2 = dim2.strip()
+            dim2 = dim2.split('|BASES=')[0].strip()  # P53: 基附注不进尺寸
             if not dim2.startswith('['):
                 dim2 = '[%s]' % dim2  # read_type 的维度不带括号
             ext2 = 'extern %s %s%s;' % (b2.strip(), gn2, dim2)

@@ -410,3 +410,46 @@ webdbm/WebDAV、ia64 目标、32 位路径、python2.3/2.4 绑定、Oms/liveCach
 - /tmp/opencode/testrun_p52.sh — 前台跑内核 25s (crash 取证)
 - /db2/pgm/kernel — P52 基线 (crash 在 TI init 中段); /tmp/opencode/kernel 同
 - core 文件: /db2/wrk/testdb/core.kernel.* (P53 修复后删)
+
+
+## P53 续 (同会话): 索引基修复落地 + 内核首次 ADMIN + 参数文件补全
+
+### 已落地 (P53)
+1. **索引基注册表** (vdnpas._pascal_arr_bases): 扫 Pascal 源树 461 个 ARRAY 类型
+   的下界 (含 PACKED ARRAY 与别名链 tsp00_Region=tsp00_C8), 1 基为主流 (2282:110)
+2. **chain() [i] 发射调整**: 串类/注册表类/内联 __DIMS__|BASES= 附注 → (i)-lo;
+   非局部名回查 genvdnc._def_globals (.def VAR 段全扫描, 括号深度 0)
+3. **_deref_class 陷阱**: 命名数组类型 (tgg00_HashPrimeList) 经 _deref_class 解到
+   元素类丢基 → 有基时保留类型名
+4. **P53b**: ord('x') → (int)'x' (字符字面量, 原来是 (int)"0" 串地址)
+5. **chr 赋值保护** (assign_text): 串类带下标 LHS := (char)(...) → 1 字节元素写
+   (ak10ChunkLabel[3] := chr(...) 曾发 memcpy(elem, (char)值, sizeof(串)) → char
+   当地址 → SIGSEGV @ a10ak_cache_init)
+6. 全量 batchgen: 339 模块零丢失 (vak45/44/47/49/43/42 六个新破 → extern
+   BASES 泄漏修后全好)
+
+### 启动链修复 (P53 后的内核 boot)
+- **内核首次到达 ADMIN 态** (vinitok 全链通: g01default_configuration →
+  g08region_ids → ... → Kernel state: ADMIN reached)
+- 参数文件大修 (/db2/config/TESTDB, 现 7338B):
+  - MAX_REGIONS 40→256 (源码, RTEConf_ParameterAccessKernelInterface.cpp:84;
+    g08region_ids 建 ~135 区, 16/40 都不够 → ERR 11013 vabort)
+  - NO_OF_REGIONS 参数根本不存在于内核 (ulNoOfRegions = MAX_REGIONS 基 +
+    _DATA_CACHE/_TRANS/_TAB/_ROW/_OMS_RGNS + CONVERTER_REGIONS + 2×_TREE_RGNS
+    + NumOfUserUKTs 的累加, RTEConf_ModifyParameters)
+  - LOG_MIRRORED=Y 追加 (缺失 → RTEINFO_CONF_NOT_FOUND → RTE_Crash)
+  - PAGE_SIZE/_PAGE_SIZE 1→8192 (**原值 1 字节页** → FrameCtrl "No more frames")
+  - CACHE_SIZE 50000→200000 页
+  - cserv.pcf (sys/src/cn/cserv.pcf, SAP 安装参数模板, 275 项) 合并默认值 75 项
+  - 卷配置恢复 (NUMBER_OF_DATA_VOLUMES=1, DATA_VOLUME_NAME_001=/db2/data/DISK1.data
+    SIZE=12800, LOG_VOLUME_NAME_001=/db2/data/LOG1.data SIZE=3200, LOG_MODE=SINGLE;
+    04:36 的备份恢复曾丢失卷配置)
+  - _PAGE_SIZE=1 是 gen_paramfile.py 的旧错误, 该脚本已过时 (参数以当前文件为准)
+- bd20ReduceDataCache 防护 (源码 vbd20): RegionCount=0 → GOTO 99 返回 NIL
+  (FrameCtrl_Manager::New 页池耗尽时早于 bd20InitDataCache 调用它, MOD 0 → SIGFPE)
+
+### 当前状态 (进行中)
+内核到达 ADMIN 后 ~12s SIGSEGV @ a10ak_cache_init (chr 赋值 memcpy bug) —
+上面第 5 项已修, 待: 全量 batchgen → relink → boot → omx_util 连接测试.
+新发现路径: 每修一个 crash 顺 TA 初始化链前进一格, 链条: region → LOG_MIRRORED →
+PAGE_SIZE → frames → (当前) ak_cache_init.

@@ -40,6 +40,62 @@ _ANON_ENUMS = []  # 匿名枚举局部 VAR 的值 (vkb51 ReqKind : (tab_req, row
 _DEFINE_SRC = {}   # 头文件对象宏名 -> 所在头 (生成码引用未 include 的宏时要注入)
 _ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
 _MOD_ARRAYS = {}    # 模块级 ARRAY 类型名 -> 元素类型 (chain 的 (*p)[i] 判定)
+_PASCAL_ARR_BASES = None  # P53: Pascal TYPE 名(大写) -> 每维下标基 (None=未扫)
+_PASCAL_SRC_ROOT = '/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src'
+
+
+def _pascal_arr_bases():
+    """P53: 扫 Pascal 源码树, 收集 TYPE n = ARRAY [lo..hi(,...)] OF 的每维下界.
+    SAP Pascal 下标 1 基为惯例 (源树统计 2282 个 [1..] vs ~110 个 [0..]),
+    少数 0/2 基按声明记录; 非字面量下界保守记 1. chain() 的 [i] 发射据此
+    发射 (i)-lo, 修正 1 基语义直落 0 基容器的系统性 off-by-one.
+    同时解析类型别名链 (tsp00_Region = tsp00_C8 → 指向串/数组的基)."""
+    global _PASCAL_ARR_BASES
+    if _PASCAL_ARR_BASES is not None:
+        return _PASCAL_ARR_BASES
+    reg = {}
+    alias = {}  # 别名: name.upper() -> 目标类型名.upper()
+    for root, dirs, files in os.walk(_PASCAL_SRC_ROOT):
+        dirs[:] = [d for d in dirs if d != 'MaxDB_DEV']
+        for f in files:
+            if '.' in f or not f.startswith(('v', 'h', 'a', 'g', 'k', 'b', 't', 'c', 's', 'p', 'r', 'l', 'n', 'd', 'e')):
+                continue
+            try:
+                txt = open(os.path.join(root, f), errors='ignore').read()
+            except Exception:
+                continue
+            for m in re.finditer(r'(\w+)\s*=\s*(PACKED\s+)?ARRAY\s*\[([^\]]+)\]\s*OF', txt):
+                name, dims = m.group(1).upper(), m.group(3)
+                bases = []
+                for d in dims.split(','):
+                    mm = re.match(r'\s*([+-]?\w+)\s*\.\.', d)
+                    if mm and mm.group(1).lstrip('+-').isdigit():
+                        bases.append(int(mm.group(1)))
+                    elif mm:
+                        bases.append(1)  # 枚举/常量下界: SAP 惯例按 1 基
+                if bases:
+                    reg[name] = bases
+            for m in re.finditer(r'^\s*(\w+)\s*=\s*(PACKED\s+)?([A-Za-z_]\w*)\s*;', txt, re.M):
+                a, tgt = m.group(1).upper(), m.group(3).upper()
+                if a != tgt:
+                    alias.setdefault(a, tgt)
+    # 别名链解析: tsp00_Region = tsp00_C8 → [1]
+    for _ in range(8):  # 链深上限
+        grew = False
+        for a, tgt in list(alias.items()):
+            if a in reg:
+                continue
+            if tgt in reg:
+                reg[a] = reg[tgt]
+                grew = True
+            elif tgt in alias and tgt not in reg:
+                pass  # 下轮再追
+        if not grew:
+            break
+    _PASCAL_ARR_BASES = reg
+    return reg
+
+
 _MOD_SETS = set()    # 模块级 SET OF 类型名 (集合判定用)
 _EXTERN_SRC = {}   # externPascal 全局变量名 -> 所在头文件 (include 注入)
 _EXTERN_PROC_SRC = {}  # externPascal 过程名 -> 所在头 (缺则补 include, 原型以头为准)
@@ -722,10 +778,19 @@ class P:
                     self.pos += 1
                     if self.tk()[1] == '(':
                         arg, self.pos, _, _t = self.call_args(self.pos, stops={')'} | set(stops))
-                        parts.append('(int) (%s)' % arg)
+                        # P53b: ord('x') → (int)'x' — 单字符串字面量是 char, 不是地址
+                        mo0 = re.fullmatch(r'"(\\[^"]*|\\.|[^"\\])"', arg.strip())
+                        if mo0:
+                            parts.append("(int) '%s'" % mo0.group(1))
+                        else:
+                            parts.append('(int) (%s)' % arg)
                     else:
                         t2, self.pos = self.chain(self.pos)
-                        parts.append('(int) (%s)' % t2)
+                        mo0 = re.fullmatch(r'"(\\[^"]*|\\.|[^"\\])"', t2.strip())
+                        if mo0:
+                            parts.append("(int) '%s'" % mo0.group(1))
+                        else:
+                            parts.append('(int) (%s)' % t2)
                     continue
                 if vu == 'IN':
                     # x in [a,b] → ((x)==(a)||...);  x in s → s.includes(x)
@@ -1462,8 +1527,42 @@ class P:
                 i += 1
         return ' '.join(out)
 
+    def _gdef_type(self, name):
+        """P53: 跨模块全局的类型文本 (.def VAR 段注册表, genvdnc 维护).
+        运行时延迟导入 (genvdnc 顶层 import vdnpas, 反向会环)."""
+        if not name:
+            return None
+        try:
+            import genvdnc
+            gd = genvdnc._def_globals()
+            t = gd.get(name)
+            if t is None:  # Pascal 大小写不敏感
+                hit = next((k for k in gd if k.lower() == name.lower()), None)
+                t = gd.get(hit) if hit else None
+            return t
+        except Exception:
+            return None
+
+    def _chain_bases(self, cls):
+        """P53: [i] 容器类型的每维 Pascal 下标基; 无信息 → None (不调整).
+        串类 (OldPascalString/C*/PascalString/CString 派生) = 1 基;
+        数组类查 Pascal 源注册表; tsp00_Array 模板 = 1 基 (SAP Pascal 惯例)."""
+        t = _norm_type(cls or '')
+        if not t:
+            return None
+        if t in _STR_TYPES or 'OldPascalString' in t or 'PascalString' in t \
+                or 'CString' in t or re.fullmatch(r'tsp00_C\d+', t):
+            return [1]
+        reg = _pascal_arr_bases()
+        if t.upper() in reg:
+            return reg[t.upper()]
+        if 'tsp00_Array' in t:
+            return [1] * t.count('tsp00_Array')
+        return None
+
     def chain(self, i, as_prefix=False):
         """Identifier + suffix chain (.field()/^[idx]) → C. Returns (text, next)."""
+        self._pending_bases = None  # P53: 内联数组声明下标基 (本次链首个 [i] 消费)
         k, v = self.toks[i]
         if k == 'sym' and v == '*' and i + 1 < len(self.toks) \
                 and self.toks[i + 1][0] == 'id':
@@ -1484,6 +1583,7 @@ class P:
         deref_seen = False  # 显式 ^ (p^[i] 任何指针都要 (*p)[i]; p[i] 只对 ^ARRAY 指针折叠)
         is_local = False
         cur_class = ''
+        self._last_chain_var = v  # P53: '[' 基回查 .def 全局类型用
         self.last_chain_ptrtype = None  # 链尾指针的原始类型 (deref 前)
         imported_only = False
         for scope in reversed(self.var_ptr):
@@ -1596,8 +1696,15 @@ class P:
                     if '__DIMS__' in sv:
                         # 数组 VAR: 基类 = 元素类型 (后续 [i] 走 _elem_class)
                         cur_class = sv.split('__DIMS__')[0].strip()
+                        # P53: 内联声明的每维基 (read_type 的 |BASES= 附注)
+                        mb0 = re.search(r'\|BASES=([\d,]+)', sv)
+                        if mb0:
+                            self._pending_bases = [int(x) for x in mb0.group(1).split(',')]
                     else:
-                        cur_class = _deref_class(sv)
+                        # P53: 命名数组/串类型保留类型名 — _deref_class 会解到元素类
+                        # (tgg00_HashPrimeList → tsp00_Int4), 丢掉 [i] 下标基; '[' 后
+                        # 的元素提取本就支持 typedef 名, 此处按基有无决定去留
+                        cur_class = sv if self._chain_bases(sv) else _deref_class(sv)
                     break
         # 非局部: cur_class 已由 WITH 前缀分支设置 (链尾类型)
         while j < len(self.toks):
@@ -1754,6 +1861,21 @@ class P:
                         break
                     if not self.accept(','):
                         break  # 语法异常防死循环
+                # P53: Pascal 下标基修正 — 串类 1 基, 数组类按声明 ([0..] 不动).
+                # 先用 __DIMS__ 内联声明的基, 再查类型注册表; 非局部无类型时查 .def 全局
+                cbases = self._pending_bases or self._chain_bases(cur_class)
+                self._pending_bases = None
+                if cbases is None and not cur_class and self._last_chain_var:
+                    t0 = self._gdef_type(self._last_chain_var)
+                    if t0:
+                        cur_class = t0
+                        cbases = self._chain_bases(t0)
+                if cbases:
+                    adj2 = []
+                    for kx, ix2 in enumerate(idxs):
+                        b2 = cbases[kx] if kx < len(cbases) else cbases[-1]
+                        adj2.append('((%s) - %d)' % (ix2, b2) if b2 else ix2)
+                    idxs = adj2
                 out.append('[' + ']['.join(idxs) + ']')
                 j = self.pos
                 if _is_ptr(cur_class):
@@ -2195,6 +2317,7 @@ class P:
         if v == 'ARRAY':
             p.pos += 1
             dims = []
+            lbs0 = []  # P53: 每维 Pascal 下界 (数字才记; 枚举/常量界按 1)
             if p.tk()[1] == '[':
                 p.pos += 1
                 while True:
@@ -2203,11 +2326,15 @@ class P:
                         p.pos += 1
                         hi = p.tk()[1]; p.pos += 1
                         dims.append(self._dim_txt(lo, hi))
+                        lbs0.append(int(lo) if lo.lstrip('-').isdigit() else 1)
                     elif '..' in lo or '...' in lo:  # 折叠的子界 token
                         dims.append(self._dim_txt(lo, ''))
+                        fb0 = lo.split('..')[0].strip()
+                        lbs0.append(int(fb0) if fb0.lstrip('-').isdigit() else 1)
                     else:  # 裸类型界 (枚举全范围): max+1
                         dims.append('((%s) + 1)' % _set_max(lo)
                                     if not lo.isdigit() else '(%s)' % lo)
+                        lbs0.append(int(lo) if lo.isdigit() else 1)
                     if p.accept(','):
                         continue
                     p.accept(']')
@@ -2219,7 +2346,18 @@ class P:
             dim = ']['.join(dims) if dims else '1'
             if '__DIMS__' in et:  # 嵌套数组: 维度合并 [d1][d2]
                 inner_base, inner_dim = et.split('__DIMS__', 1)
-                return '%s__DIMS__%s][%s' % (inner_base, dim, inner_dim)
+                mb0 = re.search(r'\|BASES=([\d,]+)', inner_dim)
+                ib0 = [int(x) for x in mb0.group(1).split(',')] if mb0 else []
+                if mb0:
+                    inner_dim = inner_dim[:mb0.start()]
+                res0 = '%s__DIMS__%s][%s' % (inner_base, dim, inner_dim)
+                allb0 = lbs0 + ib0
+                if any(b0 for b0 in allb0):
+                    res0 += '|BASES=%s' % ','.join(str(b0) for b0 in allb0)
+                return res0
+            # P53: 非零下界内联附注 (chain 的 [i] 按此发射 (i)-lo)
+            if any(b0 for b0 in lbs0):
+                return '%s__DIMS__%s|BASES=%s' % (et, dim, ','.join(str(b0) for b0 in lbs0))
             return '%s__DIMS__%s' % (et, dim)
         typ = p.tk()[1]
         p.pos += 1
@@ -2388,6 +2526,7 @@ class P:
         if v == 'ARRAY':
             p.pos += 1
             dims = []
+            tbs0 = []  # P53: TYPE 级每维下界 → 注册表 (chain 查 cur_class)
             if p.tk()[1] == '[':
                 p.pos += 1
                 while True:
@@ -2396,15 +2535,20 @@ class P:
                         p.pos += 1
                         hi = p.tk()[1]; p.pos += 1
                         dims.append(self._dim_txt(lo, hi))
+                        tbs0.append(int(lo) if lo.lstrip('-').isdigit() else 1)
                     elif '..' in lo or '...' in lo:
                         dims.append(self._dim_txt(lo, ''))
+                        fb1 = lo.split('..')[0].strip()
+                        tbs0.append(int(fb1) if fb1.lstrip('-').isdigit() else 1)
                     else:
                         dims.append('((%s) + 1)' % _set_max(lo)
                                     if not lo.isdigit() else '(%s)' % lo)
+                        tbs0.append(int(lo) if lo.isdigit() else 1)
                     if p.accept(','):
                         continue
                     p.accept(']')
                     break
+            _pascal_arr_bases()[name.upper()] = tbs0  # P53: 本模块 TYPE 注册
             while p.tk()[1] != 'OF' and p.tk()[0] != 'eof':
                 p.pos += 1
             p.accept('OF')
@@ -2418,6 +2562,7 @@ class P:
             dim = ']['.join(dims) if dims else '1'
             if '__DIMS__' in etext:  # 嵌套数组: 维度合并
                 inner_base, inner_dim = etext.split('__DIMS__', 1)
+                inner_dim = inner_dim.split('|BASES=')[0]  # P53
                 return 'typedef %s %s[%s][%s]' % (inner_base, name, dim, inner_dim)
             return 'typedef %s %s[%s]' % (etext, name, dim)
         if v == '^':
@@ -2543,6 +2688,7 @@ class P:
             fname += '_p'  # 记录字段名是 C++ 关键字 (a58_strat 的 enum 字段)
         if '__DIMS__' in ftyp:
             base, n = ftyp.split('__DIMS__')
+            n = n.split('|BASES=')[0]  # P53: 下标基附注不进 C 数组尺寸
             return '%s %s[%s]' % (base, fname, n)
         return '%s %s' % (ftyp, fname)
 
@@ -3346,6 +3492,12 @@ class P:
         # & 形式: typedef 指向 struct 数组时 lhs 不退化 (P37, 迭代 91)
         if lt in getattr(self, '_array_typedef_names', ()) and '[' not in lhs:
             return 'memcpy(&%s, &%s, sizeof(%s))' % (lhs, rhs, lhs)
+        # P53: 串类带下标 LHS = 单字符元素. (char)(expr) 赋值必须 1 字节 (ak10ChunkLabel[3]
+        # := chr(...) 曾落 type_size_of → memcpy(elem, (char)值, sizeof(串)) → char 当地址 SIGSEGV)
+        if (lt_str or 'OldPascalString' in lt) and lhs.rstrip().endswith(']') \
+                and re.match(r'^\(char\)\s*\(', rhs.strip()):
+            inner = re.match(r'^\(char\)\s*\((.*)\)\s*$', rhs.strip()).group(1)
+            return '{ char _c1t = (char)(%s); memcpy(&( %s ), &_c1t, 1); }' % (inner, lhs)
         tsz = self.type_size_of(lhs, lhs_type)
         if tsz:
             return f'memcpy({lhs}, {rhs}, {tsz})'

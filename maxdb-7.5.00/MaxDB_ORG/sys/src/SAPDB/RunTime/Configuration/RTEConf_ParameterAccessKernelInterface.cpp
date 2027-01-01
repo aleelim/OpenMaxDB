@@ -81,7 +81,8 @@ extern SAPDBTrace_Topic Runtime_Trace;
 #define MAX_TASKCLUSTER_PARTS 10
 
 #define MAX_EXCLUSIVE     250
-#define MAX_REGIONS       40
+#define MAX_REGIONS       256   /* OpenMaxDB P53: 40 基线不够 (g08region_ids 建 ~135 区 +
+                                   kb05 锁区 + 保留余量), vsemaphi vabort (ERR 11013) */
 #define ACT_PARAM_VERSION 0
 
 #define MIN_DISP_LOOPS     1

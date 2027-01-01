@@ -1508,6 +1508,12 @@ VAR
       pUsableCBlock       : tbd02_pDataCBlock; (* PTS 1114525 TS 2002-02-27 *)
  
 BEGIN
+(* OpenMaxDB P53: RegionCount=0 -> MOD 0 SIGFPE (FrameCtrl calls before cache init) *)
+IF bd20RegionCount = 0 THEN
+    BEGIN
+    pFrame := NIL;
+    GOTO 99;
+    END;
 pCBlock       := NIL;
 pFrame        := NIL;
 pUsableCBlock := NIL; (* PTS 1114525 TS 2002-02-27 *)
@@ -1698,6 +1704,7 @@ THEN
     g01opmsg (sp3p_knldiag, sp3m_error, csp3_bd_msg, csp3_n_datacache,
           'No free pages available ', 0);
 (*ENDIF*) 
+99:
 bd20ReduceDataCache := pFrame;
 END;
  
