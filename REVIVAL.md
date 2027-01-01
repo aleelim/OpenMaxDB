@@ -453,3 +453,20 @@ webdbm/WebDAV、ia64 目标、32 位路径、python2.3/2.4 绑定、Oms/liveCach
 上面第 5 项已修, 待: 全量 batchgen → relink → boot → omx_util 连接测试.
 新发现路径: 每修一个 crash 顺 TA 初始化链前进一格, 链条: region → LOG_MIRRORED →
 PAGE_SIZE → frames → (当前) ak_cache_init.
+
+
+## P53c/d/e (同会话续): 启动链推进三连修 + 稳态逼近
+1. **P53c s35func_ptr**: SAP Pascal 过程参数半应用 `kb71op_call[op] := s35func_ptr(
+   kb71op_nextval(_t,_s,_st))` 直译成真调用 (TI init 里跑了一次序列 nextval →
+   vbegexcl SEGV); ptoc 惯例 = 只取过程地址 (vdnpas expr 特例 →
+   s35func_ptr((tgg00_BasisError)proc_name))
+2. **P53d 字符宏**: a05unicode_blankvalue[1] := csp_unicode_def_byte (单引号
+   #define 'x') 曾发 memcpy(elem, '\x01', 3) = char 当地址; 新增 _CHAR_DEFINES
+   注册表 + assign_text 单字符宏 → 元素 1 字节写
+3. **P53e memcpy 取址**: 带下标串元素 (Byte&) 直接作 memcpy 实参会被 -fpermissive
+   转成元素"值"当指针 → 两侧 &(...)
+4. 参数文件再修: VOLUMENO_BIT_COUNT=8 等 75 项 cserv.pcf 默认值合并;
+   KERNELVERSION='Kernel    0.0.0    Build <FO-000-000-000' (版本一致性检查
+   ERR 11183 曾因 param=7.5.00 vs kernel=0.0.0 → vabort)
+5. **内核稳定到达 ADMIN 且通过版本检查**; 当前剩余: ADMIN 后 ~11s 处
+   pc=0 SIGSEGV (定时路径疑似), core 扫描定位中

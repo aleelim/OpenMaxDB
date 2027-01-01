@@ -41,6 +41,7 @@ _DEFINE_SRC = {}   # 头文件对象宏名 -> 所在头 (生成码引用未 incl
 _ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
 _MOD_ARRAYS = {}    # 模块级 ARRAY 类型名 -> 元素类型 (chain 的 (*p)[i] 判定)
 _PASCAL_ARR_BASES = None  # P53: Pascal TYPE 名(大写) -> 每维下标基 (None=未扫)
+_CHAR_DEFINES = {}        # P53d: 单引号字符宏 (#define csp_x 'c') -> C 字面量
 _PASCAL_SRC_ROOT = '/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src'
 
 
@@ -297,6 +298,10 @@ def _load_sap_members():
             if m:
                 defines[m.group(1)] = line
                 _DEFINE_SRC[m.group(1)] = _tsrc
+                # P53d: 单引号字符宏 (#define x 'c'/'\0') → 字符注册表
+                mc = re.match(r"^\s*#define\s+(\w+)\s+('(?:\\(?:x[0-9A-Fa-f]+|[0-7]{1,3}|.)|[^'\\])')\s*(?:/\*.*?\*/)?\s*$", line)
+                if mc:
+                    _CHAR_DEFINES[mc.group(1)] = mc.group(2)
             m = re.match(r'^\s*typedef\s+([\w:<>,\s]+?)\s*\*\s*(\w+)\s*;\s*$', line)
             if m:  # X *Y (指针 typedef): 目标带 * 保留指针信息
                 typedefs.add(m.group(2))
@@ -922,6 +927,16 @@ class P:
                     # 有签名的函数调用 (RHS 侧): 参数包装 → g++ 语句表达式
                     if self.tk()[1] == '(':
                         base0 = txt.split()[0].split('.')[0].split('->')[0].strip()
+                        # P53c: s35func_ptr(proc(args)) = SAP Pascal 过程参数半应用 —
+                        # ptoc 惯例: 只取过程地址经整数中转, 绝不执行调用
+                        # (vkb71 kb71op_call[op] := s35func_ptr(kb71op_nextval(_t,_s,_st));
+                        #  直译会真的跑一次 nextval → vbegexcl(g08surrogate) SEGV)
+                        if base0 == 's35func_ptr':
+                            args, self.pos, vals, tys = self.call_args(self.pos, stops)
+                            m_fp = re.match(r'\s*([A-Za-z_]\w*)\s*\(', vals[0]) if vals else None
+                            fp = m_fp.group(1) if m_fp else (vals[0].strip() if vals else '')
+                            parts.append('s35func_ptr((tgg00_BasisError)%s)' % fp)
+                            continue
                         self._last_call_base = base0
                         sig0 = self.proc_sigs.get(base0)
                         import os as _o9
@@ -3427,6 +3442,16 @@ class P:
                 and (self._chain_tail_type(lhs) or '') in _STR_TYPES:
             return f'{lhs}[0] = {rhs_b}'
         macro_val = self._macro_str(rhs_b) if re.fullmatch(r'\w+', rhs_b) else None
+        # P53d: 字符宏 (#define x 'c' 单引号形) 赋给带下标串元素 → 1 字节 (vak05
+        # a05unicode_blankvalue[1] := csp_unicode_def_byte 曾 memcpy(elem, '\0', 3)
+        # = char 当地址 SIGSEGV)
+        if lhs.rstrip().endswith(']') and re.fullmatch(r'\w+', rhs_b):
+            dv = _CHAR_DEFINES.get(rhs_b) or ''
+            if re.fullmatch(CL, dv.strip()):
+                lt_pre = _strip_qual(lhs_type or '') or _strip_qual(self._chain_tail_type(lhs) or '')
+                if lt_pre in _STR_TYPES or 'OldPascalString' in lt_pre \
+                        or bool(re.search(r'OldPascalString|tsp00_C\d+\b', lt_pre)):
+                    return f'{lhs} = {dv.strip()}'
         lt = _strip_qual(lhs_type) or _strip_qual(self._chain_tail_type(lhs) or '')
         lt_str = lt in _STR_TYPES or bool(re.search(r'OldPascalString|tsp00_C\d+\b', lt))
         lt_gg = lt.startswith('tgg90') or lt.startswith('tgg91')
@@ -3500,6 +3525,12 @@ class P:
             return '{ char _c1t = (char)(%s); memcpy(&( %s ), &_c1t, 1); }' % (inner, lhs)
         tsz = self.type_size_of(lhs, lhs_type)
         if tsz:
+            # P53e: 带下标串元素是 Byte& — 直接当 memcpy 实参会被 -fpermissive
+            # 转成元素"值"当指针 (a05init SIGSEGV) — 两侧取址; 字面量 RHS 保持
+            if lhs.rstrip().endswith(']') and (lt_str or 'OldPascalString' in lt):
+                rhs2 = ('&(%s)' % rhs_b) if (rhs_b.rstrip().endswith(']')
+                                             and not rhs_b.strip().startswith('"')) else rhs_b
+                return 'memcpy(&(%s), %s, %s)' % (lhs, rhs2, tsz)
             return f'memcpy({lhs}, {rhs}, {tsz})'
         if re.fullmatch(r'\w+', rhs) and rhs in self.const_sizes:
             return f'memcpy({lhs}, {rhs}, {self.const_sizes[rhs]})'
