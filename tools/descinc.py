@@ -333,10 +333,14 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
             else concom_file(os.path.join(SRC, relpath))
     comp0_base = incdirs
     comp0_base += DEFS_BASE + (KERNEL_EXTRA if kernel_profile is True else [])
+    if kernel_profile == 'cons':
+        # cons/xcons 客户端: 无内核面但 NI/网络层需 SOCKETS (ven23/ven42/ven43 的
+        # sql23_*/sql43_*/en42_* 全在 #ifdef SOCKETS 里, 缺它 = 符号静默消失)
+        comp0_base += ['-DSOCKETS']
     if kernel_profile == 'lzu':
         # SAP -k 变体: 内核结构类型可见 (KERNEL_LZU → geo50_0.h 自定义 KERNEL),
         # 不加 SOCKETS/USE_KGS 内核链接面 — cons/xcons 类诊断客户端用它读 KGS 布局
-        comp0_base += ['-DKERNEL_LZU']
+        comp0_base += ['-DKERNEL_LZU', '-DSOCKETS']
     ilist, defs = tu_inc_def(relpath)
     comp0_base += (defs or []) + (extra_defines or [])
     # fix object name: [:-4] corrupted .c files (stripped 2 extra chars)

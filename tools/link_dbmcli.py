@@ -124,7 +124,10 @@ def main():
         if rel in compiled:
             return compiled[rel][0]
         # 按 TU 覆盖: cons 的 RTECons_* 直读 KGS 布局, 需 KERNEL_LZU; 其余 client-profile
-        prof = 'lzu' if (target == 'cons' and LZU_RE.search(rel)) else False
+        if target == 'cons':
+            prof = 'lzu' if LZU_RE.search(rel) else 'cons'
+        else:
+            prof = False
         o, err = descinc.compile_tu(rel, kernel_profile=prof)
         compiled[rel] = (o, err)
         if o and target != 'kernel' and not (target == 'cons' and LZU_RE.search(rel)):
