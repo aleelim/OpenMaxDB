@@ -144,3 +144,61 @@ tsp00_C256    cp_var_part            // 选项区 (sql42_put_* 写入)
 SERVER_UNKOWN=0, OFFLINE=20, STARTING=21, ADMIN=22, STANDBY=23, ONLINE=24
 SERVER_COLD = SERVER_ADMIN = 22
 SERVER_WARM = SERVER_ONLINE = 24
+
+
+## sql42_put_int4 选项精确格式 (从内核反汇编破解)
+
+### 格式: [tag(1)][pad(1)][int4_value(4)] = 6 bytes
+```
+cp_var_part[cp_connect_length]     = tag_byte      (1 byte)
+cp_var_part[cp_connect_length+1]   = padding       (1 byte)  
+*(int*)&cp_var_part[cp_connect_length+2] = value   (4 bytes)
+```
+cp_connect_length += 6
+rh_act_send_len += 6
+rh_max_send_len += 6
+
+### sql42_get_int4 解析 (从反汇编):
+```
+rax = header + 0x18 (= rte_connect_packet)
+读 cp_connect_length (2 bytes at rconnect[2])
+扫描 cp_var_part (从 rconnect[0x28] 开始) 找 tag byte
+找到后读 [tag+2] 处的 4 字节 = value
+```
+
+### FIFO-CONSOLE 连接包总大小:
+rte_header(24) + rte_connect_packet(固定 40 + var_part(N)) = 64 + N
+
+### Python 发送代码 (修正版):
+```python
+# rte_connect_packet:
+cp = bytearray(296)
+cp[0:2] = b'AS'                          # mess_code
+struct.pack_into('<h', cp, 2, voff)      # cp_connect_length (= 选项区已用字节数)
+cp[4] = 1                                # service_type
+cp[5] = 3                                # os_type (UNIX)
+struct.pack_into('<i', cp, 8, 0x80000)   # max_segment
+struct.pack_into('<i', cp, 12, 0x80000)  # max_data
+struct.pack_into('<i', cp, 16, 65536)    # packet_size
+struct.pack_into('<i', cp, 20, 4096)     # min_reply
+cp[24:32] = b'        '                  # server_db
+cp[32:40] = dbname.ljust(8)[:8].encode() # client_db
+# var_part 选项 (每个 int4 = 6 bytes: [tag][0x00][int4_le]):
+vp = bytearray(256)
+voff = 0
+vp[voff] = 0x43; struct.pack_into('<i',vp,voff+2,1); voff += 6      # PKTCNT
+vp[voff] = 0x44; struct.pack_into('<i',vp,voff+2,os.getpid()); voff += 6  # PID
+vp[voff] = 0x53; struct.pack_into('<i',vp,voff+2,semid); voff += 6   # SEMID
+# OPT_FIFO: tag + string + NUL
+vp[voff] = 0x46
+fifo_b = reply_fifo.encode() + b'\x00'
+struct.pack_into('<i',vp,voff+1,len(fifo_b))
+vp[voff+5:voff+5+len(fifo_b)] = fifo_b
+voff += 5 + len(fifo_b)
+# 写入 packet: offset = 24 (rte_hdr) + 40 (conn_pkt fixed)
+packet[64:64+256] = vp
+struct.pack_into('<i',packet,2,voff)  # cp_connect_length
+```
+
+### 已知问题: 内核 KGS state = 22 (ADMIN) 确认正确, REQUESTOR 收到了 320B 包但未回复.
+### 可能原因: var_part 选项格式仍有细微不匹配 (pad 位置/字节序), 需 gdb 追踪内核 e84_request 的 sql42_get_int4 返回值.
