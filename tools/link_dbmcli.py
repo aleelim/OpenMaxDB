@@ -120,6 +120,13 @@ def main():
             return compiled[rel][0]
         o, err = descinc.compile_tu(rel, kernel_profile=False)
         compiled[rel] = (o, err)
+        if o and target != 'kernel':
+            # 客户端目标: 引用 kgs 的对象 = 内核专属 TU (chase 误入内核依赖树,
+            # 其自身未定义引用级联放大) — 弃用, 其引用方另行 shim/cut
+            nm = subprocess.run(['nm', o], capture_output=True, text=True, errors='ignore')
+            if re.search(r'^\s*U kgs\s*$', nm.stdout, re.M):
+                compiled[rel] = (None, 'references kgs (kernel-only)')
+                return None
         if o:
             tok = src2tok.get(rel)
             if tok:
