@@ -202,3 +202,23 @@ struct.pack_into('<i',packet,2,voff)  # cp_connect_length
 
 ### 已知问题: 内核 KGS state = 22 (ADMIN) 确认正确, REQUESTOR 收到了 320B 包但未回复.
 ### 可能原因: var_part 选项格式仍有细微不匹配 (pad 位置/字节序), 需 gdb 追踪内核 e84_request 的 sql42_get_int4 返回值.
+
+
+## 当前阻塞点 (迭代 97/98)
+
+### 现象: FIFO-CONSOLE 写入 320 字节成功, 内核 REQUESTOR 收到但未回复
+### 已排除: FIFO 阻塞问题 (O_RDWR + full 320 bytes 发送成功)
+### 需要调试: gdb attach 内核 → break sql42_get_int4 → 观察选项解析
+
+### sql42_put_int4 修正格式 (从反汇编):
+每 int4 选项 6 bytes: [tag(1)][int4_value(4)][pad(1)]
+- tag at var_part[cp_connect_length + 0]
+- value at var_part[cp_connect_length + 1] (4 bytes)
+- var_part[cp_connect_length + 5] = pad
+- cp_connect_length += 6
+
+### 完整包大小: RTE_CONPKT_SIZE = 320 (24 rte_hdr + 40 conn_pkt_fixed + 256 var_part)
+### var_part 选项必须填满 256 bytes (剩余填零)
+
+### 发送测试代码: /tmp/opencode/shims/omx_connect_v2.c
+### 发送方式: /tmp/opencode/test_chain.sh (kernel 后台 + connect test)
