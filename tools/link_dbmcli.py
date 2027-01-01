@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import descinc
 
 ARCH = '/tmp/opencode/arch'
-spec_target_needs_kgs_filter = True
+
 OUT = '/tmp/opencode/dbmcli'
 
 def obj_for(relpath):
@@ -29,7 +29,7 @@ def build_archives(spec, have_obj, extras):
             o = have_obj.get(t)
             if not o:
                 continue
-            if g != 'direct' and spec_target_needs_kgs_filter:
+            if g != 'direct':
                 nm = subprocess.run(['nm', o], capture_output=True, text=True, errors='ignore')
                 if re.search(r'^\s*U kgs\s*$', nm.stdout, re.M):
                     skipped.append(t)
@@ -107,10 +107,10 @@ def chase_candidates(symbol):
     return hits[:4]
 
 def main():
-    global OUT, spec_target_needs_kgs_filter
+    global OUT
     target = sys.argv[1] if len(sys.argv) > 1 else 'dbmcli'
     OUT = '/tmp/opencode/' + target
-    spec_target_needs_kgs_filter = (target != 'cons')
+
     spec = json.load(open('/tmp/opencode/%s_resolved.json' % target))
     src2tok = {info['src']: tok for tok, info in spec['have'].items()}
     have_obj = {}   # token -> obj (spec members, lazily compiled)
@@ -120,12 +120,14 @@ def main():
     def compile_and_store(rel):
         if rel in compiled:
             return compiled[rel][0]
-        prof = 'lzu' if target == 'cons' else False
+        # 按 TU 覆盖: cons 的 RTECons_* 直读 KGS 布局, 需 KERNEL_LZU; 其余 client-profile
+        prof = 'lzu' if (target == 'cons' and '/Console/RTECons_' in rel) else False
         o, err = descinc.compile_tu(rel, kernel_profile=prof)
         compiled[rel] = (o, err)
-        if o and target not in ('kernel', 'cons'):
+        if o and target != 'kernel' and not ('/Console/RTECons_' in rel and target == 'cons'):
             # 客户端目标: 引用 kgs 的对象 = 内核专属 TU (chase 误入内核依赖树,
-            # 其自身未定义引用级联放大) — 弃用, 其引用方另行 shim/cut
+            # 其自身未定义引用级联放大) — 弃用; 唯一豁免 = cons 的 RTECons_*
+            # (shm 挂接客户端, kgs 定义由 shim 提供)
             nm = subprocess.run(['nm', o], capture_output=True, text=True, errors='ignore')
             if re.search(r'^\s*U kgs\s*$', nm.stdout, re.M):
                 compiled[rel] = (None, 'references kgs (kernel-only)')
@@ -157,6 +159,11 @@ def main():
         info = spec['have'].get(tok)
         if info:
             o = compile_and_store(info['src'])
+            if o and 'RTECons_' not in info['src']:
+                nm = subprocess.run(['nm', o], capture_output=True, text=True, errors='ignore')
+                if re.search(r'^\s*U kgs\s*$', nm.stdout, re.M):
+                    print('direct kgs-referencing member dropped:', info['src'])
+                    o = None
             if not o:
                 print('DIRECT FAIL', info['src'])
     direct, archives = build_archives(spec, have_obj, extras)
