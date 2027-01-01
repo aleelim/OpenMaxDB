@@ -114,6 +114,9 @@ def parse_spec(path, state, group):
             else:
                 pass  # header unit: no object
             continue
+        if os.path.isfile(os.path.join(DESC, tok + '.lib')):
+            expand_group(state, tok + '.lib', group)  # bare lib name (dbmcli.lnk: cservlib/enalib/eoxlib/splib)
+            continue
         expand_group(state, tok, group)  # last resort: bare group name
 
 def expand_group(state, ref, parent_group=None):
