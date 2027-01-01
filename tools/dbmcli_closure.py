@@ -16,6 +16,8 @@ def link(objects):
           ['-Wl,-z,now', '-lpthread', '-lrt', '-lm', '-lcrypt', '-ldl', '-lncurses']
     r = subprocess.run(cmd, capture_output=True, text=True, errors='ignore')
     undef = sorted(set(re.findall(r'undefined reference to [`\']([^\' ]+)', r.stderr)))
+    if r.returncode != 0:
+        print('LD tail:', r.stderr[-2000:], flush=True)
     return r, undef
 
 def definer_candidates(sym):
