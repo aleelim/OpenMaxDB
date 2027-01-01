@@ -138,6 +138,20 @@ def main():
                 extras.append(o)
         return o
 
+    # 显式 shim TU (cons: kgs 指针 definition — 客户端 shm 挂接后赋值)
+    for shim in ({'cons': [('/tmp/opencode/shims/cons_kgs.c', ['eo/'])]}.get(target, [])):
+        spath, incdirs = shim
+        import descinc as _d
+        # 直接用 gcc + incdirs
+        cmd = ['gcc', '-c', spath, '-o', '/tmp/opencode/linkobj/_shim_' + os.path.basename(spath)[:-2] + '.o',
+               '-I/tmp/opencode/cc_shadow/eo', '-I/tmp/opencode/cc_shadow', '-I' + _d.SRC] + _d.DEFS_BASE + ['-DKERNEL_LZU']
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode == 0:
+            extras.append('/tmp/opencode/linkobj/_shim_' + os.path.basename(spath)[:-2] + '.o')
+            print('shim compiled:', spath)
+        else:
+            print('SHIM FAIL', spath, r.stderr[-400:])
+
     # direct modules first (they anchor the link)
     for tok in spec['groups'].get('direct', []):
         info = spec['have'].get(tok)
