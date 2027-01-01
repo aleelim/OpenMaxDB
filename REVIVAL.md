@@ -470,3 +470,25 @@ PAGE_SIZE → frames → (当前) ak_cache_init.
    ERR 11183 曾因 param=7.5.00 vs kernel=0.0.0 → vabort)
 5. **内核稳定到达 ADMIN 且通过版本检查**; 当前剩余: ADMIN 后 ~11s 处
    pc=0 SIGSEGV (定时路径疑似), core 扫描定位中
+
+
+## P53f (同会话收尾): 稳态逼近 + 调试playbook
+- 内核在正常速度下 TI init 走到 k38allocate/k90allocate_netserver 附近 pc=0 SEGV
+  (~11s); gdb 下不可复现 (减速改时序 → 竞态: TI 与 DEV0/TRACE 线程共享结构)
+- 下一步假设 (优先级序):
+  1. k90allocate_netserver 与 DEV0/trace 线程的共享队列竞态
+     (vbegexcl(g08server) / kb90_MessCache 初始化顺序)
+  2. 其余 SAP Pascal 过程参数半应用点 (s35func_ptr 模式是否仅 vkb71 —
+     grep 源树确认; 其他 *_func_ptr/case-table 惯例)
+  3. [0..N] 基的 tsp00_Array typedef 误判 (默认 1 基, 但个别 [0..] 类型)
+- 调试 playbook (每轮 ~20min):
+  1. /tmp/opencode/boot_p53.sh → knldiag 尾部 (cwd 决定 knldiag 位置:
+     /work/maxdb 或 /tmp/opencode)
+  2. core: gdb -batch /db2/pgm/kernel <core> -ex "bt 10"
+  3. 生成码对照: awk '/extern "C" void <fn>/,/^}/' genimpl/<mod>.cpp vs Pascal 源
+  4. 翻译器修 → 单模块 batchgen 验证 → 全量 batchgen (339 零错误, 9 个旧墙) →
+     relink_p53.sh → boot
+- 当前参数文件 = /db2/config/TESTDB (7372B, 完整: P53 基础 + cserv.pcf 默认合并
+  + 卷配置 + KERNELVERSION 匹配 + PAGE_SIZE 8192 + NO_OF_REGIONS 无效已删)
+- 资产: omx_util (utility 连接客户端, 已验证内核回复链路),
+  link_omx_util.py, boot_p53.sh, relink_p53.sh, clean_restart.sh
