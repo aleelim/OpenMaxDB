@@ -57,6 +57,7 @@ tsp00_ErrTextc  pErrText )
     sql41_get_request_fifo_name ( (char *)file , (char *)dbname );
     DBG1 (( MF__,"sql32_kernel: fifo '%s' \n", file ));
 
+
     /*
      *  Check, if file is a fifo.
      */

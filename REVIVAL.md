@@ -348,3 +348,65 @@ webdbm/WebDAV、ia64 目标、32 位路径、python2.3/2.4 绑定、Oms/liveCach
 ## 6. 下一步动作
 
 **B1 检查点**：移植 ptoc → 生成 `ggg00.h` → 冒烟编译第一个内核模块。
+
+
+## P52 (2027-01-02 会话): 翻译器大括号修复 + 内核重链 + P53 发现 (索引基)
+
+### P52 完成项
+1. **utility 会话客户端 omx_util 打通** (tools/link_omx_util.py):
+   - 用真实内核协议源 ven32/33/41/42.c (cons profile=SOCKETS) + main 链接
+   - 关键: main 必须与 ven33 同 profile 编译 (gen003.h 的 SOCKETS 条件字段
+     ci_peer_sock_addr 改变 connection_info 布局, 否则 ci_peer_dbname 读偏 → dbname='')
+   - sql33_connect 完整走通: request FIFO (/db2/fifo/TESTDB) → reply FIFO
+     (/db2/ipc/us:TESTDB/FIFO-pid.ref) → 内核 REQUESTOR 真实回复 (retcod 尊重)
+   - REQUESTOR 只在 SERVER_COLD/STANDBY/WARM 接受; STARTING 时拒绝 rc=5
+2. **内核卡 SERVER_STARTING(21) 的根因**: TI 任务 (T1) 的 ak91run_non_user_process
+   sp2pt_timeout 分支要先跑完整个内核子系统 init (g01default_configuration,
+   g08region_ids, bd999Create..., k57/k38/k90allocate) 才调 vinitok 唤醒全部任务;
+   g01next_prim_number 死循环卡死 → vinitok 永不执行 → 全部任务 TSK_INITIALIZED
+3. **翻译器大括号 bug (P52) 已修** (tools/vdnpas.py st_while/st_for):
+   WHILE/FOR 的 BEGIN..END 复合体只翻译了第一条语句 (无大括号), 其余语句泄漏到
+   循环外; st_if/st_case 本来正确. 修复后 g01next_prim_number 嵌套 while 正确.
+4. **全量 batchgen 重生成**: 339/339 零错误模块, 零丢失 (vdn_symbol_index 339=339),
+   9 个编译错误模块同旧墙 (vin57/vin07/vin52/vpc19/vpc14e/vpc11b/vin10/vin41/ven04)
+5. **内核重链 rc=0 undefined=0 (14.1MB)**, 链接修复:
+   - link_kernel.py: eo/veo60k.c + eo/veo600.c 用 lzu profile 编译 (vmessage/
+     vtime_in_seconds/vutilprot/eo60InsertEvent 在 #ifdef KERNEL_LZU 内, P52 标记)
+   - linkobj 池清理: _shim_cons_*.o 全删 (客户端桩, 会与内核真实现重复定义);
+     ak_vak543c_shim.o 保留 (M2 内核需要)
+   - RTEDiag_SymbolResolution* 双定义: eo/veo670.c 与
+     SAPDB/RunTime/Diagnose/RTEDiag_SymbolResolutionLock.cpp 同 3 符号;
+     两者都不可丢 (veo670.c 有 eo670_* 地址族 → LVCMem; C++ 侧有
+     CreatedRegistered/LockCalls → ven81/veo922) → objcopy --redefine-sym
+     改名 veo670 侧 3 个死符号 (P52c, link_kernel.py)
+   - legacy_obj/eo_veo6.o: 名字截断的历史残留对象 (DWARF 内是 veo670.c 代码) → 删
+6. **部署内核 crash (进行中)**: stack smashing detected @ gg08multi_vsemaphid
+   (g08region_ids 的 CONV 区创建) → P53 (下述)
+
+### P53 发现: 翻译器索引基 (index base) 系统性缺失 ★ 下会话第一优先
+- 证据链: core dump (db2/wrk/testdb/core.kernel.3239667) frame#8 gg08multi_vsemaphid
+  canary 被写 'I','H','H' (g17trimint4_to_line 的数字字符, (int)"0" 翻译缺陷放大);
+  prefix_len 卡 8 (0-based [8] 读越界字节 0x00 ≠ ' ' → while 不减) → 数字写 ln[9..11]
+  → semaname(8B) 越界 3 字节 → stack smash
+- 根因: SAP Pascal 原生编译 (1-based 语义), OSS C++ 树的 tsp00_OldPascalString
+  operator[] 是 0-based (gsp00_2.h data_IV[elem]); SAP 从不把 Pascal 转 C++
+  (ptocProto.py 只生成原型), 无惯例可抄. 我的翻译器把 Pascal s[i] 直接发射成
+  C++ s[i] → 全部字符串/数组索引系统性 off-by-one. g01hashprime[1..1024] 写
+  0-based[1024] 同类越界.
+- 修复设计 (P53): 翻译器逐类型记录 Pascal 下标基:
+  (a) STRING 族 (tsp00_C*/OldPascalString 派生: C8, Region, Line, Sname, Name,
+      Key...) → 基 1, s[i] → s[(i)-1]
+  (b) Pascal 显式 ARRAY [lo..hi] → 基 lo (通常 1; [0..n] 基 0 不动)
+  (c) 赋值/调用参数中的索引同样处理;多维 [i][j] 逐维
+  - 已知风险: genhdr/cc_shadow 头类型 (gsp00 typedef) 的基需按 Pascal 声明逐个核对
+  - 验证法: 修后先单模块 regen (vgg08/vgg17/vgg01) diff 索引表达式, 再全量 batchgen
+    + 重链 + clean_restart + omx_util 期待 "Connecting T21" + cons T21 Running
+- 顺带缺陷: g17trimint4_to_line 的 (int)("0") 应为字符 '0' (ord('0') 翻译) — 字符
+  字面量误翻译为串地址截断; 修索引基时一并处理 (P53b: Pascal 'x' 字面量 → C 'x')
+
+### 测试资产
+- /tmp/opencode/omx_util [DBNAME] [hold] — utility 连接客户端 (296KB)
+- /tmp/opencode/clean_restart.sh — 无残留重启内核
+- /tmp/opencode/testrun_p52.sh — 前台跑内核 25s (crash 取证)
+- /db2/pgm/kernel — P52 基线 (crash 在 TI init 中段); /tmp/opencode/kernel 同
+- core 文件: /db2/wrk/testdb/core.kernel.* (P53 修复后删)

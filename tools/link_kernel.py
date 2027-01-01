@@ -171,6 +171,13 @@ def main():
                 # (PascalMoveKernel.cpp), 双入池 = multiple definition
                 if 'PascalMoveClient' in _o:
                     continue
+                # P52: RTEDiag_SymbolResolutionLock 的池对象会与 have_obj 版本重复
+                # (spec 编译已在 direct/archive 侧) — 池侧仍跳过; veo670 池对象
+                # 同理 (have_obj 版本已 objcopy 处理)
+                if 'RTEDiag_SymbolResolutionLock' in _o:
+                    continue
+                if 'veo670' in os.path.basename(_o):
+                    continue
                 extras.append(_o)
     compiled = {}   # relpath -> (obj|None, stderr)
 
@@ -204,8 +211,14 @@ def main():
     remaining = [info['src'] for info in spec['have'].values()
                  if info['src'] not in compiled]
     print('pre-compiling %d modules (8 workers)...' % len(remaining))
+    # P52: veo60k.c 的 vmessage/vtime_in_seconds/vutilprot/eo60InsertEvent 全在
+    # #ifdef KERNEL_LZU 内 (M2 内核即以 lzu 编译此 TU 入池); kernel_profile=True
+    # 会剥掉这组符号 (4 undefined 反复回滚). veo600.c 同族.
+    LZU_TUS = {'eo/veo60k.c', 'eo/veo600.c'}
     with ThreadPoolExecutor(max_workers=8) as ex:
-        for rel, (o, err) in zip(remaining, ex.map(lambda r: descinc.compile_tu(r, kernel_profile=True), remaining)):
+        for rel, (o, err) in zip(remaining, ex.map(
+                lambda r: descinc.compile_tu(r, kernel_profile='lzu' if r in LZU_TUS else True),
+                remaining)):
             compiled[rel] = (o, err)
     # publish pre-compiled objects into the pool (compile_tu doesn't do it)
     for rel, (o, err) in compiled.items():
@@ -217,6 +230,20 @@ def main():
         elif o not in extras:
             extras.append(o)
     nfail = sum(1 for o, e in compiled.values() if not o)
+    # P52c: eo/veo670.c 与 RTEDiag_SymbolResolutionLock.cpp 有 3 个同名 RTEDiag
+    # 函数; 但两者都不可丢 — veo670.c 另有 eo670_* 地址族 (LVCMem 需要),
+    # C++ 侧另有 Created/LockCalls (ven81/veo922 需要). objcopy 重命名 veo670
+    # 侧的 3 个死符号 (调用方全部走 C++ 实现)
+    v670_tok = src2tok.get('eo/veo670.c')
+    v670_obj = have_obj.get(v670_tok) if v670_tok else None
+    if v670_obj and os.path.isfile(v670_obj):
+        for s in ('RTEDiag_SymbolResolutionInit', 'RTEDiag_SymbolResolutionLock',
+                  'RTEDiag_SymbolResolutionUnlock'):
+            subprocess.run(['objcopy', '--redefine-sym', '%s=veo670_dup_%s' % (s, s),
+                            v670_obj], capture_output=True)
+        print('P52: eo_veo670.o kept, 3 dup RTEDiag syms renamed (callers use C++ impl)')
+    else:
+        print('P52 WARNING: veo670 object missing', v670_obj)
     print('pre-compile done: ok=%d fail=%d' % (len(compiled) - nfail, nfail))
     for rel, (o, err) in sorted(compiled.items()):
         if not o:
