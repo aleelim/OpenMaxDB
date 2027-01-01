@@ -127,7 +127,7 @@ def main():
         if target == 'cons':
             prof = 'lzu' if LZU_RE.search(rel) else 'cons'
         else:
-            prof = False
+            prof = 'cons'  # dbmcli/dbmsrv: client+SOCKETS (sql23/43/en42 族在 #ifdef SOCKETS 内)
         o, err = descinc.compile_tu(rel, kernel_profile=prof)
         compiled[rel] = (o, err)
         if o and target != 'kernel' and not (target == 'cons' and LZU_RE.search(rel)):
@@ -146,13 +146,18 @@ def main():
                 extras.append(o)
         return o
 
-    # 显式 shim TU (cons: kgs 指针 definition — 客户端 shm 挂接后赋值)
-    for shim in ({'cons': [('/tmp/opencode/shims/cons_kgs.c', ['eo/'])]}.get(target, [])):
-        spath, incdirs = shim
+    # 显式 shim TU (客户端共用: kgs 指针 / RTEBuildNumber+en81_dbname+htons 族 / 内核输出桩)
+    COMMON_SHIMS = [
+        ('/tmp/opencode/shims/cons_kgs.c', ['-DKERNEL_LZU']),
+        ('/tmp/opencode/shims/cons_buildnumber.c', ['-DSOCKETS', '-DKERNEL_LZU']),
+        ('/tmp/opencode/shims/cons_kernel_fns.c', ['-DSOCKETS']),
+    ]
+    for shim in COMMON_SHIMS:
+        spath, extra = shim
         import descinc as _d
         # 直接用 gcc + incdirs
         cmd = ['gcc', '-c', spath, '-o', '/tmp/opencode/linkobj/_shim_' + os.path.basename(spath)[:-2] + '.o'] \
-              + _d.incdirs + ['-I' + _d.SRC] + _d.DEFS_BASE + ['-DKERNEL_LZU']
+              + _d.incdirs + ['-I' + _d.SRC] + _d.DEFS_BASE + extra
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode == 0:
             extras.append('/tmp/opencode/linkobj/_shim_' + os.path.basename(spath)[:-2] + '.o')
