@@ -106,6 +106,9 @@ def chase_candidates(symbol):
     hits.sort(key=rank)
     return hits[:4]
 
+LZU_RE = re.compile(r'(Console/RTECons_|^eo/veo07\.|^eo/veo92\.|^en/ven92\.)')
+
+
 def main():
     global OUT
     target = sys.argv[1] if len(sys.argv) > 1 else 'dbmcli'
@@ -121,10 +124,10 @@ def main():
         if rel in compiled:
             return compiled[rel][0]
         # 按 TU 覆盖: cons 的 RTECons_* 直读 KGS 布局, 需 KERNEL_LZU; 其余 client-profile
-        prof = 'lzu' if (target == 'cons' and '/Console/RTECons_' in rel) else False
+        prof = 'lzu' if (target == 'cons' and LZU_RE.search(rel)) else False
         o, err = descinc.compile_tu(rel, kernel_profile=prof)
         compiled[rel] = (o, err)
-        if o and target != 'kernel' and not ('/Console/RTECons_' in rel and target == 'cons'):
+        if o and target != 'kernel' and not (target == 'cons' and LZU_RE.search(rel)):
             # 客户端目标: 引用 kgs 的对象 = 内核专属 TU (chase 误入内核依赖树,
             # 其自身未定义引用级联放大) — 弃用; 唯一豁免 = cons 的 RTECons_*
             # (shm 挂接客户端, kgs 定义由 shim 提供)
@@ -145,8 +148,8 @@ def main():
         spath, incdirs = shim
         import descinc as _d
         # 直接用 gcc + incdirs
-        cmd = ['gcc', '-c', spath, '-o', '/tmp/opencode/linkobj/_shim_' + os.path.basename(spath)[:-2] + '.o',
-               '-I/tmp/opencode/cc_shadow/eo', '-I/tmp/opencode/cc_shadow', '-I' + _d.SRC] + _d.DEFS_BASE + ['-DKERNEL_LZU']
+        cmd = ['gcc', '-c', spath, '-o', '/tmp/opencode/linkobj/_shim_' + os.path.basename(spath)[:-2] + '.o'] \
+              + _d.incdirs + ['-I' + _d.SRC] + _d.DEFS_BASE + ['-DKERNEL_LZU']
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode == 0:
             extras.append('/tmp/opencode/linkobj/_shim_' + os.path.basename(spath)[:-2] + '.o')
