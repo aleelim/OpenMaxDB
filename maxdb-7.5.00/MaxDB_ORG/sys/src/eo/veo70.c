@@ -752,7 +752,7 @@ static tsp00_Int4  eo70_create_taskcluster( RTE_XPARAM_REC            *XParam,
 
   DBGIN;
 
-  if ( XParam->TaskClusterArray != NULL )
+  if ( XParam->TaskClusterArray != NULL && XParam->TaskClusterArray[ 0 ] != NULL )
     { int i, total_len ;
       for ( total_len = i = 0; XParam->TaskClusterArray[ i ] ; i++ )
         total_len += (tsp00_Int4)strlen ( XParam->TaskClusterArray[ i ] ) ;
@@ -781,6 +781,16 @@ static tsp00_Int4  eo70_create_taskcluster( RTE_XPARAM_REC            *XParam,
 
         DBG3 ((MF__, "whole Taskcluster '%s'", *TaskCluster ));
    }
+  else
+    { /* OpenMaxDB P44: 参数文件无 TASKCLUSTER 条目 → 默认 ONETOONE (避免 *TaskCluster 未初始化 NULL 解引用) */
+      if ( ALLOC_MEM_EO57 ( (void **)TaskCluster,
+                     (strlen(TOKEN_ONETOONE_EO70K)+1) * sizeof ( char ) ) != NO_ERROR_EO001 )
+        { MSGCD (( ERR_MALLOC_FAILED_FOR ,"create TASKCLUSTER" ));
+          DBGOUT ;
+          return( ERROR_NOT_ENOUGH_MEMORY_EO001 );
+        }
+      strcpy ( *TaskCluster, TOKEN_ONETOONE_EO70K );
+    }
   DBGOUT;
   return(NO_ERROR_EO001);
 }
