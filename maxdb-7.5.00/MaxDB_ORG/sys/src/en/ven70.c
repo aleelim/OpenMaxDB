@@ -1091,7 +1091,8 @@ int e70_init_kgs ( RTE_XPARAM_REC *XParam )
       maxdevspaces -= NumDevs ;
       if ( maxdevspaces < 0 ) 
       {
-        MSGCD (( IERR_INITSHM_TO_MANY_DEVSP )) ;
+        MSGCD (( IERR_INITSHM_TO_MANY_DEVSP ));
+        { FILE *_d = fopen("/db2/p42dbg.txt", "a"); if (_d) { fprintf ( _d, "idx=%d NumDevs=%lu maxdevspaces=%d lMaxDevspaces=%d\n", idx, NumDevs, maxdevspaces, XParam->lMaxDevspaces ); fclose(_d); } }
         en70_RemoveKgs ( &kgs_shmid ) ;
         return ( 2 );
       }
