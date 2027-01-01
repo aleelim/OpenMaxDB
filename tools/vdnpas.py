@@ -1958,19 +1958,49 @@ class P:
             step = ' = (%s)((%s) %s 1)' % (vpt, var, '-' if downto else '+')
         else:
             step = '--' if downto else '++'
-        self.w(f'for ({var} = {start}; {var} {op} ({stop}); {var}{step})')
+    def st_for(self, stops):
+        self.pos += 1
+        var = self._rename(self.tk()[1]); self.pos += 1
+        if not self.accept(':='):
+            raise SyntaxError('FOR: expected :=')
+        start = self.expr(stops={'TO', 'DOWNTO'} | set(stops))
+        downto = False
+        k, v = self.tk()
+        if v == 'DOWNTO':
+            downto = True
+        if v in ('TO', 'DOWNTO'):
+            self.pos += 1
+        stop = self.expr(stops={'DO'} | set(stops))
+        self.accept('DO')
+        op = '>=' if downto else '<='
+        vtype = ''
+        for scope in reversed(self.var_types):
+            if var in scope:
+                vtype = scope[var]
+                break
+        vpt = _c_param_type(vtype, False) if vtype else ''
+        if vpt and ('_Param' in vpt or 'tsp00_Enum' in str(
+                _load_sap_members()[8].get(vpt, ''))
+                or vpt in getattr(self, '_enum_typedef_names', ())):
+            # 枚举循环变量: ++ 不可用 → 显式赋值 (P31b: 本模块局部枚举也覆盖)
+            step = ' = (%s)((%s) %s 1)' % (vpt, var, '-' if downto else '+')
+        else:
+            step = '--' if downto else '++'
+        self.w(f'for ({var} = {start}; {var} {op} ({stop}); {var}{step}) {{')
         self.indent += 1
         self.statement({'END'} | set(stops))
         self.indent -= 1
+        self.w('}')
 
     def st_while(self, stops):
         self.pos += 1
         cond = self.expr(stops={'DO'} | set(stops))
         self.accept('DO')
-        self.w(f'while ({cond})')
+        self.w(f'while ({cond}) {{')
         self.indent += 1
         self.statement({'END'} | set(stops))
         self.indent -= 1
+        self.w('}')
 
     def st_repeat(self, stops):
         self.pos += 1
