@@ -106,7 +106,10 @@ def chase_candidates(symbol):
     return hits[:4]
 
 def main():
-    spec = json.load(open('/tmp/opencode/dbmcli_resolved.json'))
+    global OUT
+    target = sys.argv[1] if len(sys.argv) > 1 else 'dbmcli'
+    OUT = '/tmp/opencode/' + target
+    spec = json.load(open('/tmp/opencode/%s_resolved.json' % target))
     src2tok = {info['src']: tok for tok, info in spec['have'].items()}
     have_obj = {}   # token -> obj (spec members, lazily compiled)
     extras = []     # chased objects outside the spec
