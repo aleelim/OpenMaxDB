@@ -555,3 +555,20 @@ becomes(4) 于一个 maxVal=3 的 TSP00_ENUM — ADMIN 后立即触发, 写该�
 - 下一步: 1) 断点 vmessage/sqlk_assert 抓 param name; 2) 查 ak63se_predicate
   为何在 ADMIN 运行 (k71init 之后的 restart-record replay?); 3) 每个 fix
   自报位置 (QUICK 模式) — 逐个清
+
+
+## P53h (收尾): 最新状态 — ADMIN 后内部 SQL 执行
+- QUICK 模式修复链推进: SqlMode FOR 循环 (枚举影子变量 P53f) →
+  b21m mon_rootlist WITH 字段索引 (P53 keep-name 规则扩展到 WITH 字段链)
+- 当前违规: "value -1 < bound 0" @ FrameCtrl_IIOManager ctor 附近
+  (地址解码噪声), 但 Emergency BT 真实帧 = **a722test_col_qual (SQL 优化器
+  qualification 测试) ×3 + a681best_join_strat + a681lowest_multiple_strat**
+- **重大发现: 内核在 ADMIN 态 (无客户端) 执行 SQL 优化器!** — 内部 SQL 执行
+  (restart-record replay 或 bootstrap), SQL 数据 = 垃圾 → -1 索引
+- DISK1.data 全零已验证; LOG1.data 已补建
+- strace 确认全部线程死于同一 SIGSEGV (进程级崩溃)
+- 下会话: 1) 断点/插桩找 ADMIN 时 SQL 执行的触发者 (grep restart record
+  replay: kb71restartrec/k38 读取链); 2) 该路径在无 restart record 时应跳过;
+  3) QUICK 模式 + caller=%p 依然是最强武器 (每次违规自报)
+- 环境: VDN_DBG_QUICK=1 构建 (batchgen/link_kernel 均支持); 参数文件 =
+  B1a 子集 (5645B); 完整 cserv 版在 git 历史

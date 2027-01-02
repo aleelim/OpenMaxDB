@@ -73,7 +73,7 @@ def _pascal_arr_bases():
                     if mm and mm.group(1).lstrip('+-').isdigit():
                         bases.append(int(mm.group(1)))
                     elif mm:
-                        bases.append(1)  # 枚举/常量下界: SAP 惯例按 1 基
+                        bases.append(0)  # 枚举/常量下界: 0 (不调整, 避免错误 -1)
                 if bases:
                     reg[name] = bases
             for m in re.finditer(r'^\s*(\w+)\s*=\s*(PACKED\s+)?([A-Za-z_]\w*)\s*;', txt, re.M):
@@ -1680,7 +1680,9 @@ class P:
                            + _member(vw, chosen[2]) + ('()' if is_acc0 else '')
                     f0 = _field_type(chosen[2], vw)
                     ptr = _is_ptr(f0) if f0 else chosen[1]
-                    cur_class = _deref_class(f0 or '')
+                    # P53: 数组/串类型字段保留类型名 (基查询需要; 同局部变量规则)
+                    cur_class = (f0 if (f0 and self._chain_bases(_norm_type(f0))) \
+                                 else _deref_class(f0 or '')) if f0 else ''
                 elif v in self.consts or v in enumc or v in all_defines \
                         or v in typedefs or v in class_map or nxt == '(':
                     base = v  # 字面量/常量/枚举值/过程调用: 不加 WITH 前缀
@@ -1783,11 +1785,14 @@ class P:
                 if ftype and is_pure:
                     # 纯数据字段: 指针 typedef → '->', 引用/值 → '.'
                     ptr = _is_ptr(ftype)
-                    cur_class = _deref_class(ftype)
+                    # P53: 数组/串类型字段保留类型名 (基查询需要)
+                    cur_class = ftype if self._chain_bases(_norm_type(ftype)) \
+                        else _deref_class(ftype)
                 else:
                     # accessor: _field_type 经 F 后缀给返回类型
                     ptr = _is_ptr(ftype) if ftype else False
-                    cur_class = _deref_class(ftype) if ftype else ''
+                    cur_class = (ftype if self._chain_bases(_norm_type(ftype)) \
+                                 else _deref_class(ftype)) if ftype else ''
             elif k2 == 'sym' and v2 == '^':
                 nxt = self.toks[j + 1][1]
                 if nxt == '.':
@@ -2116,10 +2121,32 @@ class P:
                 vtype = scope[var]
                 break
         vpt = _c_param_type(vtype, False) if vtype else ''
-        if vpt and ('_Param' in vpt or 'tsp00_Enum' in str(
-                _load_sap_members()[8].get(vpt, ''))
-                or vpt in getattr(self, '_enum_typedef_names', ())):
-            # 枚举循环变量: ++ 不可用 → 显式赋值 (P31b: 本模块局部枚举也覆盖)
+        is_enum_loop = bool(vpt) and (
+            'tsp00_Enum' in str(_load_sap_members()[8].get(vtype, ''))
+            or vpt in getattr(self, '_enum_typedef_names', ())
+            or '_Param' in vpt)
+        if is_enum_loop:
+            # P53f: 枚举 FOR 用 raw uchar 影子变量 — 枚举 operator=/becomes 带
+            # 范围检查, 最后一轮自增到 maxVal+1 必触发 violation
+            # (ak01_parser_init 的 SqlMode 循环 = 首个命中点)
+            self.var_types.append({var: 'unsigned char'})
+            self.var_ptr.append({var: False})
+            self.w('{ unsigned char %s;' % var)
+            self.indent += 1
+            self.w('%s = (unsigned char)(%s);' % (var, start))
+            self.w('while (%s %s (unsigned char)(%s)) {' % (var, op, stop))
+            self.indent += 1
+            self.statement({'END'} | set(stops))
+            self.indent -= 1
+            self.w('%s%s;' % (var, '--' if downto else '++'))
+            self.w('}')
+            self.indent -= 1
+            self.w('}')
+            self.var_types.pop()
+            self.var_ptr.pop()
+            return
+        if vpt and '_Param' in vpt:
+            # 非枚举 Param typedef (P31b: ++ 不可用 → 显式赋值)
             step = ' = (%s)((%s) %s 1)' % (vpt, var, '-' if downto else '+')
         else:
             step = '--' if downto else '++'
