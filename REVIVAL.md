@@ -505,3 +505,33 @@ PAGE_SIZE → frames → (当前) ak_cache_init.
   3. 翻译器其余过程参数/函数指针惯例点
 - 仓库清理: 误提交的 knldiag*.old 已删 (本次 commit)
 - 参数文件 284 记录为准; gen_paramfile.py 已过时 (PAGE_SIZE=1 错误源头)
+
+
+## P53 终态 (本会话): QUICK 范围检查内核 = 自报调试武器
+- **VDN_DBG_QUICK=1 环境变量** → 全内核以 SAPDB_QUICK 模式编译 (descinc/batchgen
+  已支持) → 所有 tsp00_Array/OldPascalString/TSP00_ENUM 访问带范围检查 →
+  越界即打印 "Range violation: value N > bound M (行号) 文件" 并中止
+- **稳定复现**: 每次启动 ADMIN 后立刻 "value 4 > bound 3" @ TSP00_ENUM::becomes
+  (gsp00_2.h:766), Task 1 中止 — 3 次启动完全一致 (之前是 11s SEGV 无信息!)
+- caller=%p (__builtin_return_address) 已加到 veo011.c + veo51.cpp 的
+  sqlk_rangeviolation (注意: 链接器取 KernelRunTime.a(eo_veo51.o) 的版本 —
+  两个文件都要打补丁; _chase.a(eo_veo011.o) 的版本不被引用)
+- caller 地址解析陷阱: Module List 的 ".text Start" ≠ ELF vaddr 0 (PIE 段偏移
+  0x40000), caller-base 的差值要核对符号表边界
+- 二分法排除了 cserv 参数 (VALUE 4 不在任何参数值里; TYPE/MODE/VOLUMENO
+  均非诱因); VOLUMENO_BIT_COUNT 仅是严格读参数 (缺它 EARLY abort 在 RTEConf:1532)
+
+### 违规本质 (待下会话定位)
+becomes(4) 于一个 maxVal=3 的 TSP00_ENUM — ADMIN 后立即触发, 写该枚举的代码
+在 ADMIN 时写 trace/状态相关枚举. 嫌疑: 枚举值 4 = 某状态 (如 kernel state
+或 vtrace type) 超出翻译器生成的枚举范围 → 可能是 P53 索引/枚举翻译的又一处
+(枚举成员数翻译错?) — 查 gsp00_2.h:766 的 becomes 实例化符号
+(_ZN10tsp00_EnumI15allow_type_EnumLi1EhE7becomes 在 0x2771a8, 但实际运行
+的实例可能在别的 TU — nm 查所有 tsp00_Enum 实例)
+
+### 下会话行动
+1. nm /db2/pgm/kernel | grep becomes | 找 maxVal=3 的实例 (Li3E) → 反汇编
+   对应 .cpp 的 becomes 调用点 → 找到值 4 的来源
+2. 或 QUICK 内核 + gdb 断点 sqlk_assert (sqlk_rangeviolation 调 sqlk_assert?)
+   抓实时参数
+3. 修完此枚举 bug 后继续 TI 链 (可能还有后续 bug, 每个都自报位置了!)

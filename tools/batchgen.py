@@ -66,6 +66,8 @@ def one(mod):
     obj = os.path.join(OBJDIR, mod + '.o')
     _il, dl = descinc.tu_inc_def(mod + '.cpp')
     defines = ['-DKERNEL', '-DUSE_KGS', '-DSOCKETS', '-DUNIX'] + descinc.DEFS_BASE + dl
+    if os.environ.get('VDN_DBG_QUICK'):
+        defines += ['-DSAPDB_QUICK']  # P53-DBG: 范围检查模式
     try:
         p = subprocess.run(['g++', '-std=c++03', '-fpermissive', '-w', '-c', '-O0']
                            + defines + INC + [cpp, '-o', obj],

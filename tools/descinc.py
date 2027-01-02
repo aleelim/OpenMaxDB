@@ -333,6 +333,10 @@ def compile_tu(relpath, extra_defines=None, kernel_profile=True):
             else concom_file(os.path.join(SRC, relpath))
     comp0_base = list(incdirs)  # 拷贝! 原地 += 会把前一 TU 的 -D 泄漏给后所有 TU (P46 幽灵: lzu 的 KERNEL_LZU 污染后续 client 编译)
     comp0_base += DEFS_BASE + (KERNEL_EXTRA if kernel_profile is True else [])
+    # P53-DBG: VDN_DBG_QUICK=1 → SAPDB_QUICK 范围检查模式 (operator[] 越界即
+    # sqlk_rangeviolation 带文件行号中止 — 定位索引基残留 bug 用)
+    if os.environ.get('VDN_DBG_QUICK'):
+        comp0_base += ['-DSAPDB_QUICK']
     if kernel_profile == 'cons':
         # cons/xcons 客户端: 无内核面但 NI/网络层需 SOCKETS (ven23/ven42/ven43 的
         # sql23_*/sql43_*/en42_* 全在 #ifdef SOCKETS 里, 缺它 = 符号静默消失)

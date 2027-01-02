@@ -108,6 +108,8 @@ sqlk_rangeviolation (               // ALLIN
         return val;
     }
     bytesWritten += sprintf (buf + bytesWritten, "(%d): %s\n", lineno, fileName);
+    // OpenMaxDB P53: caller return addr (对照内核 Module List base -> nm 定位调用点)
+    bytesWritten += sprintf (buf + bytesWritten, "caller=%p\n", __builtin_return_address(0));
     eo51_ShowMessage (buf, bytesWritten);
     vabort (true);
     // never reached, but explicit return pleases compiler

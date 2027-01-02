@@ -128,6 +128,13 @@ sqlk_rangeviolation (               /* ALLIN */
         return val;
     }
     bytesWritten += sprintf (buf + bytesWritten, "(%d): %s\n", lineno, fileName);
+    /* OpenMaxDB P53: 调用者返回地址 (对照 Module List .text Start 求偏移 → nm 定位) */
+    bytesWritten += sprintf (buf + bytesWritten, "caller=%p\n", __builtin_return_address(0));
+    /* OpenMaxDB P53: 带符号栈回溯定位违规调用者 (与 vabort 同款) */
+    {
+        extern void eo670_CTraceStack ( void );
+        eo670_CTraceStack();
+    }
     eo01_MessageAbort (buf, bytesWritten);
     return val;
 }
