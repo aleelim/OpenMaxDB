@@ -609,3 +609,31 @@ becomes(4) 于一个 maxVal=3 的 TSP00_ENUM — ADMIN 后立即触发, 写该�
   (本轮 gdb follow-fork 下内核未复现违规 —— 时序依赖, 但 QUICK 检查
    仍会在正常启动时自报 caller=%p)
 - 亦可: 在 QUICK 违规消息里加 $rsp 栈转储 hex (80 字) 供离线分析
+
+
+## P53k (最终): 违规链第 4 层定位完成
+- 当前违规: ak260dbproc_call (DBPROC 调用处理, vak260) 内
+  tsp00_Array<int,1024,1024>[1024] 访问 — TI 任务 (Task 1) 在 ADMIN 态
+- 机制推断: TI 任务处理 restart record (k38 缓冲区, "BACKUP RESTART REC (8K)")
+  → 重放中断的 DBPROC 调用 → ak260dbproc_call → 数组 [1024] 越界
+- 数据卷全零已验证 — restart record 应为空, 但内核仍走了 DBPROC 处理路径
+- 下会话:
+  1. 查 vak91/vkb38 中 restart record 的读取与 "存在" 判定条件
+     (零记录应跳过 replay; 判定可能读未初始化字段)
+  2. gdb follow-fork-child + break ak260dbproc_call (修好转义), 或
+     条件断点 _ZN11tsp00_ArrayIiLi1024ELi1024EEixEi if $rsi==1024
+     (注意 gdb 命令里的 $rsi 要 \$rsi 转义; 断点符号
+      _ZN11tsp00_ArrayIiLi1024ELi1024EEixEi 已验证存在于内核)
+  3. 或直接审查 ak260dbproc_call 生成码中所有 [1024] 型访问点
+     (vak260.cpp 里 tsp00_Array<...,1024,...> 的 -1 调整状态)
+- 调试经验: __builtin_return_address 在 -O2 内联下不可靠 (返回 RO 段垃圾),
+  up1/up2 深层返回地址部分可信但受 GOTO_DISP 协程切换污染; QUICK 违规
+  消息本身 (value/bound) 是最可靠的信号
+
+### 里程碑总结 (本会话)
+- **内核首次到达 ADMIN 态 + 通过版本检查** (之前: 卡 STARTING 永远)
+- 修复: 翻译器大括号 bug (P52), 索引基系统缺陷家族 (P53 主+5 子),
+  s35func_ptr 半应用, chr 赋值, 枚举 FOR 影子变量, WITH 字段链, 记录字段注册表
+- 参数文件完成 (PAGE_SIZE 8192, MAX_REGIONS 256, LOG_MIRRORED, cserv 合并,
+  KERNELVERSION 匹配, 卷配置)
+- QUICK 范围检查内核 = 持久调试武器 (VDN_DBG_QUICK=1)
