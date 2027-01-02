@@ -535,3 +535,23 @@ becomes(4) 于一个 maxVal=3 的 TSP00_ENUM — ADMIN 后立即触发, 写该�
 2. 或 QUICK 内核 + gdb 断点 sqlk_assert (sqlk_rangeviolation 调 sqlk_assert?)
    抓实时参数
 3. 修完此枚举 bug 后继续 TI 链 (可能还有后续 bug, 每个都自报位置了!)
+
+
+## P53 最终定位信息 (下会话直接从这里开始)
+- 违规调用链 (emergency bt 解码, 两次启动一致):
+  ak63comp_op_predicate+0x38d → ak641datetime+0x134 → ak63se_predicate+0x1016/
+  0x1100/0xff2 → ak63trim_parameter_syn+0x0 → TSP00_ENUM::becomes(4, max 3)
+- becomes 实例候选 (nm Li3E): tsp3_msg_type / tsp3_priority (消息系统!) /
+  tak_function / tsp00_SqlMode / tak_union_kind / tsp00_SwapKind /
+  tsp00_VaReturn / tsp00_VfReturn — **tsp3 系 = 错误消息路径**
+  (SQL parse 遇错 → vmessage(priority, msg_type) → becomes(4))
+- 深层问题: ADMIN 态下谁在跑 ak63 SQL 编译 (ak63se_predicate/comp_op_predicate/
+  641datetime)? 无客户端连接. 嫌疑: restart-record replay 或 kernel-internal
+  bootstrap SQL. 断点 ak63se_predicate + follow-fork 未命中 (gdb 冻结子进程)
+- QUICK 内核 (VDN_DBG_QUICK=1) 稳定复现违规; 非 QUICK 内核同一 bug = 11s SEGV
+  (OOB 写静默破坏内存)
+- 测试参数文件现状: /db2/config/TESTDB = bisect B1a 子集 (5 个 cserv 参数 +
+  基础修复 + 卷配置); 完整版 = git 历史里的 7372B 版 (含 cserv 全 75 项)
+- 下一步: 1) 断点 vmessage/sqlk_assert 抓 param name; 2) 查 ak63se_predicate
+  为何在 ADMIN 运行 (k71init 之后的 restart-record replay?); 3) 每个 fix
+  自报位置 (QUICK 模式) — 逐个清
