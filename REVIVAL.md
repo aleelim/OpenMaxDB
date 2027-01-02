@@ -572,3 +572,28 @@ becomes(4) 于一个 maxVal=3 的 TSP00_ENUM — ADMIN 后立即触发, 写该�
   3) QUICK 模式 + caller=%p 依然是最强武器 (每次违规自报)
 - 环境: VDN_DBG_QUICK=1 构建 (batchgen/link_kernel 均支持); 参数文件 =
   B1a 子集 (5645B); 完整 cserv 版在 git 历史
+
+
+## P53i (收尾): 违规链推进 + 精确调试法确立
+- P53f: 枚举 FOR 循环 raw uchar 影子变量 (SqlMode 循环 becomes(4) 修复)
+- P53g: WITH 字段链 keep-name 规则扩展 (mon_rootlist [i-1] 修复)
+- P53h: 记录字段级基注册表 _PASCAL_FIELD_BASES (Pascal RECORD 内联 ARRAY
+  扫描) — ka_startfields 等 0 基字段不再被错误 -1
+- **QUICK 内核违规链 (每修一个前进一格, 全部自报位置)**:
+  1. value 4 > bound 3 @ TSP00_ENUM::becomes (SqlMode FOR) → 已修
+  2. value -1 < bound 0 @ mon_rootlist (WITH 字段) → 已修
+  3. value 6 > bound 5 @ mon_rootlist 族 → 已修
+  4. value 1024 > bound 1023 @ g01hashprime[...] ← 当前位置
+- 4 号上下文: ADMIN 后 A51 缓存分配 (AK51SIZES 打印后), up1=ak260dbproc_call
+  +0x5cf, up2=bd30GetTree+0xdb — g01hashprime 是 Pascal [1..1024] 数组,
+  谁以 [1024] 访问? 嫌疑: DBPROC 调用路径上的 hashprime 校验和
+  (Converter_Page72::CalculateChecksum / Kernel_RestartPage::CalculateChecksum)
+  或 ak260dbproc_call 内联的访问. caller=%p 在 -O2 下已失真 (RO 段地址),
+  up1/up2 深层返回地址可信
+- **重要发现: 内核在 ADMIN 态执行 DBPROC 调用 + 树访问** — 无客户端却有 SQL
+  执行 (kernel-internal bootstrap). 这本身是重大架构信息
+- 调试循环工具链 (已验证可用):
+  1. VDN_DBG_QUICK=1 batchgen+link (descinc/batchgen 已内置开关)
+  2. boot_p53.sh → knldiag (cwd 相关: /work/maxdb 或 /tmp/opencode)
+  3. gdb_attach3.sh (attach worker, 断点 sqlk_rangeviolation) 抓实时 bt
+  4. 违规 → 对照 genimpl 生成码 vs Pascal 源 → 翻译器修 → 重复

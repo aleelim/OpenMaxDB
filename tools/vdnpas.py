@@ -41,6 +41,7 @@ _DEFINE_SRC = {}   # 头文件对象宏名 -> 所在头 (生成码引用未 incl
 _ACC_RT = {}       # accessor 名 -> 返回类型 (头文件 inline accessor 声明)
 _MOD_ARRAYS = {}    # 模块级 ARRAY 类型名 -> 元素类型 (chain 的 (*p)[i] 判定)
 _PASCAL_ARR_BASES = None  # P53: Pascal TYPE 名(大写) -> 每维下标基 (None=未扫)
+_PASCAL_FIELD_BASES = None  # P53: (记录类型大写, 字段名大写) -> 每维基
 _CHAR_DEFINES = {}        # P53d: 单引号字符宏 (#define csp_x 'c') -> C 字面量
 _PASCAL_SRC_ROOT = '/work/maxdb/maxdb-7.5.00/MaxDB_ORG/sys/src'
 
@@ -93,6 +94,22 @@ def _pascal_arr_bases():
                 pass  # 下轮再追
         if not grew:
             break
+    # 记录字段内联数组: TYPE n = RECORD ... f : ARRAY [lo..hi] OF ...
+    field_bases = {}
+    for m in re.finditer(r'(\w+)\s*=\s*(?:PACKED\s+)?RECORD\b(.*?)(?=\nEND\b|\bEND\s*[\n;]|$)', txt, re.S):
+        rec, body = m.group(1).upper(), m.group(2)
+        for fm in re.finditer(r'(\w+)\s*:\s*(?:PACKED\s+)?ARRAY\s*\[([^\]]+)\]\s*OF', body):
+            fld, dims = fm.group(1).upper(), fm.group(2)
+            bases = []
+            for d in dims.split(','):
+                mm = re.match(r'\s*([+-]?\w+)\s*\.\.', d)
+                if mm and mm.group(1).lstrip('+-').isdigit():
+                    bases.append(int(mm.group(1)))
+                elif mm:
+                    bases.append(0)  # 非字面量下界: 不调整
+            if bases:
+                field_bases.setdefault(rec, {})[fld] = bases
+    globals()['_PASCAL_FIELD_BASES'] = field_bases
     _PASCAL_ARR_BASES = reg
     return reg
 
@@ -1558,10 +1575,18 @@ class P:
         except Exception:
             return None
 
+    def _field_bases(self, container_type, field_name):
+        """P53: 记录字段的内联数组基 (Pascal RECORD 声明扫描)."""
+        reg = _pascal_arr_bases()  # 顺带填充 field_bases
+        fb = globals().get('_PASCAL_FIELD_BASES') or {}
+        rec = _norm_type(container_type or '').upper()
+        return fb.get(rec, {}).get(field_name.upper())
+
     def _chain_bases(self, cls):
         """P53: [i] 容器类型的每维 Pascal 下标基; 无信息 → None (不调整).
         串类 (OldPascalString/C*/PascalString/CString 派生) = 1 基;
-        数组类查 Pascal 源注册表; tsp00_Array 模板 = 1 基 (SAP Pascal 惯例)."""
+        数组类查 Pascal 源注册表 (TYPE 级). tsp00_Array 默认不调整 —
+        其基取决于 PASCAL 声明 ([0..MAX] 与 [1..N] 都有), 由字段级注册表补."""
         t = _norm_type(cls or '')
         if not t:
             return None
@@ -1571,8 +1596,6 @@ class P:
         reg = _pascal_arr_bases()
         if t.upper() in reg:
             return reg[t.upper()]
-        if 'tsp00_Array' in t:
-            return [1] * t.count('tsp00_Array')
         return None
 
     def chain(self, i, as_prefix=False):
@@ -1780,6 +1803,9 @@ class P:
                     j += 2  # 消费 '.' + fld (纯字段)
                 self.pos = j  # 同步 pos (idx 分支的 expr 依赖)
                 ftype = _field_type(cur_class, fld)
+                # P53: 字段级内联数组基 (随后的 [i] 消费)
+                fb0 = self._field_bases(cur_class, fld)
+                self._pending_bases = fb0 if fb0 else None
                 is_pure = fld in _load_sap_members()[9].get(
                     _norm_type(cur_class), set())
                 if ftype and is_pure:
