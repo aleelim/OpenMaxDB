@@ -597,3 +597,15 @@ becomes(4) 于一个 maxVal=3 的 TSP00_ENUM — ADMIN 后立即触发, 写该�
   2. boot_p53.sh → knldiag (cwd 相关: /work/maxdb 或 /tmp/opencode)
   3. gdb_attach3.sh (attach worker, 断点 sqlk_rangeviolation) 抓实时 bt
   4. 违规 → 对照 genimpl 生成码 vs Pascal 源 → 翻译器修 → 重复
+
+
+## P53j (最终收尾)
+- 排除: RestartPage/Converter 校验和循环数学合法 ([0..1023] 内)
+- 遗留: 某处 tsp00_Array<int,1024,1024>[1024] 访问 (ADMIN 后 A51 缓存阶段)
+- 下会话精确抓法:
+  gdb --args 内核 (follow-fork child + detach off) +
+  break _ZN11tsp00_ArrayIiLi1024ELi1024EEixEi if $rsi == 1024
+  → 停下后 bt 直接定位 (注意 gdb 下时序变慢, 用 600s 超时)
+  (本轮 gdb follow-fork 下内核未复现违规 —— 时序依赖, 但 QUICK 检查
+   仍会在正常启动时自报 caller=%p)
+- 亦可: 在 QUICK 违规消息里加 $rsp 栈转储 hex (80 字) 供离线分析
